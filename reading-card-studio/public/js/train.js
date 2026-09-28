@@ -41,7 +41,7 @@ function updatePassageWordCount() {
   }
 }
 
-// 训练弧线：每轮一个阅读技能。最后一轮必须是输出任务（prompt 规则依赖这一点）
+// 通用 5 轮训练弧线：每轮一个阅读技能。最后一轮必须是输出任务（prompt 规则依赖这一点）
 const ARC5 = [
   { focus: '核心判断与整体理解', desc: '定位作者核心观点、语境猜词、句子主干与指代关系' },
   { focus: '审慎措辞与语气强弱', desc: '识别 hedging：base case / rule out / believe / could 的确信程度差异' },
@@ -49,8 +49,37 @@ const ARC5 = [
   { focus: '隐藏因果与推论', desc: '因果链还原、时态里的推断（might have been done）、判断逻辑是否成立' },
   { focus: '综合输出', desc: '中文复述核心论证 + 用原文表达写 30-50 词英文摘要' },
 ];
-// 3 轮版取「理解 → 语气 → 输出」，保证收尾仍是输出任务
+// 通用 3 轮版取「理解 → 语气 → 输出」，保证收尾仍是输出任务
 const ARC3 = [ARC5[0], ARC5[1], ARC5[4]];
+
+// 投行研报专精 5 轮弧线（专为 Sell-side / Buy-side 机构研报深度解剖定制）
+const ARC_RESEARCH_5 = [
+  { focus: '预期差与核心论点 (Variant View & Core Thesis)', desc: '识别分析师相对市场主流共识（consensus）的预期偏离点、评级/目标价驱动逻辑与行业关键术语' },
+  { focus: '认识论对冲与机构立场 (Epistemic Hedging & Stance)', desc: '剖析机构审慎确信度、基准/乐观/悲观情景（base/bull/bear case）边界与前提假设约束从句' },
+  { focus: '风险边界与让步防守 (Caveats, Downside & Concession)', desc: '解构分析师防御性论证（despite / that said）、下行风险敞口（downside risks）与估值安全边际' },
+  { focus: '估值传导与商业因果链 (Financial Transmission & Logic)', desc: '还原业务动能/催化剂到财务报表（revenue, margin, capex）再到估值乘数（P/E, EV/EBITDA, WACC）的因果链' },
+  { focus: '投行式论述输出 (Institutional Synthesis)', desc: '中文复述投资逻辑与估值因果 + 提炼 30-50 词机构 Morning Note 风格的高密度英文执行摘要' },
+];
+
+// 投行研报专精 3 轮版
+const ARC_RESEARCH_3 = [
+  ARC_RESEARCH_5[0],
+  { focus: '认识论对冲与因果链 (Epistemic Hedging & Transmission)', desc: '剖析机构立场确信度、情景限定边界及业务动能到财务估值的传导逻辑' },
+  ARC_RESEARCH_5[4],
+];
+
+function rcsIsResearchGenre(genre) {
+  const g = String(genre || (typeof state !== 'undefined' ? state.genre : '') || '').trim();
+  return /研报|research|broker|sell-side|equity|report/i.test(g) || g === '投行研报';
+}
+
+function rcsGetArc(genre, total) {
+  const isResearch = rcsIsResearchGenre(genre);
+  if (isResearch) {
+    return Number(total) === 3 ? ARC_RESEARCH_3 : ARC_RESEARCH_5;
+  }
+  return Number(total) === 3 ? ARC3 : ARC5;
+}
 
 const state = {
   passage: '',
@@ -62,7 +91,10 @@ const state = {
   busy: false,
 };
 
-function arc() { return state.total === 3 ? ARC3 : ARC5; }
+function arc() {
+  const g = state.genre || (typeof $ === 'function' ? $('#genre')?.value : '') || '投行研报';
+  return rcsGetArc(g, state.total);
+}
 
 // ---------- 沉浸式阅读器与原生 Web Speech 伴读 ----------
 
@@ -230,6 +262,10 @@ function renderPassageReader() {
 
   const gEl = $('#readerGenre'); if (gEl) gEl.textContent = state.genre;
   const lEl = $('#readerLevel'); if (lEl) lEl.textContent = state.level;
+  const trackEl = $('#readerTrackBadge');
+  if (trackEl) {
+    trackEl.style.display = rcsIsResearchGenre(state.genre) ? 'inline-block' : 'none';
+  }
   const words = typeof rcsWordCount === 'function' ? rcsWordCount(state.passage) : state.passage.trim().split(/\s+/).filter(Boolean).length;
   const wcEl = $('#readerWc'); if (wcEl) wcEl.textContent = `${words} 词`;
 
@@ -443,6 +479,7 @@ function resumeTrain() {
   $('#trainEmpty').style.display = 'none';
   renderPassageReader();
   renderArcTracker();
+  updateArcDisplay();
   state.rounds.forEach((_, i) => appendRoundCard(i));
   renderSummaryIfDone();
   updateExportBtn();
@@ -480,8 +517,75 @@ function historyText() {
     `第${i + 1}轮「${r.gen.title}」${r.grade.overall_score}/100。${String(r.grade.summary_cn || '').slice(0, 140)}`).join('\n');
 }
 
+function rcsBuildResearchPromptRules(roundNo, total) {
+  const is3 = Number(total) === 3;
+  if (is3) {
+    if (roundNo === 1) {
+      return `【本轮重点：第 1 轮 预期差与核心论点 (Variant View & Core Thesis)】
+- 考察核心：分析师的核心观点与市场共识（consensus）相比有何预期差或认知修正？评级（Overweight/Neutral/Underweight）与目标价判断的底层驱动力是什么？
+- 出题建议：出 1-2 道辨析预期差与驱动因子的 choice 题（设置「混淆市场共识与标的独有预期差」等专业陷阱），1 道重点研报术语释义题。`;
+    }
+    if (roundNo === 2) {
+      return `【本轮重点：第 2 轮 认识论对冲与因果链 (Epistemic Hedging & Transmission)】
+- 考察核心：分析师的立场审慎度（cannot rule out < expect < be confident）、情景边界划分（base case vs bull/bear case）及业务动能向财务估值的传导因果。
+- 出题建议：出 1 道 choice 题考察对冲语气与条件限定从句（如 contingent upon, barring downturn），1 道 translate/open 题考察宏观/运营催化剂向估值乘数的传导逻辑。`;
+    }
+    return `【本轮重点：第 3 轮 投行式论述输出 (Institutional Synthesis)】
+- 考察核心：综合复述核心投资逻辑与高密度投行 Morning Note 摘要撰写。
+- 出题建议：1 道中文复述题（按「核心论据 → 对冲限定 → 最终估值结论」复述）；1 道 30-50 词英文摘要题（要求严谨调用原文核心术语与审慎对冲表达）。`;
+  }
+
+  // 5 轮模式
+  if (roundNo === 1) {
+    return `【本轮重点：第 1 轮 预期差与核心论点 (Variant View & Core Thesis)】
+- 考察核心：分析师的核心论点（investment thesis）到底反驳或修正了市场什么样的共识（consensus）？支撑超配/低配或目标价调升的核心催化剂（catalysts）是什么？
+- 出题建议：出 1-2 道 choice 题考察学员对 variant view 与主要论点驱动因子的辨析，设置「混淆行业 beta 与公司独有 alpha」、「将历史存量当未来增量」等干扰项；1 道核心术语释义题（如 rerating, headroom, unit economics）。`;
+  }
+  if (roundNo === 2) {
+    return `【本轮重点：第 2 轮 认识论对冲与机构立场 (Epistemic Hedging & Stance)】
+- 考察核心：剖析分析师确信度梯度（cannot rule out < see scope for < expect < be confident），区分 base case (基准情景) 与 bull/bear case (乐观/悲观压力测试)，识别带有前提约束的从句（如 contingent upon, subject to, barring unexpected ...）。
+- 出题建议：至少出 1 道 choice 题考察情景边界划分或语气强弱档位，设置「将悲观压力测试误当基准结论」或「忽略前提约束直接得出绝对化推论」的陷阱。`;
+  }
+  if (roundNo === 3) {
+    return `【本轮重点：第 3 轮 风险边界与让步防守 (Caveats, Downside & Concession)】
+- 考察核心：分析师的让步转折结构（despite, that said, notwithstanding, while acknowledging）与核心下行风险（downside risks, overhangs, headwinds）。
+- 出题建议：考察学员能否区分分析师是在做「防御性让步（defensive concession）」还是在「推翻核心观点」，避免把局部短期扰动误读为长期估值逻辑破裂。`;
+  }
+  if (roundNo === 4) {
+    return `【本轮重点：第 4 轮 估值传导与商业因果链 (Financial Transmission & Logic)】
+- 考察核心：业务运营动能（如 pricing power, capex cycle, product mix）如何传导至财务报表表现（margin, cash flow），再如何映射到估值乘数（P/E, EV/EBITDA, WACC, DCF）。
+- 出题建议：至少出 1 道因果链还原题（open 或 choice），设置「因果倒置（把估值提升当成利润改善原因）」或「偷换财务概念」的干扰项。`;
+  }
+  return `【本轮重点：第 5 轮 投行式论述输出 (Institutional Synthesis)】
+- 考察核心：投资逻辑严密复述与机构 Morning Note 风格英文执行摘要撰写。
+- 出题要求：
+  - 题 1 (open)：中文复述分析师的完整投资逻辑链条（核心催化剂 + 传导路径 + 对冲限定 + 最终结论）。
+  - 题 2 (open)：撰写 30-50 词的高密度机构 Morning Note 风格英文执行摘要，要求必须调用原文的核心术语（如 rerating, headroom, visibility 等）并保持专业的审慎对冲风格。`;
+}
+
 function roundGenMessages(roundNo, regenNote) {
-  const sys = `你是一位严谨的英语精读教练，为一名中国学员做逐轮精读训练。学员定位：${state.level}。材料类型：${state.genre}。
+  const isResearch = rcsIsResearchGenre(state.genre);
+  const sys = isResearch
+    ? `你是一位精通华尔街外资投行（高盛、摩根士丹利、摩根大通、瑞银等）卖方研报（Sell-side Research）与买方投资研究的资深英语精读教练。学员定位：${state.level}。材料类型：${state.genre}。
+
+研报语言特征：高信息密度、精密的认识论对冲（epistemic hedging）、严密的商业到财务估值传导链、以及针对市场共识的预期差（variant view）。
+
+训练弧线（共 ${state.total} 轮，本次生成第 ${roundNo} 轮）：
+${arcText()}
+
+${rcsBuildResearchPromptRules(roundNo, state.total)}
+
+出题规范：
+1. excerpt 必须是学员原文中逐字连续的片段，禁止改写、删节、拼接标点。第一轮选承载核心论点的完整段落（80-160 词）；后续轮选与本轮技能最相关的部分，可以为空字符串（题目里用 text_en 给出具体句子，同样必须逐字来自原文）。
+2. 每轮 3-6 题。题型只有三种：open（用中文自由作答）、choice（单选，3-4 个选项，选项以 A. B. C. 开头）、translate（把 text_en 翻译成自然中文）。
+3. 选项陷阱设计：choice 题必须设置具有投行研究专业鉴别度的干扰项（如：混淆基准预测与悲观压力测试、忽略前提限定从句导致绝对化推论、颠倒商业动能与估值倍数的因果链、普通生活词义与金融专业语境望文生义）。
+4. background_notes：解释读懂选段必需的投行黑话、缩写与公司特定语境（如 1H26=2026上半年、rerating=估值重估、WACC=加权平均资本成本），每条一行，但不得剧透任何题目的答案。
+5. intro_cn：本轮目标与作答要求（第一轮建议限时阅读），口吻像资深研究总监，直接、敏锐、专业。
+6. 有历史错题明细时，本轮必须至少出 1 题直接针对其中的错误类型（同类词汇混淆、同类语气误判、同类因果颠倒），并在 intro_cn 里点明"上轮你在 X 上失分，本轮重点检验"。
+7. 最后一轮（第 ${state.total} 轮）是输出任务：至少包含一道中文复述题（还原投资逻辑推导链）和一道 30-50 词机构 Morning Note 风格的英文执行摘要题（要求严谨使用原文关键术语与对冲表达）。
+8. 严格输出 JSON（不要 markdown 代码块）：
+{"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"原文连续片段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"涉及的原句（逐字来自原文；open 题可省略）","options":["A. ...","B. ..."]}]}`
+    : `你是一位严谨的英语精读教练，为一名中国学员做逐轮精读训练。学员定位：${state.level}。材料类型：${state.genre}。
 
 训练弧线（共 ${state.total} 轮，本次生成第 ${roundNo} 轮）：
 ${arcText()}
@@ -495,6 +599,7 @@ ${arcText()}
 6. 最后一轮（第 ${state.total} 轮）是输出任务：至少包含一道中文复述题和一道 30-50 词英文摘要题（要求使用原文的关键表达）。
 7. 严格输出 JSON（不要 markdown 代码块）：
 {"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"原文连续片段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"涉及的原句（逐字来自原文；open 题可省略）","options":["A. ...","B. ..."]}]}`;
+
   const user = `【学员粘贴的英文原文】\n${state.passage}\n\n【历史表现】\n${historyText()}${weaknessDetail()}`
     + (regenNote ? `\n\n【换题要求】学员对上一套题不满意（${regenNote}），请换一个切入角度重新出题，不要重复上一套的题目。` : '')
     + `\n\n请生成第 ${roundNo} 轮。`;
@@ -502,6 +607,7 @@ ${arcText()}
 }
 
 function gradeMessages(round) {
+  const isResearch = rcsIsResearchGenre(state.genre);
   const qa = round.gen.questions.map((q) => {
     const a = round.answers[q.id];
     return `题 ${q.id}（${q.type}）：${q.prompt_cn}`
@@ -509,7 +615,23 @@ function gradeMessages(round) {
       + (q.options && q.options.length ? `\n选项：${q.options.join(' ')}` : '')
       + `\n学员回答：${a && a.trim() ? a.trim() : '（未作答）'}`;
   }).join('\n\n');
-  const sys = `你是一位严谨的英语精读教练，正在批改学员的精读作业。学员定位：${state.level}。
+
+  const sys = isResearch
+    ? `你是一位精通华尔街卖方研报（Sell-side Research）与买方投资研究的严谨精读教练，正在批改学员的研报精读作业。学员定位：${state.level}。
+
+批改规范：
+1. 逐项批改。verdict 只能是 correct / partial / wrong，判断标准是理解是否到位，不是措辞是否与参考答案雷同。未作答记 wrong。
+2. feedback_cn 必须做到：
+   - 指出对在哪、错在哪，纠错时必须引用原文原句做证据；
+   - 投行专业术语纠偏：遇到金融词汇指出行业精准译法与常见误区（如 overhang 译为压制因素/悬顶利空而非悬垂；rerating 译为估值重估而非重新打分；headroom 译为上行空间/充裕度；visibility 译为业绩可见度/能见度）；
+   - 认识论对冲审查：若学员漏掉分析师的约束限定词（如 contingent upon, barring downturn）而作绝对化断言，必须指出其"丢失机构审慎边界"；
+   - 传导逻辑审查：若学员颠倒了商业运营动能与财务估值的因果方向，点明具体传导断裂点。
+3. 语气专业、敏锐、直接，不写"很棒！"式空话。错了明说，对了确认并再补一层投行视角深度。
+4. model_answer_cn：你的参考答案，简洁干练。
+5. overall_score 为 0-100 整数：主干理解正确即在 70 以上，细节与语气全对才上 90。summary_cn 用 2-3 句总结本轮强项与最需要加强的点。focus_next_cn 一句话说明下一轮应侧重什么。
+6. 严格输出 JSON（不要 markdown 代码块）：
+{"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`
+    : `你是一位严谨的英语精读教练，正在批改学员的精读作业。学员定位：${state.level}。
 
 批改规范：
 1. 逐项批改。verdict 只能是 correct / partial / wrong，判断标准是理解是否到位，不是措辞是否与参考答案雷同。未作答记 wrong。
@@ -519,13 +641,20 @@ function gradeMessages(round) {
 5. overall_score 为 0-100 整数：主干理解正确即在 70 以上，细节与语气全对才上 90。summary_cn 用 2-3 句总结本轮强项与最需要加强的点。focus_next_cn 一句话说明下一轮应侧重什么。
 6. 严格输出 JSON（不要 markdown 代码块）：
 {"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`;
+
   const user = `【英文原文】\n${state.passage}\n\n【本轮选段】\n${round.gen.excerpt || '（见各题原句）'}\n\n【题目与学员回答】\n${qa}`;
   return [{ role: 'system', content: sys }, { role: 'user', content: user }];
 }
 
 function askMessages(round, q, thread, userMsg) {
   const item = (round.grade?.items || []).find((x) => x.id === q.id);
-  const sys = `你是一位严谨的英语精读教练。学员就一道已批改的题继续追问。用中文直接回答（纯文本，不是 JSON）：
+  const isResearch = rcsIsResearchGenre(state.genre);
+  const sys = isResearch
+    ? `你是一位精通华尔街卖方研报与投资逻辑的严谨精读教练。学员就一道已批改的研报题目继续追问。用中文直接回答（纯文本，不是 JSON）：
+- 引用原文原句做证据，点明分析师真实用词背后的机构动机与逻辑传导
+- 学员若质疑批改，实事求是：批改有误就承认并改正，没错就从研报专业语境解释清楚为什么
+- 不超过 250 字，直接、透彻，不吹捧`
+    : `你是一位严谨的英语精读教练。学员就一道已批改的题继续追问。用中文直接回答（纯文本，不是 JSON）：
 - 引用原文原句做证据，别泛泛而谈
 - 学员若质疑批改，实事求是：批改有误就承认并改正，没错就解释清楚为什么
 - 不超过 250 字，不吹捧，可以用简短对比表述（如 A 与 B 的差别是…）`;
@@ -541,6 +670,7 @@ function askMessages(round, q, thread, userMsg) {
 }
 
 function finalReportMessages() {
+  const isResearch = rcsIsResearchGenre(state.genre);
   const detail = state.rounds.map((r, i) => {
     const wrongs = (r.grade.items || []).filter((it) => it.verdict !== 'correct').map((it) => {
       const q = r.gen.questions.find((x) => x.id === it.id);
@@ -548,8 +678,13 @@ function finalReportMessages() {
     });
     return `第${i + 1}轮「${r.gen.title}」${r.grade.overall_score}/100\n${wrongs.join('\n') || '  - 全对'}`;
   }).join('\n');
-  const sys = `你是精读教练，为学员写整场训练总评。语气直接不吹捧。严格输出 JSON（不要 markdown 代码块）：
+
+  const sys = isResearch
+    ? `你是精通外资投行研报的精读教练，为学员写整场研报精读总评。语气直接不吹捧。严格输出 JSON（不要 markdown 代码块）：
+{"overall_cn":"3-4 句整体评价，点明学员在外资投行研报阅读上的段位（预期差敏感度、对冲边界把握、估值传导清晰度）与最大短板","error_patterns":["错误模式 1（如：将防御性让步误判为评级反转）","错误模式 2（如：忽视前提约束从句导致误判确定性）"],"advice_cn":"下一步研报精读建议，具体到该读什么机构、关注什么章节（如 Morning Note / Valuation / Risks）、注意什么表达，2-3 句","next_material_cn":"推荐的下一篇研报选题与机构类型（如高盛半导体行业深度、大摩宏观策略），1 句"}`
+    : `你是精读教练，为学员写整场训练总评。语气直接不吹捧。严格输出 JSON（不要 markdown 代码块）：
 {"overall_cn":"3-4 句整体评价，点明水平位置与最大短板","error_patterns":["错误模式 1（如：金融语境词义按日常义理解）","..."],"advice_cn":"下一步训练建议，具体到该读什么、注意什么，2-3 句","next_material_cn":"推荐的下一篇素材类型与难度，1 句"}`;
+
   const user = `学员定位：${state.level}。材料类型：${state.genre}。\n\n【各轮成绩与错题】\n${detail}`;
   return [{ role: 'system', content: sys }, { role: 'user', content: user }];
 }
@@ -1391,11 +1526,32 @@ function saveSettings() {
 
 // ---------- 绑定 ----------
 
+function updateArcDisplay() {
+  const g = state.genre || (typeof $ === 'function' ? $('#genre')?.value : '') || '投行研报';
+  const isResearch = rcsIsResearchGenre(g);
+  const arcListEl = $('#arcList');
+  if (arcListEl) {
+    arcListEl.innerHTML = arc().map((a) => `<li><b>${esc(a.focus)}</b><span>${esc(a.desc)}</span></li>`).join('');
+  }
+  const badgeEl = $('#researchTrackBadge');
+  if (badgeEl) {
+    badgeEl.style.display = isResearch ? 'flex' : 'none';
+  }
+  const readerTrackEl = $('#readerTrackBadge');
+  if (readerTrackEl) {
+    readerTrackEl.style.display = isResearch ? 'inline-block' : 'none';
+  }
+}
+
 function bind() {
-  $('#arcList').innerHTML = arc().map((a) => `<li><b>${esc(a.focus)}</b><span>${esc(a.desc)}</span></li>`).join('');
+  updateArcDisplay();
   $('#totalRounds').addEventListener('change', () => {
     state.total = Number($('#totalRounds').value);
-    $('#arcList').innerHTML = arc().map((a) => `<li><b>${esc(a.focus)}</b><span>${esc(a.desc)}</span></li>`).join('');
+    updateArcDisplay();
+  });
+  $('#genre').addEventListener('change', () => {
+    state.genre = $('#genre').value;
+    updateArcDisplay();
   });
 
   $('#btnDemoPassage')?.addEventListener('click', () => {
@@ -2046,10 +2202,24 @@ function adjustTrainSliceWindow(startIdx, endIdx) {
   box.prepend(card);
 }
 
-loadSettings();
-bind();
-if (!resumeTrain()) {
-  updatePassageWordCount();
-  setStatus('就绪。粘贴选段开始训练；训练素材仅本机自用，与制卡发布互不相干。');
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  loadSettings();
+  bind();
+  if (!resumeTrain()) {
+    updatePassageWordCount();
+    setStatus('就绪。粘贴选段开始训练；训练素材仅本机自用，与制卡发布互不相干。');
+  }
+  updateLedgerBadge();
 }
-updateLedgerBadge();
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    ARC5,
+    ARC3,
+    ARC_RESEARCH_5,
+    ARC_RESEARCH_3,
+    rcsIsResearchGenre,
+    rcsGetArc,
+    rcsBuildResearchPromptRules,
+  };
+}

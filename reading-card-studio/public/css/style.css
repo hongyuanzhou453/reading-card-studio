@@ -814,6 +814,51 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
   font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px;
   background: var(--panel-tint); border: 1px solid var(--line); color: var(--ink-soft);
 }
+.reader-meta .badge-gold {
+  background: rgba(138, 90, 31, 0.12);
+  border-color: rgba(138, 90, 31, 0.35);
+  color: var(--accent, #8a5a1f);
+  font-weight: 700;
+}
+
+.research-track-banner {
+  margin: 10px 0 14px 0;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, rgba(138, 90, 31, 0.08), rgba(245, 158, 11, 0.05));
+  border: 1px solid rgba(138, 90, 31, 0.25);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.research-track-banner .rtb-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.research-track-banner .rtb-icon {
+  font-size: 14px;
+}
+.research-track-banner .rtb-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent, #8a5a1f);
+}
+.research-track-banner .rtb-pill {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  background: rgba(138, 90, 31, 0.15);
+  color: var(--accent, #8a5a1f);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: auto;
+  font-weight: 600;
+}
+.research-track-banner .rtb-desc {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
 .reader-wc {
   font-size: 11.5px; color: var(--ink-soft); margin-left: 2px;
 }

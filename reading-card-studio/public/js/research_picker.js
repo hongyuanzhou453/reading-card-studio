@@ -44,7 +44,10 @@
     if (isTrain) {
       if (typeof updatePassageWordCount === 'function') updatePassageWordCount();
       const genreSelect = document.querySelector('#genre');
-      if (genreSelect) genreSelect.value = payload.genre || '投行研报';
+      if (genreSelect) {
+        genreSelect.value = payload.genre || '投行研报';
+        genreSelect.dispatchEvent(new Event('change'));
+      }
     } else {
       if (typeof updateWordCount === 'function') updateWordCount();
       const srcInput = document.querySelector('#sourceNote');
@@ -540,7 +543,10 @@
     if (isTrain) {
       if (typeof updatePassageWordCount === 'function') updatePassageWordCount();
       const genreSelect = document.querySelector('#genre');
-      if (genreSelect) genreSelect.value = '投行研报';
+      if (genreSelect) {
+        genreSelect.value = '投行研报';
+        genreSelect.dispatchEvent(new Event('change'));
+      }
     } else {
       if (typeof updateWordCount === 'function') updateWordCount();
       const srcInput = document.querySelector('#sourceNote');

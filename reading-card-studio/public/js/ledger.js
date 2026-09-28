@@ -13,7 +13,9 @@
 
 function rcsCategorizeQuestion(q, round) {
   const text = `${round?.gen?.title || ''} ${round?.focus || ''} ${q?.prompt_cn || ''} ${q?.type || ''}`.toLowerCase();
-  if (/语气|hedging|态度|立场|审慎|确信/.test(text)) return 'epistemic_hedging';
+  if (/预期差|分歧|variant|共识|consensus|thesis|评级|rating|catalyst|目标价/.test(text)) return 'variant_view';
+  if (/估值|valuation|传导|multiple|wacc|capex|ebitda|pe|p\/e|现金流|dcf|财务|指标/.test(text)) return 'valuation_logic';
+  if (/语气|hedging|态度|立场|审慎|确信|情景|base case|bull|bear/.test(text)) return 'epistemic_hedging';
   if (/长难句|句法|成分|修饰|主干|clause|syntax/.test(text)) return 'syntax_clause';
   if (/因果|逻辑|推理|让步|转折|推论|论证|causality/.test(text)) return 'causality_logic';
   if (/易混|词汇|词义|搭配|辨析|confusable|vocab/.test(text)) return 'confusables';
@@ -22,6 +24,8 @@ function rcsCategorizeQuestion(q, round) {
 }
 
 const RCS_CATEGORY_NAMES = {
+  variant_view: '预期差与论点',
+  valuation_logic: '估值与因果链',
   epistemic_hedging: '语气与立场',
   syntax_clause: '句法与长难句',
   causality_logic: '论证与因果',
@@ -241,6 +245,16 @@ Include detailed explanations for each option, explicitly identifying the distra
       title: '💡 易混词与语气刻度速查指南',
       desc: '将已上传来源中的全部易混词辨析与语气阶梯提炼为一张高价值复习备忘单。',
       prompt: `Synthesize all vocabulary confusables, grammatical demarcation rules, and hedging tone distinctions from the uploaded sources into a comprehensive, high-yield Study Guide. Organize the guide with comparison tables, actionable decision trees, and common fallacy alerts.`,
+    },
+    {
+      id: 'research_thesis',
+      title: '🏢 投行核心论点与估值因果链拆解',
+      desc: '引导 NotebookLM 深入拆解研报中的预期差（Variant View）、情景对冲边界与财务估值传导链。',
+      prompt: `Based on the uploaded Institutional Research diagnostic sources, analyze the analyst's core investment thesis and structural transmission:
+1. Outline the Variant View (how the report's thesis diverges from consensus expectations) and the specific catalysts identified.
+2. Dissect the analyst's Epistemic Hedging: map out the Base Case assumptions versus Bull/Bear stress-test boundary conditions and caveats (contingent upon / subject to).
+3. Reconstruct the Financial Transmission Chain: trace from operational/macro drivers to financial metrics (margins, capex) and valuation multiples (P/E, WACC).
+4. Point out where the student's interpretation deviated from institutional sell-side logic.`,
     },
   ];
 }

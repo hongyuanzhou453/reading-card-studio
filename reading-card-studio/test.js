@@ -420,6 +420,12 @@ console.log('[7] 弱点档案与 NotebookLM 协同包');
 
 // 1. 考点分类判定 (rcsCategorizeQuestion)
 {
+  ok('考点归类·预期差与核心论点',
+    API.rcsCategorizeQuestion({ prompt_cn: '分析分析师相对于市场主流共识的预期差与评级依据' }, { focus: '预期差' }) === 'variant_view',
+    '未能将预期差题归入 variant_view');
+  ok('考点归类·估值传导与商业链条',
+    API.rcsCategorizeQuestion({ prompt_cn: '推导业务动能向 PE 倍数与 capex 投入的估值传导' }, { focus: '估值' }) === 'valuation_logic',
+    '未能将估值传导题归入 valuation_logic');
   ok('考点归类·语气刻度',
     API.rcsCategorizeQuestion({ prompt_cn: '分析作者的审慎措辞与立场强弱' }, { focus: '语气' }) === 'epistemic_hedging',
     '未能将语气题归入 epistemic_hedging');
@@ -559,14 +565,17 @@ console.log('[7] 弱点档案与 NotebookLM 协同包');
 // 5. NotebookLM 专属黄金 Prompt 库
 {
   const prompts = API.rcsGetNotebookLMPrompts();
-  ok('Prompt 库数量完整', Array.isArray(prompts) && prompts.length === 4, 'Prompt 数量不等于 4 组');
+  ok('Prompt 库数量完整', Array.isArray(prompts) && prompts.length === 5, 'Prompt 数量不等于 5 组');
   const ids = prompts.map((p) => p.id);
-  ok('Prompt 库涵盖播客、画像、变式题与速查单',
-    ids.includes('podcast') && ids.includes('profiler') && ids.includes('quiz') && ids.includes('studyguide'),
+  ok('Prompt 库涵盖播客、画像、变式题、速查单与投行研报专精',
+    ids.includes('podcast') && ids.includes('profiler') && ids.includes('quiz') && ids.includes('studyguide') && ids.includes('research_thesis'),
     '缺少特定场景的 Prompt');
   ok('播客 Prompt 明确指引双人对谈分析',
     prompts[0].prompt.includes('Audio Overview') && prompts[0].prompt.includes('epistemic hedging'),
     '播客 Prompt 关键词缺失');
+  ok('投行专精 Prompt 明确指引预期差与估值传导链',
+    prompts.some((p) => p.id === 'research_thesis' && p.prompt.includes('Variant View') && p.prompt.includes('Financial Transmission')),
+    '投行研报专精 Prompt 关键词缺失');
 }
 
 // ============ 8. 长文智能切片与黄金选段建议器 ============
@@ -1103,6 +1112,65 @@ ok('研报协同·双页面包含选材按钮与脚本引入',
   SRC.indexHtml.includes('btnOpenResearchLibrary') &&
   SRC.indexHtml.includes('js/research_picker.js'));
 ok('研报协同·ServiceWorker 预缓存研报选材脚本', SRC.sw.includes("'./js/research_picker.js'"));
+
+// ============ 14. 投行研报精读专精模式 (Institutional Research Track) ============
+console.log('\n[14] 投行研报精读专精模式 (Institutional Research Track)');
+
+const TRAIN = require('./public/js/train.js');
+
+ok('研报专精·5 轮专精弧线包含 5 阶段', Array.isArray(TRAIN.ARC_RESEARCH_5) && TRAIN.ARC_RESEARCH_5.length === 5);
+ok('研报专精·3 轮快速弧线包含 3 阶段', Array.isArray(TRAIN.ARC_RESEARCH_3) && TRAIN.ARC_RESEARCH_3.length === 3);
+
+ok('研报专精·第 1 轮为预期差与核心论点 (Variant View)',
+  TRAIN.ARC_RESEARCH_5[0].focus.includes('预期差') && TRAIN.ARC_RESEARCH_5[0].desc.includes('consensus'));
+
+ok('研报专精·第 2 轮为认识论对冲与机构立场 (Epistemic Hedging)',
+  TRAIN.ARC_RESEARCH_5[1].focus.includes('认识论对冲') && TRAIN.ARC_RESEARCH_5[1].desc.includes('base/bull/bear'));
+
+ok('研报专精·第 3 轮为风险边界与让步防守 (Caveats & Concession)',
+  TRAIN.ARC_RESEARCH_5[2].focus.includes('风险边界') && TRAIN.ARC_RESEARCH_5[2].desc.includes('despite'));
+
+ok('研报专精·第 4 轮为估值传导与因果链 (Financial Transmission)',
+  TRAIN.ARC_RESEARCH_5[3].focus.includes('估值传导') && TRAIN.ARC_RESEARCH_5[3].desc.includes('capex'));
+
+ok('研报专精·最后一轮为投行式论述输出 (Morning Note Synthesis)',
+  TRAIN.ARC_RESEARCH_5[4].focus.includes('投行式论述') && TRAIN.ARC_RESEARCH_5[4].desc.includes('Morning Note') &&
+  TRAIN.ARC_RESEARCH_3[2].focus.includes('投行式论述'));
+
+ok('研报专精·研报题材判定识别',
+  TRAIN.rcsIsResearchGenre('投行研报') === true &&
+  TRAIN.rcsIsResearchGenre('Sell-side Equity Research') === true &&
+  TRAIN.rcsIsResearchGenre('财经外刊') === false &&
+  TRAIN.rcsIsResearchGenre('新闻报道') === false);
+
+ok('研报专精·动态切弧线函数精准返回',
+  TRAIN.rcsGetArc('投行研报', 5) === TRAIN.ARC_RESEARCH_5 &&
+  TRAIN.rcsGetArc('投行研报', 3) === TRAIN.ARC_RESEARCH_3 &&
+  TRAIN.rcsGetArc('财经外刊', 5) === TRAIN.ARC5 &&
+  TRAIN.rcsGetArc('财经外刊', 3) === TRAIN.ARC3);
+
+const r1Prompt = TRAIN.rcsBuildResearchPromptRules(1, 5);
+ok('研报专精·第 1 轮出题规则指引预期差与估值陷阱',
+  r1Prompt.includes('Variant View') && r1Prompt.includes('consensus') && r1Prompt.includes('alpha'));
+
+const r2Prompt = TRAIN.rcsBuildResearchPromptRules(2, 5);
+ok('研报专精·第 2 轮出题规则指引对冲刻度与情景边界',
+  r2Prompt.includes('Epistemic Hedging') && r2Prompt.includes('cannot rule out') && r2Prompt.includes('contingent upon'));
+
+const r4Prompt = TRAIN.rcsBuildResearchPromptRules(4, 5);
+ok('研报专精·第 4 轮出题规则指引财务估值传导因果链',
+  r4Prompt.includes('Financial Transmission') && r4Prompt.includes('因果倒置') && r4Prompt.includes('P/E'));
+
+const r5Prompt = TRAIN.rcsBuildResearchPromptRules(5, 5);
+ok('研报专精·第 5 轮出题规则指引 Morning Note 执行摘要撰写',
+  r5Prompt.includes('Morning Note') && r5Prompt.includes('30-50 词'));
+
+ok('研报专精·页面 UI 包含专精激活标识与伴读徽标',
+  SRC.trainHtml.includes('researchTrackBadge') &&
+  SRC.trainHtml.includes('readerTrackBadge') &&
+  SRC.trainHtml.includes('投行研报专精模式已激活') &&
+  SRC.style.includes('research-track-banner') &&
+  SRC.style.includes('badge-gold'));
 
 // ============ 汇总 ============
 console.log(`\n${'='.repeat(46)}`);
