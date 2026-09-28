@@ -1,0 +1,483 @@
+{
+  "article": "Recent indicators suggest that economic activity has continued to expand at a moderate pace, although measures of household spending — particularly in the more interest-sensitive categories — appear to have softened somewhat since the Committee last met. Labor market conditions remain tight by most conventional metrics, but the pace of payroll gains has slowed and the ratio of vacancies to unemployed workers has drifted lower. Inflation, while having declined appreciably from the highs recorded two years ago, is judged to remain elevated relative to the Committee's longer-run objective.\n\nIn support of its statutory goals of maximum employment and price stability, the Committee decided to maintain the target range for the policy rate at its current level and will continue reducing its securities holdings in line with the plans announced previously. In determining the extent of any additional firming that may be appropriate, the Committee will take into account the cumulative tightening already delivered, the lags with which policy is understood to affect activity and inflation, and financial developments both domestic and abroad.\n\nThe Committee remains attentive to inflation risks and is prepared to adjust the stance of policy as appropriate should risks emerge that could impede the attainment of its objectives. Such adjustments could, depending on the evolution of incoming data, involve either a resumption of firming or a measured reduction in restraint. No decision regarding the timing or magnitude of any future action has been taken, and the Committee will continue to assess the outlook meeting by meeting.",
+  "data": {
+    "title": "Holding Rates, Keeping Both Doors Open",
+    "title_cn": "按兵不动，但两个方向都没关门",
+    "summary_cn": "一份典型的 FOMC 声明。先摆现状：经济仍在温和扩张，但利率敏感的那部分支出似乎有所走软；就业按多数常规口径依然紧俏，招聘与空缺比却在下行；通胀虽较两年前高点明显回落，仍被判定高于长期目标。据此维持政策利率区间不变，并按既定计划继续缩表。结尾两头都留口子：既可能重启加息，也可能小幅收回限制，但不预设时点与幅度。",
+    "source": "测试语料 · 原创（fomc）",
+    "level": "考研英语一",
+    "read_time": "7 分钟",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "Recent indicators suggest that economic activity has continued to expand at a moderate pace, although measures of household spending — particularly in the more interest-sensitive categories — appear to have softened somewhat since the Committee last met.",
+        "cn": "近期数据显示，经济活动仍以温和的速度继续扩张，不过自委员会上次开会以来，家庭支出——尤其是对利率更敏感的那几类——似乎有所走软。",
+        "vocab": [
+          {
+            "word": "at a moderate pace",
+            "ipa": "ət ə ˈmɒdərət peɪs",
+            "pos": "phr.",
+            "cn": "以温和的速度（不快不慢的扩张节奏）",
+            "syn": [
+              "at a measured pace",
+              "steadily"
+            ],
+            "note": "央行文本描述增速的常用刻度"
+          },
+          {
+            "word": "interest-sensitive",
+            "ipa": "ˈɪntrəst ˌsensətɪv",
+            "pos": "adj.",
+            "cn": "对利率敏感的（房贷、耐用品这类）",
+            "syn": [
+              "rate-sensitive"
+            ]
+          },
+          {
+            "word": "softened",
+            "ipa": "ˈsɒf(ə)nd",
+            "pos": "v.",
+            "cn": "（需求、数据）走软、转弱",
+            "syn": [
+              "weakened",
+              "cooled"
+            ],
+            "note": "比 fall 弱，指势头减弱不是绝对下跌"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "en": "Labor market conditions remain tight by most conventional metrics, but the pace of payroll gains has slowed and the ratio of vacancies to unemployed workers has drifted lower. Inflation, while having declined appreciably from the highs recorded two years ago, is judged to remain elevated relative to the Committee's longer-run objective.",
+        "cn": "按多数常规口径衡量，劳动力市场依然紧俏，但新增就业的节奏已经放缓，职位空缺与失业人数之比也逐步走低。通胀虽已较两年前的高点明显回落，仍被判定高于委员会的长期目标。",
+        "vocab": [
+          {
+            "word": "tight",
+            "ipa": "taɪt",
+            "pos": "adj.",
+            "cn": "（劳动力市场）紧俏的，供不应求的",
+            "syn": [
+              "strong"
+            ],
+            "note": "不是\"紧张吃紧\"，是招工难、工人好找活"
+          },
+          {
+            "word": "payroll gains",
+            "ipa": "ˈpeɪrəʊl ɡeɪnz",
+            "pos": "phr.",
+            "cn": "新增就业人数（非农就业增量）",
+            "syn": [
+              "job growth",
+              "hiring"
+            ]
+          },
+          {
+            "word": "elevated",
+            "ipa": "ˈelɪveɪtɪd",
+            "pos": "adj.",
+            "cn": "偏高的（高于目标水平）",
+            "syn": [
+              "above target",
+              "high"
+            ],
+            "note": "央行说 elevated 就是\"还没回到目标\""
+          }
+        ],
+        "sentence": {
+          "text": "Inflation, while having declined appreciably from the highs recorded two years ago, is judged to remain elevated relative to the Committee's longer-run objective.",
+          "main_clause": "Inflation is judged to remain elevated",
+          "chunks": [
+            {
+              "text": "Inflation",
+              "role": "主语"
+            },
+            {
+              "text": "while having declined appreciably from the highs recorded two years ago",
+              "role": "状语（while + 分词完成式，表让步）"
+            },
+            {
+              "text": "recorded two years ago",
+              "role": "后置定语（修饰 the highs）"
+            },
+            {
+              "text": "is judged to remain elevated",
+              "role": "谓语"
+            },
+            {
+              "text": "relative to the Committee's longer-run objective",
+              "role": "状语（比较基准）"
+            }
+          ],
+          "translation_tip": "while 在这里是让步不是\"当……时\"，having declined 表这一步已经完成。推荐译法：「通胀虽已较两年前高点明显回落，仍被判定高于委员会的长期目标」。is judged 别硬译\"被判断\"。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "In support of its statutory goals of maximum employment and price stability, the Committee decided to maintain the target range for the policy rate at its current level and will continue reducing its securities holdings in line with the plans announced previously.",
+        "cn": "为实现充分就业与物价稳定这两项法定目标，委员会决定将政策利率的目标区间维持在当前水平，并按此前公布的计划继续减持所持证券。",
+        "vocab": [
+          {
+            "word": "statutory",
+            "ipa": "ˈstætʃʊtri",
+            "pos": "adj.",
+            "cn": "法定的（由国会立法规定的）",
+            "syn": [
+              "legally mandated"
+            ],
+            "note": "statutory goals = 双重使命的法律依据"
+          },
+          {
+            "word": "target range",
+            "ipa": "ˈtɑːɡɪt reɪndʒ",
+            "pos": "phr.",
+            "cn": "（政策利率的）目标区间",
+            "syn": [
+              "policy band"
+            ]
+          },
+          {
+            "word": "securities holdings",
+            "ipa": "sɪˈkjʊərətiz ˈhəʊldɪŋz",
+            "pos": "phr.",
+            "cn": "所持证券（资产负债表上的国债等）",
+            "syn": [
+              "balance sheet assets"
+            ],
+            "note": "reducing … holdings 即\"缩表\""
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "en": "The Committee remains attentive to inflation risks and is prepared to adjust the stance of policy as appropriate should risks emerge that could impede the attainment of its objectives. Such adjustments could, depending on the evolution of incoming data, involve either a resumption of firming or a measured reduction in restraint.",
+        "cn": "委员会对通胀风险保持警惕，一旦出现可能妨碍目标实现的风险，将视情况调整政策立场。这类调整既可能是重启收紧，也可能是小幅收回现有的限制力度，具体取决于后续数据的演变。",
+        "vocab": [
+          {
+            "word": "attentive to",
+            "ipa": "əˈtentɪv tuː",
+            "pos": "phr.",
+            "cn": "密切关注、对……保持警惕",
+            "syn": [
+              "alert to",
+              "watchful of"
+            ]
+          },
+          {
+            "word": "impede",
+            "ipa": "ɪmˈpiːd",
+            "pos": "v.",
+            "cn": "妨碍、阻碍（目标实现）",
+            "syn": [
+              "hinder",
+              "obstruct"
+            ]
+          },
+          {
+            "word": "restraint",
+            "ipa": "rɪˈstreɪnt",
+            "pos": "n.",
+            "cn": "（货币政策对经济的）限制力度、紧缩程度",
+            "syn": [
+              "policy tightness"
+            ],
+            "note": "reduction in restraint 才是降息的委婉说法"
+          }
+        ],
+        "sentence": {
+          "text": "The Committee remains attentive to inflation risks and is prepared to adjust the stance of policy as appropriate should risks emerge that could impede the attainment of its objectives.",
+          "main_clause": "The Committee remains attentive to inflation risks and is prepared to adjust the stance of policy",
+          "chunks": [
+            {
+              "text": "The Committee",
+              "role": "主语"
+            },
+            {
+              "text": "remains attentive to inflation risks",
+              "role": "谓语一"
+            },
+            {
+              "text": "is prepared to adjust the stance of policy as appropriate",
+              "role": "谓语二"
+            },
+            {
+              "text": "should risks emerge",
+              "role": "状语（should 倒装，等于 if risks should emerge）"
+            },
+            {
+              "text": "that could impede the attainment of its objectives",
+              "role": "定语从句（修饰 risks）"
+            }
+          ],
+          "translation_tip": "关键的坎是 should 倒装：这里不是\"应该\"，是 if 省略后提前，意思是\"万一/一旦出现\"。推荐译法：「一旦出现可能妨碍目标实现的风险，委员会准备视情况调整政策立场」。"
+        }
+      }
+    ],
+    "background": "读 FOMC 声明，市场读的是它与上一份的措辞差异。三个前提：一、充分就业与物价稳定这对双重使命由国会立法规定，故称 statutory goals；二、加息与缩表是两条腿，利率不动不等于政策停止收紧；三、声明从不承诺路径，只说随数据逐次会议再定，暗示都藏在情态动词里。",
+    "confusables": [
+      {
+        "word": "tight",
+        "ipa": "taɪt",
+        "cn": "（劳动力市场）紧俏，招人难、工人好找活",
+        "confused_with": "tightening",
+        "confused_cn": "货币紧缩，指加息、缩表这类政策动作",
+        "how_to_tell": "看主语：主语是 labor market / conditions，说的是供不应求的市场状态；主语是 policy 或跟着 cumulative，才是政策收紧。"
+      },
+      {
+        "word": "restraint",
+        "ipa": "rɪˈstreɪnt",
+        "cn": "政策对经济施加的限制力度（紧缩程度）",
+        "confused_with": "constraint",
+        "confused_cn": "客观存在的约束条件，如预算约束、产能约束",
+        "how_to_tell": "看谁施加、能不能收回：restraint 是政策自己加的，所以可以 reduce；constraint 是外部给定的限制，只能面对，不能\"减少\"。"
+      },
+      {
+        "word": "firming",
+        "ipa": "ˈfɜːmɪŋ",
+        "cn": "（政策）进一步收紧，即继续加息",
+        "confused_with": "firm (n.)",
+        "confused_cn": "公司、商行",
+        "how_to_tell": "看前后搭配：跟 additional / a resumption of 连用、放在政策语境里的是动名词\"收紧\"；表\"公司\"时前面会有 a/the 且可数。"
+      }
+    ],
+    "hedging": {
+      "intro_cn": "这份声明的确信度是分层给的：对刚冒头的迹象用 appear、could 压低，对已经拍板的决定才用过去式直陈。",
+      "ladder": [
+        {
+          "en": "appear to have softened somewhat",
+          "cn": "最弱：appear 只说\"看上去\"，somewhat 再把幅度压小，仅承认苗头。",
+          "strength": 1,
+          "whose": "作者"
+        },
+        {
+          "en": "could, depending on the evolution of incoming data, involve",
+          "cn": "只列可能性，还挂上数据条件，等于明说\"这不是承诺\"。",
+          "strength": 2,
+          "whose": "作者"
+        },
+        {
+          "en": "Recent indicators suggest",
+          "cn": "让数据出面说话，委员会退到指标后面，不亲自下判断。",
+          "strength": 3,
+          "whose": "引述"
+        },
+        {
+          "en": "is judged to remain elevated",
+          "cn": "被动句省掉判断人，但结论明确：通胀仍高于目标。",
+          "strength": 4,
+          "whose": "作者"
+        },
+        {
+          "en": "the Committee decided to maintain the target range",
+          "cn": "最强：过去式直陈既成决定，没有任何回旋余地。",
+          "strength": 5,
+          "whose": "作者"
+        }
+      ]
+    },
+    "argument_map": {
+      "claim_cn": "维持利率不变不等于政策转向：通胀仍高于目标，收紧的两条腿只停了一条，下一步两个方向都开着。",
+      "steps": [
+        {
+          "marker": "让步",
+          "text_cn": "先认软：经济仍在温和扩张，但利率敏感的那部分支出似乎已有所走软。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "再框住：就业按多数口径仍紧俏，只是招聘节奏与空缺比在往下走。"
+        },
+        {
+          "marker": "因果",
+          "text_cn": "落到决定：通胀虽明显回落仍高于长期目标，所以利率维持、缩表照旧。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "不给路径：重启加息与小幅收回限制都留着，视数据逐次会议再定。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 30-50 词英文写一段央行式表态：说明你负责的某项决定这次维持不变，但保留后续两个方向调整的空间。至少用上 remain elevated、as appropriate、should risks emerge 中的两个。",
+      "hint_cn": "骨架：We decided to maintain … at its current level. In determining …, we will take into account … . Should risks emerge that could impede …, we are prepared to adjust … as appropriate."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "细节理解",
+        "q": "What does the statement say about the labour market?",
+        "options": [
+          "A. It has tightened further by every conventional metric.",
+          "B. It stays tight overall, yet hiring and vacancies are cooling.",
+          "C. It has loosened to the point of rising unemployment.",
+          "D. It no longer enters the Committee's decision."
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "Labor market conditions remain tight by most conventional metrics, but the pace of payroll gains has slowed"
+        },
+        "why_correct": "引文说：按多数常规口径，劳动力市场仍然紧俏，但新增就业的节奏已经放缓。but 前后是两层同时成立的信息——水平仍高、增速在降。B 把两层都保留了，remain tight 与 has slowed 并不矛盾，一个说状态，一个说变化。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "绝对化表述",
+            "why_wrong": "原文限定的是\"多数常规口径\"，选项换成 every（每一项）；而且 has slowed 说的是降温，选项反着说成\"进一步收紧\"。"
+          },
+          {
+            "option": "C",
+            "trap": "过度推断",
+            "why_wrong": "原文只说职位空缺与失业人数之比在走低，全程没提失业率上升；从比值下行推到\"失业增加\"是自己多加了一步。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "原文只描述劳动力市场的状态变化，从未说它退出决策考量；\"不再进入决策\"在文中找不到任何落点。"
+          }
+        ],
+        "takeaway": "看到 remain + but 的结构，先分清哪句说\"水平\"、哪句说\"变化速度\"，选项常在这两者间偷换。"
+      },
+      {
+        "id": "q2",
+        "type": "语气强度",
+        "q": "「appear to have softened somewhat」这一措辞，体现的确信度是——",
+        "options": [
+          "A. 委员会确认利率敏感领域的支出已明显下滑",
+          "B. 委员会只承认「看上去略有走软」，留了余地",
+          "C. 委员会否认家庭支出出现任何变化",
+          "D. 委员会预测家庭支出未来将会走软"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "measures of household spending — particularly in the more interest-sensitive categories — appear to have softened somewhat since the Committee last met"
+        },
+        "why_correct": "引文对家庭支出的判断是 appear to have softened somewhat：appear 只说\"看上去\"，somewhat 又把幅度压到\"略微\"。B 保住了这两重弱化——委员会给的是带余地的观察，不是已经坐实的下滑。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "过度推断",
+            "why_wrong": "appear 与 somewhat 两重弱化被一起抹掉，\"看上去略有\"被抬成\"确认明显下滑\"，把观察当成了结论。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "原文承认确有走软，只是把幅度说小；选项把\"略有走软\"翻成\"没有任何变化\"，方向整个反了。"
+          },
+          {
+            "option": "D",
+            "trap": "逻辑错位",
+            "why_wrong": "since the Committee last met 指的是上次会议以来已经发生的变化，选项把这个时间锚点挪到未来，改成了预测。"
+          }
+        ],
+        "takeaway": "见到 appear / seem 搭 somewhat、slightly，先默认作者在压低确信度，选项里的\"确认\"\"明显\"基本可先划掉。"
+      },
+      {
+        "id": "q3",
+        "type": "词义猜测",
+        "q": "在 a measured reduction in restraint 中，restraint 指的是——",
+        "options": [
+          "A. 委员会在措辞上的克制与自我约束",
+          "B. 现行货币政策对经济施加的紧缩力度",
+          "C. 监管部门对金融机构的约束要求",
+          "D. 通胀预期被压制下来的程度"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "involve either a resumption of firming or a measured reduction in restraint"
+        },
+        "why_correct": "引文把两种可能并列：要么重启 firming，要么 a measured reduction in restraint。either…or 两端必在同一根轴上，一端是加码收紧，另一端只能是收回力度，所以 restraint 指紧缩程度。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "望文生义",
+            "why_wrong": "直接套 restraint\"克制、自制\"的常义。可 a reduction in restraint 减的是政策力度，不是发言人说话的分寸。"
+          },
+          {
+            "option": "C",
+            "trap": "张冠李戴",
+            "why_wrong": "本句讨论的是 the stance of policy 这条线，金融监管是另一个领域，原文的 restraint 与监管要求没有关系。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "restraint 与 firming 并列，指政策端的收紧力度；读成通胀预期被压制的效果，是把政策手段换成了它的结果。"
+          }
+        ],
+        "takeaway": "猜词先找并列结构：either…or 两端必须在同一个维度上，另一端的词义就是最好的标尺。"
+      },
+      {
+        "id": "q4",
+        "type": "逻辑判断",
+        "q": "Holding the policy rate steady while still shrinking the balance sheet implies that —",
+        "options": [
+          "A. policy has already turned toward easing.",
+          "B. the rate pause does not mean policy stops tightening.",
+          "C. securities holdings will now be expanded to support demand.",
+          "D. both statutory goals have already been achieved."
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "the Committee decided to maintain the target range for the policy rate at its current level and will continue reducing its securities holdings"
+        },
+        "why_correct": "引文说委员会决定把政策利率的目标区间维持在当前水平，同时将继续减持所持证券。利率这条腿停了，缩表那条腿还在走——两条收紧渠道只停了一条，因此整体政策并未停止收紧，B 正是这个区分。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "过度推断",
+            "why_wrong": "维持区间不变只是停止加码，原文紧接着说继续减持证券；从\"暂停\"跳到\"已经转向宽松\"，多走了一步。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "原文是 continue reducing its securities holdings（继续减持），选项改成扩表增持，动作方向整个反了。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "原文说决定是\"为支持\"充分就业与物价稳定这两个法定目标，不是说目标已经实现；上一段还写着通胀仍偏高。"
+          }
+        ],
+        "takeaway": "央行文本里利率与资产负债表是两条独立的腿，问\"政策是否转向\"必须两条都看。"
+      }
+    ],
+    "review": [
+      {
+        "word": "soften",
+        "ipa": "ˈsɒf(ə)n",
+        "pos": "v.",
+        "cn": "（需求、数据）走软、转弱"
+      },
+      {
+        "word": "tight",
+        "ipa": "taɪt",
+        "pos": "adj.",
+        "cn": "（劳动力市场）紧俏的，供不应求的"
+      },
+      {
+        "word": "elevated",
+        "ipa": "ˈelɪveɪtɪd",
+        "pos": "adj.",
+        "cn": "偏高的，仍高于目标水平"
+      },
+      {
+        "word": "statutory",
+        "ipa": "ˈstætʃʊtri",
+        "pos": "adj.",
+        "cn": "法定的，由立法规定的"
+      },
+      {
+        "word": "impede",
+        "ipa": "ɪmˈpiːd",
+        "pos": "v.",
+        "cn": "妨碍、阻碍（目标实现）"
+      },
+      {
+        "word": "restraint",
+        "ipa": "rɪˈstreɪnt",
+        "pos": "n.",
+        "cn": "（政策的）限制力度、紧缩程度"
+      }
+    ]
+  }
+}

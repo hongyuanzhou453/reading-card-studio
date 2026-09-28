@@ -1,0 +1,774 @@
+[
+ {
+  "findings": [
+   {
+    "category": "装置误用",
+    "path": "data.hedging.ladder[2].whose",
+    "quote": "\"en\": \"Recent indicators suggest\", \"cn\": \"让数据出面说话，委员会退到指标后面，不亲自下判断。\", \"strength\": 3, \"whose\": \"引述\"",
+    "problem": "whose 字段的作用是区分「作者语气 / 引述他人 / 反驳算子」。这份声明的作者就是委员会，\"Recent indicators suggest\" 是委员会自己把判断挂到指标上的非人称对冲手法，全文没有第二方观点。标成「引述」会让读者以为这句是别人的看法、可以不算作者立场——而 cn 的解释（\"委员会退到指标后面\"）恰恰说的是作者自己在避责，字段与解说自相矛盾。对照基准里「引述」只用于空头论点这种真正的他方观点。",
+    "fix": "whose 改为「作者」，cn 里点明这是非人称化对冲（把判断挂在 indicators 上，不用 We judge），与后面 is judged 的被动省人同属一类手法。",
+    "confidence": "high"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.confusables[1].how_to_tell",
+    "quote": "看谁施加、能不能收回：restraint 是政策自己加的，所以可以 reduce；constraint 是外部给定的限制，只能面对，不能\"减少\"。",
+    "problem": "「constraint 不能减少」是一条假规则。ease/relax/reduce a budget constraint、relieve capacity constraints 都是标准搭配，学生按这条判据去读别的财经文本会直接判错。真正可操作的判据是语义来源与可控性归属（restraint 是政策主动施加的紧缩力度、有强弱刻度；constraint 是行为面临的边界条件），不是能否与 reduce 搭配。",
+    "fix": "改成「看它是不是政策自己拧的旋钮：restraint 有力度刻度，属于 policy stance 这条线；constraint 是行为的边界条件（预算、产能），描述的是「不能超过什么」而不是「收得多紧」。」",
+    "confidence": "high"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[0]（正确项 B 与 distractors[1] 的判错理由）",
+    "quote": "B. It stays tight overall, yet hiring and vacancies are cooling. / （C 的 why_wrong）原文只说职位空缺与失业人数之比在走低，全程没提失业率上升；从比值下行推到\"失业增加\"是自己多加了一步。",
+    "problem": "正确项与干扰项适用了两套标准。原文说的是 the ratio of vacancies to unemployed workers 在走低——比值下行既可能是空缺减少，也可能是失业人数增加。C 之所以被判错，正是因为「从比值推分母」多走了一步；而 B 说 vacancies are cooling 是「从比值推分子」，是同一步。更麻烦的是 evidence.quote 只截到 the pace of payroll gains has slowed，根本没包含空缺那半句，正确项的后半截在引文里无落点（而引文的规范是要能独立支撑答案）。",
+    "fix": "两条改一条即可：把 B 改成 \"It stays tight overall, yet payroll gains have slowed\"（只保留引文能撑住的那层）；或把 evidence.quote 延到 ...and the ratio of vacancies to unemployed workers has drifted lower，并把 C 的 why_wrong 从「不能从比值推分母」改成「原文全程没出现 unemployment rising 这层信息」。",
+    "confidence": "high"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.argument_map.steps[2].text_cn",
+    "quote": "落到决定：通胀虽明显回落仍高于长期目标，所以利率维持、缩表照旧。",
+    "problem": "这个「所以」是加上去的，而且这一步本身不成立：通胀高于目标单独看指向的是继续加息，推不出「维持不变」。原文给出的真正依据在第二段——the cumulative tightening already delivered 与 the lags with which policy is understood to affect activity and inflation（累计紧缩已经很多、政策见效有滞后，所以先等）。稿子漏掉了这两个前提，却保留了因果标记，教出来的是一条错误的推理链。",
+    "fix": "把这一步改成「维持的理由不是通胀已达标，而是累计紧缩 + 政策滞后：先看已经交付的紧缩发挥作用」，或把 marker 从「因果」降为「并列/决定」，不宣称因果。",
+    "confidence": "high"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.summary_cn",
+    "quote": "就业按多数常规口径依然紧俏，招聘与空缺比却在下行",
+    "problem": "「招聘与空缺比」读起来是「招聘与空缺之比」，那是另一个指标。原文是两件独立的事：payroll gains 的节奏放缓，以及 vacancies-to-unemployed（空缺/失业人数，即 V/U 比）走低。分母被丢了，概览里就出现了一个原文没有的指标名。段落译文（s2.cn）和 argument_map 里都写对了，唯独概览简写出错，属于同一份稿子内部口径不一。",
+    "fix": "改为「新增就业放缓、空缺与失业人数之比走低」。",
+    "confidence": "high"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.hedging.ladder[4]",
+    "quote": "\"en\": \"the Committee decided to maintain the target range\", \"cn\": \"最强：过去式直陈既成决定，没有任何回旋余地。\", \"strength\": 5",
+    "problem": "这句是施为性宣告（宣布一个已经做出的决定），不是对世界状态的判断，本来就没有确信度可言——它「硬」是因为它是事实陈述，不是因为委员会更确信。基准 sample.js 的 hedging.intro_cn 专门警告过这个坑：\"看到硬句先别急着当成作者立场——要分清那是「既成事实」还是「他的主张」\"。把既成事实放在确信度阶梯顶端，等于教学生「凡是硬句就是最强立场」，与该警告直接相反。梯子里真正该占最高档的是 is judged to remain elevated 这类判断句。",
+    "fix": "把 decided to maintain 从 ladder 移出（或在 cn 里注明这是既成事实、不参与确信度排序），把 is judged to remain elevated 提到 strength 5，空出的档位可用 remains attentive to inflation risks 这类硬句判断补上。",
+    "confidence": "low"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.segments[1].sentence.chunks[2]",
+    "quote": "{ \"text\": \"recorded two years ago\", \"role\": \"后置定语（修饰 the highs）\" }",
+    "problem": "这一条整体嵌在上一条 chunk（while having declined appreciably from the highs recorded two years ago）内部。长难句卡的 chunks 是线性切分、成分并列展示，读者看到的是一串平级方块，嵌套项会被误读成与状语并列的另一个句子成分。基准 sample.js 的 chunks 两两不重叠。",
+    "fix": "要么把 while 状语那一条截到 ...from the highs 为止，让 recorded two years ago 成为其后的独立一条；要么删掉这条嵌套项，把「the highs 后面挂了个 -ed 后置定语」并进上一条的 role 说明里。",
+    "confidence": "low"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.confusables[0].how_to_tell",
+    "quote": "看主语：主语是 labor market / conditions，说的是供不应求的市场状态；主语是 policy 或跟着 cumulative，才是政策收紧。",
+    "problem": "tight 与 tightening 的分野首先是词性（形容词表市场状态 vs. 动名词/名词表政策动作），「看主语」不是稳的判据——本文里 tightening 唯一一次出现是 the cumulative tightening already delivered，做的是 take into account 的宾语，根本不当主语。这条判据靠后半句「跟着 cumulative」才勉强兜住，学生只记住前半句就会在原文里对不上号。",
+    "fix": "改成「看词性与搭配：tight 修饰 market/conditions/labor，说的是供不应求；tightening 是名词化的政策动作，前面常挂 cumulative / additional / policy，出现在 deliver、take into account 这类动词的宾语位置。」",
+    "confidence": "low"
+   }
+  ],
+  "id": "fomc",
+  "strengths": [
+   "跨卡术语口径一致：tight（紧俏，非「吃紧」）、elevated（高于目标）、restraint（政策限制力度）三个词在 vocab、confusables、review、题目解析四处说法完全统一，没有出现基准 CLAUDE.md 里记的那类「同一份稿子自打嘴巴」。",
+   "行话译法到位：restraint 的 note「reduction in restraint 才是降息的委婉说法」、securities holdings 的「reducing … holdings 即缩表」、statutory 的「双重使命的法律依据」，都是把央行黑话翻成读者能用的判断，不是词典义搬运。",
+   "两张长难句卡挑的是全文真正的坎——while + 完成分词表让步、should 倒装省 if——而不是挑最长的句子；两条 translation_tip 都落在语法坎和译法陷阱上（「while 不是当……时」「should 不是应该」「is judged 别硬译被判断」），符合「一张卡一个动作」。",
+   "语气刻度装置与素材匹配：FOMC 声明本身就是 hedging 密度最高的文体（appear / suggest / is judged / could / as appropriate），不是硬造出来的卡；q2 直接考 appear + somewhat 的双重弱化，装置与题目形成闭环。",
+   "q3 的 takeaway「猜词先找并列结构：either…or 两端必须在同一个维度上」是可迁移的方法，why_correct 也是靠 firming 这一端反推 restraint，属于真正的论证而非「根据原文可知」。",
+   "干扰项陷阱标注多数具体到被篡改的成分：A 项点名 most→every 的量化偷换、C 项点名 continue reducing→扩表的方向颠倒、D 项点名 in support of ≠ 已实现，符合九类陷阱的颗粒度要求。",
+   "background 三条前提（statutory 的国会立法来源、利率与资产负债表两条腿、逐次会议不承诺路径）确实是读懂这份文本必需的先验知识，且第二条被 q4 直接用上，背景卡与题目卡没有各说各的。",
+   "q4 的 takeaway「问政策是否转向必须两条腿都看」是从这份素材里长出来的规则，换一份 FOMC 声明仍然管用，符合「教一条可迁移的阅读规则」。"
+  ]
+ },
+ {
+  "id": "earnings",
+  "findings": [
+   {
+    "category": "术语讲错",
+    "path": "data.questions[2].why_correct（q3 语气强度）",
+    "quote": "引文一句话上了三重限定：if sustained 是条件，would 是虚拟语气，an estimated 说明数字是测算值。",
+    "problem": "把这里的 would 判成「虚拟语气」是错的，而且与本题自己的答案打架。原句 \"the dollar, if sustained at current spot rates, would represent…\" 的条件是「汇率维持在当前水平」——这是一个开放的、完全可能成立的前提（美元此刻就在这个位置），属于对真实情景的条件预测，不是与事实相反的假设。中文语法书里的「虚拟语气」默认蕴含「与事实相反」，学生一旦接受这个标签，就会推出「管理层认为美元不会维持当前水平」——而这恰恰是本题干扰项 C 被判为「无中生有」的内容（why_wrong 写「管理层对美元会不会维持当前水平根本不表态」）。同一道题里，正确项论证在教一条会直接推出错误选项的语法规则。",
+    "fix": "把「would 是虚拟语气」改为「would 是条件语气／情景预测（前提未被否定，只是未确定）」。可写成：「if sustained 设前提，would 表示这是随前提兑现的预测而非已发生，an estimated 再说明数字是测算值。」这样与干扰项 C 的判词一致。",
+    "confidence": "high"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.hedging.ladder[0] 与 data.hedging.ladder[1]",
+    "quote": "if sustained at current spot rates",
+    "problem": "语气刻度的第 1 档和第 2 档是同一个句子被切成的两半：ladder[0] 取 if 条件从句，ladder[1] 取它的主句 \"would represent an estimated 150 basis point drag\"。条件从句本身不做任何断言，没有确信度可排——它是主句确信度的来源，不是与主句并列的另一档。结果 5 档里有 2 档在讲同一个命题，读者会以为管理层对汇率这件事有两种不同硬度的表述。对照 sample.js，五档取自五个彼此独立、各自成立的命题（cannot rule out / not necessarily / could / base case / 一般现在时下定义），这是这张卡的设计前提。",
+    "fix": "把 ladder[0] 与 ladder[1] 合并为一档（en 用整句 \"the dollar, if sustained at current spot rates, would represent an estimated 150 basis point drag on reported revenue\" 的连续片段，cn 说明「条件＋would＋estimated 三重限定叠加，是全篇最软的一句」），空出的一档换成文中另一个独立的软化表述，例如 \"substantially completed in the third quarter\"（substantially 给完成度留口子）或 \"Guidance accordingly contemplates reported revenue growth of 4% to 6%\"（区间＋contemplates）。",
+    "confidence": "high"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[2].options[1] 与 data.questions[2].why_correct",
+    "quote": "B. 只有汇率停在当前水平才会兑现的一个测算",
+    "problem": "把充分条件读成了必要条件。原文是 if P → Q（汇率若维持在当前即期水平，会有约 150bp 拖累），只保证 P 成立时 Q 兑现；「只有 P 才 Q」是另一个命题，意味着汇率不停在当前水平就不会有拖累——原文没有这个意思（美元再升值只会拖累更大）。why_correct 里又复述了一遍这个读法：「汇率若停在眼下的位置，才会有约 150 个基点的拖累」。一张专门教条件句阅读的卡，正确项自己把「如果…就」翻成了「只有…才」。",
+    "fix": "选项改为「以汇率维持当前水平为前提的一个测算」；why_correct 里的「才会有约 150 个基点的拖累」改为「才对应约 150 个基点这个数」，去掉「只有…才」的排他含义。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.task.prompt_cn 与 data.questions[2].distractors[2].why_wrong",
+    "quote": "一句话讲 2026 最大的不确定项，其中汇率必须用一个 if 条件句处理。",
+    "problem": "输出任务要求学生指认「2026 最大的不确定项」并指定用汇率去写，但同一份稿子在 q3 干扰项 D 的判词里明确教过：「三股逆风原文用分号平列，没比过确定性」。前面刚判「原文没有排序」为过度推断，后面就让学生按排序去写，学生照做等于写出一句原文不支持的话。",
+    "fix": "任务改为「一句话讲 2026 中被条件句框住的那一项风险」或「一句话讲 2026 最不确定的一项（提示：看哪一项被 if 包住）」，把排序依据落到语言标记上，而不是让学生判断量级大小。",
+    "confidence": "low"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.background 与 data.confusables[1].how_to_tell",
+    "quote": "三个口径别混：reported 含汇率，FX-neutral 剔汇率，organic 再剔。",
+    "problem": "两处对 organic 的口径描述不一致，且都超出了原文。background 的「organic 再剔」读起来是「在 FX-neutral 基础上再剔并购」（嵌套关系），而易混词卡写的是「FX-neutral 剔汇率，organic 剔并购……reported 两样都不剔」（并列的两个单轴调整）。原文只说 organic \"excludes the contribution of the Halstead acquisition\"，完全没交代它是否剔汇率。这个差别会改变学生的算术：若 organic 建立在 FX-neutral 之上，并购贡献是 3.2pp；若建立在 reported 之上，并购贡献只有 0.9pp。",
+    "fix": "background 改成「organic 剔并购（本文没说它是否同时剔汇率，别自行相减）」，与易混词卡口径统一；如果确实要教嵌套关系，需注明这是行业惯例而非本文明示。",
+    "confidence": "low"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[3].takeaway（q4 逻辑判断）",
+    "quote": "「A rose X% — below the rate of B」这种破折号插入式比较，是财报里说经营杠杆的固定写法。",
+    "problem": "把一个偶然的排版手法说成了行话固定句式。破折号在这里只是插入一句对比，财报里表达同一意思更常见的是 grew more slowly than revenue / operating leverage / positive jaws，并不存在「破折号＝经营杠杆」的固定写法。学生带着这条规则去读别的材料，会在任何破折号插入比较处误判。另外本段原文把费用增速偏低归因于 disciplined headcount management（主动的人员管控），与「经营杠杆」（固定成本被收入摊薄的结构性效应）不是同一回事，takeaway 把两者划了等号。",
+    "fix": "改成可迁移的判据，例如「费用增速与收入增速一被并排给出，就先做减法：费用慢于收入＝利润率被撑开；再往下看这是结构性摊薄还是主动控费，本文写的是 disciplined headcount management，属后者。」",
+    "confidence": "low"
+   },
+   {
+    "category": "语气误判",
+    "path": "data.hedging.ladder[*].whose 与 data.hedging.intro_cn / data.background",
+    "quote": "通篇只有管理层一个声音，但硬度分层很清楚",
+    "problem": "声音归属没理清。background 说「MD&A 是年报里管理层自述业绩的部分」（第一人称自述），但正文 s4 写的是第三人称的 \"Management notes several headwinds\"——叙述者与管理层在文本里是分开的，s4 之后的三条逆风严格说是被转述的管理层判断。而语气刻度把这些全部标成 whose: \"作者\"，q3 的题干却问「管理层的语气」。同一份稿子里，同一段话一会儿算作者语气、一会儿算管理层表态，学生学不到 whose 这一栏要区分什么。",
+    "fix": "二选一并全稿统一：要么认定本文叙述者即管理层（则 background 保留「自述」，但需说明 \"Management notes\" 是财报体常见的第三人称自指），要么把 s4 相关的三条 ladder 项 whose 改为「引述（管理层）」，并在 intro_cn 里点明「叙述者在转述管理层判断」。",
+    "confidence": "low"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[0].distractors[0].why_wrong（q1 干扰项 B）",
+    "quote": "被剔掉 Halstead 收购的是后一句的 organic growth，不是报告口径。选项把两个口径的定义对调了。",
+    "problem": "后半句的定性不准。选项 B 说的是「收购被排除在报告口径之外」，混的是 organic 与 reported，并没有把「reported 与 FX-neutral 这两个口径的定义对调」。判词写「两个口径的定义对调了」既指代不清，也没按规范指到被篡改的具体成分（把 organic 的限定语搬到了 reported 头上）。",
+    "fix": "改为「选项把 organic growth 的限定语（excludes the acquisition）搬到了 reported basis 头上——张冠李戴的是这个 which 从句。」",
+    "confidence": "low"
+   }
+  ],
+  "strengths": [
+   "词汇卡的 note 全部承担辨析功能而不是补充说明：consolidated「并表口径，不是「巩固」」、substantially「这里不是「大量地」」、conversion rate「与营销的「转化率」无关」、runoff「不是「流走」，也不是「决胜局」」——都是针对该词在本文语境下最可能的误读，达到了 sample.js 的水平。",
+   "三组易混词的 how_to_tell 都是可操作判据而非复述释义：basis points「看量级差 100 倍」、FX-neutral vs organic「看它剔的是什么」、amortisation vs depreciation「看分摊的是什么资产：本文跟着 acquired intangibles，就只能是摊销」——第三条还把判据锚回了本文的具体搭配。",
+   "四道题的 why_correct 全部先复述引文原意再论证，没有出现「根据原文可知」这类空话；q1 还把 8.4% 与 6.1% 的差额算成了 2.3 个百分点，把抽象口径差落到数字上。",
+   "干扰项排错普遍指到被篡改的具体成分：q2 的 D 指出篡改的是 anticipated 这个修饰语；q4 的 C 指出 incremental amortisation 是「新增摊销被消化」而非「摊销自己下降」；q1 的 C 指出原文是 continued momentum、半年度放缓属凭空添加。",
+   "两张长难句卡都做到了「画结构」而不是「写说明」：s1 把一正一反两个分词分别标为「说明来源」「说明反向力」，s4 把 if 条件从句标为卡在主谓之间的插入语，translation_tip 给的是可执行的动作（拆成三个短句 / 把 if 从句挪到句首）。",
+   "argument_map 五步能看出财报叙事的完整弧线，且第二步「主动认账：这里面有并购贡献，剔掉后有机增长只有 5.2%」抓住了让步这一步的真实功能，不是流水账式的段落概括。",
+   "q1、q2 的 takeaway 是可迁移的操作规则：「两个口径并排先做减法，差额就是汇率」「被 partially offset by 领着，就一定是与增长反向的那股力」——都是下次遇到同类句子能直接用的动作。",
+   "语气刻度这个装置用在本素材上是合适的：MD&A 后半段确实密集出现 if / would / estimated / approximately / principally，材料撑得起这张卡，不属于硬造。"
+  ]
+ },
+ {
+  "findings": [
+   {
+    "category": "术语讲错",
+    "path": "data.background",
+    "quote": "反对方的经典论据是\"监管俘获\"——补贴最终被有游说能力的在位企业拿走。",
+    "problem": "「监管俘获」（regulatory capture）特指被监管的行业反过来控制监管机构，主语是监管者。本文说的是 Subsidies do get captured / captured by incumbents with lobbying budgets——被拿走的是补贴这笔钱，机制是寻租、利益俘获，跟监管机构没关系。背景卡是学生建立行话坐标的地方，这里把术语挂错，后面读到真正的 regulatory capture 会记混。",
+    "fix": "改为「补贴被俘获（rent-seeking / 补贴俘获）——补贴最终被有游说能力的在位企业拿走」；若要保留 regulatory capture 作为延伸，需明写它是另一个概念。",
+    "confidence": "high"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[1].takeaway",
+    "quote": "看到 is not X; it is Y，先判断作者是在换参照系还是在下结论，多数时候是前者。",
+    "problem": "「多数时候是前者」是编造的频率规律，而且方向反了。is not X, it is Y / X is A, not B 这个句式在评论文里更常见的用法恰恰是下判断、重新定性（对照基准稿 sample.js 的 'Margin compression … is the price of admission, not a red flag'，那就是作者最硬的立场句）。学生按这条规则去做题，遇到真正的立场句会判成「只是换个说法比较」，把作者的态度漏掉。",
+    "fix": "换成可操作判据而非频率断言：看 Y 的性质——Y 是一个比较对象/衡量标准（between … and …）就是换参照系；Y 是一个性质判断（the price of admission / a red flag）就是下结论。本句 Y 是 comparison 的宾语，所以是前者。",
+    "confidence": "high"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[3].q + data.questions[3].options[0]",
+    "quote": "According to the first paragraph, why do subsidies tend to stay in place? / A. They outlive the emergency that was used to justify them.",
+    "problem": "题干问原因，正确项却是同一件事的换句话说：「补贴为什么留得下来」→「因为它比当初的紧急状况活得久」，这是循环论证，不是因果。原文那句 have an unfortunate habit of outliving the emergency 本身只是现象描述，第一段真正给出的存续机制是 captured by incumbents with lobbying budgets。结果是：按因果去找的学生会觉得 D 的内核（游说让补贴留下来）其实成立，只被 only 一个词判死，题目的区分度靠的是绝对化词而不是理解。",
+    "fix": "把题干从因果问句改成事实问句，例如 What does the first paragraph say about how long subsidies last? 或 Which defect of subsidies does the first paragraph list?；若要保留 why，正确项应改为在位企业靠游说预算把补贴锁住。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.segments[2].en / data.segments[2].cn / data.title_cn / data.summary_cn",
+    "quote": "It has been stretched to justify propping up firms with no plausible route to viability",
+    "problem": "英文首读卡以 It 开头，而它的先行词所在句 In fairness, this rebuttal has itself been abused 没有被任何 segment 收录——卡片上 It 指什么无从得知，译文卡却直接给出「这套反驳」，信息是从卡片外补进来的（延迟看中文的设计在这里失效：不看中文就读不懂）。同一问题还波及概览层：title_cn「弃权不是中立」与 summary_cn「单方面弃权只是接受别人的产业政策」依据的是 To abstain unilaterally is not to restore neutrality — it is to accept somebody else's industrial policy，这句也不在任何 segment 里。稿子的标题和落点，在卡片上找不到出处。",
+    "fix": "s3 的 en 从 In fairness, this rebuttal has itself been abused. 起收；s2 补进 To abstain unilaterally … forgoing the ability to write your own.（或把第二段拆成两个 segment）。两句都是连续片段，不影响 validate.js 的逐字校验。",
+    "confidence": "high"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.segments[1].vocab[1].note",
+    "quote": "常与 textbook market 连用，带贬义",
+    "problem": "两处都不成立。frictionless 本身是中性的经济学术语（frictionless market = 无交易成本的理想市场），日常商业语境里更常是褒义（frictionless trade / frictionless checkout）；本句的贬抑来自 some … textbook 这个限定和作者的否定框架，不是词本身。所谓「常与 textbook market 连用」也不是真实搭配，是从本句反推出来的。学生记成「这个词一出现就是贬义」，下次遇到褒义用法会读反。",
+    "fix": "note 改为：词本身中性（frictionless market 是标准术语）；这里的轻蔑来自 some frictionless textbook market 整个搭配——刺在「教科书里的」和 some 上。",
+    "confidence": "high"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.segments[1].vocab[0].note + data.confusables[1].how_to_tell",
+    "quote": "与 opponents 只差词根，别看反 / 看词根：pro- 是赞成，op- 是对着干",
+    "problem": "把前缀说成了词根，而且正好说反：proponent 与 opponent 共用同一个词根 -pon-（ponere，放置），区别只在前缀 pro-／op-(ob-)。这是一张以词根词缀为判据的辨析卡，判据本身的术语用错，学生按「词根不同」去记这一组，会把构词规律记乱。",
+    "fix": "两处都把「词根」改成「前缀」：「只差前缀，别看反」／「看前缀：pro- 是赞成，op- 是对着干；两个词的词根 -pon- 是同一个」。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.questions[1].distractors[0].why_wrong",
+    "quote": "作者只说这个参照系不相关，没有承认补贴在效率上比不过教科书市场，这层让步是选项加的。",
+    "problem": "与本稿自己的第一段解读打架：s1 的 cn 和 summary_cn 都写了作者承认补贴「以任何一位部长都预料不到的方式扭曲相对价格」，而扭曲相对价格正是相对于无摩擦市场的效率损失。所以「没有承认」这句在稿内是站不住的，陷阱类型标「无中生有」也就跟着不准。B 真正错在答非所问——题干问作者在这一句里做什么，B 说的是别处的让步。",
+    "fix": "why_wrong 改为：作者第一段确实认了扭曲价格，但这一句做的是宣布参照系不相关，不是就效率高下表态；B 把上一段的让步搬到这一句头上，答的不是题干问的「在干什么」。陷阱类型相应改为「逻辑错位」。",
+    "confidence": "low"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.confusables[0]",
+    "quote": "\"word\": \"distort\", \"confused_with\": \"distract\"",
+    "problem": "这一组与另外两组不在同一层。proponents/opponents、abstention/abstinence 都是本文语境里真会读反、且影响立场判断的词；distort/distract 是纯形近，在「扭曲相对价格」这种财经语境里几乎不会误读，how_to_tell 给的「看宾语」判据虽然可操作，但解决的是一个不存在的困难。本文更该做成辨析卡的是 incumbents——vocab note 已经点到「政治语境指现任者，商业语境指在位企业」，这正是读补贴俘获时会出错的地方，却没做成卡。",
+    "fix": "用 incumbents（现任者 vs 在位企业，判据：看施动者是选举还是市场／看后面接不接 with lobbying budgets）替换 distort/distract。",
+    "confidence": "low"
+   }
+  ],
+  "id": "ftcolumn",
+  "strengths": [
+   "proponents 的指代方向在三处保持一致且都指对了：vocab「此处指主张废掉补贴的那一方」、confusables「被反驳的是主张废补贴的一方，不是反对派」、argument_map 的让步—转折链。这是这类稿子最容易翻车的地方（把作者反驳的对象搞成反补贴的对立面），这里没翻。",
+   "s3 的 translation_tip「冒号后三项不是新主张，是 design 的同位展开，译时要挂回『设计』二字」——抓住的是真实的阅读陷阱（把冒号后当并列新主张），而且给了可执行的译法；let failures fail 的处理也没有停在字面。",
+   "q1 对 A 的排错「把第一段的让步当成了主张。那段是作者替对手把话说足」与 argument_map.steps[0] 的让步标记互相印证，让步段≠作者立场这条主线在 summary、argument_map、q1 三处口径统一。",
+   "abstention/abstinence 这一组辨析准确（同一 abstain 的两个名词），how_to_tell 给的是场景判据（投票/政策/行动选择 vs 戒烟戒酒）而不是复述释义，符合『可操作判据』的要求。",
+   "s2 的 translation_tip 指出 is already being shaped 是进行时被动、『正在被塑造』而非将来，同时点出主谓被介词串顶开——两个都是真实易错点，不是凑数的语法说明。",
+   "review 六条做了词形还原（scrapping→scrap、incumbents→incumbent、outliving→outlive、proponents→proponent），释义与词汇卡口径一致、没有出现同词异释。",
+   "没有硬造语气刻度是对的：本文以让步—转折为骨架，确信度分层不明显，argument_map 已经承担了这条线；按『装置可选、材料撑得起才出卡』的约定，这里的取舍成立。"
+  ]
+ },
+ {
+  "findings": [
+   {
+    "category": "逻辑错误",
+    "path": "data.segments[1].sentence.main_clause（并波及 data.summary_cn、data.argument_map.steps[2].text_cn）",
+    "quote": "Systems rarely scale to a million, and the rewrite is always attempted at the worst possible moment",
+    "problem": "抽主干时把 without being rewritten 删掉了，命题被改反。原句 \"Systems ... rarely scale to a million without being rewritten\" 说的是「不重写就撑不到百万级」——潜台词是重写之后能撑住，这正是后面「所以必须重写、而重写总撞上坏时机」这条论证链的前提。删成「Systems rarely scale to a million」变成「系统就是撑不到百万级」，重写这一环就失去了动机。这与 sample.js 里明确写过的规则冲突（\"抽主干可以删修饰，但 not necessarity 是命题算子，删了意思就反了\"）：without being rewritten 在这里同样是命题算子而非可删修饰。同一处理在 summary_cn「为一万人设计的系统撑不到一百万」和 argument_map 第三步「万级系统撑不到百万级」重复出现，而 segments[1].cn 却正确译成「不重写基本撑不到一百万」——稿子内部对同一句给了两种互斥读法。",
+    "confidence": "high",
+    "fix": "main_clause 改为 \"Systems rarely scale to a million without being rewritten, and the rewrite is always attempted at the worst possible moment\"；summary_cn 改「为一万人设计的系统不重写就撑不到一百万」；argument_map 第三步同步改为「万级系统不重写撑不到百万级」。"
+   },
+   {
+    "category": "语气误判",
+    "path": "data.segments[1].sentence.translation_tip（并见 data.questions[3].why_correct）",
+    "quote": "破折号后面不是补充说明时间点，而是给「最糟的时机」下定义。推荐译：也就是销售刚许出企业版套餐的那个季度。",
+    "problem": "原文是 \"usually the quarter in which...\"，usually 是频率限定：作者说的是「典型情况下是那个季度」，不是「最糟的时机＝那个季度」。推荐译「也就是……那个季度」把带概率限定的典型例子读成了等价定义，抹掉了作者留的余地。q4 的 why_correct 同样写「破折号把「最糟的时机」直接定义成……」。而 segments[1].cn 自己是对的——「通常就是销售刚刚把企业版套餐许诺给……的那个季度」保留了「通常」。同一份稿子里译文保留、教学点抹掉，学员会照教学点去写答案。",
+    "confidence": "high",
+    "fix": "translation_tip 改为：破折号后不是补充时间点，而是举出最典型的那种时机；usually 必须译出。推荐译「通常就是销售刚许出企业版套餐的那个季度」。q4 的 why_correct 把「直接定义成」改为「点名最典型的那个季度」。"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[3].takeaway",
+    "quote": "破折号后面的 usually 往往不是补充举例，而是给前面那个评价性说法下定义。",
+    "problem": "这条阅读规则本身是错的，而且方向恰好反了。usually 的语义就是「通常、多数情况下」，它出现在破折号后正是在标记这是典型例子而非全称定义；真要下定义作者不会加 usually。把它教成「下定义」，学员下次遇到 \"— usually X\" 会把 X 当成必然条件，正好落进考研阅读最常考的「以偏概全 / 绝对化」陷阱——本卷 q4 自己还设了 B、D 两个绝对化干扰项，教学规则和设题逻辑打架。",
+    "confidence": "high",
+    "fix": "改成：破折号后接评价性说法的具体所指时，先看有没有 usually / often 这类频率词——有，就是「最典型的那一种」，不能读成唯一或必然。"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.segments[0].sentence.chunks[0] 与 data.segments[0].sentence.main_clause",
+    "quote": "\"main_clause\": \"It was that nobody had the bandwidth\" … {\"text\": \"nobody inside the building\", \"role\": \"主语\"}, {\"text\": \"had the bandwidth\", \"role\": \"谓语\"}",
+    "problem": "成分挂靠与自己给出的主干互相矛盾。main_clause 写的是 \"It was that nobody had the bandwidth\"，其主语是 It、谓语是 was、that 从句作表语；但 chunks 把 nobody inside the building 标成「主语」、had the bandwidth 标成「谓语」，等于说这句的主干是「没人有精力」。结果全句真正的主系表骨架（It / was / that 从句）在拆解图里一个成分都没有，学员看不到 \"It was that...\" 这个回指上一句 problem 的表语从句结构——而这恰恰是本句唯一值得拆的语法点。",
+    "confidence": "high",
+    "fix": "chunks 改为：It（主语，回指前句 the problem）／was（系动词）／that nobody inside the building had the bandwidth to think about the second product（表语从句）／while the first one was still on fire（时间状语）；从句内部若要再拆，role 写成「表语从句的主语／谓语」而不是「主语／谓语」。"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[2].takeaway",
+    "quote": "非限定 which 前面有逗号时，先试「指代整个前句」，再试就近名词——这篇正是前者。",
+    "problem": "把默认顺序教反了。绝大多数带逗号的非限定定语从句仍然指代紧邻的名词（my brother, who lives in Paris, ...）；指代整个前句是特例，触发信号是 which is why / which means / which explains 这类「which + 系动词 + 抽象名词」的固定形状，本句正是 which is why。按稿子给的顺序去做题，学员在多数题目上会先猜错，而且这条规则和 q3 干扰项 A 的说法（\"which 紧邻 a chore，但非限定从句在这里指代整个前句\"）一样，只给了结论没给判据。",
+    "confidence": "high",
+    "fix": "改成：逗号 + which 默认先找紧邻的名词；只有当它接 is why / means / explains 这类结构，或就近名词代进去讲不通时，才按「指代整个前句」读——本句是 which is why，属于后者。"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.argument_map.steps[0].marker 与 data.argument_map.claim_cn",
+    "quote": "{\"marker\": \"让步\", \"text_cn\": \"先把技术摘出去：问题从来不在技术，第一个产品确实做得好。\"}",
+    "problem": "同一个命题在稿子里被安排了两种互斥的论证功能。claim_cn 开头就是「拖垮公司的不是技术」——把它当作者的核心主张；argument_map 第一步却把它标成「让步」，即让给对方的观点。让步的定义是先承认对方一点、随后转折推翻，但全文再没回头说「技术其实也有份」，这一句从头到尾都是作者的立论（排除掉最常见的替罪羊）。标成让步会教学员把作者最硬的判断当成可以被后文推翻的次要成分。",
+    "confidence": "high",
+    "fix": "marker 改为「排除」或「立论」，text_cn 相应写成「先排除掉最常被拿来顶罪的技术：problem was never the technology」。若要保留让步成分，可单独指向 \"a team ships something genuinely good\"（承认产品确实好）。"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.background",
+    "quote": "legacy stack 指因合同锁定而下不了线的老系统",
+    "problem": "把本文的具体处境写进了词的定义。legacy stack 的意思是遗留/老旧技术栈，是否被合同锁死是这篇文章附加的情节（\"their contracts say so\"），不是词义的一部分。学员按这个定义去读别的材料，遇到没有合同因素的 legacy system 会认不出来。另外该词并未出现在任何一个 segment 里（原文第二段这句没被选入 s1–s3），背景卡为一个卡片上看不到的词下定义，教学收益也不明确。",
+    "confidence": "low",
+    "fix": "改为「legacy stack 指还在跑的老技术栈；本文里它下不了线，是因为大客户还在上面且合同写死了」。若空间紧张，可直接删掉这条，换成对 second-product problem 的展开。"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.segments[0].sentence.translation_tip",
+    "quote": "on fire 别直译「着火」。它是行话，指第一个产品仍在出问题、团队天天救火。",
+    "problem": "这条把一个有歧义的行话讲成了唯一解，而且和稿子自己的因果叙述略有张力。科技语境里 on fire 既可指「在出事、天天救火」，也可指「卖疯了、势头正猛」（sales are on fire）。本文紧接着的解释是 the market rewards it, and the reward consumes precisely the attention——吃掉注意力的是「成功带来的回报」，而 summary_cn 也是这么写的；tip 却把注意力被吃掉归因于「产品仍在出问题」。两种读法可以调和（成功带来的运维与客户压力就是火），但稿子没有交代这一层，读者会觉得段落主旨和句子注释在讲两件事。",
+    "confidence": "low",
+    "fix": "补一句把两者接上：on fire 在这里不是「着火」也不是「卖爆了」，而是第一个产品还在持续出状况——成功带来的支持与运维压力，正是吃掉精力的那把火。"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[0].distractors[1].why_wrong",
+    "quote": "原文是 the market rewards it，市场在奖励好产品；C 把「奖励」读成「惩罚」，方向正好反了。",
+    "problem": "排错说得过于轻快，干扰项 C（Markets punish teams that ship genuinely good first products）在本文的反讽逻辑下其实站得住一半：全文要讲的正是「市场的奖励反而害了团队」，学员完全可能把 punish 理解成这层反讽的概括而选 C。仅答「方向反了」没有拆掉这个读法。真正的分界是：市场的动作是奖励，伤害是奖励的副作用，而 punish 描述的是市场的动作本身——把副作用说成动作，等于换掉了主语的行为。",
+    "confidence": "low",
+    "fix": "why_wrong 改为：原文里市场做的动作是 rewards，伤害是这份奖励的副作用（占掉注意力）。C 把「副作用」直接写成市场的动作 punish，等于替市场换了个行为，作者的反讽也就被读平了。"
+   }
+  ],
+  "id": "techanalysis",
+  "strengths": [
+   "行话义处理是这份稿子最扎实的部分：bandwidth / ship / logo / scope / absorb 五个词全部给了本文语境下的行业义，并且都明确否掉了字面义（「不是带宽」「以商标代指公司，不是标志」「cut scope 是砍需求，不是砍规模」「这里不是吸收液体」），符合「词汇卡讲的是这一处怎么读」的定位。",
+   "没有硬造语气刻度。这篇文章通篇是断言 + 频率副词（rarely / always / usually），没有 could / cannot rule out 这类确信度分层，稿子按「材料撑得起才出卡」的规则略过了 hedging，是正确判断——对照 sample.js 的研报素材，那类材料才配得上五档阶梯。",
+   "confusables 三组全部取自本文且判据可操作：regime/region 的「看它能不能画在地图上」、scope/scale 的「看砍的是做多少功能还是撑多少用户」都是能当场执行的动作，不是把释义再说一遍。scope/scale 这一组还与 s2、s3 的原句直接对应。",
+   "干扰项排错普遍具体到成分。q2 的 C 指出「给大客户的价格档位是 enterprise tier 那半句的意思，C 把这个成分挪到 logo 头上，两个词角色对调」，q4 的 A 指出「原文是 the rewrite is always attempted，A 换成工程师拒绝重写，主语和动作全变了」——都点到了被篡改的具体成分，不是泛泛说「原文未提及」。",
+   "segments[1].cn 的译文本身准确保留了 rarely（译「基本撑不到」）、always（「总是」）、usually（「通常」）三个限定词，也保留了 without being rewritten（「不重写」）。问题出在从这段译文往外走的教学点和主干，译文层是可信的。",
+   "evidence.quote 全部落在自己声明的 segment 内且能独立支撑答案，q1 选的 the reward consumes precisely the attention that the next thing required 尤其干净——一句话同时给出因果和 precisely 这个考点。",
+   "输出任务给了可套的句型骨架（The problem was never X. It was that nobody had the bandwidth to Y while Z was still on fire.）并指定了收尾句式，学员照着能直接动笔，不是一句空泛的「写一段感想」。"
+  ]
+ },
+ {
+  "findings": [
+   {
+    "category": "内部自相矛盾",
+    "path": "data.hedging.ladder[4]",
+    "quote": "直陈句、零缓冲，作者最硬的一档：摆的是结果本身。",
+    "confidence": "high",
+    "problem": "这一档选的 en 是 \"exhibit a sustained increase in the formation and survival of voluntary organisations\"，但它在原文里整个嵌在 \"it is argued that ... such that municipalities ... exhibit ...\" 的辖域之内——正是本梯子 strength 4 那一档的缓冲器。同一句话不可能既是「零缓冲的直陈」又被 it is argued that 罩着。梯子自己把 4 和 5 排反了：被 it is argued 管辖的从句，确信度不可能高于管辖它的主句。学生按这张卡去读，会把作者的 argued 主张当成已证事实——这恰恰是语气刻度卡要防的错。",
+    "fix": "最硬一档换成真正无缓冲的句子，如 \"Depreciation...\" 类的直陈——本文可用 \"Alternative explanations ... are not found to account for the observed heterogeneity\"（一般现在时、无报告动词、作者直接下判断）；把 exhibit 那句降到 it is argued that 之下或直接删掉，并在 cn 里点明「它在 argued 的辖域内」。"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.questions[2].why_correct",
+    "quote": "引文里 proposed here 说明这套机制是本文提出来的一种解释，one of 又把它摆成若干可能之一。",
+    "confidence": "high",
+    "problem": "把 one of 读成了部分格（「若干之一」），这是语法误读。\"The mechanism proposed here is one of credible commitment\" 里的 one 是代替 mechanism 的替代词，of credible commitment 是后置定语，整句＝「本文提出的机制是一种可信承诺（型）机制」。真要表达「若干可能之一」，宾语必须是复数（one of several mechanisms / one of the credible commitments），而原文 credible commitment 是单数不可数，语法上排除了部分格读法。one of 在这里根本不是缓冲器，全部降档信号只来自 proposed here。",
+    "fix": "why_correct 改为只靠 proposed here 论证：「proposed here 把这套机制标成本文自己提出、尚待检验的解释；作者用的是 propose 而非 show/establish，等于主动声明它还没被证成。」删掉 one of 那半句。"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[2].takeaway",
+    "quote": "学术文没有情态动词也能降档：proposed / one of / be perceived as 都是缓冲器。",
+    "confidence": "high",
+    "problem": "把上一条的语法误读固化成了一条可迁移的阅读规则。one of 不是缓冲器，是系表结构里的替代词；学生把它当 hedge，以后遇到 \"X is one of great importance\"「这是一件极其重要的事」之类的强断言，会误判成作者留了余地——方向正好读反。takeaway 是最容易被背下来的一张卡，教错的代价比单题解析大。",
+    "fix": "改为「学术文没有情态动词也能降档：报告动词（propose / suggest / argue）和感知被动（be perceived as / be treated as）是主要缓冲器——看动词，不看 one/a 这类限定词。」"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[0].distractors[1].why_wrong",
+    "quote": "本段的条件只有 administrative capacity 一项，党派控制在这里根本没出现，是凭空加的变量。",
+    "confidence": "high",
+    "problem": "陷阱定性错了，而且与原文事实冲突。题干问的是 According to the passage，而 article 里明写 \"Alternative explanations grounded in population composition, regional labour-market conditions, and partisan control of the municipal council are considered and are not found to account for the observed heterogeneity\"——党派控制不但出现了，还是作者点名考察并明确排除的替代解释。所以 C 错不在「无中生有」，而在「原文考虑过并否掉了它」。按现在这条解析训练出来的反应是「原文没提过就排除」，遇到真正的替代解释段落会失效；更糟的是它教学生把 considered-and-rejected 的内容当成不存在。",
+    "fix": "trap 改为「张冠李戴」或「已被排除项」，why_wrong 改为：「原文确实考察过党派控制，但结论是 are not found to account for the observed heterogeneity——它是被作者验掉的替代解释，不是条件项。」同时建议把这句 Alternative explanations 补进某个 segment，否则该题的证据链在卡片体系内不完整（现有 s1–s4 都没覆盖这句）。"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.segments[2].cn vs data.segments[2].sentence.translation_tip",
+    "quote": "凡是地方行政机构被认为有能力兑现多年期拨款安排的地方，社团才肯为正式化付出那笔固定成本。",
+    "confidence": "high",
+    "problem": "同一片段的两处译文在逻辑方向上打架：段落译文用「才肯」（必要条件，只有…才），译文提示却推荐「只要地方政府被认为兑得起多年拨款，社团就肯承担正式化的固定成本」（充分条件，只要…就）。英文 \"where P, associations prove willing to Q\" 是充分条件式的概括，translation_tip 是对的，段落译文多加了一层排他性。这张卡的教学点本就是「where 是条件不是地点」，学生对照两处会发现条件方向不一致，等于自拆招牌。",
+    "fix": "把 s3.cn 改成「凡是地方行政机构被认为有能力兑现多年期拨款安排的地方，社团就肯为正式化付出那笔固定成本」，与 translation_tip 统一到充分条件读法。"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.questions[3].distractors[0]",
+    "quote": "引文明写 an initial expansion，先涨这一段是存在的；B 直接抹掉了序列的前半段。",
+    "confidence": "high",
+    "problem": "陷阱类型与自己的说明对不上。why_wrong 描述的是「删掉序列前半段 + 用 no ... at all 一刀切」，这属于绝对化表述（或以偏概全），不是方向颠倒——方向颠倒指的是把关系或因果倒置，B 并没有倒置任何方向，它只是否认了扩张阶段的存在。九类陷阱标签的价值全在于能迁移成识别动作，标错会让学生把「删信息」和「反方向」记成同一种题感；同卡的 C（两组对调＝张冠李戴）、D（时序压平＝逻辑错位）都标对了，只有 B 是错的，对比之下更刺眼。",
+    "fix": "trap 改为「绝对化表述」，why_wrong 保留现有内容并点出关键词：「no ... at all 把原文的两段式序列一刀切成零增长，绝对化词是这里的破绽。」"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.argument_map.steps[0]",
+    "quote": "承认前人反复断言分权有利于社团，但这条关系鲜有人真去检验。",
+    "confidence": "low",
+    "problem": "marker 标成「让步」，但作者在这里没有做任何让步——他不是先承认对方有理再转折，而是直接指出旧说缺乏检验，这是立论前的空档陈述。稿子自己也这么读：vocab 卡说 asserted「与 tested 对举，暗含『缺检验』」，是贬义定性，与「承认」相冲。紧接的 steps[1] 标「递进」同样对不上——「于是拿面板数据做检验」是方法交代，不是在前一步基础上加码。参照 sample.js，让步/递进的价值在于让读者看出「先认风险、再框住风险」的功能链；这里五个 marker 是套模板套上去的，看不出功能。另：steps[1] 的「不停在断言」字面可读成「不停地断言」，与本意（不停留在断言）正好相反。",
+    "fix": "改成能反映本文实际论证链的 marker：空档（旧说断言多检验少）→ 识别策略（交错改革做准自然实验）→ 条件结论（能力强/弱两支）→ 机制（可信承诺）→ 限定旧说。同时把「不停在断言」改成「不停留在断言层面」。"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.confusables[2]",
+    "quote": "看宾语：宾语是 findings、scholarship 这类「说法」就是限定；宾语是 risk、cost 这类可测的东西才是量化。",
+    "confidence": "low",
+    "problem": "易混对子选偏了。本稿两处都指认 qualify 的真陷阱是「使合格／取得资格」这个常见义——vocab 卡写「学术高频；≠『使合格』」，q2 的 B 项也正是按「使合格」设的望文生义陷阱。可易混词卡却拿 quantify（形近但语义几乎不会混）来配对，等于没覆盖稿子自己认定的那个坑。另外判据里把 findings 举成 qualify 的宾语，而原文 The findings qualify... 里 findings 是主语，例子和句子对不上。",
+    "fix": "对子改为 qualify（限定、修正某说法）vs qualify as / be qualified（使合格、够资格），how_to_tell 用可操作判据：「qualify + 说法类宾语（claim / findings / scholarship）＝收窄适用范围；qualify as + 身份，或 be qualified to do ＝够资格。看它后面跟的是说法还是身份。」"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.hedging.intro_cn",
+    "quote": "作者靠被动式和报告动词调节确信度——这是学术摘要最典型的收放方式，比 may/might 更常见。",
+    "confidence": "low",
+    "problem": "前半句对（本文确实无情态动词，靠 it is argued / are perceived as / suggest 调节），但「比 may/might 更常见」是把单篇特征当成了学术写作的普遍规律。语料研究里情态动词恰恰是学术论文中最大的一类 hedge，may 是使用频次最高的缓冲词之一。学生记下这条会形成一个错误预期：看到 may/might 反而以为是不典型写法。",
+    "fix": "改成限定在本篇：「本文一个情态动词都没有，全靠被动式和报告动词调节确信度——学术写作里 may/might 同样常见，只是这篇作者选了另一套。见到无情态的摘要，就去找报告动词和感知被动。」"
+   },
+   {
+    "category": "语气误判",
+    "path": "data.segments[0].sentence.translation_tip",
+    "quote": "推荐译「被断言的次数远多于被检验的次数」",
+    "confidence": "low",
+    "problem": "rather more 是带降调的比较级（英式学术里的克制式说法），推荐译成「远多于」把降调读成了强调。tip 后半段纠正「把比较结构读成并列」是对的且很有价值，但正面示范给的译文本身在语气刻度上偏了一档——对一份专门教语气强弱的稿子来说，这个示范会和语气刻度卡传达的敏感度互相拆台。",
+    "fix": "推荐译改为「被断言的次数要多于被检验的次数」或「断言多、检验少」，另加一句：「rather more 是克制的比较级，别升级成『远多于』——英式学术的轻描淡写本身就是语气信息。」"
+   }
+  ],
+  "id": "academic",
+  "strengths": [
+   "evidence.quote 全部逐字来自所指片段，且四题的引文都能独立支撑答案，不靠上下文补——q4 的 \"municipalities lacking such capacity experience an initial expansion followed by a pronounced contraction\" 一句就锁死了两段式序列，这条规范是有效的",
+   "why_correct 严格执行「先复述引文原意再论证」，无一处出现「根据原文可知」这类空话；q1 的「条件项与结果项一一对上」是真的在做映射而不是在复述结论",
+   "confusables 的 how_to_tell 都是可操作判据而非释义复述：staggered 看修饰的是「安排」还是「量」、sustained 看陈述的是已发生事实还是未来能力，学生拿到手就能用",
+   "vocab 的 note 全部是对比式增量信息（pronounced「不是『发音的』」、merits「此处是动词，不是『优点』」、professionalised「英式 -ised」），没有一条在重复 cn 字段",
+   "s3 的 translation_tip 抓住了 where＝条件不是地点这个真坑，s1 抓住了「比较结构被读成并列」——两条都点名了具体误读并给出替换译文，符合「宁可讲透一个点」",
+   "q1 的 D 项定性准确：把 associational density（被解释项）说成决定影响大小的条件，确实是逻辑错位，这类解释项/被解释项互换的陷阱是社科阅读的高频坑",
+   "task 卡给了拒绝标准（「写成『分权促进社团发展』就算没读懂」）而不只是要求，且 hint 给的句型 The effect of X on Y is conditional upon Z, such that ... whereas ... 直接复用了原文骨架，可迁移",
+   "语气刻度装置本身用对了：这是一篇真有 hedging 层次的学术摘要（it is argued / proposed / suggest / are perceived as），不是硬造出来的卡"
+  ]
+ },
+ {
+  "findings": [
+   {
+    "category": "内部自相矛盾",
+    "path": "data.segments[2].cn vs data.segments[2].sentence.translation_tip",
+    "quote": "cn：「因为接着就到了周三，你半夜两点还在车库里」；tip：「关键坎在 Because：这里不表原因，是口语里的话题接续，硬译成「因为」句子就断了。推荐处理成「结果接着就到了周三」」",
+    "problem": "长难句卡明令禁止把 Because 译成「因为」，并给出替代译法「结果接着就到了周三」，但同一段的参考译文 cn 恰恰就用了「因为接着就到了周三」。读者会同时看到「不能这么译」和一份这么译的范文，教学动作自我抵消。",
+    "fix": "把 s3 的 cn 首句改为与 tip 一致（如「接着就到了周三」/「结果转眼就是周三」），或者放弃这条 tip、另选真正的翻译难点（如 you're thinking, right 的插入语）。",
+    "confidence": "high"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.segments[2].sentence.translation_tip 与 data.questions[3].takeaway",
+    "quote": "「这里不表原因，是口语里的话题接续」／「口语里的 Because 常常只是「接着说」，判它是不是因果，看前后是否真的一因一果」",
+    "problem": "这条阅读规则本身讲错了。原文是 the good part lasted about four days. Because then it's Wednesday…——because 在这里是典型的「解释性/言语行为层面的 because」：它给出的正是「高光为什么只有四天」的理由，仍然是因果关系，只不过因果作用在前一句的论断上，而不是句法上的原因状语。教成「不表原因、只是接着说」，会让学生以后遇到口语里的解释性 because 一律当填充词略过；而推荐译法「结果接着就到了周三」更把因果方向倒过来（因→果变成果），与原句逻辑相反。",
+    "fix": "改成：「这里的 because 不是句内原因状语，而是对上一句论断的解释——为什么好日子只有四天？因为到周三就成了这个样子。译时可用「说是因为／道理很简单：到了周三……」保住解释关系，不要译成表结果的「结果／接着」。」takeaway 同步改为「口语里的 because 常解释上一句的判断而非句内动作，别急着当填充词略过」。",
+    "confidence": "high"
+   },
+   {
+    "category": "语气误判",
+    "path": "data.hedging.ladder[5]",
+    "quote": "「「说实话？我不知道。」三个词钉死，全文最硬的断言。」strength: 5",
+    "problem": "这句在原文里当场被推翻：I didn't. I mean, I say that, but — okay, there was a moment. 说话人自己在下一口气就撤回了它。把一句立刻被自我否定的话定为「全文最硬的断言」，与 summary_cn「他先否认有「顿悟时刻」，又承认确有那么一晚」、argument_map.steps[0]「先否认…转头又承认」直接打架；也与 ladder[4]「转折后的这句才是他真正的表态」冲突——阶梯顶端本应是作者真正立场（参照 sample.js 把 strength 5 给「作者真正的立场」那一句）。",
+    "fix": "把 strength 5 让给「but — yeah, I would」（转折后的真表态），「honestly? I didn't」下调，并在 cn 里点明「说得最硬、但下一句就自己撤回——口语里最硬的句子不一定是最终立场，要看有没有被后文推翻」，这样反而是更好的教学点。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.questions[3].distractors[1].why_wrong vs data.argument_map.steps[2].text_cn",
+    "quote": "why_wrong：「这几段里根本没有出现快递公司，选项凭空造了一条并不存在的因果关系。」；argument_map：「再往下压：有好些年，这份工作基本就是跟快递公司吵架。」",
+    "problem": "原文第三段明确写了 arguing with a delivery company，稿子自己的论证结构卡也引用了它。答案详解却断言「根本没有出现快递公司」，学生翻回原文就会发现讲错了。「无中生有」这个陷阱标签同样贴错——干扰项 C 编的不是快递公司这个事物，而是它与「Because then it's Wednesday」之间的因果链。",
+    "fix": "改为：「快递公司出现在后文，讲的是常年琐碎的麻烦，与本句的周三凌晨场景之间没有任何因果链——选项把两处不相干的内容硬接成一因一果。」trap 改为「逻辑错位」。",
+    "confidence": "high"
+   },
+   {
+    "category": "语气误判",
+    "path": "data.hedging.ladder[2]",
+    "quote": "「姐夫说「不过是一阵子的事」，you know 把断言说软；这是转述别人的判断。」whose: 「引述」",
+    "problem": "you know 是受访者本人在转述时的填充词，不是姐夫说话时的措辞——原文 had been telling me … that this was, you know, a phase 是间接引语，姐夫的原话根本不可考。用它来证明「姐夫的断言被说软了」是把转述者的口头习惯记到被转述人头上。而且 background 已明确把 you know 归为 filler：「filler（you know / I mean）…全保留」，同一份稿子在语气刻度里又把它当成 hedging 装置，前后不一致。",
+    "fix": "要么换成本文里真正属于引述的语气素材，要么保留该条但改写 cn：「a phase 是转述姐夫的判断；中间的 you know 是受访者自己的填充词，不能当成姐夫在软化语气——转录里要分清「谁在犹豫」。」这样反而对上「whose」这个字段的设计意图。",
+    "confidence": "high"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.segments[2].vocab[0].note",
+    "quote": "「last 后直接跟时间段，不加 for」",
+    "problem": "讲绝对了。lasted for four days 完全合法，for 是可省而非禁用（The meeting lasted (for) two hours）。学生按这条规则去判卷或改写，会把正确表达判成错的。",
+    "fix": "改为「last 后可直接跟时间段，for 常省略：lasted (for) four days」。",
+    "confidence": "high"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[1].distractors[1].why_wrong",
+    "quote": "「a bad week 在上一句的假设里，中间隔着完整一句表态，指代关系跨不过去。」",
+    "problem": "两处事实都不成立：a bad week 就在紧邻的前一句里，而所谓「隔着的完整一句表态」（but — yeah, I would）是同一句里的并列分句，不是独立句子。更要紧的是排除理由本身用错了判据——which 的指代不是靠「距离太远」排除的，而是靠后面的 fair 在评价一个命题（妻子那句话），bad week 是个条件假设、不能被「说得对」评价。用距离当判据，正好和 q2 自己的 takeaway「which 常指代前面一整句，不是最近的那个名词」相矛盾（既然不看最近，就不该用远近来排除）。",
+    "fix": "改为：「a bad week 出现在一个假设条件里，不是一句可被评价的判断；而 which, fair 是在认同某句说法，条件假设接不住这个「说得对」。」",
+    "confidence": "high"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.hedging.ladder（整体）与 data.hedging.intro_cn",
+    "quote": "intro：「数量用 maybe，记忆用 I think，表态用 Probably」；ladder[1] cn：「I think 管的是记忆准不准，不是观点强弱。」",
+    "problem": "稿子自己已经点破这几项量的不是同一个东西（记忆精度 vs. 立场强度），却仍把它们排进同一条 1-5 的确信度阶梯，还出现两个 strength 2（[1] 与 [2]）。结果是「maybe 四十个」比「I think 第二个冬天」更不确信这种无从比较的结论。对照 sample.js，它遇到不同维度时是明确标注「这不是确信度，是反驳算子」并让 whose 承担区分功能，没有硬凑单调序列。",
+    "fix": "要么把记忆类 hedge（maybe / I think）合并成阶梯最底一档并注明「这一档量的是记忆，不进立场比较」，要么删掉其中一条，保证 1-5 各出现一次且比较的是同一维度。",
+    "confidence": "low"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.segments[1].vocab[1].syn 与 data.questions[0].distractors[0].why_wrong",
+    "quote": "vocab 同义词：「passing fad」「stage」；干扰项 A why_wrong：「把 phase 当成工序里的「阶段」」",
+    "problem": "词汇卡把 stage 列为同义词、释义里也保留「很快会过去的阶段」，而答案卡又把选「阶段」判为望文生义。学生先背了 stage，再做题被判错，两张卡的判据不统一。本文语境下 phase 的关键义素是「短暂、会过去」，stage 恰恰不带这个义素。",
+    "fix": "删掉 stage，只留 passing fad / passing craze；或在 note 里写「phase ≈ stage 是通用义，但 just a phase 专指会过去的一阵，别用 stage 回代」。",
+    "confidence": "low"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.segments[2].sentence.chunks[0].role",
+    "quote": "{ text: 「Because then it's Wednesday」, role: 「状语」 }",
+    "problem": "与同卡的 translation_tip 冲突：tip 说 Because 在这里不表原因、只是话题接续，那它就不该被标成「状语」（状语意味着它修饰主句）。而且后面三个同样由 and 连接的分句被标为「并列分句」「谓语」，第一个反而降级成状语，四个平行成分给了三种不同身份，成分挂靠图读不出统一的句法关系。",
+    "fix": "统一处理：若认可 because 的解释功能，把它标为「原因/解释分句」；若坚持接续说，则标「并列分句（话题接续）」，与后面几个 and 分句同级。",
+    "confidence": "low"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.segments[2].vocab[2].cn",
+    "quote": "「（加强 can’t）真的、当真做不到，不是「实际上」」",
+    "problem": "「不是「实际上」」这句排除讲过头了。I can't actually do it 里的 actually 恰恰用的是「实际上／事实上」的本义——强调的是「答应的事和现实做得到的事」之间的落差。要提醒的是别把它当成汉语里那个转折式的「实际上（其实）」，而不是否认它有「实际上」这层意思。",
+    "fix": "改为「（与承诺相对照）实际上根本做不到；重音落在 actually，不是当转折词用的「其实」」。",
+    "confidence": "low"
+   }
+  ],
+  "id": "interview",
+  "strengths": [
+   "证据先行执行到位：四题的 evidence.quote 都逐字取自 evidence.segment_id 指定的片段，且引文本身足以独立支撑答案（如 q4 引到 'the good part lasted about four days. Because then it's Wednesday…' 同时给出前后两端）。",
+   "why_correct 全部做到「先复述引文原意再论证」，没有出现「根据原文可知」这类空话。q2 的推理链尤其干净：先指出 fair 是认同，再论证只有整句评价才能被认同，最后落到选项。",
+   "干扰项排错具体到被篡改的成分，不是笼统说「与原文不符」：q3 A 指出「把 Probably 和「完全不一样的答案」这层保留全抹掉」，q4 D 指出「只给了周三凌晨一个场景，没有比较各天工作量」。",
+   "confusables 的 how_to_tell 是可操作判据而非复述释义：phase/phrase 给「看搭配」（just a / go through vs. 说、写、重复），fair/fare 给「看词性和位置」（能否单独成句 / 前面有没有 bus、taxi）。",
+   "易混词与题目形成闭环：phase/phrase 辨析卡直接对应 q1 干扰项 C 的「形近词误判」，装置不是孤立摆设。",
+   "background 给的是体裁读法而非背景知识堆砌——「别像读社论那样找主题句，判断常落在最短的几句里」，并点出创业访谈「提问方想问顿悟时刻、受访者开口拆框」的套路，这条在 s1 和 argument_map 里都被真正用上。",
+   "s2 的 translation_tip 给的是可执行的中文语序方案（把 who 从句压成定语放在人前，并附成品译文），而不是抽象讲语法，长度也控在上限内。",
+   "vocab 选词切合转录体裁：挑的是 honestly / I mean / the whole time / only ever / got a point 这类话语标记和口语搭配，而不是硬凑生僻词，符合「一张卡一个动作」的取向。",
+   "argument_map 五步且 marker 能看出结构张力——「让步（先否认）→ 转折（高光只四天）→ 递进（常年跟快递吵架）→ 结论（还会再做）→ 让步（记忆是偏的）」，读者能看出「先认、再掐掉、再认」的说话方式。",
+   "task 卡有明确输出动作和句型支架（Looking back, he says he would …, though he admits that …），并要求同时写出肯定与折扣，扣住了 claim_cn 的双层结构。"
+  ]
+ },
+ {
+  "id": "literary",
+  "findings": [
+   {
+    "category": "教学点错误",
+    "path": "data.confusables[0].how_to_tell",
+    "quote": "看词性和冠词：a length of + 材料名词＝一段；不加冠词的 length 才是长度；lengthy 只作定语修饰讲话、文件。",
+    "problem": "这条「可操作判据」里有两条规则本身是错的，学生照做会判错。(1)「不加冠词的 length 才是长度」不成立——the length of the rope / What is the length? 都带冠词且就是「长度」；真正的判别点是 length 后面跟不跟 of + 材料名词、以及有没有 a/an 这种「计量单位」用法，而不是「有没有冠词」。(2)「lengthy 只作定语」不成立——The meeting was lengthy / The process proved lengthy 是常见表语用法。CLAUDE.md 要求 how_to_tell 是可操作判据，这里给的判据是假的，比不给更糟。",
+    "fix": "改成：a length of + 不可数材料名词（rope/cloth/pipe）＝「一截、一段」，是量词用法；直接说 the length of X / X in length 才是「长度」。lengthy＝「冗长的」，只用于讲话、文件、流程这类有时间跨度的事物，定语表语都可以，但不能修饰绳子这类实物。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.background",
+    "quote": "英美当代短篇有个反复出现的母题：亲人走后回去「清屋」。",
+    "problem": "背景卡把本文框成「亲人去世后回去清屋」，但稿子自己在 q1 里教的事实与之打架：房子「自从有人正经住过之后已被转手两次」，两任房主留下的东西被 q4 干扰项 D 的 why_wrong 明确称为「前主人只是留下了绳子和陶盆」——即这两人与她无关。原文从头到尾没有交代任何逝者、亲属关系或房产归属，grief 的对象是刻意留白的。同一前提还被写进词汇卡与易混词卡的 grief 释义「（丧亲引起的）悲痛」，把一个通指词收窄成了文中并未给出的信息。",
+    "fix": "背景卡改为交代西方独栋住宅的物件常识（terracotta pot / porch / gutters 都是自家要维护的部件，所以哀悼天然会落成一串家务），不认定死者与清屋情节；grief 释义改为「深切的悲痛（常因丧亲，但本文未点明对象）」。",
+    "confidence": "low"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[0].takeaway",
+    "quote": "看到 since 先判断它是「自从」还是「因为」——后面跟时间点、主句用完成时，多半是时间。",
+    "problem": "规则的前半条对不上它自己的例句。原句是 since anyone lived in it properly——since 后面跟的是一个一般过去时从句，不是「时间点」。学生拿这条规则回去查这句，第一项就判否。真正能判定的是时态搭配：since 从句用一般过去时 + 主句用完成时（had been sold）＝「自从」；表原因的 since 通常置于句首且主句不必用完成时。",
+    "fix": "改成：since 后跟一般过去时从句、主句用完成时（have/had done），基本是「自从」；表「因为」的 since 多在句首、主句时态不受约束。",
+    "confidence": "low"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[1].why_correct",
+    "quote": "光是白的、热是散的，说明日光亮却没有明暗对比、照不出阴影",
+    "problem": "论证链搭错了。「热气退掉」推不出「光没有明暗对比」，这两句是并列的氛围描写，不构成因果或推断关系；而且引文里 the heat had already gone out of the morning 这半句对判定 flat 的词义并无排他性作用（B/C/D 也不会因为热气退掉而被排除）。真正支撑 A 的是搭配：flat 直接修饰 light，只能落在「光的质地」这一类义项。这一点该卡自己的 takeaway「猜词义先看它修饰谁」说对了，why_correct 反而绕开了它。",
+    "fix": "why_correct 改为从搭配走：flat 作定语修饰 white light，形容词与所修饰名词同属一个义域，因此只能取「光线均匀、无明暗层次」这一义；再补一句 white 与 eleven o'clock 提示的是白晃晃的漫射光，与 A 的 no shadow or contrast 对应。",
+    "confidence": "low"
+   },
+   {
+    "category": "装置误用",
+    "path": "data.questions[3]",
+    "quote": "It settles into a set of practical chores",
+    "problem": "题目标为「推理判断」，但正确项只是把引文 grief ... eventually turns into a list of tasks 做了同义替换（turns into→settles into，a list of tasks→a set of practical chores），读者不需要往前推任何一步，实际是细节理解题。而该题的 takeaway 又写「推理题的落点必须还在原文的射程内：只往前推一步」，教的规则在这道题上无从演练——四道题里没有一道真正需要推断。",
+    "fix": "要么把 type 改成「细节理解」，要么把题干换成真正需要一步推断的落点（例如问 the one window that would not shut / the gutters 这串短句为什么紧跟在「待办清单」之后，考的是清单被具体化这一层），正确项不出现引文的同义改写。",
+    "confidence": "low"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.task.hint_cn",
+    "quote": "结尾仿 What I felt instead was…，把「预期」和「实际」的落差写出来。",
+    "problem": "支架要求的句式和 prompt_cn 要求的内容结构对不上。prompt_cn 让学生写「注意到的三样具体东西 + 最后一句实际感受」，全程没有要求先写出预期；而 instead 是对比算子，必须有一个已陈述的预期做前指，否则 What I felt instead was… 落在句子里是悬空的。学生按 prompt 写完三样东西直接接这句，会产出逻辑不完整的英文。",
+    "fix": "prompt_cn 补一句结构要求：先用一句写你以为会有的感受（I had expected…），再写三样具体东西，最后用 What I felt instead was… 收；或把 hint 的收尾句式换成不依赖前指的 What stayed with me was…。",
+    "confidence": "low"
+   }
+  ],
+  "strengths": [
+   "装置取舍判断正确：文学叙事里没有 hedging，稿子就没做语气刻度卡，也没有硬造论证结构卡——符合 CLAUDE.md「材料撑得起才出卡」。反过来 confusables 保留了，且不是凑数。",
+   "turned to / turned into 这组易混词是文内真对照：turned to a month four years gone 在 s3、turns into a list of tasks 在 s4，两处都能指认；how_to_tell「看介词后面接什么：to 接位置，into 接新形态」是可操作判据，不是复述释义。",
+   "词汇卡系统性处理熟词僻义，且每条都点名要排除的义项：properly「此处不是正确地」、flat「修饰 light，不是平坦」、administrative「此处不是行政部门的」。对这类以熟词生义为主要难点的素材，这是对的着力点。",
+   "s2 的 translation_tip 抓的是真读错点（the way = as，引导方式状语从句），并直接给出错误译法样本「热气离开早晨的方式」让读者对照——一个 tip 只讲一件事，符合「宁可讲透一个点」。",
+   "would not shut 的 note「would 表死物『就是不肯』」语法判断准确，且与该段译文「怎么都关不上」互相印证，词汇卡与译文没有脱节。",
+   "干扰项陷阱标签全部落在九类之内，why_wrong 都指到被篡改的具体成分（q1-D 指出 since 被读成「因为」、q2-C 指出把英式名词义搬到了形容词位置、q4-A 指出把落差整个倒过来），不是笼统说「原文没提」。",
+   "主线判断在 summary_cn、q4 正确项、task prompt 三处表述一致（悲伤被事务性杂事收编），没有出现概览与题目各说各话。"
+  ]
+ },
+ {
+  "id": "football",
+  "findings": [
+   {
+    "category": "逻辑错误",
+    "path": "data.questions[0].distractors[0].why_wrong",
+    "quote": "把 mid-block（退到中场收缩）读成 pressed high（高位压上），防守重心的高低正好反过来；这句讲的是往回退。",
+    "problem": "q1 的干扰项 A「They pressed high up the pitch to force turnovers」在原文里其实成立。第一段整段就是主队下半场对客队出球的逼抢：front two 兜弧线切断传给后腰的线、逼中卫长传，第三段的扳平球正是来自「a turnover thirty yards from the visitors' box」——压上抢、抢下球权，两个要件都齐。mid-block 是无球时的基础阵形，与「有触发点就上抢」在战术上并存，不是互斥；why_wrong 说「防守重心的高低正好反过来」把并存关系说成了对立关系。题干「Out of possession, what did the home side actually do?」又没限定段落，A 和 B 都能从原文找到支撑，题目不成立。",
+    "fix": "二选一：①把题干限定到第二段（如 In the second paragraph, out of possession the home side…）；②换掉 A，改成与 mid-block 的高度、以及 deliberately conceding the touchline 都相反、且全文无支撑的表述，例如「They pushed the defensive line high and forced play back inside.」，并把 trap 改标「方向颠倒（两处都反）」。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.segments[0].cn",
+    "quote": "于是中卫们被「请」着往前长传，而那片中场他们早就丢了。",
+    "problem": "这句中文对应的英文是「and suddenly the centre-backs were being invited to go long into a midfield they had already lost」，而 s1.en 在「cut the pass into the pivot」处就截断了，根本不含这一段。译文·词汇卡会给出读者在英文首读卡上从未见过的句子，「一张卡一个动作、先英后中」的节奏被打破，读者也无从核对这句译文。",
+    "fix": "要么把 s1.en 延长到「…a midfield they had already lost.」（仍是原文连续片段，validate 通过），要么删掉 cn 里超出的这半句，让译文与该片段严格等长。",
+    "confidence": "high"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.confusables[0].how_to_tell",
+    "quote": "看后面跟的是人数还是路线：overload 后常接 three-against-two 这类比数；overlap 后接的是从谁的外侧插上。",
+    "problem": "这条判据在本文自己的句子上就失效。原文是「a repeated three-against-two overload against an isolated wing-back」——比数在 overload 之前作定语，overload 后面跟的是 against + 被打的人。学员照这条规则去找「overload 后面的比数」，在唯一的例句上就会落空；how_to_tell 要求是可操作判据，这条既不可操作又与素材相冲突。",
+    "fix": "改成位置无关的判据，例如：「overload 是名词，说的是某片区域人多打人少，常被 three-against-two 这类比数前置修饰、后接 against + 被打的一方；overlap 说的是一条跑动路线，主语一定是某个具体球员，后面接 the winger / on the outside 这类路径信息。」",
+    "confidence": "high"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.argument_map.steps[4]",
+    "quote": "改平行四后卫确实稳住了形状，却把边路整片让出，走势已定。",
+    "problem": "论证结构的第 4 步已经标了「结论」，第 5 步又标「让步」接在后面，论证弧线在让步处收尾。这与 argument_map 要「能看出先认风险、再框住风险」的功能相反：读者看到的是「先下结论，再退一步」，会误以为作者最后在软化立场，而原文的落点恰恰是最硬的一句（the game was only ever going one way）。对照 sample 的 让步→递进→转折→因果→结论，收束必须落在结论。",
+    "fix": "调换功能标签：把现在的第 4 步改标「因果」（扳平球是结构的直接后果），第 5 步拆成「让步：改平行四后卫确实稳住了形状」+「结论：边路整片让出，走势已不可逆」，让最后一步是结论。",
+    "confidence": "low"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.segments[0].vocab[0].note",
+    "quote": "the press 默认指集体逼抢",
+    "problem": "「默认」是无条件的说法，但在日常英语里 the press 的默认义是新闻界/媒体，只有在球评语境下才默认为集体逼抢。这条 note 恰恰把最该提醒的跨域歧义写反了；同一份稿子里 turnover 就正确地标了「商科里同一词是营业额」，口径不一致。",
+    "fix": "改为「球评语境下 the press 才是集体逼抢；脱离球场，the press 默认是新闻界」，或直接把 press（逼抢／新闻界）补进 confusables，判据用「看主语是球队还是机构、看搭配 high press / press conference」。",
+    "confidence": "low"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.questions[3].why_correct",
+    "quote": "第三项直接说明当时无人能贴上去延阻，A 就是它的改写。",
+    "problem": "q4 的 type 标的是「推理判断」，但 why_correct 自己承认正确项是引文的「改写」——not a defender within touching distance of the ball carrier → Nobody was close enough to slow the man on the ball，几乎是同义转述，没有推理步。题型标注与解析自述打架，学员也学不到推理题该怎么走那一步。",
+    "fix": "二选一：①把 type 改为「细节理解」；②保留推理判断，把正确项往前挪一小步（如「The visitors had too few players back to delay the counter.」），并在 why_correct 里写明这一步是从「无人够得着」推到「回防人数不足」。",
+    "confidence": "low"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.segments[3].sentence.translation_tip",
+    "quote": "全句的坎是 only ever going one way",
+    "problem": "translation_tip 把 only ever going one way 指认为全句的难点，但 main_clause 和 chunks 都把「and after that the game was only ever going one way」整条并列分句删掉了。长难句卡上画不出这个成分，学员看着 tip 却在拆解图里找不到对应，长难句卡的核心功能（成分挂靠）落空。删掉的是并列独立分句，不是修饰语，抽主干时不该删。",
+    "fix": "在 chunks 里补一条 {text: 'and after that the game was only ever going one way', role: '并列分句（结论）'}，main_clause 相应补上，或者把 tip 的重心改到同位语 a switch to a flat four 上。",
+    "confidence": "low"
+   },
+   {
+    "category": "语气误判",
+    "path": "data.summary_cn",
+    "quote": "立场很硬：结果是设计出来的，不是运气。",
+    "problem": "「设计出来的」暗示这球是主队策划的产物，而原文的判断是 the direct consequence of committing both wing-backs high with a back three that had no cover behind it——归因指向客队自己的结构选择（自作自受），不是对手的设计。责任主体被挪了位，与同一段前半句「客队结构的直接后果」也不一致。",
+    "fix": "改为「结果是客队自己的结构决定的，不是运气」。",
+    "confidence": "low"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.confusables[2].how_to_tell",
+    "quote": "pivotal 是形容词，只能修饰名词",
+    "problem": "「只能修饰名词」不准确：pivotal 同样可作表语（His role was pivotal / The moment proved pivotal），学员按这条判据碰到表语用法就会判错。且 pivot 释义处写「即单后腰位置」也过窄——tactical English 里有 double pivot，the pivot 指的是这个位置，不一定是单人。",
+    "fix": "判据改为「pivot 是名词，带冠词、指球场上那个位置；pivotal 是形容词，前面能加 very／作表语，永远不指人或位置」。vocab 的释义改成「中场支点位置（可单可双）」。",
+    "confidence": "low"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.argument_map.steps[1].text_cn",
+    "quote": "触发点固定，球一横传边锋就上抢，中卫只能长传向已丢掉的中场。",
+    "problem": "这一步依据的是原文「The trigger was consistent — the moment the ball travelled square between the back three, the near-side winger jumped」，但这句不在任何 segment 里（s1 截止于 the pivot，s2 起于第二段）。论证结构卡引用了读者在卡片上从未读到的机制，学员无法回原文验证；而这句恰恰是判断「主队到底是不是在高位上抢」的关键证据，缺了它 q1 的争议更难澄清。",
+    "fix": "把 s1.en 延长到覆盖 trigger 那句（原文连续片段，validate 可过），或把这一步改写成只依据 s1 已呈现的内容（前锋兜弧线切断后腰线，逼中卫长传）。",
+    "confidence": "low"
+   }
+  ],
+  "strengths": [
+   "装置取舍正确：这篇全文零情态、零 hedge（唯一的 as most of the stadium suspected it would 还是转述看台而非作者），稿子没有硬造语气刻度卡，符合「材料撑得起才出卡」。这是最容易翻车的一条，本篇过了。",
+   "q3 抓住了 looks like X and is in fact Y 这个表象/实质算子，正确项落在 Y，takeaway「重心永远在 Y——前半句是作者准备推翻的表象」是可迁移的阅读规则，不是复述。",
+   "s2 的 translation_tip 指出 where 的先行词是 the left half-space 而不是 they，并点名「别顺手译成当……时」——这是逗号+where 非限制性从句的真实陷阱，判据具体。",
+   "术语口径跨字段一致：press / half-space / back three / transition 在 background、vocab、review 三处释义互相咬合，没有出现 sample 那次「同一术语两种定义」的自相矛盾。",
+   "turnover 的跨域歧义处理到位：vocab note 标「商科里同一词是营业额」，confusables 再用「看动作发生在球场还是公司」给出可操作判据，两层配合。",
+   "干扰项排错具体到被篡改的成分，不是泛泛而谈：q2 的 D 说「its 若指它就成了强度的时机；并列两项不能自我嵌套」，q4 的 D 指出防线横移属于上一段阵地战场景、时间点不同，都点到了真正的错因。",
+   "输出任务卡合格：限定 40 词、指定必用 wing-backs / cover / transition 三词，hint 给的句型（With both wing-backs committed high, there was no cover behind the back three）与原文因果一致，学员必须动手且有抓手。"
+  ]
+ },
+ {
+  "findings": [
+   {
+    "category": "术语讲错",
+    "path": "data.questions[1].options[0]",
+    "quote": "A. Fewer setups meant no cross-cutting, longer takes, and less performed acting",
+    "problem": "正确答案本身用错了片场行话。cross-cutting（交叉剪辑／平行剪辑）指在两条不同时空的动作线之间来回切，是叙事结构层面的手法；原文 cutting between angles 说的是同一场戏内不同机位之间切换，行话是 intercutting / cutting between setups（或直接说 cutting between angles）。一篇整体卖点就是教片场行话的稿子，在正确选项里塞一个错的术语，等于把错误当标准答案教。而且 q2 的 why_correct 全程用中文复述因果链，没有复核这个英文词，错误被放过。",
+    "fix": "选项改为「A. Fewer setups meant no cutting between angles, longer takes, and less performed acting」；若想保留行话，用 intercutting，不要用 cross-cutting。",
+    "confidence": "high"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.segments[1].vocab[0].note",
+    "quote": "threw out the coverage＝砍掉多机位素材",
+    "problem": "与原文事实冲突。原文说 So we threw out most of the coverage. Two setups, that was it. —— 那些角度根本没拍，砍掉的是拍摄方案，不是已经拍好的素材。note 写成「砍掉多机位素材」会让学员理解成「先拍完再扔」。稿件自己的 background 说的是「少架机位等于把宝押在现场调度上」（＝没拍），两处对不上。同一条 vocab 的 cn「同一场戏各角度拍下的全部素材」也强化了这个误读。",
+    "fix": "note 改为「threw out the coverage＝不拍那些角度了（砍的是拍摄方案，不是已拍素材）」；cn 补一句 coverage 既可指计划拍全的那套镜头，也可指拍到的素材，本文是前者。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.segments[2].vocab[0].note ↔ data.background",
+    "quote": "note：「片场里 practical＝现场实拍的」；background：「灯光里 practical 指入画的真实光源」",
+    "problem": "同一个词在同一份稿子里给了两个不同定义：一个是形容词「现场实拍的」（与后期相对），一个是名词「入画的真实光源」。本文语境里对的是后者——水槽上方那只灯泡是画面里看得见的光源，行话叫 a practical / practical light；practical effects 通常指实体特效（爆炸、化妆、模型），与灯光 practical 不是一回事。vocab 卡按「实拍效果（真灯、真烟）」讲，把两个概念混成一个，学员再看 background 会以为自己看错了。附带：syn 给的 in-camera effects 也不等于 practical effects。",
+    "fix": "vocab 卡改讲本文实际用法：practical（名词）＝入画的真实光源；practical effects 在此指「用真光源实拍，而非后期加光」。background 与 vocab 统一到这个说法，syn 换成 practical light / in-shot light source。",
+    "confidence": "high"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.confusables[2].how_to_tell",
+    "quote": "看有没有工序语境：in the grade 指调色台上。说「程度／等级」英文用 degree 或 level，不用 grade。",
+    "problem": "后半句教了一条假规则。grade 本身就是表「等级／级别」的常用词：grade A、high-grade steel、seventh grade、a steep grade。学员照这条规则去写作或做题会直接判错。另外这组辨析的选题本身也可疑——本文语境里没人会把 in the grade 读成 degree，真正需要辨的是 grade 的「调色」义 vs 它自己的「等级／成绩」义，或者 grade（调色）vs 现场的 look。",
+    "fix": "删掉「不用 grade」这句错误规则，改成一条可操作判据：「grade 前后出现 colour / in the / post 等工序词＝调色；grade 后跟 A/一级/年级这类等级词＝级别。degree 只在『程度、度数、学位』上与它偶尔重叠，不构成互斥。」或直接把这组换成 master vs single、practical vs VFX。",
+    "confidence": "high"
+   },
+   {
+    "category": "术语讲错",
+    "path": "data.segments[2].vocab[1].note",
+    "quote": "英式片场常用词，不是「老头儿」",
+    "problem": "「英式片场常用词」不成立。gaffer 是国际通用的正式职称，好莱坞工会体系里灯光组头儿的标准称谓就是 gaffer（对应 Chief Lighting Technician），不是英式偏好。真正带英式色彩的是 gaffer 的另一个口语义「老头儿／老板」。note 把这两件事说反了，读者会以为在美国片场读到 gaffer 是变体用法。",
+    "fix": "改为「片场标准职称（英美通用），与它口语里『老头儿／老板』那个义项无关；副手是 best boy」。",
+    "confidence": "high"
+   },
+   {
+    "category": "语气误判",
+    "path": "data.argument_map.claim_cn",
+    "quote": "少拍反而更好：调度已经把戏做完了，覆盖镜头只是多余的保险。",
+    "problem": "把导演对这一场戏的判断上升成了通则。原文自己给了两层保留：一是 that is what you do when a scene frightens you——他承认覆盖是行业常态，只是把它归因于恐惧，并没有否定它；二是他真正的理由是 the blocking was already doing the work，即这场戏的调度恰好成立，不是覆盖镜头一般无用。而且 s4 里他仍然在用剪辑手艺（cut on action、提前落针），说明他反对的是这一场的过度覆盖，不是「少拍就更好」。argument_map 是全稿立场的落点，这里放大成通则，会带偏后面每一步的读法。",
+    "fix": "claim 改成个案表述：「这场戏的调度已经在叙事，多拍的覆盖镜头只是恐惧驱动的保险，砍掉它换来的长镜头更值。」",
+    "confidence": "high"
+   },
+   {
+    "category": "逻辑错误",
+    "path": "data.argument_map.steps[4]",
+    "quote": "现场拿到的真东西——连灯泡的闪烁——后期都补不出来。",
+    "problem": "marker 标的是「结论」，但内容跳到了另一条论证线。前四步讲的是覆盖镜头→机位→长镜头→表演，属于第一、二段；第五步讲的是实拍灯光与后期调色（第三段），既不是前四步的推论，也没有回到 claim_cn 说的「少拍反而更好」。读者按论证图复盘时，会以为「灯泡闪烁补不出来」是「砍掉覆盖镜头」的证据，两者其实只共享「现场胜过后期」这个更宽的主题。",
+    "fix": "要么把第五步改成对前四步的收束（如「所以成片留下的是演员在房间里生活的那条，而不是剪出来的那条」），要么把 marker 从「结论」改为「旁证／延伸」，并在 claim 里把「现场胜过后期」提为总论点，让灯光那段真正挂得上去。",
+    "confidence": "high"
+   },
+   {
+    "category": "内部自相矛盾",
+    "path": "data.task.prompt_cn ↔ data.task.hint_cn",
+    "quote": "prompt：「要出现 threw out、because we weren't...、which meant 三处结构」；hint 骨架：「I first wanted to ... properly. Then I realised ... was already doing the work. So we threw out ..., which meant ...」",
+    "problem": "hint 给的骨架只覆盖了 threw out 和 which meant 两处，缺 because we weren't...。学员照骨架写就会漏掉硬性要求之一，而 30-50 词的篇幅本来就紧，缺口不容易自己补。",
+    "fix": "骨架补一环：「So we threw out ..., and because we weren't ..., we could ..., which meant ...」。",
+    "confidence": "high"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[0].takeaway ↔ data.questions[0].why_correct ↔ data.segments[0].vocab[2].cn",
+    "quote": "takeaway：「并列结构里的同类项就是最好的线索」；why_correct：「三项并列，前两项都是具体机位，可见 grammar 与它们同类」；vocab cn：「（一门手艺的）整套惯例、语汇，此处指标准分镜法」",
+    "problem": "why_correct 与 vocab 卡对 the whole grammar 的定性不一致。vocab 卡讲的是上位概括（整套惯例／语汇），这才是原文结构——master, singles, the whole grammar 是「具体、具体、总括」，破折号里最后一项收口。why_correct 说它与前两项「同类」、takeaway 进一步提炼成「找同类项」这条规则，实际教的是一条会出错的读法：这类三项式里最后一项常常是上位词，按同类项去猜会把范围猜窄。答案 B 选对了，但论证路径不对。",
+    "fix": "why_correct 改为「前两项是具体镜别，第三项 the whole grammar 是把它们收进去的总括说法，可见 grammar 指整套惯用镜头」；takeaway 改为「并列末项常是前面各项的总括——先判断它是同类还是上位，再定词义边界」。",
+    "confidence": "low"
+   },
+   {
+    "category": "教学点错误",
+    "path": "data.questions[2].distractors[1].why_wrong",
+    "quote": "it 若指那场戏，句子就成了「这场戏阻止这场戏的结尾」；that scene 已在同句中另作成分，不可能再当先行词。",
+    "problem": "结论对，但给出的理由被表述成了一条过宽的规则。「同句中已作成分的名词不可能再当先行词」不成立：When the scene ended, it left the room silent. 里 it 就回指同句的 the scene。这里 it≠that scene 靠的是语义荒谬（自己阻止自己的结尾）加上前文刚点名的动作，不是「同句出现过就排除」。学员把这条当规则用，会在含从句的长句里误排真正的先行词。",
+    "fix": "删掉后半句的绝对规则，只保留语义论证：「代回去读成『这场戏阻止这场戏的结尾』，明显不通；it 指的是前一句刚被点名的那个动作。」",
+    "confidence": "low"
+   }
+  ],
+  "strengths": [
+   "装置取舍正确：这是导演口述，通篇没有 hedging，稿件没有硬造语气刻度卡（无 hedging 字段），符合「材料撑得起才出卡」；同时给了论证结构和易混词，装置选得对——问题出在个别内容，不在装置选择。",
+   "易混词选题命中本文真实混淆点：coverage/footage 与 take/shot 都是读片场文章会翻车的地方，how_to_tell 给的是可操作判据而非复述释义（「能用『第几条』计数的是 take；能被剪进成片的是 shot」），符合 CLAUDE.md 对 how_to_tell 的要求。",
+   "四道题的 why_correct 都先复述引文原意再论证，没有出现「根据原文可知」这类空话（如 q4「引文说这东西能从演员脸上读出来，而且是调色环节伪造不了的那种」），达到 sample.js 的解析密度。",
+   "干扰项陷阱分类落到了具体篡改点，不是贴标签：q2-B「把表演当原因、把砍机位当结果」、q3-D「把结果当成指代对象」、q4-D「把一次判断放大成了通则」，三处都指名道姓说清改了原文哪个成分。",
+   "vocab 卡系统性地拦截字面义误读：cover 不是「掩盖」、cheat 不是「作弊」、grade 不是「成绩」、singles 与 master 成组——对行话密集的素材，这是正确的注解策略。",
+   "s2 的 translation_tip 抓住了本文最实的语法难点（which 回指整件事而非 the take），并给出具体译法「这就意味着」，比空讲「非限制性定语从句」有用。",
+   "summary_cn 复述准确、不越位：四段各给一句，没有替作者加立场，也没把「唯一取巧处」写成缺点，与原文语气一致。"
+  ],
+  "id": "filmcraft"
+ }
+]

@@ -1,0 +1,445 @@
+{
+  "article": "The company's problem was never the technology. It was that nobody inside the building had the bandwidth to think about the second product while the first one was still on fire. That is the ordinary shape of failure in this industry: a team ships something genuinely good, the market rewards it, and the reward consumes precisely the attention that the next thing required.\n\nThere is a further trap waiting behind that one. Systems designed to serve ten thousand customers rarely scale to a million without being rewritten, and the rewrite is always attempted at the worst possible moment — usually the quarter in which sales has just promised an enterprise tier to a logo nobody wants to lose. Meanwhile the legacy stack cannot simply be switched off, because the largest accounts are still running on it and their contracts say so. Engineers end up maintaining two systems and shipping features to neither.\n\nWhat separates the survivors is unglamorous. They cut scope early and often. They ship narrow versions of things and let usage tell them where to widen. They treat internal tooling as a product with real users rather than as a chore, which is why their platform teams can absorb a new region or a new compliance regime without a heroic quarter. And they are honest about what a migration will actually cost — not in engineering months, which are always underestimated, but in the opportunity cost of the roadmap that will not happen while it is under way.",
+  "data": {
+    "title": "Why the First Win Kills the Second Product",
+    "title_cn": "第一个产品成了，第二个为何做不出来",
+    "summary_cn": "科技公司最常见的死法不是技术不行，而是第一个产品成功后，市场的奖励恰好吃掉了做第二件事所需的注意力。作者再推一层：为一万人设计的系统撑不到一百万，重写却总在销售刚许出大客户承诺的季度启动，旧系统又因合同关不掉。结尾给出幸存者的做法——早砍范围、小步发布、把内部工具当产品做，并诚实核算迁移真正的代价。",
+    "source": "测试语料 · 原创（techanalysis）",
+    "level": "考研英语一",
+    "read_time": "6 分钟",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "It was that nobody inside the building had the bandwidth to think about the second product while the first one was still on fire. That is the ordinary shape of failure in this industry: a team ships something genuinely good, the market rewards it, and the reward consumes precisely the attention that the next thing required.",
+        "cn": "问题在于，楼里没有一个人还腾得出精力去想第二个产品——第一个还在救火。这就是这个行业里失败最常见的样子：团队做出了一个确实不错的东西，市场给了回报，而这份回报恰恰吃掉了下一件事所需要的那份注意力。",
+        "vocab": [
+          {
+            "word": "bandwidth",
+            "ipa": "ˈbændwɪdθ",
+            "pos": "n.",
+            "cn": "可支配的精力、余力（不是「带宽」）",
+            "syn": [
+              "spare capacity",
+              "time and attention"
+            ],
+            "note": "固定搭配 have the bandwidth to do"
+          },
+          {
+            "word": "ships",
+            "ipa": "ʃɪps",
+            "pos": "v.",
+            "cn": "把东西做出来并发布上线",
+            "syn": [
+              "releases",
+              "delivers"
+            ],
+            "note": "科技行业高频：ship a feature"
+          },
+          {
+            "word": "consumes",
+            "ipa": "kənˈsjuːmz",
+            "pos": "v.",
+            "cn": "吞掉、耗尽（注意力这类资源）",
+            "syn": [
+              "uses up",
+              "eats up"
+            ],
+            "note": "宾语是 attention 时别译「消费」"
+          }
+        ],
+        "sentence": {
+          "text": "It was that nobody inside the building had the bandwidth to think about the second product while the first one was still on fire.",
+          "main_clause": "It was that nobody had the bandwidth",
+          "chunks": [
+            {
+              "text": "nobody inside the building",
+              "role": "主语"
+            },
+            {
+              "text": "had the bandwidth",
+              "role": "谓语"
+            },
+            {
+              "text": "to think about the second product",
+              "role": "非谓语"
+            },
+            {
+              "text": "while the first one was still on fire",
+              "role": "状语"
+            }
+          ],
+          "translation_tip": "on fire 别直译「着火」。它是行话，指第一个产品仍在出问题、团队天天救火。推荐译：第一个产品还在救火期。"
+        }
+      },
+      {
+        "id": "s2",
+        "en": "There is a further trap waiting behind that one. Systems designed to serve ten thousand customers rarely scale to a million without being rewritten, and the rewrite is always attempted at the worst possible moment — usually the quarter in which sales has just promised an enterprise tier to a logo nobody wants to lose.",
+        "cn": "这个陷阱后面还蹲着另一个。为一万名客户设计的系统，不重写基本撑不到一百万，而重写又总是在最糟的时机被启动——通常就是销售刚刚把企业版套餐许诺给某个谁都不想丢的大牌客户的那个季度。",
+        "vocab": [
+          {
+            "word": "scale",
+            "ipa": "skeɪl",
+            "pos": "v.",
+            "cn": "（系统）在量级放大后仍能撑住，扩容",
+            "syn": [
+              "grow without breaking",
+              "cope with growth"
+            ],
+            "note": "scale to a million：撑到百万级"
+          },
+          {
+            "word": "enterprise tier",
+            "ipa": "ˈentəpraɪz tɪə",
+            "pos": "phr.",
+            "cn": "企业版档位（卖给大客户的高价套餐）",
+            "syn": [
+              "enterprise plan"
+            ],
+            "note": "tier 指价格/服务的档位"
+          },
+          {
+            "word": "logo",
+            "ipa": "ˈləʊɡəʊ",
+            "pos": "n.",
+            "cn": "（销售行话）有名号的标杆客户",
+            "syn": [
+              "marquee account",
+              "big-name client"
+            ],
+            "note": "以商标代指公司，不是「标志」"
+          }
+        ],
+        "sentence": {
+          "text": "Systems designed to serve ten thousand customers rarely scale to a million without being rewritten, and the rewrite is always attempted at the worst possible moment — usually the quarter in which sales has just promised an enterprise tier to a logo nobody wants to lose.",
+          "main_clause": "Systems rarely scale to a million, and the rewrite is always attempted at the worst possible moment",
+          "chunks": [
+            {
+              "text": "Systems",
+              "role": "主语"
+            },
+            {
+              "text": "designed to serve ten thousand customers",
+              "role": "非谓语"
+            },
+            {
+              "text": "rarely scale to a million",
+              "role": "谓语"
+            },
+            {
+              "text": "without being rewritten",
+              "role": "状语"
+            },
+            {
+              "text": "usually the quarter in which sales has just promised an enterprise tier",
+              "role": "同位语"
+            }
+          ],
+          "translation_tip": "破折号后面不是补充说明时间点，而是给「最糟的时机」下定义。推荐译：也就是销售刚许出企业版套餐的那个季度。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "They cut scope early and often. They ship narrow versions of things and let usage tell them where to widen. They treat internal tooling as a product with real users rather than as a chore, which is why their platform teams can absorb a new region or a new compliance regime without a heroic quarter.",
+        "cn": "他们很早就砍需求，而且反复砍。他们先发窄版本，让真实用量告诉他们该往哪儿加宽。他们把内部工具当成有真实用户的产品来做，而不是当苦差事应付——正因如此，他们的平台团队接下一个新区域、一套新合规要求时，不必靠一个季度的拼命。",
+        "vocab": [
+          {
+            "word": "scope",
+            "ipa": "skəʊp",
+            "pos": "n.",
+            "cn": "（这一版要做的）功能范围、需求边界",
+            "syn": [
+              "feature set",
+              "remit"
+            ],
+            "note": "cut scope 是砍需求，不是砍规模"
+          },
+          {
+            "word": "chore",
+            "ipa": "tʃɔː",
+            "pos": "n.",
+            "cn": "没人愿意干的杂活、苦差事",
+            "syn": [
+              "drudgery",
+              "thankless task"
+            ],
+            "note": "与 as a product 对举着读"
+          },
+          {
+            "word": "absorb",
+            "ipa": "əbˈzɔːb",
+            "pos": "v.",
+            "cn": "接住并消化（新区域、新合规要求）",
+            "syn": [
+              "take on",
+              "accommodate"
+            ],
+            "note": "这里不是「吸收液体」"
+          }
+        ],
+        "sentence": {
+          "text": "They treat internal tooling as a product with real users rather than as a chore, which is why their platform teams can absorb a new region or a new compliance regime without a heroic quarter.",
+          "main_clause": "They treat internal tooling as a product",
+          "chunks": [
+            {
+              "text": "They",
+              "role": "主语"
+            },
+            {
+              "text": "treat internal tooling as a product with real users",
+              "role": "谓语"
+            },
+            {
+              "text": "rather than as a chore",
+              "role": "状语"
+            },
+            {
+              "text": "which is why their platform teams can absorb a new region or a new compliance regime",
+              "role": "定语从句"
+            },
+            {
+              "text": "without a heroic quarter",
+              "role": "状语"
+            }
+          ],
+          "translation_tip": "which is why 不是「哪个」，它指代前面整句话。推荐拆成两句：……而不是当苦差事应付；正因如此，平台团队才接得住。"
+        }
+      }
+    ],
+    "background": "行业里把「第一个产品成了、第二个做不出来」叫 second-product problem。enterprise tier 是卖给大企业的高价套餐，常附带合规要求；logo 在销售口中指有名号的标杆客户；legacy stack 指因合同锁定而下不了线的老系统。",
+    "confusables": [
+      {
+        "word": "scope",
+        "ipa": "skəʊp",
+        "cn": "这一版要做多少功能，需求边界",
+        "confused_with": "scale",
+        "confused_cn": "规模、承载量；把系统撑到更大量级",
+        "how_to_tell": "看砍的是「做多少功能」还是「撑多少用户」：cut scope 砍需求清单，scale 讲系统能撑到什么量级。"
+      },
+      {
+        "word": "regime",
+        "ipa": "reɪˈʒiːm",
+        "cn": "一整套制度体系（compliance regime＝合规体系）",
+        "confused_with": "region",
+        "confused_cn": "地区、区域（如新开一个数据中心区域）",
+        "how_to_tell": "看它能不能画在地图上：region 是地理区域；regime 是一套规则或政权，跟 compliance、tax 搭配。"
+      },
+      {
+        "word": "chore",
+        "ipa": "tʃɔː",
+        "cn": "苦差事、没人想干的杂活",
+        "confused_with": "core",
+        "confused_cn": "核心、最要紧的部分",
+        "how_to_tell": "看它被嫌弃还是被看重：chore 前常有 as a / just a，指人人躲；core 作定语，如 core team。"
+      }
+    ],
+    "argument_map": {
+      "claim_cn": "拖垮公司的不是技术，而是成功挤占了注意力；活下来的团队靠早砍范围和诚实核算机会成本。",
+      "steps": [
+        {
+          "marker": "让步",
+          "text_cn": "先把技术摘出去：问题从来不在技术，第一个产品确实做得好。"
+        },
+        {
+          "marker": "因果",
+          "text_cn": "市场的奖励恰好吃掉了做第二个产品所需的注意力，这才是失败的常见形状。"
+        },
+        {
+          "marker": "递进",
+          "text_cn": "后面还有一层：万级系统撑不到百万级，重写又总撞上销售刚许下的大客户承诺。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "幸存者的做法一点也不好看：早砍范围、先发窄版本、把内部工具当产品做。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "迁移的真实代价不是工程月数，而是这段时间没能推进的路线图。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 30-50 词英文写一段：描述你见过或经历过的一次「第一件事还在救火、第二件事没人有精力想」，并指出当时本该砍掉什么。",
+      "hint_cn": "可套原文句型：The problem was never X. It was that nobody had the bandwidth to Y while Z was still on fire. 收尾用 They should have cut scope on…"
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "主旨大意",
+        "q": "What is the author’s main point about how teams in this industry fail?",
+        "options": [
+          "A. Success absorbs exactly the attention the next product needed.",
+          "B. The technology chosen at the start is usually the wrong one.",
+          "C. Markets punish teams that ship genuinely good first products.",
+          "D. Teams fail because they hire too slowly to staff a second product."
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "the market rewards it, and the reward consumes precisely the attention that the next thing required"
+        },
+        "why_correct": "引文说：市场奖励了这个好产品，而这份奖励恰恰吞掉了下一件事所需要的那份注意力。precisely 这个词把「奖励」和「被占用的注意力」焊成同一份资源。A 正是这条因果——成功本身抽走了第二个产品的余力。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "张冠李戴",
+            "why_wrong": "原文开篇就否掉了技术：problem was never the technology。B 把作者明确排除掉的因素捡回来当主因。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "原文是 the market rewards it，市场在奖励好产品；C 把「奖励」读成「惩罚」，方向正好反了。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "全文没提招聘。原文归因于 bandwidth，是现有人手的精力被占满，不是人数不够、招不到人。"
+          }
+        ],
+        "takeaway": "看到 precisely / exactly 修饰宾语，作者多半在说「消耗掉的正是你最需要的那个东西」。"
+      },
+      {
+        "id": "q2",
+        "type": "词义猜测",
+        "q": "在 “an enterprise tier to a logo nobody wants to lose” 里，logo 最接近下面哪个意思？",
+        "options": [
+          "A. A visual trademark the company has just redesigned.",
+          "B. A brand-name customer the company cannot afford to lose.",
+          "C. A pricing level reserved for very large accounts.",
+          "D. A slogan the sales team repeats in its pitches."
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "usually the quarter in which sales has just promised an enterprise tier to a logo nobody wants to lose"
+        },
+        "why_correct": "引文说：销售刚把企业版套餐许诺给了「a logo nobody wants to lose」。能被许诺一个套餐、又让人不想失去的只能是客户。行话里用商标代指那家公司，指的就是有名号的大客户，B 说的正是这个。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "望文生义",
+            "why_wrong": "logo 的字典义确实是商标图形，但商标不会「被承诺一个企业版套餐」。A 把行话按字面读了。"
+          },
+          {
+            "option": "C",
+            "trap": "张冠李戴",
+            "why_wrong": "「给大客户的价格档位」是 enterprise tier 那半句的意思，C 把这个成分挪到 logo 头上，两个词角色对调。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "原文只说销售做了承诺，从未提到宣传口号；slogan 是顺着 logo 的商业色彩自己补出来的。"
+          }
+        ],
+        "takeaway": "猜词先看它在句中充当什么角色：能被 promise…to 的只能是人或机构，不可能是图形。"
+      },
+      {
+        "id": "q3",
+        "type": "指代关系",
+        "q": "In the third segment, what does “which” in “which is why their platform teams can absorb…” refer to?",
+        "options": [
+          "A. The chore that internal tooling would otherwise become.",
+          "B. Treating internal tooling as a product with real users.",
+          "C. The new region or new compliance regime being taken on.",
+          "D. The narrow versions that usage later tells them to widen."
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "They treat internal tooling as a product with real users rather than as a chore, which is why their platform teams can absorb"
+        },
+        "why_correct": "引文的结构是：他们把内部工具当成有真实用户的产品，而不是当苦差事——which 接在这一整句之后，指的是前面那整个做法，不是紧挨着它的 chore。正因为这样做，平台团队才接得住新区域。B 复述的就是这个做法。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "逻辑错位",
+            "why_wrong": "which 紧邻 a chore，但非限定从句在这里指代整个前句。A 只按「就近」抓了被否定的那半边，意思恰好取反。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "新区域和新合规是 absorb 的宾语，属于这个做法带来的结果；C 把结果当成原因，因果方向倒了。"
+          },
+          {
+            "option": "D",
+            "trap": "张冠李戴",
+            "why_wrong": "narrow versions 出自上一句讲发布节奏，与 which 所在句谈的内部工具无关，D 把两句的成分接错了。"
+          }
+        ],
+        "takeaway": "非限定 which 前面有逗号时，先试「指代整个前句」，再试就近名词——这篇正是前者。"
+      },
+      {
+        "id": "q4",
+        "type": "逻辑判断",
+        "q": "Why does the author call the timing of the rewrite “the worst possible moment”?",
+        "options": [
+          "A. Because engineers refuse to rewrite systems during a sales quarter.",
+          "B. Because a rewrite always takes longer than one quarter allows.",
+          "C. Because it collides with a commitment sales has just made.",
+          "D. Because ten thousand customers leave as soon as the rewrite starts."
+        ],
+        "answer": "C",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "the rewrite is always attempted at the worst possible moment — usually the quarter in which sales has just promised an enterprise tier"
+        },
+        "why_correct": "引文用破折号把「最糟的时机」直接定义成：销售刚刚许出企业版套餐的那个季度。也就是说，时机之所以糟，是因为重写撞上了一个刚出口、收不回来的大客户承诺。C 说的正是这层撞车关系。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "偷换主语",
+            "why_wrong": "原文是 the rewrite is always attempted，重写照样被启动；A 换成工程师拒绝重写，主语和动作全变了。"
+          },
+          {
+            "option": "B",
+            "trap": "无中生有",
+            "why_wrong": "原文只交代重写发生在哪个季度，从没说重写耗时超出一个季度；B 的时长判断是自己补上去的。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "一万客户是描述旧系统的服务量级，原文没说重写一启动客户就流失；D 把规模数字推成了流失结果。"
+          }
+        ],
+        "takeaway": "破折号后面的 usually 往往不是补充举例，而是给前面那个评价性说法下定义。"
+      }
+    ],
+    "review": [
+      {
+        "word": "bandwidth",
+        "ipa": "ˈbændwɪdθ",
+        "pos": "n.",
+        "cn": "可支配的精力、余力"
+      },
+      {
+        "word": "ship",
+        "ipa": "ʃɪp",
+        "pos": "v.",
+        "cn": "把产品做出来并发布上线"
+      },
+      {
+        "word": "consume",
+        "ipa": "kənˈsjuːm",
+        "pos": "v.",
+        "cn": "吞掉、耗尽（注意力等）"
+      },
+      {
+        "word": "scale",
+        "ipa": "skeɪl",
+        "pos": "v.",
+        "cn": "量级放大后仍能撑住，扩容"
+      },
+      {
+        "word": "logo",
+        "ipa": "ˈləʊɡəʊ",
+        "pos": "n.",
+        "cn": "有名号的标杆客户（销售行话）"
+      },
+      {
+        "word": "scope",
+        "ipa": "skəʊp",
+        "pos": "n.",
+        "cn": "功能范围、需求边界"
+      }
+    ]
+  }
+}

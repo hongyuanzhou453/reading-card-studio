@@ -1,0 +1,434 @@
+{
+  "article": "The house had been sold twice since anyone lived in it properly, and both owners had left something behind: a cracked terracotta pot beside the door, a length of blue rope coiled on the porch rail like a sleeping snake. Marguerite noticed the rope first. She had come up the hill in the flat white light of eleven o'clock, and the heat had already gone out of the morning the way sound goes out of a room when someone stops talking.\n\nInside, the floorboards had swelled. Doors that once closed now hung an inch shy of their frames, and the effect was of a house holding its breath. She walked from room to room without touching anything. In the kitchen a calendar was still pinned above the sink, turned to a month four years gone, and the photograph above the dates showed a harbour somewhere with too many small boats crowded into it.\n\nShe had expected to feel something larger. That was the honest part. What she felt instead was a kind of low administrative sadness, the sadness of discovering that grief, like everything else, eventually turns into a list of tasks. The gutters. The one window that would not shut. Whoever had left the rope.\n\nOutside, a dog barked twice down in the village and then thought better of it. Marguerite stood in the doorway a while longer, and then she began, because there was nothing else to begin with, with the pot.",
+  "data": {
+    "title": "When Grief Becomes a List of Tasks",
+    "title_cn": "悲伤最后变成了一张待办清单",
+    "source": "测试语料 · 原创（literary）",
+    "level": "考研英语一",
+    "read_time": "6 分钟",
+    "summary_cn": "玛格丽特上山去看一栋久已无人正经住过的房子。作者不写眼泪，只写物件：门边裂口的陶盆、栏杆上盘着的蓝绳、停在四年前某个月份的日历。她本以为会有更强烈的感受，得到的却是一种低度的、事务性的悲伤——哀恸最终变成排水槽、关不上的窗和一截来历不明的绳子这样一份清单。作者的判断藏在细节里：真正的失落不是崩溃，而是被杂事一点点收编。",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "The house had been sold twice since anyone lived in it properly, and both owners had left something behind: a cracked terracotta pot beside the door, a length of blue rope coiled on the porch rail like a sleeping snake.",
+        "cn": "自打上一回有人正经住在这屋里，房子已经转手两次，两任房主都留下了点什么：门边一只裂了口的赤陶花盆，门廊栏杆上盘着一截蓝绳，像一条睡着的蛇。",
+        "vocab": [
+          {
+            "word": "properly",
+            "ipa": "ˈprɒpəli",
+            "pos": "adv.",
+            "cn": "像样地、正经地（真正当家住着，不是路过或临时落脚）",
+            "syn": [
+              "genuinely",
+              "for real"
+            ],
+            "note": "此处不是「正确地」"
+          },
+          {
+            "word": "length",
+            "ipa": "leŋθ",
+            "pos": "n.",
+            "cn": "（绳、布等的）一段、一截",
+            "syn": [
+              "a piece of",
+              "a stretch of"
+            ],
+            "note": "a length of + 材料名词"
+          },
+          {
+            "word": "coiled",
+            "ipa": "kɔɪld",
+            "pos": "v.",
+            "cn": "盘绕成圈（此处过去分词作后置定语）",
+            "syn": [
+              "wound",
+              "looped"
+            ],
+            "note": "绕成圈才叫 coil"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "en": "Marguerite noticed the rope first. She had come up the hill in the flat white light of eleven o'clock, and the heat had already gone out of the morning the way sound goes out of a room when someone stops talking.",
+        "cn": "玛格丽特最先注意到的是那截绳子。她是在十一点那种白晃晃、没有明暗的光线里上的山，这个上午的热气早已退掉，就像有人不再说话之后，声音从房间里退出去那样。",
+        "vocab": [
+          {
+            "word": "flat",
+            "ipa": "flæt",
+            "pos": "adj.",
+            "cn": "（光线）白亮而没有明暗层次的、不出阴影的",
+            "syn": [
+              "dull",
+              "shadowless"
+            ],
+            "note": "修饰 light，不是「平坦」"
+          },
+          {
+            "word": "gone out of",
+            "ipa": "ɡɒn aʊt əv",
+            "pos": "phr.",
+            "cn": "（热度、气息）从…里消退、退出去",
+            "syn": [
+              "faded from",
+              "drained from"
+            ],
+            "note": "主语是抽象的热/气氛"
+          },
+          {
+            "word": "the way",
+            "ipa": "ðə weɪ",
+            "pos": "phr.",
+            "cn": "就像…那样（引导方式状语从句）",
+            "syn": [
+              "as",
+              "just as"
+            ],
+            "note": "等于 as，不是名词"
+          }
+        ],
+        "sentence": {
+          "text": "She had come up the hill in the flat white light of eleven o'clock, and the heat had already gone out of the morning the way sound goes out of a room when someone stops talking.",
+          "main_clause": "She had come up the hill, and the heat had already gone out of the morning",
+          "chunks": [
+            {
+              "text": "She had come up the hill",
+              "role": "并列主句一：主语＋谓语"
+            },
+            {
+              "text": "in the flat white light of eleven o'clock",
+              "role": "状语（时间与光线环境）"
+            },
+            {
+              "text": "the heat had already gone out of the morning",
+              "role": "并列主句二（and 连接）"
+            },
+            {
+              "text": "the way sound goes out of a room",
+              "role": "方式状语从句（the way = as）"
+            },
+            {
+              "text": "when someone stops talking",
+              "role": "时间状语从句（套在方式从句里）"
+            }
+          ],
+          "translation_tip": "the way 在这里等于 as，引导方式状语从句，不是名词「方式」。推荐译「就像有人不再说话后声音退出房间那样」。译成「热气离开早晨的方式」就是把从句读成了名词。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "She walked from room to room without touching anything. In the kitchen a calendar was still pinned above the sink, turned to a month four years gone, and the photograph above the dates showed a harbour somewhere with too many small boats crowded into it.",
+        "cn": "她一间屋一间屋走过去，什么都没碰。厨房水槽上方还钉着一本日历，翻在四年前的某个月份上，日期上方那张照片拍的是某处港湾，太多小船挤在里面。",
+        "vocab": [
+          {
+            "word": "pinned",
+            "ipa": "pɪnd",
+            "pos": "v.",
+            "cn": "（用图钉）钉在…上",
+            "syn": [
+              "tacked",
+              "fastened"
+            ],
+            "note": "was still pinned：被动＋still"
+          },
+          {
+            "word": "turned to",
+            "ipa": "tɜːnd tuː",
+            "pos": "phr.",
+            "cn": "翻到（某一页、某个月份）",
+            "syn": [
+              "opened to",
+              "showing"
+            ],
+            "note": "过去分词作后置定语"
+          },
+          {
+            "word": "crowded into",
+            "ipa": "ˈkraʊdɪd ˈɪntuː",
+            "pos": "phr.",
+            "cn": "挤挤挨挨地塞在（某处）里",
+            "syn": [
+              "packed into",
+              "squeezed into"
+            ],
+            "note": "crowd 及物用法的被动"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "en": "She had expected to feel something larger. That was the honest part. What she felt instead was a kind of low administrative sadness, the sadness of discovering that grief, like everything else, eventually turns into a list of tasks. The gutters. The one window that would not shut. Whoever had left the rope.",
+        "cn": "她本以为会涌上某种更强烈的东西。这一点得坦白说。她实际感到的，是一种低度的、事务性的悲伤——那种发现「哀恸和别的一切一样，最终都会变成一张待办清单」时的悲伤。排水槽。那扇关不上的窗。还有那个留下绳子的人。",
+        "vocab": [
+          {
+            "word": "administrative",
+            "ipa": "ədˈmɪnɪstrətɪv",
+            "pos": "adj.",
+            "cn": "事务性的、办手续式的（感情被摊成一道道流程）",
+            "syn": [
+              "procedural",
+              "clerical"
+            ],
+            "note": "此处不是「行政部门的」"
+          },
+          {
+            "word": "grief",
+            "ipa": "ɡriːf",
+            "pos": "n.",
+            "cn": "（丧亲引起的）悲痛",
+            "syn": [
+              "sorrow",
+              "mourning"
+            ],
+            "note": "不可数，常搭 over / for"
+          },
+          {
+            "word": "would not shut",
+            "ipa": "wʊd nɒt ʃʌt",
+            "pos": "phr.",
+            "cn": "（那扇窗）怎么都关不上",
+            "syn": [
+              "refused to close",
+              "wouldn't close"
+            ],
+            "note": "would 表死物「就是不肯」"
+          }
+        ],
+        "sentence": {
+          "text": "What she felt instead was a kind of low administrative sadness, the sadness of discovering that grief, like everything else, eventually turns into a list of tasks.",
+          "main_clause": "What she felt instead was a kind of low administrative sadness",
+          "chunks": [
+            {
+              "text": "What she felt instead",
+              "role": "主语从句（what 引导，充当主语）"
+            },
+            {
+              "text": "was a kind of low administrative sadness",
+              "role": "系动词＋表语（主干落点）"
+            },
+            {
+              "text": "the sadness of discovering",
+              "role": "同位语，回头重述并展开前面的 sadness"
+            },
+            {
+              "text": "that grief, like everything else, eventually turns into a list of tasks",
+              "role": "discovering 的宾语从句（内嵌插入语 like everything else）"
+            }
+          ],
+          "translation_tip": "administrative 别译「行政的」，这里是「被摊成办事流程的」。同位语 the sadness of… 别另起一句，用破折号接上：一种低度事务性的悲伤——发现哀恸最终也会变成待办清单的那种悲伤。"
+        }
+      }
+    ],
+    "background": "英美当代短篇有个反复出现的母题：亲人走后回去「清屋」。在西方，房子是要估价、挂牌、交割的资产，哀悼天然和一串事务动作绑在一起。文中的 terracotta pot（赤陶花盆）、porch（门廊）、gutters（排水槽）都是独栋住宅的标配部件，作者正是拿它们把悲伤钉进家务清单。",
+    "confusables": [
+      {
+        "word": "length",
+        "ipa": "leŋθ",
+        "cn": "（绳、布等的）一段、一截",
+        "confused_with": "lengthy",
+        "confused_cn": "冗长的、拖沓的（形容词）",
+        "how_to_tell": "看词性和冠词：a length of + 材料名词＝一段；不加冠词的 length 才是长度；lengthy 只作定语修饰讲话、文件。"
+      },
+      {
+        "word": "turned to",
+        "ipa": "tɜːnd tuː",
+        "cn": "翻到（某一页、某个月份）",
+        "confused_with": "turned into",
+        "confused_cn": "变成了（另一种东西）",
+        "how_to_tell": "看介词后面接什么：to 接位置——页码、月份、方向；into 接新形态。本文 turns into a list of tasks 正是后者。"
+      },
+      {
+        "word": "grief",
+        "ipa": "ɡriːf",
+        "cn": "（丧亲引起的）悲痛",
+        "confused_with": "grievance",
+        "confused_cn": "不满、委屈、要讨说法的申诉",
+        "how_to_tell": "看可数性和搭配：grief 不可数，跟 over / for，是情绪；grievance 可数，跟 file / air，是要人纠正的怨。"
+      }
+    ],
+    "task": {
+      "prompt_cn": "用 30-50 词写一段英文：你回到一个久没人住的空间，写下你注意到的三样具体东西，最后一句写出你实际的感受——不许用 sad、happy 这类直给的词。",
+      "hint_cn": "支架：起句用 The first thing I noticed was…；中间挂一个后置修饰，仿 a calendar…, turned to…；结尾仿 What I felt instead was…，把「预期」和「实际」的落差写出来。"
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "细节理解",
+        "q": "What does the text say about the house before Marguerite arrives?",
+        "options": [
+          "A. It had stood empty ever since it was first built",
+          "B. It had been sold twice and past owners left things behind",
+          "C. Its two owners took away everything that belonged to them",
+          "D. It was sold twice because nobody could live in it properly"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "The house had been sold twice since anyone lived in it properly, and both owners had left something behind"
+        },
+        "why_correct": "引文说：自从有人正经住过之后，这房子又被卖了两次，而且两任房主都留下了点东西。「卖过两次」和「前主人留下物件」两个信息正好对上 B；门边的破陶盆和栏杆上的蓝绳就是那个 something。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "无中生有",
+            "why_wrong": "原文只交代「自从有人正经住过」之后卖了两次，从未说房子一直空着，更没提建成之初的状态。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "把 had left something behind（留下东西）整个反过来说成把东西全带走，正好和原文相反。"
+          },
+          {
+            "option": "D",
+            "trap": "逻辑错位",
+            "why_wrong": "since 在这里是「自从」，标的是时间起点；D 把它读成「因为」，凭空造出一个卖房原因。"
+          }
+        ],
+        "takeaway": "看到 since 先判断它是「自从」还是「因为」——后面跟时间点、主句用完成时，多半是时间。"
+      },
+      {
+        "id": "q2",
+        "type": "词义猜测",
+        "q": "第二段 the flat white light of eleven o'clock 里，flat 最接近下面哪个意思？",
+        "options": [
+          "A. dull and even, with no shadow or contrast",
+          "B. lying level with the ground",
+          "C. an apartment on a single floor",
+          "D. firm and absolute, refusing any change"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "She had come up the hill in the flat white light of eleven o'clock, and the heat had already gone out of the morning"
+        },
+        "why_correct": "引文说她是在十一点那种 flat white light 里上山的，紧跟着说这个上午的热度已经退掉。光是白的、热是散的，说明日光亮却没有明暗对比、照不出阴影——flat 描述的是光的质地，A 说的正是这一层。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "望文生义",
+            "why_wrong": "把 flat 最熟的「平坦」直接套到光上；光没有平不平的问题，这里修饰的是明暗层次。"
+          },
+          {
+            "option": "C",
+            "trap": "张冠李戴",
+            "why_wrong": "把英式名词义「公寓」搬到了形容词位置上；flat 后面直接跟 white light，只能是定语。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "flat 的「断然、不容商量」义只用于态度和拒绝，本句谈的是光线，没有任何触发点。"
+          }
+        ],
+        "takeaway": "猜词义先看它修饰谁：flat 修饰 light，就只能在「光的质地」这一类义项里挑。"
+      },
+      {
+        "id": "q3",
+        "type": "指代关系",
+        "q": "In 'That was the honest part', what does 'That' point back to?",
+        "options": [
+          "A. The low administrative sadness she actually felt",
+          "B. The list of tasks the house left her",
+          "C. Her decision to admit the truth to someone",
+          "D. Her expectation of feeling something larger"
+        ],
+        "answer": "D",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "She had expected to feel something larger. That was the honest part."
+        },
+        "why_correct": "引文两句紧挨着：前一句说「她本以为会感到某种更强烈的东西」，后一句的 That 回指的就是这整件事。作者的意思是，肯承认自己曾抱这份期待，才是诚实的地方。所以 That 指向前面的期待。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "逻辑错位",
+            "why_wrong": "That 是回指，只能往前找；那种事务性的悲伤出现在下一句 instead 之后，位置在 That 后面。"
+          },
+          {
+            "option": "B",
+            "trap": "过度推断",
+            "why_wrong": "待办清单是第三句才展开的比喻，隔着两层信息，够不上 That 的直接指代对象。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "原文只说这一点「诚实」，全程没有出现她向谁坦白，也没有任何交际对象。"
+          }
+        ],
+        "takeaway": "That 单独作主语时通常回指上一整句，而不是句中的某个名词。"
+      },
+      {
+        "id": "q4",
+        "type": "推理判断",
+        "q": "What does the narrator suggest about Marguerite's grief?",
+        "options": [
+          "A. It proves stronger than she had expected",
+          "B. It stops her from noticing the house at all",
+          "C. It settles into a set of practical chores",
+          "D. It is caused by the owners who left"
+        ],
+        "answer": "C",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "the sadness of discovering that grief, like everything else, eventually turns into a list of tasks"
+        },
+        "why_correct": "引文说，让她难受的正是这个发现：悲伤和别的一切一样，最后都会变成一张待办清单。哀恸没有以强烈情绪的形态留住，而是落成了排水槽、关不上的窗这类具体活儿，C 说的就是这件事。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "方向颠倒",
+            "why_wrong": "原文说她本以为会更强烈，实际却更淡；A 把这个落差整个倒过来说成超出预期。"
+          },
+          {
+            "option": "B",
+            "trap": "无中生有",
+            "why_wrong": "她逐间走过、看见了日历和绳子，「顾不上留意房子」在文中没有任何依据。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "前主人只是留下了绳子和陶盆；把这些物件说成她悲伤的成因，是硬加了一层因果。"
+          }
+        ],
+        "takeaway": "推理题的落点必须还在原文的射程内：只往前推一步，不替作者补因果。"
+      }
+    ],
+    "review": [
+      {
+        "word": "properly",
+        "ipa": "ˈprɒpəli",
+        "pos": "adv.",
+        "cn": "像样地、正经地（真住着）"
+      },
+      {
+        "word": "coil",
+        "ipa": "kɔɪl",
+        "pos": "v.",
+        "cn": "盘绕成圈"
+      },
+      {
+        "word": "flat",
+        "ipa": "flæt",
+        "pos": "adj.",
+        "cn": "（光线）白亮而无明暗层次的"
+      },
+      {
+        "word": "pin",
+        "ipa": "pɪn",
+        "pos": "v.",
+        "cn": "用图钉钉住"
+      },
+      {
+        "word": "administrative",
+        "ipa": "ədˈmɪnɪstrətɪv",
+        "pos": "adj.",
+        "cn": "事务性的、办手续式的"
+      },
+      {
+        "word": "grief",
+        "ipa": "ɡriːf",
+        "pos": "n.",
+        "cn": "（丧亲引起的）悲痛"
+      }
+    ]
+  }
+}

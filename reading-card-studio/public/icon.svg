@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c2720"/>
+      <stop offset="100%" stop-color="#191612"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf9ee"/>
+      <stop offset="100%" stop-color="#f5ecda"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <!-- Background squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  
+  <!-- Stacked Card 1 (Tilted behind) -->
+  <rect x="135" y="115" width="242" height="322" rx="16" fill="#bad9f1" transform="rotate(-7 256 276)" opacity="0.85" filter="url(#cardShadow)"/>
+  
+  <!-- Stacked Card 2 (Front) -->
+  <rect x="135" y="105" width="242" height="322" rx="16" fill="url(#cardGrad)" transform="rotate(3 256 266)" filter="url(#cardShadow)"/>
+  
+  <!-- Card Inner Border -->
+  <rect x="147" y="117" width="218" height="298" rx="10" fill="none" stroke="#3a342b" stroke-width="3" transform="rotate(3 256 266)"/>
+  
+  <!-- Washi Tape -->
+  <rect x="190" y="88" width="132" height="28" rx="4" fill="#f6c6cf" opacity="0.9" transform="rotate(-5 256 102)"/>
+  
+  <!-- Monogram R -->
+  <text x="256" y="295" font-family="'Georgia', serif" font-size="125" font-weight="bold" fill="#c8451f" text-anchor="middle" transform="rotate(3 256 266)">R</text>
+  <text x="256" y="340" font-family="-apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="4" fill="#6a5d4d" text-anchor="middle" transform="rotate(3 256 266)">STUDIO</text>
+</svg>

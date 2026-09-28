@@ -1,0 +1,457 @@
+{
+  "article": "We shot the argument in the kitchen twice, and the version in the film is the one where almost nothing moves. My instinct at first was to cover it properly — master, singles, the whole grammar — because that is what you do when a scene frightens you. Then we blocked it, and I realised the blocking was already doing the work. He stays at the counter. She crosses behind him exactly once, and that single cross carries more than any reverse would have.\n\nSo we threw out most of the coverage. Two setups, that was it. And because we weren't cutting between angles, we could let the take run, which meant the actors stopped performing the beats and started simply living in the room.\n\nPractical effects for the light as well — the bulb over the sink is a real bulb on a dimmer, and my gaffer hated me for a week, because it meant matching a flicker across four hours of shooting. Worth it. You can read it on their faces in a way you cannot fake in the grade.\n\nThe one cheat is the transition out. We cut on action, on her reaching for the door, and we drop the needle on the song about eleven frames before the picture changes — so you hear the next scene arrive before you see it. Small thing. But it stops the end of that scene from landing like a full stop.",
+  "data": {
+    "source": "测试语料 · 原创（filmcraft）",
+    "level": "考研英语一",
+    "read_time": "12 分钟",
+    "title": "Why We Threw Out Most of the Coverage",
+    "title_cn": "把覆盖镜头扔掉，那场戏才活了",
+    "summary_cn": "一位导演复盘厨房争吵戏的拍法。他起初想拍全套覆盖镜头，走位一排却发现调度已经把戏做完了，于是只留两个机位。不在角度间切，一条就能一直跑，演员从演节拍变成真的在房间里生活。灯用接调光器的真灯泡，代价是四小时都得让闪烁对上，但那质感后期补不出来。唯一取巧处在出场：歌比画面早响十一帧，让结尾不像句号一样砸下来。",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "We shot the argument in the kitchen twice, and the version in the film is the one where almost nothing moves. My instinct at first was to cover it properly — master, singles, the whole grammar — because that is what you do when a scene frightens you.",
+        "cn": "厨房那场争吵我们拍了两遍，进片子的是几乎什么都不动的那一条。我最初的本能是按规矩拍全：主镜头、单人镜头，整套镜头语汇——一场戏让你发怵的时候，人都是这么保底的。",
+        "vocab": [
+          {
+            "word": "cover",
+            "ipa": "ˈkʌvə",
+            "pos": "v.",
+            "cn": "（片场行话）把一场戏各角度都拍足，拍出够剪的素材",
+            "syn": [
+              "shoot from every angle",
+              "get full coverage"
+            ],
+            "note": "cover a scene 是固定说法，不是「掩盖」"
+          },
+          {
+            "word": "singles",
+            "ipa": "ˈsɪŋɡlz",
+            "pos": "n.",
+            "cn": "单人镜头：画面里只有一个人的机位",
+            "syn": [
+              "single shots",
+              "one-shots"
+            ],
+            "note": "常与 master（主镜头）成组出现"
+          },
+          {
+            "word": "grammar",
+            "ipa": "ˈɡræmə",
+            "pos": "n.",
+            "cn": "（一门手艺的）整套惯例、语汇，此处指标准分镜法",
+            "syn": [
+              "conventions",
+              "standard playbook"
+            ],
+            "note": "the whole grammar＝整套惯用打法"
+          }
+        ],
+        "sentence": {
+          "text": "My instinct at first was to cover it properly — master, singles, the whole grammar — because that is what you do when a scene frightens you.",
+          "main_clause": "My instinct at first was to cover it properly",
+          "chunks": [
+            {
+              "text": "My instinct at first",
+              "role": "主语"
+            },
+            {
+              "text": "was",
+              "role": "谓语"
+            },
+            {
+              "text": "to cover it properly",
+              "role": "非谓语"
+            },
+            {
+              "text": "master, singles, the whole grammar",
+              "role": "同位语"
+            },
+            {
+              "text": "because that is what you do when a scene frightens you",
+              "role": "状语"
+            }
+          ],
+          "translation_tip": "cover 译「拍足覆盖镜头」，别顺手写成「掩盖」。破折号里三项是对它的举例，中文改用冒号带出：「按规矩拍全：主镜头、单人镜头、整套镜头语汇」。"
+        }
+      },
+      {
+        "id": "s2",
+        "en": "So we threw out most of the coverage. Two setups, that was it. And because we weren't cutting between angles, we could let the take run, which meant the actors stopped performing the beats and started simply living in the room.",
+        "cn": "于是我们把大部分覆盖镜头扔了。两个机位，就这样。也正因为不在角度之间来回切，我们可以让这一条一直跑下去——演员不再一拍一拍地演，而是真的开始在那个房间里生活。",
+        "vocab": [
+          {
+            "word": "coverage",
+            "ipa": "ˈkʌvərɪdʒ",
+            "pos": "n.",
+            "cn": "覆盖镜头：同一场戏各角度拍下的全部素材",
+            "syn": [
+              "angle-by-angle footage",
+              "extra setups"
+            ],
+            "note": "threw out the coverage＝砍掉多机位素材"
+          },
+          {
+            "word": "setups",
+            "ipa": "ˈsetʌps",
+            "pos": "n.",
+            "cn": "机位：一次架好机位与灯光的拍摄设置",
+            "syn": [
+              "camera positions",
+              "camera set-ups"
+            ],
+            "note": "Two setups 指全场只架了两次机"
+          },
+          {
+            "word": "beats",
+            "ipa": "biːts",
+            "pos": "n.",
+            "cn": "（表演与剧作的）节拍，一个个情绪转折点",
+            "syn": [
+              "dramatic beats",
+              "emotional shifts"
+            ],
+            "note": "performing the beats 带贬义：在演节拍"
+          }
+        ],
+        "sentence": {
+          "text": "And because we weren't cutting between angles, we could let the take run, which meant the actors stopped performing the beats and started simply living in the room.",
+          "main_clause": "we could let the take run",
+          "chunks": [
+            {
+              "text": "because we weren't cutting between angles",
+              "role": "状语"
+            },
+            {
+              "text": "we",
+              "role": "主语"
+            },
+            {
+              "text": "could let the take run",
+              "role": "谓语"
+            },
+            {
+              "text": "which meant the actors stopped performing the beats and started simply living in the room",
+              "role": "定语从句"
+            }
+          ],
+          "translation_tip": "which 回指前面整件事（不切角度、让长镜头跑），不是 the take。译成「这就意味着」把整句接住，别译成「跑下去的那条镜头意味着」。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "Practical effects for the light as well — the bulb over the sink is a real bulb on a dimmer, and my gaffer hated me for a week, because it meant matching a flicker across four hours of shooting. Worth it. You can read it on their faces in a way you cannot fake in the grade.",
+        "cn": "灯光也走实拍：水槽上方那只，是接在调光器上的真灯泡。我的灯光师恨了我一个星期，因为这意味着四个小时的拍摄里都得让闪烁对得上。值。你能从他们脸上读到那种东西，后期调色是伪造不出来的。",
+        "vocab": [
+          {
+            "word": "practical effects",
+            "ipa": "ˌpræktɪkl ɪˈfekts",
+            "pos": "phr.",
+            "cn": "实拍效果：现场做出来的真效果（真灯、真烟），不靠后期",
+            "syn": [
+              "in-camera effects",
+              "on-set effects"
+            ],
+            "note": "片场里 practical＝现场实拍的"
+          },
+          {
+            "word": "gaffer",
+            "ipa": "ˈɡæfə",
+            "pos": "n.",
+            "cn": "灯光师领班，现场灯光组的头儿",
+            "syn": [
+              "chief lighting technician"
+            ],
+            "note": "英式片场常用词，不是「老头儿」"
+          },
+          {
+            "word": "grade",
+            "ipa": "ɡreɪd",
+            "pos": "n.",
+            "cn": "调色：后期统一校正画面色彩明暗的那道工序",
+            "syn": [
+              "colour grading",
+              "post colour work"
+            ],
+            "note": "in the grade＝在调色环节，不是「成绩」"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "en": "The one cheat is the transition out. We cut on action, on her reaching for the door, and we drop the needle on the song about eleven frames before the picture changes — so you hear the next scene arrive before you see it. Small thing. But it stops the end of that scene from landing like a full stop.",
+        "cn": "唯一取巧的地方是这场戏怎么出。我们在动作上剪——剪在她伸手去开门的那一下——而歌在画面切换前大约十一帧就落了针：你先听见下一场到了，然后才看见。很小的事。但它让这场戏的结尾不至于像个句号一样砸下来。",
+        "vocab": [
+          {
+            "word": "cheat",
+            "ipa": "tʃiːt",
+            "pos": "n.",
+            "cn": "（行话）取巧的处理：观众察觉不到的小手脚",
+            "syn": [
+              "trick",
+              "sleight of hand"
+            ],
+            "note": "片场语境中性，不等于「作弊」"
+          },
+          {
+            "word": "cut on action",
+            "ipa": "kʌt ɒn ˈækʃn",
+            "pos": "phr.",
+            "cn": "动作剪接：在动作进行中切镜头，让剪辑点被动作藏住",
+            "syn": [
+              "match on action"
+            ],
+            "note": "剪辑基本功，用来藏剪辑点"
+          },
+          {
+            "word": "drop the needle",
+            "ipa": "drɒp ðə ˈniːdl",
+            "pos": "phr.",
+            "cn": "落针，即让音乐起来（源自唱针落到唱片上）",
+            "syn": [
+              "cue the music",
+              "start the track"
+            ],
+            "note": "drop the needle on the song＝让这首歌进来"
+          }
+        ]
+      }
+    ],
+    "background": "片场把同一场戏各景别都拍一遍叫 coverage：主镜头（master）、单人镜头（singles）、反打都拍到，剪辑室才有得挑；少架机位等于把宝押在现场调度上。灯光里 practical 指入画的真实光源，grade 指后期调色。让声音先于画面进入，是软化段落收尾的老办法。",
+    "confusables": [
+      {
+        "word": "coverage",
+        "ipa": "ˈkʌvərɪdʒ",
+        "cn": "覆盖镜头：同一场戏各角度拍下的素材总量",
+        "confused_with": "footage",
+        "confused_cn": "拍到的画面本身、影像素材",
+        "how_to_tell": "看它数的是「角度够不够」还是「画面有多少」：coverage 论机位景别是否拍全，footage 论拍到的画面。"
+      },
+      {
+        "word": "take",
+        "ipa": "teɪk",
+        "cn": "一次不间断的拍摄，即「第几条」",
+        "confused_with": "shot",
+        "confused_cn": "成片里的一个镜头单位",
+        "how_to_tell": "能用「第几条」计数的是 take；能被剪进成片的是 shot。一个 shot 通常要拍很多条 take。"
+      },
+      {
+        "word": "grade",
+        "ipa": "ɡreɪd",
+        "cn": "后期调色这道工序",
+        "confused_with": "degree",
+        "confused_cn": "程度、等级、学位",
+        "how_to_tell": "看有没有工序语境：in the grade 指调色台上。说「程度／等级」英文用 degree 或 level，不用 grade。"
+      }
+    ],
+    "argument_map": {
+      "claim_cn": "少拍反而更好：调度已经把戏做完了，覆盖镜头只是多余的保险。",
+      "steps": [
+        {
+          "marker": "让步",
+          "text_cn": "先认本能：戏难的时候人人都想拍全套覆盖镜头保底。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "但走位一排就发现，调度本身已经在叙事，不需要再靠切角度。"
+        },
+        {
+          "marker": "因果",
+          "text_cn": "所以只留两个机位；不在角度间切，一条就能一直跑。"
+        },
+        {
+          "marker": "递进",
+          "text_cn": "演员因此不再一拍一拍地演，而是真的在房间里生活。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "现场拿到的真东西——连灯泡的闪烁——后期都补不出来。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 30-50 词英文写一段「减法」复盘：你做过的某件事，砍掉一个环节反而更好。要出现 threw out、because we weren’t...、which meant 三处结构。",
+      "hint_cn": "骨架：I first wanted to ... properly. Then I realised ... was already doing the work. So we threw out ..., which meant ..."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "词义猜测",
+        "q": "In \"master, singles, the whole grammar\", what does grammar mean here?（grammar 在此处指什么）",
+        "options": [
+          "A. The rules of English used in the script dialogue",
+          "B. The standard set of shots a scene is normally covered with",
+          "C. The director’s personal rule against moving the camera",
+          "D. The order in which the editor assembles the finished film"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "My instinct at first was to cover it properly — master, singles, the whole grammar"
+        },
+        "why_correct": "引文说他起初的本能是把这场戏「拍足」，破折号后随即举例：master、singles、the whole grammar。三项并列，前两项都是具体机位，可见 grammar 与它们同类，指一整套惯用镜头，而不是语言规则。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "望文生义",
+            "why_wrong": "把 grammar 当语言学的「语法」。原文把它与 master、singles 并列，说的是镜头惯例，不是台词语言。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "原文没说他有「不动镜头」的规矩；恰恰相反，他最初想拍全套，少动是排完走位之后的结果。"
+          },
+          {
+            "option": "D",
+            "trap": "张冠李戴",
+            "why_wrong": "把现场的机位清单挪到剪辑台的成片顺序上。grammar 在句中回答的是「拍什么」，不是「怎么接」。"
+          }
+        ],
+        "takeaway": "行业文里的常用词先按行话猜、再按词典义猜——并列结构里的同类项就是最好的线索。"
+      },
+      {
+        "id": "q2",
+        "type": "逻辑判断",
+        "q": "Which chain of cause and effect does the director actually describe?",
+        "options": [
+          "A. Fewer setups meant no cross-cutting, longer takes, and less performed acting",
+          "B. Better acting made the extra coverage unnecessary, so they cut setups",
+          "C. A longer schedule allowed more takes, so the actors finally relaxed",
+          "D. Two setups sped up the shoot, leaving more time for lighting"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "because we weren't cutting between angles, we could let the take run, which meant the actors stopped performing the beats"
+        },
+        "why_correct": "引文的链条写死在 because…which meant 里：不在角度之间切，这条镜头就能一直跑，于是演员不再一拍一拍地演。A 复述的正是这条从机位到表演的因果，箭头方向与原文一致。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "方向颠倒",
+            "why_wrong": "原文是先砍机位，才换来不演节拍的表演。B 把表演当原因、把砍机位当结果，因果整个倒过来了。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "原文没提周期变长或条数变多。让演员松下来的是不切角度换来的长镜头，不是排期。"
+          },
+          {
+            "option": "D",
+            "trap": "张冠李戴",
+            "why_wrong": "把两个机位的好处安到灯光时间上。原文说它换来的是长镜头，灯光那段反而是更费时的代价。"
+          }
+        ],
+        "takeaway": "看到 which meant 就当成因果箭头：先确认箭头两端各是什么，再回选项核方向。"
+      },
+      {
+        "id": "q3",
+        "type": "指代关系",
+        "q": "In the last sentence, what does \"it\" in \"But it stops the end of that scene\" refer to?（it 指什么）",
+        "options": [
+          "A. Cutting on her reaching for the door",
+          "B. Letting the song start before the picture changes",
+          "C. The kitchen scene that has just finished playing",
+          "D. The audience seeing the next scene arrive"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "we drop the needle on the song about eleven frames before the picture changes"
+        },
+        "why_correct": "引文说他们让歌在画面切换前约十一帧就落针。这正是被作者称作 the one cheat 的那个动作，也是段末「很小的事」所指，所以 it 回指的是提前落针这一处理，而不是别的环节。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "张冠李戴",
+            "why_wrong": "cut on action 是常规做法，被点名为取巧的是提前落针。把 it 安到剪切点上就丢了「早十一帧」这个关键。"
+          },
+          {
+            "option": "C",
+            "trap": "偷换主语",
+            "why_wrong": "it 若指那场戏，句子就成了「这场戏阻止这场戏的结尾」；that scene 已在同句中另作成分，不可能再当先行词。"
+          },
+          {
+            "option": "D",
+            "trap": "逻辑错位",
+            "why_wrong": "观众先听见下一场，是提前落针造成的结果，不是它本身。把结果当成指代对象，因果就对调了。"
+          }
+        ],
+        "takeaway": "回指代词先去前一两句里找「被作者点名的那个动作」，再代回原句读一遍看通不通。"
+      },
+      {
+        "id": "q4",
+        "type": "推理判断",
+        "q": "Why does the director think the gaffer’s week of misery was worth it?",
+        "options": [
+          "A. The real bulb was cheaper than a properly lit set",
+          "B. Matching the flicker made the four-hour shooting day shorter",
+          "C. The effect shows on the actors’ faces and cannot be faked later",
+          "D. Colour grading always ruins the look of a real light source"
+        ],
+        "answer": "C",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "You can read it on their faces in a way you cannot fake in the grade."
+        },
+        "why_correct": "引文说这东西能从演员脸上读出来，而且是调色环节伪造不了的那种。C 把「脸上读得到」和「事后补不出来」两点都接住了，正是作者用来抵掉灯光师一周怨气的理由。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "无中生有",
+            "why_wrong": "原文通篇没有成本比较。真灯泡带来的是麻烦——四小时里都要匹配闪烁——不是省钱。"
+          },
+          {
+            "option": "B",
+            "trap": "方向颠倒",
+            "why_wrong": "匹配闪烁是让拍摄更费事的原因，hated me for a week 说明它加重负担，不可能缩短工期。"
+          },
+          {
+            "option": "D",
+            "trap": "绝对化表述",
+            "why_wrong": "作者只说这种质感调色补不出来，没说调色「总是毁掉」真实光源。把一次判断放大成了通则。"
+          }
+        ],
+        "takeaway": "问「为什么值」的题，答案在代价与回报之间：先找代价句，再找紧跟其后的回报句。"
+      }
+    ],
+    "review": [
+      {
+        "word": "cover",
+        "ipa": "ˈkʌvə",
+        "pos": "v.",
+        "cn": "把一场戏各角度拍足"
+      },
+      {
+        "word": "coverage",
+        "ipa": "ˈkʌvərɪdʒ",
+        "pos": "n.",
+        "cn": "覆盖镜头素材"
+      },
+      {
+        "word": "setup",
+        "ipa": "ˈsetʌp",
+        "pos": "n.",
+        "cn": "机位（一次机位灯光设置）"
+      },
+      {
+        "word": "beat",
+        "ipa": "biːt",
+        "pos": "n.",
+        "cn": "表演与剧作的节拍"
+      },
+      {
+        "word": "gaffer",
+        "ipa": "ˈɡæfə",
+        "pos": "n.",
+        "cn": "灯光师领班"
+      },
+      {
+        "word": "grade",
+        "ipa": "ɡreɪd",
+        "pos": "n.",
+        "cn": "后期调色"
+      }
+    ]
+  }
+}

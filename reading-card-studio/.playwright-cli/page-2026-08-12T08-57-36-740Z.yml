@@ -1,0 +1,58 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]: 精读卡片工坊Reading Card Studio
+    - generic [ref=e4]:
+      - checkbox "导出含答案卡片" [checked] [ref=e5]
+      - text: 导出含答案卡片
+    - button "⇣ 导出全部 PNG" [disabled] [ref=e6]
+    - button "⚙ 设置" [ref=e7] [cursor=pointer]
+  - main [ref=e8]:
+    - complementary [ref=e9]:
+      - heading "素材" [level=2] [ref=e10]
+      - generic [ref=e11]:
+        - generic [ref=e12]: 英文原文（粘贴 150–500 词效果最佳；只做拆解，不改写原文）
+        - textbox "英文原文（粘贴 150–500 词效果最佳；只做拆解，不改写原文）" [ref=e13]:
+          - /placeholder: Paste the English passage here…
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e16]: 来源标注（会印在封面）
+          - textbox "来源标注（会印在封面）" [ref=e17]:
+            - /placeholder: 如：FT 财经评论 · 2026-08
+        - generic [ref=e18]:
+          - generic [ref=e19]: 读者定位
+          - combobox "读者定位" [ref=e20]:
+            - option "考研英语一" [selected]
+            - option "考研英语二"
+            - option "IELTS 6.5–7.5"
+            - option "TOEFL 90+"
+            - option "CET-6"
+            - option "CATTI 笔译"
+            - option "高中英语强基"
+      - generic [ref=e21]:
+        - generic [ref=e22]: 本篇侧重（可空，如：重点讲金融术语和研报黑话）
+        - textbox "本篇侧重（可空，如：重点讲金融术语和研报黑话）" [ref=e23]:
+          - /placeholder: 留给 AI 的编辑指令
+      - heading "卡片外观" [level=2] [ref=e24]
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]: 主题
+          - combobox "主题" [ref=e28]:
+            - option "奶油纸（默认）" [selected]
+            - option "粉笺"
+            - option "蓝笺"
+            - option "牛皮纸"
+        - generic [ref=e29]:
+          - generic [ref=e30]: 水印 / 账号名
+          - textbox "水印 / 账号名" [ref=e31]:
+            - /placeholder: "@我的精读账号"
+            - text: "@我的精读账号"
+      - generic [ref=e32]:
+        - button "✒ 生成精读" [ref=e33] [cursor=pointer]
+        - button "加载示例" [ref=e34] [cursor=pointer]
+      - generic [ref=e35]: 就绪。粘贴原文生成，或点「加载示例」先看排版效果。
+      - group [ref=e36]:
+        - generic "数据 JSON（审校时可直接改这里再重新排版）" [ref=e37] [cursor=pointer]
+      - paragraph [ref=e38]: 流程：生成初稿 → 点卡片直接改字（删溢出、修错译）→ 逐张或一键导出。 练习题卡不含答案（引流用），答案详解单独成卡（完整版讲义用）。
+    - generic [ref=e40]:
+      - generic [ref=e41]: 🗂
+      - text: 粘贴英文原文点「生成精读」，或先点「加载示例」看排版效果 卡片导出为 1242 × 1656 PNG（小红书 3:4）

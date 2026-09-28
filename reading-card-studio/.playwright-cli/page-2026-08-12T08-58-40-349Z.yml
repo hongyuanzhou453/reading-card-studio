@@ -1,0 +1,392 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]: 精读卡片工坊Reading Card Studio
+    - generic [ref=e4]:
+      - checkbox "导出含答案卡片" [checked] [ref=e5]
+      - text: 导出含答案卡片
+    - button "⇣ 导出全部 PNG" [ref=e6] [cursor=pointer]
+    - button "⚙ 设置" [ref=e7] [cursor=pointer]
+  - main [ref=e8]:
+    - complementary [ref=e9]:
+      - heading "素材" [level=2] [ref=e10]
+      - generic [ref=e11]:
+        - generic [ref=e12]: 英文原文（粘贴 150–500 词效果最佳；只做拆解，不改写原文）
+        - textbox "英文原文（粘贴 150–500 词效果最佳；只做拆解，不改写原文）" [ref=e13]:
+          - /placeholder: Paste the English passage here…
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e16]: 来源标注（会印在封面）
+          - textbox "来源标注（会印在封面）" [ref=e17]:
+            - /placeholder: 如：FT 财经评论 · 2026-08
+        - generic [ref=e18]:
+          - generic [ref=e19]: 读者定位
+          - combobox "读者定位" [ref=e20]:
+            - option "考研英语一" [selected]
+            - option "考研英语二"
+            - option "IELTS 6.5–7.5"
+            - option "TOEFL 90+"
+            - option "CET-6"
+            - option "CATTI 笔译"
+            - option "高中英语强基"
+      - generic [ref=e21]:
+        - generic [ref=e22]: 本篇侧重（可空，如：重点讲金融术语和研报黑话）
+        - textbox "本篇侧重（可空，如：重点讲金融术语和研报黑话）" [ref=e23]:
+          - /placeholder: 留给 AI 的编辑指令
+      - heading "卡片外观" [level=2] [ref=e24]
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]: 主题
+          - combobox "主题" [ref=e28]:
+            - option "奶油纸（默认）" [selected]
+            - option "粉笺"
+            - option "蓝笺"
+            - option "牛皮纸"
+        - generic [ref=e29]:
+          - generic [ref=e30]: 水印 / 账号名
+          - textbox "水印 / 账号名" [ref=e31]:
+            - /placeholder: "@我的精读账号"
+            - text: "@我的精读账号"
+      - generic [ref=e32]:
+        - button "✒ 生成精读" [ref=e33] [cursor=pointer]
+        - button "加载示例" [active] [ref=e34] [cursor=pointer]
+      - generic [ref=e35]: 已加载示例数据（原创研报风格短文）。卡片可直接点击编辑。
+      - group [ref=e36]:
+        - generic "数据 JSON（审校时可直接改这里再重新排版）" [ref=e37] [cursor=pointer]
+      - paragraph [ref=e38]: 流程：生成初稿 → 点卡片直接改字（删溢出、修错译）→ 逐张或一键导出。 练习题卡不含答案（引流用），答案详解单独成卡（完整版讲义用）。
+    - generic [ref=e42]:
+      - generic [ref=e43]:
+        - article [ref=e45]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: ✦ INTENSIVE READING · 精读拆解 ✦
+            - 'heading "The AI Capex Supercycle: Who Foots the Bill?" [level=1] [ref=e48]'
+            - generic [ref=e49]: AI 资本开支超级周期：谁来买单？
+            - generic [ref=e50]:
+              - generic [ref=e51]: 📄 自制研报风格素材 · 原创
+              - generic [ref=e52]: 🎯 考研英语一 / CATTI 笔译
+              - generic [ref=e53]: ⏱ 8 min
+            - generic [ref=e54]:
+              - generic [ref=e55]: 主题概览
+              - paragraph [ref=e56]: 这篇研报风格短文讨论 AI 基建投资热潮的可持续性。第一段给出现象：超大规模云厂商的资本开支连续四个季度创新高，市场却开始担心回报周期。第二段亮出分析师的核心观点：短期利润率承压是入场券而非风险，真正的风险是在军备竞赛中掉队。作者立场偏多头，但提醒读者关注折旧对利润表的滞后冲击。
+            - generic [ref=e57]: 滑动查看逐段精读 ⇢
+          - generic [ref=e58]:
+            - generic [ref=e59]: "@我的精读账号"
+            - generic [ref=e60]: 01 / 09
+        - generic [ref=e61]:
+          - generic [ref=e62]: 封面
+          - button "导出 PNG" [ref=e63] [cursor=pointer]
+      - generic [ref=e64]:
+        - article [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]: PASSAGE 01
+            - generic [ref=e69]:
+              - text: Hyperscalers'
+              - mark [ref=e70]: capital expenditure
+              - text: hit another record this quarter, with
+              - mark [ref=e71]: aggregate
+              - text: spending on data centers up 62% year-over-year. The market's initial
+              - mark [ref=e72]: euphoria
+              - text: ", however, is giving way to a more sober question: when does this torrent of investment translate into earnings?"
+              - mark [ref=e73]: Depreciation
+              - text: schedules are unforgiving, and the
+              - mark [ref=e74]: payback period
+              - text: on GPU clusters remains a matter of faith rather than arithmetic.
+            - generic [ref=e75]:
+              - generic [ref=e76]: 参考译文
+              - paragraph [ref=e77]: 超大规模云厂商的资本开支本季度再创纪录，数据中心总投入同比增长 62%。然而，市场最初的狂热正让位于一个更冷静的问题：这股投资洪流何时才能转化为盈利？折旧计划毫不留情，而 GPU 集群的回本周期，至今仍是信仰问题而非算术问题。
+            - generic [ref=e78]:
+              - generic [ref=e79]: 📌 VOCAB
+              - list [ref=e80]:
+                - listitem [ref=e81]:
+                  - generic [ref=e82]:
+                    - generic [ref=e83]: capital expenditure
+                    - generic [ref=e84]: /ˈkæpɪtl ɪkˈspendɪtʃə/
+                    - generic [ref=e85]: phr.
+                    - generic [ref=e86]: 资本开支（研报里常缩写为 capex）
+                    - generic [ref=e87]: ✓
+                  - generic [ref=e88]: ≈ capex / capital outlay 💡 财报季高频词，与 opex（运营开支）相对
+                - listitem [ref=e89]:
+                  - generic [ref=e90]:
+                    - generic [ref=e91]: aggregate
+                    - generic [ref=e92]: /ˈæɡrɪɡət/
+                    - generic [ref=e93]: adj.
+                    - generic [ref=e94]: 总计的，合计的
+                    - generic [ref=e95]: ✓
+                  - generic [ref=e96]: ≈ total / combined
+                - listitem [ref=e97]:
+                  - generic [ref=e98]:
+                    - generic [ref=e99]: euphoria
+                    - generic [ref=e100]: /juːˈfɔːriə/
+                    - generic [ref=e101]: n.
+                    - generic [ref=e102]: （市场）狂热情绪，亢奋
+                    - generic [ref=e103]: ✓
+                  - generic [ref=e104]: ≈ elation / frenzy 💡 写市场情绪的必备词，反义 panic
+                - listitem [ref=e105]:
+                  - generic [ref=e106]:
+                    - generic [ref=e107]: Depreciation
+                    - generic [ref=e108]: /dɪˌpriːʃiˈeɪʃn/
+                    - generic [ref=e109]: n.
+                    - generic [ref=e110]: 折旧；（货币）贬值
+                    - generic [ref=e111]: ✓
+                  - generic [ref=e112]: ≈ amortization (无形资产摊销) 💡 会计语境=折旧，外汇语境=贬值
+                - listitem [ref=e113]:
+                  - generic [ref=e114]:
+                    - generic [ref=e115]: payback period
+                    - generic [ref=e116]: /ˈpeɪbæk ˈpɪəriəd/
+                    - generic [ref=e117]: phr.
+                    - generic [ref=e118]: 投资回收期，回本周期
+                    - generic [ref=e119]: ✓
+                  - generic [ref=e120]: ≈ recovery period
+          - generic [ref=e121]:
+            - generic [ref=e122]: "@我的精读账号"
+            - generic [ref=e123]: 02 / 09
+        - generic [ref=e124]:
+          - generic [ref=e125]: 正文精读
+          - button "导出 PNG" [ref=e126] [cursor=pointer]
+      - generic [ref=e127]:
+        - article [ref=e129]:
+          - generic [ref=e130]:
+            - generic [ref=e131]: PASSAGE 02
+            - generic [ref=e132]:
+              - text: Our view is more
+              - mark [ref=e133]: constructive
+              - text: .
+              - mark [ref=e134]: Margin compression
+              - text: "over the next eight quarters is the price of admission, not a red flag: firms that flinch now will"
+              - mark [ref=e135]: forfeit
+              - text: share in what is shaping up to be a winner-take-most market. The genuine
+              - mark [ref=e136]: tail risk
+              - text: is not overspending but underspending — being priced out of the compute arms race just as inference demand
+              - mark [ref=e137]: inflects
+              - text: .
+            - generic [ref=e138]:
+              - generic [ref=e139]: 参考译文
+              - paragraph [ref=e140]: 我们的观点更偏积极。未来八个季度的利润率收缩是入场的代价，而非危险信号：现在退缩的公司，将在这个正在成型的赢家通吃市场中拱手让出份额。真正的尾部风险不是花得太多，而是花得太少——在推理需求即将拐点向上之际，被挤出算力军备竞赛。
+            - generic [ref=e141]:
+              - generic [ref=e142]: 📌 VOCAB
+              - list [ref=e143]:
+                - listitem [ref=e144]:
+                  - generic [ref=e145]:
+                    - generic [ref=e146]: constructive
+                    - generic [ref=e147]: /kənˈstrʌktɪv/
+                    - generic [ref=e148]: adj.
+                    - generic [ref=e149]: （研报行话）看多的，偏积极的
+                    - generic [ref=e150]: ✓
+                  - generic [ref=e151]: ≈ bullish / positive 💡 研报黑话：constructive ≈ 温和看多
+                - listitem [ref=e152]:
+                  - generic [ref=e153]:
+                    - generic [ref=e154]: Margin compression
+                    - generic [ref=e155]: /ˈmɑːdʒɪn kəmˈpreʃn/
+                    - generic [ref=e156]: phr.
+                    - generic [ref=e157]: 利润率收缩，毛利承压
+                    - generic [ref=e158]: ✓
+                  - generic [ref=e159]: ≈ margin squeeze
+                - listitem [ref=e160]:
+                  - generic [ref=e161]:
+                    - generic [ref=e162]: forfeit
+                    - generic [ref=e163]: /ˈfɔːfɪt/
+                    - generic [ref=e164]: v.
+                    - generic [ref=e165]: （因行动失误而）丧失，让出
+                    - generic [ref=e166]: ✓
+                  - generic [ref=e167]: ≈ surrender / give up 💡 考研真题词，名词同形
+                - listitem [ref=e168]:
+                  - generic [ref=e169]:
+                    - generic [ref=e170]: tail risk
+                    - generic [ref=e171]: /teɪl rɪsk/
+                    - generic [ref=e172]: phr.
+                    - generic [ref=e173]: 尾部风险（小概率但冲击极大）
+                    - generic [ref=e174]: ✓
+                  - generic [ref=e175]: ≈ black-swan risk 💡 来自收益分布曲线的"尾部"
+                - listitem [ref=e176]:
+                  - generic [ref=e177]:
+                    - generic [ref=e178]: inflects
+                    - generic [ref=e179]: /ɪnˈflekts/
+                    - generic [ref=e180]: v.
+                    - generic [ref=e181]: （曲线）出现拐点，转向
+                    - generic [ref=e182]: ✓
+                  - generic [ref=e183]: ≈ turns / bends upward 💡 研报里 inflection point = 拐点
+          - generic [ref=e184]:
+            - generic [ref=e185]: "@我的精读账号"
+            - generic [ref=e186]: 03 / 09
+        - generic [ref=e187]:
+          - generic [ref=e188]: 正文精读
+          - button "导出 PNG" [ref=e189] [cursor=pointer]
+      - generic [ref=e190]:
+        - article [ref=e192]:
+          - generic [ref=e193]:
+            - generic [ref=e194]: SENTENCE STUDY · 长难句拆解
+            - generic [ref=e195]:
+              - generic [ref=e196]: "01"
+              - blockquote [ref=e197]: "The market's initial euphoria, however, is giving way to a more sober question: when does this torrent of investment translate into earnings?"
+              - generic [ref=e198]: 主干是 euphoria is giving way to a question（狂热正让位于一个问题）。give way to 是熟词僻义：不是"让路"，而是"被……取代"。冒号后是 question 的同位语从句，具体说明这个问题是什么。翻译时冒号直接保留，"何时转化为盈利"独立成句更顺。
+            - generic [ref=e199]:
+              - generic [ref=e200]: "02"
+              - blockquote [ref=e201]: Firms that flinch now will forfeit share in what is shaping up to be a winner-take-most market.
+              - generic [ref=e202]: 主干 Firms will forfeit share（公司将丧失份额）。that flinch now 是限定 firms 的定语从句；in what... 里的 what 引导介词宾语从句，what = the market which，而 shape up to be 意为"逐渐成型为"。翻译时把 what 从句直接译成名词短语"正在成型的赢家通吃市场"即可，不必硬翻从句。
+          - generic [ref=e203]:
+            - generic [ref=e204]: "@我的精读账号"
+            - generic [ref=e205]: 04 / 09
+        - generic [ref=e206]:
+          - generic [ref=e207]: 长难句
+          - button "导出 PNG" [ref=e208] [cursor=pointer]
+      - generic [ref=e209]:
+        - article [ref=e211]:
+          - generic [ref=e212]:
+            - generic [ref=e213]: REVIEW · 词汇复盘
+            - generic [ref=e214]:
+              - generic [ref=e215]: 🧠 背景加餐
+              - paragraph [ref=e216]: 「资本开支周期」是读科技类研报的钥匙：云厂商买地、建数据中心、囤 GPU 都记作 capex，这笔钱不直接进利润表，而是之后若干年以折旧的形式慢慢"吃掉"利润——所以才有正文里"折旧计划毫不留情"的说法。分析师吵的从来不是要不要投，而是回本周期到底是 4 年还是 8 年。
+            - list [ref=e218]:
+              - listitem [ref=e219]:
+                - generic [ref=e220]: "1."
+                - generic [ref=e221]: capital expenditure
+                - generic [ref=e222]: /ˈkæpɪtl ɪkˈspendɪtʃə/
+                - generic [ref=e223]: phr.
+                - generic [ref=e224]: 资本开支 (capex)
+                - generic [ref=e225]: ✓
+              - listitem [ref=e226]:
+                - generic [ref=e227]: "2."
+                - generic [ref=e228]: euphoria
+                - generic [ref=e229]: /juːˈfɔːriə/
+                - generic [ref=e230]: n.
+                - generic [ref=e231]: （市场）狂热情绪
+                - generic [ref=e232]: ✓
+              - listitem [ref=e233]:
+                - generic [ref=e234]: "3."
+                - generic [ref=e235]: depreciation
+                - generic [ref=e236]: /dɪˌpriːʃiˈeɪʃn/
+                - generic [ref=e237]: n.
+                - generic [ref=e238]: 折旧；贬值
+                - generic [ref=e239]: ✓
+              - listitem [ref=e240]:
+                - generic [ref=e241]: "4."
+                - generic [ref=e242]: constructive
+                - generic [ref=e243]: /kənˈstrʌktɪv/
+                - generic [ref=e244]: adj.
+                - generic [ref=e245]: （研报行话）看多的
+                - generic [ref=e246]: ✓
+              - listitem [ref=e247]:
+                - generic [ref=e248]: "5."
+                - generic [ref=e249]: forfeit
+                - generic [ref=e250]: /ˈfɔːfɪt/
+                - generic [ref=e251]: v.
+                - generic [ref=e252]: 丧失，让出
+                - generic [ref=e253]: ✓
+              - listitem [ref=e254]:
+                - generic [ref=e255]: "6."
+                - generic [ref=e256]: tail risk
+                - generic [ref=e257]: /teɪl rɪsk/
+                - generic [ref=e258]: phr.
+                - generic [ref=e259]: 尾部风险
+                - generic [ref=e260]: ✓
+            - generic [ref=e261]: 🖊 遮住中文，试着回忆每个词的意思
+          - generic [ref=e262]:
+            - generic [ref=e263]: "@我的精读账号"
+            - generic [ref=e264]: 05 / 09
+        - generic [ref=e265]:
+          - generic [ref=e266]: 词汇复盘
+          - button "导出 PNG" [ref=e267] [cursor=pointer]
+      - generic [ref=e268]:
+        - article [ref=e270]:
+          - generic [ref=e271]:
+            - generic [ref=e272]: QUIZ · 练习题 01
+            - generic [ref=e273]:
+              - generic [ref=e274]:
+                - generic [ref=e275]: Q1
+                - generic [ref=e276]: 细节理解
+              - generic [ref=e277]: According to the passage, what is the market's evolving attitude toward hyperscalers' record spending?
+              - list [ref=e278]:
+                - listitem [ref=e279]: A. From skepticism to unreserved enthusiasm.
+                - listitem [ref=e280]: B. From excitement to a calmer focus on returns.
+                - listitem [ref=e281]: C. From indifference to widespread panic.
+                - listitem [ref=e282]: D. From confidence in earnings to doubts about demand.
+            - generic [ref=e283]:
+              - generic [ref=e284]:
+                - generic [ref=e285]: Q2
+                - generic [ref=e286]: 推理判断
+              - generic [ref=e287]: The author would most likely agree that a hyperscaler cutting its AI budget now is ______.
+              - list [ref=e288]:
+                - listitem [ref=e289]: A. prudently managing depreciation risk
+                - listitem [ref=e290]: B. responding rationally to margin compression
+                - listitem [ref=e291]: C. courting a greater strategic danger
+                - listitem [ref=e292]: D. proving the payback arithmetic wrong
+          - generic [ref=e293]:
+            - generic [ref=e294]: "@我的精读账号"
+            - generic [ref=e295]: 06 / 09
+        - generic [ref=e296]:
+          - generic [ref=e297]: 练习题
+          - button "导出 PNG" [ref=e298] [cursor=pointer]
+      - generic [ref=e299]:
+        - article [ref=e301]:
+          - generic [ref=e302]:
+            - generic [ref=e303]: QUIZ · 练习题 02
+            - generic [ref=e304]:
+              - generic [ref=e305]:
+                - generic [ref=e306]: Q3
+                - generic [ref=e307]: 主旨大意
+              - generic [ref=e308]: Which of the following best captures the main idea of the passage?
+              - list [ref=e309]:
+                - listitem [ref=e310]: A. AI infrastructure spending has outpaced any realistic revenue forecast.
+                - listitem [ref=e311]: B. Heavy near-term costs are justified by the structure of the future market.
+                - listitem [ref=e312]: C. Depreciation rules should be reformed for GPU-heavy businesses.
+                - listitem [ref=e313]: D. Investors have lost faith in the compute arms race.
+            - generic [ref=e314]:
+              - generic [ref=e315]:
+                - generic [ref=e316]: Q4
+                - generic [ref=e317]: 词义猜测
+              - generic [ref=e318]: The phrase "priced out of" in the last sentence most nearly means ______.
+              - list [ref=e319]:
+                - listitem [ref=e320]: A. excluded because unable to afford participation
+                - listitem [ref=e321]: B. rewarded for disciplined pricing
+                - listitem [ref=e322]: C. undervalued by stock market investors
+                - listitem [ref=e323]: D. forced to lower product prices
+            - generic [ref=e324]: 📮 答案详解见完整版讲义
+          - generic [ref=e325]:
+            - generic [ref=e326]: "@我的精读账号"
+            - generic [ref=e327]: 07 / 09
+        - generic [ref=e328]:
+          - generic [ref=e329]: 练习题
+          - button "导出 PNG" [ref=e330] [cursor=pointer]
+      - generic [ref=e331]:
+        - article [ref=e333]:
+          - generic [ref=e334]:
+            - generic [ref=e335]: ANSWER KEY · 答案详解 01
+            - generic [ref=e336]:
+              - generic [ref=e337]:
+                - generic [ref=e338]: Q1
+                - generic [ref=e339]: 细节理解
+                - generic [ref=e340]: 答案 B
+              - generic [ref=e341]: 定位第一段第二句：initial euphoria is giving way to a more sober question。euphoria（狂热）→ sober question（冷静的问题），即从兴奋转向对回报的冷静审视，对应 B。A 方向完全颠倒；C 的 panic 无中生有，原文只说"更冷静"，没说恐慌；D 偷换概念——市场怀疑的是"何时转化为盈利"（回报节奏），不是"需求"，且原文没说市场曾对 earnings 有信心。
+            - generic [ref=e342]:
+              - generic [ref=e343]:
+                - generic [ref=e344]: Q2
+                - generic [ref=e345]: 推理判断
+                - generic [ref=e346]: 答案 C
+              - generic [ref=e347]: 定位第二段：firms that flinch now will forfeit share（现在退缩将丧失份额）、the genuine tail risk is not overspending but underspending（真正的风险是花得太少）。作者立场是"少花钱比多花钱更危险"，所以削减预算=招致更大的战略风险，选 C。A、B 都把作者反对的行为说成了正面决策，与立场相反；D 无中生有，作者没说回本算术被证伪，只说它"仍是信仰问题"。
+          - generic [ref=e348]:
+            - generic [ref=e349]: "@我的精读账号"
+            - generic [ref=e350]: 08 / 09
+        - generic [ref=e351]:
+          - generic [ref=e352]: 答案详解（完整版）
+          - button "导出 PNG" [ref=e353] [cursor=pointer]
+      - generic [ref=e354]:
+        - article [ref=e356]:
+          - generic [ref=e357]:
+            - generic [ref=e358]: ANSWER KEY · 答案详解 02
+            - generic [ref=e359]:
+              - generic [ref=e360]:
+                - generic [ref=e361]: Q3
+                - generic [ref=e362]: 主旨大意
+                - generic [ref=e363]: 答案 B
+              - generic [ref=e364]: 全文结构是"现象（开支创纪录+市场起疑）→ 作者观点（利润率承压是入场券，退缩才是真风险）"。核心立场落在第二段：短期代价换长期赢家通吃地位，对应 B。A 只覆盖第一段的市场担忧，且"超过任何合理预测"过度绝对化；C 把背景细节（折旧）拔高成主旨；D 与 constructive（看多）的立场直接矛盾。
+            - generic [ref=e365]:
+              - generic [ref=e366]:
+                - generic [ref=e367]: Q4
+                - generic [ref=e368]: 词义猜测
+                - generic [ref=e369]: 答案 A
+              - generic [ref=e370]: 语境定位：being priced out of the compute arms race 承接前文 underspending（花得太少）的后果——因为不肯花钱，付不起军备竞赛的入场成本而被踢出局，即"因出不起价而被排除在外"，选 A。B 完全反向；C 混淆了主体（是公司参不参与竞赛，不是股价被低估）；D 望文生义，把 price 理解成给产品定价。
+          - generic [ref=e371]:
+            - generic [ref=e372]: "@我的精读账号"
+            - generic [ref=e373]: 09 / 09
+        - generic [ref=e374]:
+          - generic [ref=e375]: 答案详解（完整版）
+          - button "导出 PNG" [ref=e376] [cursor=pointer]

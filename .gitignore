@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+._*
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local runtime & AI state
+.claude/
+*.log

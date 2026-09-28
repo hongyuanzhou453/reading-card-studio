@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>精读训练 · Reading Card Studio</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#fbf6ea" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="精读工坊" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-badge">
+      <div class="brand-icon">R</div>
+      <div class="wordmark">精读教练<small>Interactive Reading Coach</small></div>
+    </div>
+    <nav class="mode-nav">
+      <a class="mode-link" href="/">🗂 制卡工坊</a>
+      <a class="mode-link is-active" href="train.html">🎯 精读训练</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost btn-sm" id="btnOpenDrawer">📚 弱点档案 (<span id="ledgerBadge">0</span>)</button>
+    <button class="btn btn-ghost btn-sm" id="btnNotebookLM" title="导出专为 NotebookLM 调优的来源并查看精读播客 Prompt">🪐 NotebookLM 协同</button>
+    <button class="btn btn-ghost btn-sm" id="btnCopyMd" disabled>📋 复制记录</button>
+    <button class="btn btn-ghost btn-sm" id="btnExportMd" disabled>⇣ 导出记录</button>
+    <button class="btn btn-ghost btn-sm" id="btnSettings">⚙ 设置</button>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <!-- 视图 A：输入与配置（开始前或编辑时显示） -->
+      <div id="passageInputView">
+        <h2>训练素材</h2>
+        <div class="field">
+          <div class="field-header">
+            <label for="passage">英文选段（150–400 词最佳。仅本机自用）</label>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn-text-tool" id="btnOpenResearchLibrary" style="color:var(--accent,#8a5a1f);font-weight:600" title="从本地 2.8 万篇外资投行研报库直接选材与黄金切片">📚 研报智库选材</button>
+              <button type="button" class="btn-text-tool" id="btnOpenSlicer" title="针对长文研报自动推荐最佳 150-380 词黄金选段">✂️ 长文切片</button>
+              <button type="button" class="btn-text-tool" id="btnDemoPassage" title="载入原创示范研报选段">💡 示例选段</button>
+              <button type="button" class="btn-text-tool" id="btnCleanPassage" title="自动合并折行断词、去除软回车">✨ 整理排版</button>
+            </div>
+          </div>
+          <textarea id="passage" rows="12" placeholder="Paste the English passage here…"></textarea>
+          <div class="word-count-bar" id="passageWordCount">
+            <span class="wc-text">0 词</span> · <span class="wc-health wc-empty">未输入</span>
+          </div>
+          <div id="slicerHintBar" class="slicer-hint-bar" style="display:none">
+            <span class="slicer-hint-text">💡 检测到当前长文超出最佳训练容量（150-380 词）。</span>
+            <button type="button" class="btn btn-ghost btn-xs slicer-hint-btn" id="btnTriggerSlicer">✂️ 智能推荐黄金选段</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="genre">材料类型</label>
+            <select id="genre">
+              <option>投行研报</option>
+              <option>财经外刊</option>
+              <option>新闻报道</option>
+              <option>访谈/演讲</option>
+              <option>文学叙事</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tlevel">我的定位</label>
+            <select id="tlevel">
+              <option>考研英语</option>
+              <option>IELTS 6.5–7.5</option>
+              <option>TOEFL 90+</option>
+              <option>CET-6</option>
+              <option>职场进阶</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="totalRounds">训练轮数</label>
+          <select id="totalRounds">
+            <option value="3">3 轮（快速）</option>
+            <option value="5" selected>5 轮（完整弧线）</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="btnStart">▶ 开始训练</button>
+          <button class="btn btn-ghost" id="btnReset">重新开始</button>
+        </div>
+
+        <div id="status"></div>
+        <div class="draft-row">
+          <span id="draftInfo">训练进度自动保存在本机，刷新可续</span>
+        </div>
+
+        <h2>训练弧线</h2>
+        <ol class="arc-list" id="arcList"></ol>
+        <p class="hint">
+          每轮：AI 出题 → 你作答 → 逐项批改（引原文证据）→ 针对你的弱点出下一轮。
+          最后一轮是输出任务：复述论证 + 英文摘要。
+        </p>
+      </div>
+
+      <!-- 视图 B：沉浸式精读视窗（开始训练后显示，支持题文同步高亮） -->
+      <div id="passageReaderView" class="passage-reader-view" hidden>
+        <div class="reader-toolbar">
+          <div class="reader-meta">
+            <span class="badge" id="readerGenre">投行研报</span>
+            <span class="badge" id="readerLevel">考研英语</span>
+            <span class="reader-wc" id="readerWc">0 词</span>
+          </div>
+          <div class="reader-tools">
+            <button type="button" class="btn-icon" id="btnZoomOut" title="缩小字号">A-</button>
+            <button type="button" class="btn-icon" id="btnZoomIn" title="放大字号">A+</button>
+            <button type="button" class="btn-text-tool" id="btnToggleVocabHl" title="在正文中高亮显示生词本单词">🏷 标生词</button>
+            <button type="button" class="btn-text-tool" id="btnEditPassage" title="修改或查看选段表单">✏️ 编辑选段</button>
+          </div>
+        </div>
+        <div class="reader-tts-bar" id="readerTtsBar">
+          <div class="tts-play-group">
+            <button type="button" class="btn btn-sm tts-btn-play" id="btnTtsPlay" title="按序朗读全文，句子实时高亮">▶ 伴读全文</button>
+            <button type="button" class="btn btn-ghost btn-sm tts-btn-stop" id="btnTtsStop" title="停止朗读" disabled>■</button>
+          </div>
+          <div class="tts-opts-group">
+            <select id="ttsVoice" class="tts-select" title="发音人口音">
+              <option value="us" selected>🇺🇸 美音 (US)</option>
+              <option value="uk">🇬🇧 英音 (UK)</option>
+            </select>
+            <select id="ttsRate" class="tts-select" title="朗读语速">
+              <option value="0.8">0.8x 慢速</option>
+              <option value="1.0" selected>1.0x 标准</option>
+              <option value="1.2">1.2x 快速</option>
+            </select>
+          </div>
+        </div>
+        <div class="reader-body" id="passageReaderBody"></div>
+        <div class="reader-footer">
+          <button class="btn btn-ghost btn-sm" id="btnReaderTimer">⏱ 限时初读 (4:00)</button>
+          <button class="btn btn-ghost btn-sm" id="btnReset2">↻ 重新开始</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="preview train-main">
+      <div class="arc-tracker-bar" id="arcTrackerBar" hidden>
+        <div class="arc-steps" id="arcSteps"></div>
+      </div>
+      <div id="trainEmpty">
+        <div class="big">🎯</div>
+        粘贴英文选段，点「开始训练」<br />
+        <span class="dim">AI 教练逐轮出题、批改、追打弱点——沉浸式阅读与答题双栏联动</span>
+      </div>
+      <div id="session"></div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <h3>API 设置（与制卡工坊共用）</h3>
+    <div class="field">
+      <label for="apiKey">DeepSeek API Key</label>
+      <input type="password" id="apiKey" placeholder="sk-…" autocomplete="off" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="baseUrl">API 地址</label>
+        <input type="text" id="baseUrl" value="https://api.deepseek.com" />
+      </div>
+      <div class="field">
+        <label for="model">模型</label>
+        <input type="text" id="model" value="deepseek-v4-flash" />
+      </div>
+    </div>
+    <p class="hint">Key 只保存在本机浏览器 localStorage，经 127.0.0.1 本地代理转发。</p>
+    <button class="btn btn-sm" id="btnSettingsClose">保存并关闭</button>
+  </dialog>
+
+  <div id="mistakeDrawer" class="drawer" hidden>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-content">
+      <div class="drawer-drag-handle" id="drawerDragHandle" title="向下拖拽收起"></div>
+      <div class="drawer-header">
+        <div>
+          <h3 id="drawerTitleText">📚 个人精读弱点档案</h3>
+          <div class="drawer-sub" id="drawerSubText">本机已沉淀 <span id="drawerTotalCount">0</span> 处需强化考点 · 随时温习与攻克</div>
+        </div>
+        <button type="button" class="btn-icon" id="btnCloseDrawer" title="关闭抽屉">✕</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab is-active" id="tabMistakes" data-tab="mistakes">🎯 弱点错题 (<span id="drawerMistakeTabCount">0</span>)</button>
+        <button type="button" class="drawer-tab" id="tabVocab" data-tab="vocab">📖 生词宝库 (<span id="drawerVocabTabCount">0</span>)</button>
+      </div>
+
+      <!-- 错题面板 -->
+      <div id="drawerMistakesSection" class="drawer-section">
+        <div class="drawer-filters">
+          <div class="filter-pills" id="drawerCategoryPills">
+            <button type="button" class="filter-pill is-active" data-cat="all">全部</button>
+            <button type="button" class="filter-pill" data-cat="epistemic_hedging">语气立场</button>
+            <button type="button" class="filter-pill" data-cat="syntax_clause">句法长难句</button>
+            <button type="button" class="filter-pill" data-cat="causality_logic">论证逻辑</button>
+            <button type="button" class="filter-pill" data-cat="confusables">易混词搭配</button>
+            <button type="button" class="filter-pill" data-cat="output_synthesis">复述输出</button>
+          </div>
+          <div class="drawer-filter-row">
+            <select id="drawerStatusFilter" class="drawer-select">
+              <option value="all">全部状态</option>
+              <option value="pending" selected>仅待攻克</option>
+              <option value="mastered">已攻克</option>
+            </select>
+            <input type="text" id="drawerSearchInput" class="drawer-search" placeholder="搜索题目、考点词或反馈…" />
+          </div>
+        </div>
+
+        <div class="drawer-body" id="drawerMistakesList"></div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn btn-sm" id="btnExportSessionNLM">📥 导出当前篇 NotebookLM 源</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportAllNLM">📦 导出全量错题智库包</button>
+          <button type="button" class="btn btn-ghost btn-xs" id="btnClearMistakes" style="color:var(--err)">清空错题</button>
+        </div>
+      </div>
+
+      <!-- 生词面板 -->
+      <div id="drawerVocabSection" class="drawer-section" hidden>
+        <div class="drawer-filter-row" style="margin-bottom:12px">
+          <select id="drawerVocabStatusFilter" class="drawer-select">
+            <option value="all">全部生词</option>
+            <option value="pending" selected>仅待复习</option>
+            <option value="mastered">已攻克</option>
+          </select>
+          <input type="text" id="drawerVocabSearchInput" class="drawer-search" placeholder="搜索生词、原型或释义…" />
+        </div>
+
+        <div class="drawer-body" id="drawerVocabList"></div>
+
+        <div class="drawer-footer">
+          <button type="button" class="btn btn-sm" id="btnExportAnkiCsv">🎴 导出 Anki 卡片包 (.csv)</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportVocabNLM">📓 导出 NotebookLM 词汇专精包</button>
+          <button type="button" class="btn btn-ghost btn-xs" id="btnClearVocab" style="color:var(--err)">清空生词</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="notebooklmDialog" class="nlm-dialog">
+    <div class="nlm-dialog-header">
+      <h3>🪐 NotebookLM 深度协同工作台</h3>
+      <button type="button" class="btn-icon" id="btnCloseNlmDialog">✕</button>
+    </div>
+    <p class="hint">
+      NotebookLM 是 Google 打造的无幻觉个性化 AI 知识库。将本系统导出的专精源文档拖入 NotebookLM，即可一键生成 <b>AI 双人精读对谈播客（Audio Overview）</b> 并跨篇归纳个人高频认知偏见！
+    </p>
+    
+    <div class="nlm-actions-bar">
+      <button type="button" class="btn btn-sm" id="btnDialogExportCurrent">📥 下载当前篇 NotebookLM 专精源 (.md)</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnDialogExportAll">📦 下载全量错题 NotebookLM 智库包 (.md)</button>
+      <a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">🔗 打开 NotebookLM ↗</a>
+    </div>
+
+    <h4 style="margin:16px 0 8px 0;font-size:13px;color:var(--ink)">💡 专属黄金 Prompt 库（点击卡片一键复制，贴入 NotebookLM 对话框）</h4>
+    <div class="nlm-prompts-grid" id="nlmPromptsGrid"></div>
+  </dialog>
+
+  <dialog id="slicerDialog" class="slicer-dialog">
+    <div class="slicer-header">
+      <h3>✂️ 长文智能切片与黄金选段建议</h3>
+      <button class="btn btn-ghost btn-xs" id="btnSlicerClose">✕</button>
+    </div>
+    <div class="slicer-body">
+      <div class="slicer-input-box">
+        <label for="slicerInput" style="font-size:12px;font-weight:600;color:var(--ink-soft)">长文全文（自动剔除免责声明、页码与噪音行）</label>
+        <textarea id="slicerInput" class="slicer-textarea" rows="4" placeholder="在此粘贴 1000~3000 词完整研报或外刊长文…"></textarea>
+        <div class="slicer-input-footer">
+          <span id="slicerStats">未输入长文</span>
+          <button type="button" class="btn btn-sm" id="btnRunSlicer">🚀 分析并推荐选段</button>
+        </div>
+      </div>
+      <div class="slicer-results-header">
+        <span>推荐黄金精读选段（匹配 150–380 词最佳卡片容量）</span>
+      </div>
+      <div class="slicer-cards-list" id="slicerCardsList">
+        <div style="color:var(--ink-soft);font-size:13px;text-align:center;padding:20px;">
+          在上方粘贴研报或外刊全文，点击「🚀 分析并推荐选段」
+        </div>
+      </div>
+    </div>
+    <div class="slicer-dialog-footer">
+      <button class="btn btn-ghost btn-sm" id="btnSlicerDismiss">关闭</button>
+    </div>
+  </dialog>
+
+  <!-- 即时划词/点词浮动释义卡片 (Word Popover) -->
+  <div id="wordPopover" class="word-popover" hidden>
+    <div class="popover-head">
+      <div class="popover-word-box">
+        <span class="popover-word" id="popoverWord">word</span>
+        <span class="popover-ipa" id="popoverIpa"></span>
+      </div>
+      <div class="popover-actions">
+        <button type="button" class="popover-btn-speak" id="popoverBtnSpeak" title="发音">🔊</button>
+        <button type="button" class="popover-btn-close" id="popoverBtnClose" title="关闭">✕</button>
+      </div>
+    </div>
+    <div class="popover-body">
+      <div class="popover-lemma" id="popoverLemma" hidden>原型：<span></span></div>
+      <div class="popover-cn" id="popoverCn"></div>
+      <div class="popover-ctx" id="popoverCtx"></div>
+    </div>
+    <div class="popover-foot">
+      <button type="button" class="btn btn-sm popover-btn-add" id="popoverBtnAdd">+ 存入生词本</button>
+    </div>
+  </div>
+
+  <!-- 移动端单手操作快捷底栏 -->
+  <nav class="mobile-thumb-bar">
+    <button type="button" class="mobile-thumb-btn" id="mBtnPlayFull" title="伴读全文"><span>▶</span>伴读</button>
+    <button type="button" class="mobile-thumb-btn" id="mBtnToggleVocab" title="文内生词标记"><span>🏷</span>生词</button>
+    <button type="button" class="mobile-thumb-btn" id="mBtnDrawer" title="弱点档案与生词宝库"><span>📚</span>档案</button>
+    <button type="button" class="mobile-thumb-btn" id="mBtnSettings" title="设置"><span>⚙</span>设置</button>
+  </nav>
+
+  <script src="js/validate.js"></script>
+  <script src="js/ledger.js"></script>
+  <script src="js/slicer.js"></script>
+  <script src="js/tts.js"></script>
+  <script src="js/vocab.js"></script>
+  <script src="js/touch.js"></script>
+  <script src="js/train.js"></script>
+  <script src="js/research_picker.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

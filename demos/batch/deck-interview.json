@@ -1,0 +1,485 @@
+{
+  "article": "— so people ask me when I knew, and honestly? I didn't. I mean, I say that, but — okay, there was a moment. There was one night, I think it was the second winter, and we'd sold, what, maybe forty of them by then? Forty-something. And my brother-in-law, who I should say had been telling me the whole time that this was, you know, a phase, he calls me up and asks whether I can make eight more by Friday. Eight. And I just remember sitting on the stairs holding the phone.\n\nBut the thing is, and this is what nobody tells you, the good part lasted about four days. Because then it's Wednesday, and you're out in the garage at two in the morning, and your hands hurt, and you're thinking, right, I've gone and promised something I can't actually do.\n\nI'm not — look. I don't want to make it sound romantic. It wasn't. There were years, plural, where the job was basically arguing with a delivery company. That's it. That's most of the job, actually, if I'm being straight with you.\n\nWould I do it again? Yeah. Probably. Ask me on a bad week and you'll get a completely different answer, but — yeah, I would. My wife says I only ever remember the good bits, which, fair. She's got a point. She usually does, to be honest.",
+  "data": {
+    "source": "测试语料 · 原创（interview）",
+    "level": "考研英语一",
+    "read_time": "6 分钟",
+    "title": "The Good Part Lasted About Four Days",
+    "title_cn": "高光只有四天：一段创业者访谈",
+    "summary_cn": "一位手工制作者在访谈里回答两个问题：什么时候知道这事成了，会不会再来一次。他先否认有「顿悟时刻」，又承认确有那么一晚——一直说这只是一阵子热乎劲的姐夫，打电话追加了八个订单。但他立刻掐掉高光：好日子只有四天，接着是半夜车库里的恐慌。最后他说会再做一次，又补上妻子的评价：他只记得好的部分。立场是「值得，但别讲成传奇」。",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "— so people ask me when I knew, and honestly? I didn't. I mean, I say that, but — okay, there was a moment. There was one night, I think it was the second winter, and we'd sold, what, maybe forty of them by then? Forty-something.",
+        "cn": "——所以老有人问我，是哪一刻知道成了的。说实话？我不知道。我是说，我这么讲，但——好吧，确实有那么一下。有一晚，我记得是第二个冬天，那时候我们卖出去了，多少来着，大概四十来个吧？四十出头。",
+        "vocab": [
+          {
+            "word": "honestly",
+            "ipa": "ˈɒnɪstli",
+            "pos": "adv.",
+            "cn": "（口语话语标记）说实话、坦白讲，用来引出一个不讨喜的答案",
+            "syn": [
+              "frankly",
+              "to be honest"
+            ],
+            "note": "句尾 to be honest 是同一功能"
+          },
+          {
+            "word": "I mean",
+            "ipa": "aɪ miːn",
+            "pos": "phr.",
+            "cn": "我是说——准备改口或找补的信号，不是正式的「我的意思是」",
+            "syn": [
+              "that is",
+              "what I mean is"
+            ],
+            "note": "转录里出现，往往下句要修正"
+          },
+          {
+            "word": "Forty-something",
+            "ipa": "ˈfɔːti ˈsʌmθɪŋ",
+            "pos": "n.",
+            "cn": "四十来个（整数后加 -something 表约数）",
+            "syn": [
+              "forty-odd",
+              "about forty"
+            ],
+            "note": "twenty-something 也可指年龄"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "en": "And my brother-in-law, who I should say had been telling me the whole time that this was, you know, a phase, he calls me up and asks whether I can make eight more by Friday. Eight. And I just remember sitting on the stairs holding the phone.",
+        "cn": "然后我那个姐夫——得说一句，他从头到尾都在讲这不过是一阵子的热乎劲——他打电话来，问我周五之前能不能再做八个。八个。我就记得自己坐在楼梯上，握着电话。",
+        "vocab": [
+          {
+            "word": "brother-in-law",
+            "ipa": "ˈbrʌðər ɪn lɔː",
+            "pos": "n.",
+            "cn": "姐夫／妹夫／内兄弟（姻亲那一侧的兄弟）",
+            "syn": [
+              "in-law"
+            ],
+            "note": "复数是 brothers-in-law"
+          },
+          {
+            "word": "phase",
+            "ipa": "feɪz",
+            "pos": "n.",
+            "cn": "一阵子的热乎劲；很快会过去的阶段",
+            "syn": [
+              "passing fad",
+              "stage"
+            ],
+            "note": "just a phase 是固定说法"
+          },
+          {
+            "word": "the whole time",
+            "ipa": "ðə həʊl taɪm",
+            "pos": "phr.",
+            "cn": "自始至终、从头到尾（这里带埋怨语气）",
+            "syn": [
+              "all along",
+              "throughout"
+            ],
+            "note": "all along 可换用，更书面"
+          }
+        ],
+        "sentence": {
+          "text": "And my brother-in-law, who I should say had been telling me the whole time that this was, you know, a phase, he calls me up and asks whether I can make eight more by Friday.",
+          "main_clause": "my brother-in-law … he calls me up and asks whether I can make eight more by Friday",
+          "chunks": [
+            {
+              "text": "And my brother-in-law",
+              "role": "主语"
+            },
+            {
+              "text": "who I should say had been telling me the whole time that this was, you know, a phase",
+              "role": "定语从句"
+            },
+            {
+              "text": "he calls me up and asks",
+              "role": "谓语"
+            },
+            {
+              "text": "whether I can make eight more by Friday",
+              "role": "宾语"
+            }
+          ],
+          "translation_tip": "关键坎是 who 从句：别拆成独立句再补「他」。推荐把它压成定语放在人前——「我那位一直说这只是一阵子热乎劲的姐夫，打电话问我周五前能不能再做八个」。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "But the thing is, and this is what nobody tells you, the good part lasted about four days. Because then it's Wednesday, and you're out in the garage at two in the morning, and your hands hurt, and you're thinking, right, I've gone and promised something I can't actually do.",
+        "cn": "但问题在于，而且这事没人会提前告诉你：好日子大概只持续了四天。因为接着就到了周三，你半夜两点还在车库里，手也疼，心里想着，坏了，我居然应下了一件自己根本做不到的事。",
+        "vocab": [
+          {
+            "word": "lasted",
+            "ipa": "ˈlɑːstɪd",
+            "pos": "v.",
+            "cn": "持续了（多久）",
+            "syn": [
+              "went on",
+              "continued"
+            ],
+            "note": "last 后直接跟时间段，不加 for"
+          },
+          {
+            "word": "gone and promised",
+            "ipa": "ɡɒn ənd ˈprɒmɪst",
+            "pos": "phr.",
+            "cn": "（懊恼语气）竟然就把话给应下来了",
+            "syn": [
+              "stupidly promised"
+            ],
+            "note": "go and do sth 表事后后悔"
+          },
+          {
+            "word": "actually",
+            "ipa": "ˈæktʃuəli",
+            "pos": "adv.",
+            "cn": "（加强 can’t）真的、当真做不到，不是「实际上」",
+            "syn": [
+              "really",
+              "genuinely"
+            ],
+            "note": "can’t actually do 重音落在 actually"
+          }
+        ],
+        "sentence": {
+          "text": "Because then it's Wednesday, and you're out in the garage at two in the morning, and your hands hurt, and you're thinking, right, I've gone and promised something I can't actually do.",
+          "main_clause": "you're thinking (that) I've gone and promised something I can't actually do",
+          "chunks": [
+            {
+              "text": "Because then it's Wednesday",
+              "role": "状语"
+            },
+            {
+              "text": "and you're out in the garage at two in the morning, and your hands hurt",
+              "role": "并列分句"
+            },
+            {
+              "text": "and you're thinking",
+              "role": "谓语"
+            },
+            {
+              "text": "I've gone and promised something I can't actually do",
+              "role": "宾语"
+            }
+          ],
+          "translation_tip": "关键坎在 Because：这里不表原因，是口语里的话题接续，硬译成「因为」句子就断了。推荐处理成「结果接着就到了周三」，把它当场景切换的信号词。"
+        }
+      },
+      {
+        "id": "s4",
+        "en": "Would I do it again? Yeah. Probably. Ask me on a bad week and you'll get a completely different answer, but — yeah, I would. My wife says I only ever remember the good bits, which, fair. She's got a point. She usually does, to be honest.",
+        "cn": "还会不会再做一次？会吧。大概会。你挑个糟糕的星期来问我，得到的答案会完全不一样，不过——嗯，我会。我太太说我从来就只记得好的那部分，这个嘛，说得对。她有道理。她通常都有，说实话。",
+        "vocab": [
+          {
+            "word": "Probably",
+            "ipa": "ˈprɒbəbli",
+            "pos": "adv.",
+            "cn": "大概吧、多半——认了但留退路的中间档语气",
+            "syn": [
+              "most likely",
+              "I’d say so"
+            ],
+            "note": "单说 Probably 是软化过的 yes"
+          },
+          {
+            "word": "only ever",
+            "ipa": "ˈəʊnli ˈevə",
+            "pos": "phr.",
+            "cn": "从来就只（记得）……，强调唯一且一贯",
+            "syn": [
+              "never anything but"
+            ],
+            "note": "比单个 only 语气更绝"
+          },
+          {
+            "word": "got a point",
+            "ipa": "ɡɒt ə pɔɪnt",
+            "pos": "phr.",
+            "cn": "说得在理、有道理",
+            "syn": [
+              "be right",
+              "have a fair point"
+            ],
+            "note": "have got a point 口语常缩成 got a point"
+          }
+        ]
+      }
+    ],
+    "background": "访谈转录是把录音一字不落打出来的体裁：filler（you know / I mean）、自我打断的破折号、改到一半的句子全保留。别像读社论那样找主题句——判断常落在最短的几句里，长句多半在铺垫或找补。创业访谈另有套路：提问方总想问出一个「顿悟时刻」，受访者开口就把这个框拆了。",
+    "confusables": [
+      {
+        "word": "phase",
+        "ipa": "feɪz",
+        "cn": "（本文）一阵子的热乎劲、很快会过去的阶段",
+        "confused_with": "phrase",
+        "confused_cn": "短语、说法（一串词）",
+        "how_to_tell": "看搭配：phase 跟 just a / go through / this is only a 连用，指一段时间；phrase 只跟说、写、重复连用，指一串词。"
+      },
+      {
+        "word": "fair",
+        "ipa": "feə",
+        "cn": "（本文）说得对、有道理，口语里可单说一个词表示认同",
+        "confused_with": "fare",
+        "confused_cn": "车费、票价；（动词）过得如何",
+        "how_to_tell": "看词性和位置：fair 是形容词，能单独成句表认同；fare 前面常有 bus/taxi，或作动词后接 well/badly。"
+      }
+    ],
+    "hedging": {
+      "intro_cn": "这段口语里，说话人靠模糊词给自己留余地：数量用 maybe，记忆用 I think，表态用 Probably；真要把话钉死时，句子反而最短。",
+      "ladder": [
+        {
+          "en": "maybe forty of them by then",
+          "cn": "「大概四十来个吧」——数字记不准，先用 maybe 糊过去，最低档。",
+          "strength": 1,
+          "whose": "作者"
+        },
+        {
+          "en": "I think it was the second winter",
+          "cn": "「我记得是第二个冬天」——I think 管的是记忆准不准，不是观点强弱。",
+          "strength": 2,
+          "whose": "作者"
+        },
+        {
+          "en": "you know, a phase",
+          "cn": "姐夫说「不过是一阵子的事」，you know 把断言说软；这是转述别人的判断。",
+          "strength": 2,
+          "whose": "引述"
+        },
+        {
+          "en": "Yeah. Probably.",
+          "cn": "「会吧，大概。」认了，但留了退路，中间档。",
+          "strength": 3,
+          "whose": "作者"
+        },
+        {
+          "en": "but — yeah, I would",
+          "cn": "破折号之后把话说回来：「嗯，我会。」转折后的这句才是他真正的表态。",
+          "strength": 4,
+          "whose": "作者"
+        },
+        {
+          "en": "honestly? I didn't",
+          "cn": "「说实话？我不知道。」三个词钉死，全文最硬的断言。",
+          "strength": 5,
+          "whose": "作者"
+        }
+      ]
+    },
+    "argument_map": {
+      "claim_cn": "这事值得再做一次，但别把它讲成传奇——高光极短，日常是麻烦，而且他自己的记忆是偏的。",
+      "steps": [
+        {
+          "marker": "让步",
+          "text_cn": "先否认有「顿悟时刻」，转头又承认确实有那么一晚。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "但高光只撑了四天，紧接着是半夜两点在车库里的那种恐慌。"
+        },
+        {
+          "marker": "递进",
+          "text_cn": "再往下压：有好些年，这份工作基本就是跟快递公司吵架。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "即便如此，问他会不会再来一次，他答会。"
+        },
+        {
+          "marker": "让步",
+          "text_cn": "最后自贬一句：妻子说他只记得好的部分，他承认这话在理。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 30-50 词英文复述这位受访者对「创业值不值」的最终态度，必须同时写出他的肯定和他给自己打的折扣。",
+      "hint_cn": "句型支架：Looking back, he says he would …, though he admits that … 。从 admits / only ever / probably 里至少用两个。"
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "词义猜测",
+        "q": "In 'this was, you know, a phase', what does the brother-in-law mean by a phase?",
+        "options": [
+          "A. A stage in a manufacturing process",
+          "B. A short-lived enthusiasm that would pass",
+          "C. A saying people repeat about small businesses",
+          "D. A fixed period agreed with the buyer"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "who I should say had been telling me the whole time that this was, you know, a phase"
+        },
+        "why_correct": "引文说姐夫「从头到尾」都在讲这不过是 a phase——一个持续了很久、用来预判「这事会过去」的判断；正因如此，他后来反过来追加订单才值得说话人记一辈子。B 的「很快会过去的一阵热度」正对上。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "望文生义",
+            "why_wrong": "把 phase 当成工序里的「阶段」。这句话里没有任何生产流程，phase 修饰的是这门生意能撑多久。"
+          },
+          {
+            "option": "C",
+            "trap": "望文生义",
+            "why_wrong": "把 phase 看成了形近的 phrase：原文说的是一段时间，不是一句被人反复说的话。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "原文只有「周五前再做八个」这一句口头请求，从没出现过和买家约定的固定期限。"
+          }
+        ],
+        "takeaway": "猜词先看它被什么修饰、和什么搭配，别从中文形近词倒推。"
+      },
+      {
+        "id": "q2",
+        "type": "指代关系",
+        "q": "在 'My wife says I only ever remember the good bits, which, fair.' 里，which 指代的是什么？",
+        "options": [
+          "A. The good bits he happens to remember",
+          "B. His wife’s remark about his selective memory",
+          "C. The bad week mentioned in the previous sentence",
+          "D. His own answer that he would do it again"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "My wife says I only ever remember the good bits, which, fair."
+        },
+        "why_correct": "引文是「我太太说我从来就只记得好的那部分，which, fair」。which 后面紧跟的 fair 是一句认同（说得对），而能被认同的只能是前面妻子那句评价本身，所以 which 指代整句话，选 B。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "张冠李戴",
+            "why_wrong": "the good bits 是妻子那句话里的宾语；被认同的是整句评价，不是他记住的那些内容。"
+          },
+          {
+            "option": "C",
+            "trap": "逻辑错位",
+            "why_wrong": "a bad week 在上一句的假设里，中间隔着完整一句表态，指代关系跨不过去。"
+          },
+          {
+            "option": "D",
+            "trap": "偷换主语",
+            "why_wrong": "「我会再做一次」是他自己的表态，而 fair 是在认同别人的说法，指代对象被换成了他自己的话。"
+          }
+        ],
+        "takeaway": "口语里的 which 常指代前面一整句，不是最近的那个名词——先看后面那句评价在评什么。"
+      },
+      {
+        "id": "q3",
+        "type": "语气强度",
+        "q": "How confident is the speaker in 'Would I do it again? Yeah. Probably.'?",
+        "options": [
+          "A. He is certain and has never once doubted it",
+          "B. He agrees, but deliberately leaves himself room",
+          "C. He refuses to give any answer at all",
+          "D. He says the answer is up to his wife"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "Ask me on a bad week and you'll get a completely different answer, but — yeah, I would."
+        },
+        "why_correct": "引文说「挑个糟糕的星期来问我，你会得到完全不一样的答案，不过——嗯，我会」：他先承认答案会随状态翻盘，再把话说回来。这正是 Probably 那一档——认了，但退路留着，选 B。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "绝对化表述",
+            "why_wrong": "把 Probably 和「完全不一样的答案」这层保留全抹掉，语气档位被拔到了从未动摇。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "他明确答了 Yeah，只是加了限定条件；把「留余地」读成「拒答」，方向反了。"
+          },
+          {
+            "option": "D",
+            "trap": "张冠李戴",
+            "why_wrong": "妻子出现在最后一句，说的是他记忆有偏差，跟会不会再做一次没有条件关系。"
+          }
+        ],
+        "takeaway": "看到 Probably 别急着归为肯定或否定，先找它后面有没有翻盘用的条件句。"
+      },
+      {
+        "id": "q4",
+        "type": "逻辑判断",
+        "q": "What is 'Because then it's Wednesday' doing in the speaker's account?",
+        "options": [
+          "A. Explaining why the order was due on Friday",
+          "B. Marking the moment the elation gave way to panic",
+          "C. Giving the reason the delivery company was slow",
+          "D. Showing that Wednesday was his busiest weekday"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "the good part lasted about four days. Because then it's Wednesday, and you're out in the garage at two in the morning"
+        },
+        "why_correct": "引文说好日子只持续了大约四天，紧接着「到了周三，你半夜两点还在车库里」——Because 引出的不是原因，而是把时间推到高光结束之后的那一刻。B 说的正是这个由喜到慌的切换。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "逻辑错位",
+            "why_wrong": "把 Because 当因果连词来解释交货期。周五那个期限在上一段，和这句之间没有因果链。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "这几段里根本没有出现快递公司，选项凭空造了一条并不存在的因果关系。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "原文只给了周三凌晨的一个场景，没有比较各天的工作量，「最忙的一天」是推出来的。"
+          }
+        ],
+        "takeaway": "口语里的 Because 常常只是「接着说」，判它是不是因果，看前后是否真的一因一果。"
+      }
+    ],
+    "review": [
+      {
+        "word": "phase",
+        "ipa": "feɪz",
+        "pos": "n.",
+        "cn": "一阵子的热乎劲；很快会过去的阶段"
+      },
+      {
+        "word": "brother-in-law",
+        "ipa": "ˈbrʌðər ɪn lɔː",
+        "pos": "n.",
+        "cn": "姐夫／妹夫／内兄弟"
+      },
+      {
+        "word": "last",
+        "ipa": "lɑːst",
+        "pos": "v.",
+        "cn": "持续（多久）"
+      },
+      {
+        "word": "actually",
+        "ipa": "ˈæktʃuəli",
+        "pos": "adv.",
+        "cn": "真的、当真（加强否定），不是「实际上」"
+      },
+      {
+        "word": "probably",
+        "ipa": "ˈprɒbəbli",
+        "pos": "adv.",
+        "cn": "大概吧、多半（留退路的中间档语气）"
+      },
+      {
+        "word": "have a point",
+        "ipa": "hæv ə pɔɪnt",
+        "pos": "phr.",
+        "cn": "说得在理、有道理"
+      }
+    ]
+  }
+}

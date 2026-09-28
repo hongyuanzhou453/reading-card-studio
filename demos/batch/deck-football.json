@@ -1,0 +1,482 @@
+{
+  "article": "What made the second half so uncomfortable for the visitors was not the intensity of the press but its timing. For forty-five minutes they had been allowed to build; after the interval the front two began curving their runs to cut the pass into the pivot, and suddenly the centre-backs were being invited to go long into a midfield they had already lost. The trigger was consistent — the moment the ball travelled square between the back three, the near-side winger jumped.\n\nOut of possession the home side settled into a mid-block, narrow, deliberately conceding the touchline. In possession they attacked almost exclusively through the left half-space, where the inverted full-back and the number ten manufactured a repeated three-against-two overload against an isolated wing-back. Twice inside ten minutes the visiting back line had to slide across, and twice the far-side runner arrived unmarked at the back post.\n\nThe equaliser came in transition, as most of the stadium suspected it would. A turnover thirty yards from the visitors' box, four passes, not a defender within touching distance of the ball carrier — the sort of goal that looks like chaos and is in fact the direct consequence of committing both wing-backs high with a back three that had no cover behind it. The visiting manager's response, a switch to a flat four, steadied the shape but surrendered the wide areas entirely, and after that the game was only ever going one way.",
+  "data": {
+    "title": "Timing, Not Intensity: A Second-Half Collapse",
+    "title_cn": "下半场崩盘：赢在时间点，不在强度",
+    "summary_cn": "一篇战术复盘。作者开门见山排除最流行的解释：客队难受不是因为逼抢多凶，而是因为逼抢的时间点。主队无球时退成中场收缩阵形、故意放掉边路；有球时几乎只打左肋，用内收边后卫和十号位反复做出三打二。最后作者把那粒看似混乱的扳平球定性为客队结构的直接后果：双翼卫压上、三中卫身后无保护。立场很硬：结果是设计出来的，不是运气。",
+    "source": "测试语料 · 原创（football）",
+    "level": "考研英语一",
+    "read_time": "6 分钟",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "What made the second half so uncomfortable for the visitors was not the intensity of the press but its timing. For forty-five minutes they had been allowed to build; after the interval the front two began curving their runs to cut the pass into the pivot",
+        "cn": "下半场让客队难受的，不是逼抢有多凶，而是逼抢的时机。前四十五分钟主队一直放他们从后场出球；中场休息之后，两名前锋开始把跑动路线兜成弧形，切断传给后腰的那条线，于是中卫们被「请」着往前长传，而那片中场他们早就丢了。",
+        "vocab": [
+          {
+            "word": "press",
+            "ipa": "pres",
+            "pos": "n.",
+            "cn": "逼抢、集体压迫式防守",
+            "syn": [
+              "pressing",
+              "high press"
+            ],
+            "note": "the press 默认指集体逼抢"
+          },
+          {
+            "word": "interval",
+            "ipa": "ˈɪntəvl",
+            "pos": "n.",
+            "cn": "中场休息",
+            "syn": [
+              "half-time",
+              "the break"
+            ],
+            "note": "球赛语境专指中场休息"
+          },
+          {
+            "word": "pivot",
+            "ipa": "ˈpɪvət",
+            "pos": "n.",
+            "cn": "中场支点，即单后腰位置",
+            "syn": [
+              "holding midfielder",
+              "anchor"
+            ],
+            "note": "the pivot 就是后腰位置"
+          }
+        ],
+        "sentence": {
+          "text": "What made the second half so uncomfortable for the visitors was not the intensity of the press but its timing.",
+          "main_clause": "What made the second half so uncomfortable was not the intensity but its timing.",
+          "chunks": [
+            {
+              "text": "What made the second half so uncomfortable for the visitors",
+              "role": "主语"
+            },
+            {
+              "text": "was",
+              "role": "谓语"
+            },
+            {
+              "text": "not the intensity of the press",
+              "role": "表语"
+            },
+            {
+              "text": "but its timing",
+              "role": "表语"
+            }
+          ],
+          "translation_tip": "主干是 What... was not A but B。推荐译法：「下半场让客队难受的不是逼抢有多凶，而是逼抢的时机。」常见偏差是把 What 从句当疑问句译成「是什么让……」——它是主语从句。"
+        }
+      },
+      {
+        "id": "s2",
+        "en": "Out of possession the home side settled into a mid-block, narrow, deliberately conceding the touchline. In possession they attacked almost exclusively through the left half-space, where the inverted full-back and the number ten manufactured a repeated three-against-two overload against an isolated wing-back.",
+        "cn": "无球时主队退成中场收缩阵形，横向压得很窄，有意把边线让出去。有球时他们几乎只从左肋进攻：内收的边后卫和十号位在那里反复做出三打二，打的是一名孤立无援的翼卫。",
+        "vocab": [
+          {
+            "word": "conceding",
+            "ipa": "kənˈsiːdɪŋ",
+            "pos": "v.",
+            "cn": "（战术上）主动让出、放弃",
+            "syn": [
+              "giving up",
+              "ceding"
+            ],
+            "note": "concede＋区域＝主动让出"
+          },
+          {
+            "word": "half-space",
+            "ipa": "ˈhɑːf speɪs",
+            "pos": "n.",
+            "cn": "肋部，边路与中路之间那条通道",
+            "syn": [
+              "inside channel",
+              "half space"
+            ],
+            "note": "现代进攻组织的主战场"
+          },
+          {
+            "word": "overload",
+            "ipa": "ˈəʊvələʊd",
+            "pos": "n.",
+            "cn": "局部人数优势",
+            "syn": [
+              "numerical advantage",
+              "extra man"
+            ],
+            "note": "常跟人数比数连用"
+          }
+        ],
+        "sentence": {
+          "text": "In possession they attacked almost exclusively through the left half-space, where the inverted full-back and the number ten manufactured a repeated three-against-two overload against an isolated wing-back.",
+          "main_clause": "they attacked through the left half-space",
+          "chunks": [
+            {
+              "text": "In possession",
+              "role": "状语"
+            },
+            {
+              "text": "they",
+              "role": "主语"
+            },
+            {
+              "text": "attacked",
+              "role": "谓语"
+            },
+            {
+              "text": "almost exclusively through the left half-space",
+              "role": "状语"
+            },
+            {
+              "text": "where the inverted full-back and the number ten manufactured a repeated three-against-two overload against an isolated wing-back",
+              "role": "定语从句"
+            }
+          ],
+          "translation_tip": "where 引导非限制性定语从句，先行词是 the left half-space，不是 they。推荐译法：「几乎只从左肋进攻，在那里内收边后卫和十号位反复做出三打二。」别把 where 顺手译成「当……时」。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "The equaliser came in transition, as most of the stadium suspected it would. A turnover thirty yards from the visitors' box, four passes, not a defender within touching distance of the ball carrier — the sort of goal that looks like chaos",
+        "cn": "扳平球来自攻防转换，看台上多数人早就料到会是这样。球权在离客队禁区三十码处易手，四脚传递，持球人身边连一个够得着的防守球员都没有——这种进球看上去像一团乱麻。",
+        "vocab": [
+          {
+            "word": "equaliser",
+            "ipa": "ˈiːkwəlaɪzə",
+            "pos": "n.",
+            "cn": "扳平比分的进球",
+            "syn": [
+              "levelling goal",
+              "equalizer"
+            ],
+            "note": "美式拼作 equalizer"
+          },
+          {
+            "word": "transition",
+            "ipa": "trænˈzɪʃn",
+            "pos": "n.",
+            "cn": "攻防转换，球权刚易手的那几秒",
+            "syn": [
+              "turnover phase",
+              "counter"
+            ],
+            "note": "in transition 是固定搭配"
+          },
+          {
+            "word": "turnover",
+            "ipa": "ˈtɜːnəʊvə",
+            "pos": "n.",
+            "cn": "球权易手、被断球",
+            "syn": [
+              "loss of possession",
+              "giveaway"
+            ],
+            "note": "商科里同一词是营业额"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "en": "and is in fact the direct consequence of committing both wing-backs high with a back three that had no cover behind it. The visiting manager's response, a switch to a flat four, steadied the shape but surrendered the wide areas entirely, and after that the game was only ever going one way.",
+        "cn": "而它其实是一个直接后果：两名翼卫全都压了上去，而三中卫身后没有任何保护。客队主帅的应对是改打平行四后卫，形状是稳住了，边路却被整片拱手让出，从那以后比赛的走向就只剩一个方向。",
+        "vocab": [
+          {
+            "word": "committing",
+            "ipa": "kəˈmɪtɪŋ",
+            "pos": "v.",
+            "cn": "把（兵力）投入前场、压上",
+            "syn": [
+              "pushing up",
+              "sending forward"
+            ],
+            "note": "commit high＝压上人数"
+          },
+          {
+            "word": "steadied",
+            "ipa": "ˈstedid",
+            "pos": "v.",
+            "cn": "稳住（阵型）",
+            "syn": [
+              "stabilised",
+              "settled"
+            ],
+            "note": "稳住形状≠解决问题"
+          },
+          {
+            "word": "surrendered",
+            "ipa": "səˈrendəd",
+            "pos": "v.",
+            "cn": "拱手让出（某片区域）",
+            "syn": [
+              "gave up",
+              "ceded"
+            ],
+            "note": "比 conceded 更强调彻底"
+          }
+        ],
+        "sentence": {
+          "text": "The visiting manager's response, a switch to a flat four, steadied the shape but surrendered the wide areas entirely, and after that the game was only ever going one way.",
+          "main_clause": "The visiting manager's response steadied the shape but surrendered the wide areas.",
+          "chunks": [
+            {
+              "text": "The visiting manager's response",
+              "role": "主语"
+            },
+            {
+              "text": "a switch to a flat four",
+              "role": "同位语"
+            },
+            {
+              "text": "steadied the shape",
+              "role": "谓语"
+            },
+            {
+              "text": "but surrendered the wide areas entirely",
+              "role": "谓语"
+            }
+          ],
+          "translation_tip": "全句的坎是 only ever going one way：别译成「只走了一条路」，推荐「走势已经不可逆」。同位语 a switch to a flat four 拆成破折号插入语即可。"
+        }
+      }
+    ],
+    "background": "press 指集体逼抢，mid-block 指防守重心放在中场的收缩阵形。half-space（肋部）是边路与中路之间的通道，是当代进攻的主战场。back three 即三中卫，两侧 wing-back 攻守兼顾，双双压上则身后空虚。transition 指球权刚易手的那几秒。",
+    "confusables": [
+      {
+        "word": "overload",
+        "ipa": "ˈəʊvələʊd",
+        "cn": "局部人数优势，本文指左肋的三打二",
+        "confused_with": "overlap",
+        "confused_cn": "边后卫从队友外侧套边前插的跑动",
+        "how_to_tell": "看后面跟的是人数还是路线：overload 后常接 three-against-two 这类比数；overlap 后接的是从谁的外侧插上。"
+      },
+      {
+        "word": "turnover",
+        "ipa": "ˈtɜːnəʊvə",
+        "cn": "球权易手，被对手断球的那一下",
+        "confused_with": "takeover",
+        "confused_cn": "接管、收购，控制权易主",
+        "how_to_tell": "看动作发生在球场还是公司：turnover 配 in transition、from the box 这类位置状语；takeover 配 bid、of the firm。"
+      },
+      {
+        "word": "pivot",
+        "ipa": "ˈpɪvət",
+        "cn": "中场支点，阵型里的单后腰位置",
+        "confused_with": "pivotal",
+        "confused_cn": "关键的、决定性的",
+        "how_to_tell": "看词性和冠词：the pivot 是带冠词的名词，指球场上那个位置；pivotal 是形容词，只能修饰名词。别译成「关键」。"
+      }
+    ],
+    "argument_map": {
+      "claim_cn": "客队的崩盘不是被强度压垮，而是自己的结构选择被对手按时间点拆开的必然结果。",
+      "steps": [
+        {
+          "marker": "转折",
+          "text_cn": "先排除流行解释：难受的不是逼抢强度，而是逼抢的时机。"
+        },
+        {
+          "marker": "因果",
+          "text_cn": "触发点固定，球一横传边锋就上抢，中卫只能长传向已丢掉的中场。"
+        },
+        {
+          "marker": "递进",
+          "text_cn": "有球时集中打左肋造三打二，逼客队防线反复横移、后点漏人。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "扳平球看似混乱，实为双翼卫压上、三中卫身后无保护的直接后果。"
+        },
+        {
+          "marker": "让步",
+          "text_cn": "改平行四后卫确实稳住了形状，却把边路整片让出，走势已定。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 40 词左右英文写一段失球复盘：说明客队为什么会在转换中被扳平，必须用上 wing-backs、cover、transition 三个词。",
+      "hint_cn": "可套句型：The equaliser was less about ... than about ... / With both wing-backs committed high, there was no cover behind the back three."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "细节理解",
+        "q": "Out of possession, what did the home side actually do?",
+        "options": [
+          "A. They pressed high up the pitch to force turnovers.",
+          "B. They stayed compact centrally and gave up the touchline on purpose.",
+          "C. They dropped every player back into their own penalty area.",
+          "D. They man-marked the inverted full-back all over the pitch."
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "Out of possession the home side settled into a mid-block, narrow, deliberately conceding the touchline"
+        },
+        "why_correct": "引文说主队无球时退成中场收缩阵形，横向很窄，而且是「故意」让出边线。mid-block 说明防线高度在中场而非高位，deliberately conceding the touchline 说明放边路是主动选择。B 把这两点原样合起来。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "方向颠倒",
+            "why_wrong": "把 mid-block（退到中场收缩）读成 pressed high（高位压上），防守重心的高低正好反过来；这句讲的是往回退。"
+          },
+          {
+            "option": "C",
+            "trap": "过度推断",
+            "why_wrong": "原文只说退到中场高度并收窄，没说全员退进禁区；把 mid-block 加码成 low block 是自己往下拉了一层。"
+          },
+          {
+            "option": "D",
+            "trap": "张冠李戴",
+            "why_wrong": "inverted full-back 是主队有球时的进攻角色，被挪来当主队无球时的盯防对象；原文没有任何盯人安排。"
+          }
+        ],
+        "takeaway": "看到 concede 别条件反射译「丢球」——后面跟的是区域（the touchline）时，它是「主动让出」。"
+      },
+      {
+        "id": "q2",
+        "type": "指代关系",
+        "q": "在 but its timing 里，its 指代的是什么？",
+        "options": [
+          "A. the second half",
+          "B. the visitors",
+          "C. the press",
+          "D. the intensity"
+        ],
+        "answer": "C",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "What made the second half so uncomfortable for the visitors was not the intensity of the press but its timing"
+        },
+        "why_correct": "引文说：难受的不是「逼抢的强度」，而是「它的时机」。not A but B 两项必须同级，A 是 the intensity of the press，B 便是 the timing of the press，省掉的部分由 its 顶替。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "张冠李戴",
+            "why_wrong": "the second half 是被形容「难受」的时间段，不是被度量强度和时机的那个动作，它不在 of 短语这条平行线上。"
+          },
+          {
+            "option": "B",
+            "trap": "偷换主语",
+            "why_wrong": "the visitors 是承受逼抢的一方，不是发出逼抢的一方；让 its 指它，等于把「逼抢的时机」说成「客队的时机」。"
+          },
+          {
+            "option": "D",
+            "trap": "逻辑错位",
+            "why_wrong": "the intensity 正是被 not 否定掉的那一项，its 若指它就成了「强度的时机」；并列两项不能自我嵌套。"
+          }
+        ],
+        "takeaway": "not A but B 里 B 省掉的成分照抄 A——找代词先行词，先看平行结构缺了什么。"
+      },
+      {
+        "id": "q3",
+        "type": "逻辑判断",
+        "q": "How does the writer finally explain the equaliser?",
+        "options": [
+          "A. As a lucky, chaotic goal that nobody could have prevented.",
+          "B. As proof that the home side's forwards were simply better.",
+          "C. As the built-in cost of pushing both wing-backs high.",
+          "D. As the result of one defender switching off completely."
+        ],
+        "answer": "C",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "and is in fact the direct consequence of committing both wing-backs high with a back three that had no cover behind it"
+        },
+        "why_correct": "引文说这球「其实是把两名翼卫都压上、而三中卫身后又没有保护」的直接后果。direct consequence 是作者亲自下的因果判断，矛头指向阵型安排本身，不指向运气，也不指向某个人。C 正是这个意思。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "望文生义",
+            "why_wrong": "只抓 looks like chaos 就下结论，漏掉紧跟的 and is in fact——这个转折正是要推翻「运气、混乱」的读法。"
+          },
+          {
+            "option": "B",
+            "trap": "无中生有",
+            "why_wrong": "原文自始至终分析结构，没有一句比较两队前锋的个人能力，「谁更强」是读者自己添进去的。"
+          },
+          {
+            "option": "D",
+            "trap": "以偏概全",
+            "why_wrong": "把整条防线身后无人保护的结构缺陷，缩小成某一名球员走神；原文说的是 no cover behind it。"
+          }
+        ],
+        "takeaway": "看到 looks like X and is in fact Y，重心永远在 Y——前半句是作者准备推翻的表象。"
+      },
+      {
+        "id": "q4",
+        "type": "推理判断",
+        "q": "What can be inferred about the visitors at the moment of the turnover?",
+        "options": [
+          "A. Nobody was close enough to slow the man on the ball.",
+          "B. Their goalkeeper had come too far off his line.",
+          "C. The home side needed a long spell of possession.",
+          "D. Their back line had already slid across to the far side."
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "A turnover thirty yards from the visitors' box, four passes, not a defender within touching distance of the ball carrier"
+        },
+        "why_correct": "引文摆了三个事实：球权在离客队禁区三十码处易手、只传了四脚、持球人身边一个「够得着距离」内的防守球员都没有。第三项直接说明当时无人能贴上去延阻，A 就是它的改写。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "无中生有",
+            "why_wrong": "门将站位原文一个字没提；把「持球人身边没有防守球员」脑补成「门将出击过大」，多加了原文没有的主体。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "引文明写 four passes，四脚就完成致命一击；说需要长时间控球，与原文强调的「快」正好相反。"
+          },
+          {
+            "option": "D",
+            "trap": "张冠李戴",
+            "why_wrong": "防线整体横移是上一段讲阵地进攻时的现象，被搬到这次转换失球的瞬间，两个场景的时间点不同。"
+          }
+        ],
+        "takeaway": "推理题只往前挪一步：引文说没人够得着，就只推到无人延阻，别推到「是谁的责任」。"
+      }
+    ],
+    "review": [
+      {
+        "word": "press",
+        "ipa": "pres",
+        "pos": "n.",
+        "cn": "逼抢、集体压迫式防守"
+      },
+      {
+        "word": "pivot",
+        "ipa": "ˈpɪvət",
+        "pos": "n.",
+        "cn": "中场支点，单后腰位置"
+      },
+      {
+        "word": "concede",
+        "ipa": "kənˈsiːd",
+        "pos": "v.",
+        "cn": "（战术上）主动让出某片区域"
+      },
+      {
+        "word": "overload",
+        "ipa": "ˈəʊvələʊd",
+        "pos": "n.",
+        "cn": "局部人数优势"
+      },
+      {
+        "word": "turnover",
+        "ipa": "ˈtɜːnəʊvə",
+        "pos": "n.",
+        "cn": "球权易手、被断球"
+      },
+      {
+        "word": "commit",
+        "ipa": "kəˈmɪt",
+        "pos": "v.",
+        "cn": "把兵力投入前场、压上"
+      }
+    ]
+  }
+}

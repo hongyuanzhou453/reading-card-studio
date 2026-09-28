@@ -1,0 +1,438 @@
+{
+  "article": "The case for scrapping the industrial subsidy regime is not a foolish one, and its advocates deserve better than the caricature they are usually handed. Subsidies do get captured. They are captured by incumbents with lobbying budgets, they distort relative prices in ways no minister can foresee, and they have an unfortunate habit of outliving the emergency that justified them. While the historical record contains a handful of celebrated successes, it also contains a much longer list of expensive monuments to ministerial enthusiasm, most of them quietly written off a decade later.\n\nThat said, the argument proves less than its proponents suppose. The relevant comparison is not between subsidy and some frictionless textbook market; it is between our subsidies and everybody else's. Capital allocation in semiconductors, batteries and grid equipment is already being shaped by state balance sheets in Washington, Beijing and Brussels. To abstain unilaterally is not to restore neutrality — it is to accept somebody else's industrial policy while forgoing the ability to write your own.\n\nIn fairness, this rebuttal has itself been abused. It has been stretched to justify propping up firms with no plausible route to viability, and the word \"strategic\" has done an enormous quantity of unearned work in departmental submissions. The discipline must therefore come from design rather than from abstention: hard sunset clauses, published cost-per-job figures, and a genuine willingness to let failures fail. Although that is harder than a moratorium, it is the only version that survives contact with the world as it is.",
+  "data": {
+    "title": "Discipline by Design, Not by Abstention",
+    "title_cn": "补贴该不该废：弃权不是中立",
+    "summary_cn": "先把对手的话说足，再限制其适用范围，是这类财经评论的标准打法。作者承认补贴会被在位者俘获、扭曲价格、活得比它要救的急还久；但他指出真正的比较不是补贴对无摩擦市场，而是本国补贴对别国补贴——关键产业的资本配置早已被各国国家资产负债表塑造，单方面弃权只是接受别人的产业政策。落点在制度设计，不在一刀切叫停。",
+    "source": "测试语料 · 原创（ftcolumn）",
+    "level": "考研英语一",
+    "read_time": "6 分钟",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "The case for scrapping the industrial subsidy regime is not a foolish one, and its advocates deserve better than the caricature they are usually handed. Subsidies do get captured. They are captured by incumbents with lobbying budgets, they distort relative prices in ways no minister can foresee, and they have an unfortunate habit of outliving the emergency that justified them.",
+        "cn": "主张废掉产业补贴这套体制，并不是什么蠢主意，持这种主张的人也不该被简化成一副漫画式的嘴脸。补贴确实会被俘获：被养得起游说预算的在位企业俘获；它们会以任何一位部长都预料不到的方式扭曲相对价格；而且还有个恼人的毛病——当初为它开绿灯的那场紧急状况早就过去了，补贴还活着。",
+        "vocab": [
+          {
+            "word": "scrapping",
+            "ipa": "ˈskræpɪŋ",
+            "pos": "v.",
+            "cn": "废除、彻底取消（制度、政策），不是\"刮擦\"",
+            "syn": [
+              "abolishing",
+              "axing",
+              "getting rid of"
+            ],
+            "note": "scrap a policy/plan 是固定说法"
+          },
+          {
+            "word": "incumbents",
+            "ipa": "ɪnˈkʌmbənts",
+            "pos": "n.",
+            "cn": "在位者；此处指已占住市场的现有企业",
+            "syn": [
+              "established firms",
+              "insiders"
+            ],
+            "note": "政治语境指现任者，商业语境指在位企业"
+          },
+          {
+            "word": "outliving",
+            "ipa": "ˌaʊtˈlɪvɪŋ",
+            "pos": "v.",
+            "cn": "比…活得久；此处指补贴比设立它的紧急状况存续更久",
+            "syn": [
+              "outlasting",
+              "surviving beyond"
+            ],
+            "note": "outlive its usefulness 高频搭配"
+          }
+        ],
+        "sentence": {
+          "text": "The case for scrapping the industrial subsidy regime is not a foolish one, and its advocates deserve better than the caricature they are usually handed.",
+          "main_clause": "The case is not a foolish one, and its advocates deserve better.",
+          "chunks": [
+            {
+              "text": "The case for scrapping the industrial subsidy regime",
+              "role": "主语（for 短语作后置定语）"
+            },
+            {
+              "text": "is not a foolish one",
+              "role": "谓语（系表，one 回指 case）"
+            },
+            {
+              "text": "its advocates deserve better than the caricature",
+              "role": "并列分句：主语＋谓语＋比较状语"
+            },
+            {
+              "text": "they are usually handed",
+              "role": "定语从句（省略关系词，修饰 caricature）"
+            }
+          ],
+          "translation_tip": "the caricature they are usually handed 省了关系词，等于 they are handed it——被动的是\"他们\"，不是漫画。译\"别人惯常扣给他们的那顶漫画式帽子\"。"
+        }
+      },
+      {
+        "id": "s2",
+        "en": "That said, the argument proves less than its proponents suppose. The relevant comparison is not between subsidy and some frictionless textbook market; it is between our subsidies and everybody else's. Capital allocation in semiconductors, batteries and grid equipment is already being shaped by state balance sheets in Washington, Beijing and Brussels.",
+        "cn": "话虽如此，这套论证能证明的东西比它的主张者以为的少。真正该拿来比的，不是补贴与某种没有摩擦的教科书式市场，而是我们的补贴与别人的补贴。在半导体、电池和电网设备上，资本往哪儿配置，早就在被华盛顿、北京和布鲁塞尔的国家资产负债表塑造了。",
+        "vocab": [
+          {
+            "word": "proponents",
+            "ipa": "prəˈpəʊnənts",
+            "pos": "n.",
+            "cn": "主张者、支持者；此处指主张废掉补贴的那一方",
+            "syn": [
+              "advocates",
+              "supporters"
+            ],
+            "note": "与 opponents 只差词根，别看反"
+          },
+          {
+            "word": "frictionless",
+            "ipa": "ˈfrɪkʃənləs",
+            "pos": "adj.",
+            "cn": "无摩擦的；经济学里指没有交易成本的理想市场",
+            "syn": [
+              "idealised",
+              "cost-free"
+            ],
+            "note": "常与 textbook market 连用，带贬义"
+          },
+          {
+            "word": "state balance sheets",
+            "ipa": "steɪt ˈbæləns ʃiːts",
+            "pos": "phr.",
+            "cn": "国家资产负债表；指政府直接掏钱、担保、持股",
+            "syn": [
+              "public finances",
+              "government money"
+            ],
+            "note": "财经文里等于\"国家出资下场\""
+          }
+        ],
+        "sentence": {
+          "text": "Capital allocation in semiconductors, batteries and grid equipment is already being shaped by state balance sheets in Washington, Beijing and Brussels.",
+          "main_clause": "Capital allocation is already being shaped by state balance sheets.",
+          "chunks": [
+            {
+              "text": "Capital allocation",
+              "role": "主语"
+            },
+            {
+              "text": "in semiconductors, batteries and grid equipment",
+              "role": "后置定语（把主谓顶开）"
+            },
+            {
+              "text": "is already being shaped",
+              "role": "谓语（现在进行时的被动）"
+            },
+            {
+              "text": "by state balance sheets in Washington, Beijing and Brussels",
+              "role": "施事状语"
+            }
+          ],
+          "translation_tip": "主语 Capital allocation 与谓语被 in… 一串介词短语顶开；is already being shaped 是进行时被动，\"正在被塑造\"而非将来。译\"资本配置早已被各国国家资产负债表塑造\"。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "It has been stretched to justify propping up firms with no plausible route to viability, and the word \"strategic\" has done an enormous quantity of unearned work in departmental submissions. The discipline must therefore come from design rather than from abstention: hard sunset clauses, published cost-per-job figures, and a genuine willingness to let failures fail.",
+        "cn": "这套反驳被硬拉过来，给那些根本看不到活路的企业续命；而\"战略性\"这个词，在各部门递上去的材料里干了大量它并不配干的活。所以纪律必须来自制度设计，而不是来自袖手不干：硬性的日落条款、公开的每个岗位花了多少钱，以及真让该倒的企业倒掉的决心。",
+        "vocab": [
+          {
+            "word": "viability",
+            "ipa": "ˌvaɪəˈbɪləti",
+            "pos": "n.",
+            "cn": "存活能力；此处指企业能不能自己活下去、不再靠输血",
+            "syn": [
+              "survival",
+              "commercial soundness"
+            ],
+            "note": "route to viability 指扭亏路径"
+          },
+          {
+            "word": "unearned",
+            "ipa": "ˌʌnˈɜːnd",
+            "pos": "adj.",
+            "cn": "不配得的、名不副实的；此处指这个词担了它撑不起的论证分量",
+            "syn": [
+              "undeserved",
+              "unjustified"
+            ],
+            "note": "do unearned work 不能直译成\"干白活\""
+          },
+          {
+            "word": "sunset clauses",
+            "ipa": "ˈsʌnset ˌklɔːzɪz",
+            "pos": "n.",
+            "cn": "日落条款：到期自动失效、要续必须重新论证",
+            "syn": [
+              "expiry provisions",
+              "time limits"
+            ],
+            "note": "政策类文章的高频制度词"
+          }
+        ],
+        "sentence": {
+          "text": "The discipline must therefore come from design rather than from abstention: hard sunset clauses, published cost-per-job figures, and a genuine willingness to let failures fail.",
+          "main_clause": "The discipline must come from design rather than from abstention.",
+          "chunks": [
+            {
+              "text": "The discipline",
+              "role": "主语"
+            },
+            {
+              "text": "must therefore come from design",
+              "role": "谓语＋来源状语"
+            },
+            {
+              "text": "rather than from abstention",
+              "role": "对比状语（否定另一条路）"
+            },
+            {
+              "text": "hard sunset clauses, published cost-per-job figures, and a genuine willingness to let failures fail",
+              "role": "同位语（冒号后展开 design 的三项内容）"
+            }
+          ],
+          "translation_tip": "冒号后三项不是新主张，是 design 的同位展开，译时要挂回\"设计\"二字。let failures fail 别译成\"让失败失败\"，译\"该倒的就让它倒\"。"
+        }
+      }
+    ],
+    "background": "产业补贴是近几年欧美政策辩论的核心议题：美国的芯片法案、欧盟的绿色产业计划都在用国家财政直接改变半导体、电池、电网这些行业的投资走向。反对方的经典论据是\"监管俘获\"——补贴最终被有游说能力的在位企业拿走。作者不否认俘获风险，但拒绝把不补贴当成中立。",
+    "confusables": [
+      {
+        "word": "distort",
+        "ipa": "dɪˈstɔːt",
+        "cn": "扭曲（价格、事实），使其偏离本来的样子",
+        "confused_with": "distract",
+        "confused_cn": "使分心、转移注意力",
+        "how_to_tell": "看宾语：distort 后面是价格、事实、形象这类被弄变形的东西；distract 后面是人或注意力。本句宾语是 relative prices，只能是扭曲。"
+      },
+      {
+        "word": "proponents",
+        "ipa": "prəˈpəʊnənts",
+        "cn": "主张者（这里指主张废除补贴的人）",
+        "confused_with": "opponents",
+        "confused_cn": "反对者",
+        "how_to_tell": "看词根：pro- 是赞成，op- 是对着干。再看立场：作者正在反驳 its proponents，被反驳的是主张废补贴的一方，不是反对派。"
+      },
+      {
+        "word": "abstention",
+        "ipa": "əbˈstenʃn",
+        "cn": "弃权、不下场；这里指干脆不搞补贴",
+        "confused_with": "abstinence",
+        "confused_cn": "戒除（烟酒等）、禁欲",
+        "how_to_tell": "同一个 abstain 分出的两个名词：涉及投票、政策、行动选择用 abstention；涉及戒烟戒酒这类自我节制用 abstinence。"
+      }
+    ],
+    "argument_map": {
+      "claim_cn": "废掉补贴不是出路；纪律要靠补贴怎么设计来给，而不是靠不给补贴。",
+      "steps": [
+        {
+          "marker": "让步",
+          "text_cn": "先把对手的理由说足：补贴会被在位者俘获、扭曲价格、赖着不走。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "That said 处转向：这些理由只证明补贴有毛病，没证明该废。"
+        },
+        {
+          "marker": "因果",
+          "text_cn": "因为参照系错了——不是补贴对完美市场，而是本国补贴对别国补贴。"
+        },
+        {
+          "marker": "让步",
+          "text_cn": "再让一步：这套反驳自己也被滥用，\"战略性\"成了万能借口。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "所以纪律来自设计：日落条款、公开成本、真让失败者倒掉。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 30-50 词英文概括作者立场，必须包含一次让步和一次转折：先说反补贴一方对在哪，再说作者为什么仍不接受废除。",
+      "hint_cn": "起手可用 While critics are right that subsidies…, the author argues that…；收尾落到 discipline should come from design rather than abstention。"
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "主旨大意",
+        "q": "What is the author's overall position on industrial subsidies?",
+        "options": [
+          "A. Subsidies should be scrapped because incumbents almost always capture them.",
+          "B. Subsidies should be kept but disciplined by design rather than abandoned.",
+          "C. Subsidies work well whenever ministers can foresee the price distortions.",
+          "D. Subsidies are justified because rival states have abandoned industrial policy."
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "The discipline must therefore come from design rather than from abstention"
+        },
+        "why_correct": "引文说：纪律必须来自设计，而不是来自弃权不干。这一句正是作者的落点——他不否认补贴有毛病，但给的解法是加约束（日落条款、公开成本），不是干脆不搞。B 说的\"保留但用设计管住，而非放弃\"与它一一对应。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "方向颠倒",
+            "why_wrong": "把第一段的让步当成了主张。那段是作者替对手把话说足，他自己的结论恰恰是不废。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "原文只说没有部长能预见价格扭曲，从没给过\"能预见就有效\"这个条件，是选项自己加的。"
+          },
+          {
+            "option": "D",
+            "trap": "张冠李戴",
+            "why_wrong": "原文说华盛顿、北京、布鲁塞尔都在用国家资产负债表下场，是别人都在做，不是别人都放弃了。"
+          }
+        ],
+        "takeaway": "主旨题先找作者自己下判断的那句，让步段里的话通常不是他的立场。"
+      },
+      {
+        "id": "q2",
+        "type": "逻辑判断",
+        "q": "In 'The relevant comparison is not between subsidy and some frictionless textbook market; it is between our subsidies and everybody else's', what is the author doing?",
+        "options": [
+          "A. Rejecting one benchmark and substituting a different, real-world one.",
+          "B. Admitting that subsidies cannot match textbook markets on efficiency.",
+          "C. Claiming that our subsidies are better designed than everybody else's.",
+          "D. Arguing that comparisons between different countries are basically unhelpful."
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "The relevant comparison is not between subsidy and some frictionless textbook market; it is between our subsidies and everybody else's"
+        },
+        "why_correct": "引文是\"不是 A，而是 B\"的句式：先否掉\"补贴对无摩擦教科书市场\"这个参照系，再换上\"本国补贴对别国补贴\"。他做的是换比较基准，不是给补贴打分，A 正好描述了这个动作。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "无中生有",
+            "why_wrong": "作者只说这个参照系不相关，没有承认补贴在效率上比不过教科书市场，这层让步是选项加的。"
+          },
+          {
+            "option": "C",
+            "trap": "过度推断",
+            "why_wrong": "原文只把比较对象换成别国补贴，对两者高下一个字没说，C 替作者补了一个结论。"
+          },
+          {
+            "option": "D",
+            "trap": "方向颠倒",
+            "why_wrong": "国与国之间的补贴比较正是作者要立的参照系，D 把他主张的那一个说成没用。"
+          }
+        ],
+        "takeaway": "看到 is not X; it is Y，先判断作者是在换参照系还是在下结论，多数时候是前者。"
+      },
+      {
+        "id": "q3",
+        "type": "词义猜测",
+        "q": "In 'the word \"strategic\" has done an enormous quantity of unearned work', \"unearned\" 最接近的意思是：",
+        "options": [
+          "A. not deserved by the cases it is used to justify",
+          "B. not paid for by the department that submitted it",
+          "C. not yet finished by the officials who started it",
+          "D. not profitable for the firms that receive support"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "It has been stretched to justify propping up firms with no plausible route to viability"
+        },
+        "why_correct": "引文说这套说法被硬拉来给根本没有活路的企业续命。既然被救的企业本就撑不住，那么\"战略性\"这顶帽子扛的论证分量就是它不配扛的。unearned 正是\"没挣来的、名不副实的\"，A 与之吻合。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "望文生义",
+            "why_wrong": "把 earn 读成\"挣钱付款\"，于是 unearned 成了没花钱的。原文谈的是论证站不站得住，不是费用。"
+          },
+          {
+            "option": "C",
+            "trap": "望文生义",
+            "why_wrong": "把 unearned 当成 unfinished。earn 与\"完成\"无关，原文也没提任何工作进度。"
+          },
+          {
+            "option": "D",
+            "trap": "偷换主语",
+            "why_wrong": "不盈利的是企业，但 unearned 修饰的是\"战略性\"这个词干的活，主语被从词挪到了企业。"
+          }
+        ],
+        "takeaway": "猜词先看它前后那句在干什么，别只拆词根。"
+      },
+      {
+        "id": "q4",
+        "type": "细节理解",
+        "q": "According to the first paragraph, why do subsidies tend to stay in place?",
+        "options": [
+          "A. They outlive the emergency that was used to justify them.",
+          "B. Ministers deliberately design them to distort relative prices.",
+          "C. Emergencies keep recurring, so the subsidies remain necessary.",
+          "D. Lobbying budgets are the only reason ministers approve them."
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "they have an unfortunate habit of outliving the emergency that justified them"
+        },
+        "why_correct": "引文说补贴有个恼人的毛病：比当初为它开绿灯的那场紧急状况活得更久。紧急状况结束了补贴还在，这正是 A 说的\"补贴的寿命超过了为它辩护的那个理由\"。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "方向颠倒",
+            "why_wrong": "原文是 no minister can foresee，扭曲发生在没人预见得到的方向上，B 把\"无法预见\"改成了\"刻意设计\"。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "原文只说补贴比紧急状况活得久，没说紧急状况反复发生因而补贴仍有必要，这个因果是选项自造的。"
+          },
+          {
+            "option": "D",
+            "trap": "绝对化表述",
+            "why_wrong": "原文说在位企业靠游说预算俘获补贴，没说游说是部长批准补贴的唯一原因，D 加了\"只有\"。"
+          }
+        ]
+      }
+    ],
+    "review": [
+      {
+        "word": "scrap",
+        "ipa": "skræp",
+        "pos": "v.",
+        "cn": "废除（制度、政策）"
+      },
+      {
+        "word": "incumbent",
+        "ipa": "ɪnˈkʌmbənt",
+        "pos": "n.",
+        "cn": "在位者；已占住市场的现有企业"
+      },
+      {
+        "word": "outlive",
+        "ipa": "ˌaʊtˈlɪv",
+        "pos": "v.",
+        "cn": "比…存续更久"
+      },
+      {
+        "word": "proponent",
+        "ipa": "prəˈpəʊnənt",
+        "pos": "n.",
+        "cn": "主张者、支持者"
+      },
+      {
+        "word": "viability",
+        "ipa": "ˌvaɪəˈbɪləti",
+        "pos": "n.",
+        "cn": "存活能力、能自己活下去的可能"
+      },
+      {
+        "word": "sunset clause",
+        "ipa": "ˈsʌnset klɔːz",
+        "pos": "n.",
+        "cn": "日落条款：到期自动失效"
+      }
+    ]
+  }
+}

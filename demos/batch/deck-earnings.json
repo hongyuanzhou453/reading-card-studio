@@ -1,0 +1,491 @@
+{
+  "article": "Consolidated net revenue for fiscal 2025 was $4.82 billion, an increase of 6.1% on a reported basis and 8.4% on an FX-neutral basis, reflecting continued momentum in the subscription franchise, partially offset by the anticipated runoff of legacy perpetual licences. Organic growth, which excludes the contribution of the Halstead acquisition completed in the second quarter, was 5.2%. Gross margin expanded 140 basis points to 71.3%, driven principally by mix shift toward higher-margin recurring revenue and by the datacentre consolidation programme substantially completed in the third quarter, partially offset by elevated cloud hosting costs and by a one-time charge relating to the retirement of two owned facilities.\n\nOperating expenses rose 4.9% year over year — below the rate of revenue growth — as disciplined headcount management more than absorbed the incremental amortisation associated with acquired intangibles. Free cash flow of $912 million represented a conversion rate of 94% of non-GAAP net income, compared with 88% in the prior year.\n\nManagement notes several headwinds entering fiscal 2026. Pricing pressure in the EMEA mid-market channel has intensified; public-sector deal cycles have lengthened by approximately three weeks on average; and the dollar, if sustained at current spot rates, would represent an estimated 150 basis point drag on reported revenue. Guidance accordingly contemplates reported revenue growth of 4% to 6%, with the low end reflecting a scenario in which macroeconomic softness extends into the second half and renewals slip across the quarter boundary.",
+  "data": {
+    "source": "测试语料 · 原创（earnings）",
+    "level": "考研英语一",
+    "read_time": "8 分钟",
+    "title": "Momentum in 2025, Headwinds Into 2026",
+    "title_cn": "利润率在变好，增速却要降档",
+    "summary_cn": "软件公司 2025 财年的管理层讨论。前半段报喜：收入 48.2 亿美元，剔汇率增 8.4%，毛利率提高 140 个基点，费用增速低于收入增速，现金转化率从 88% 升到 94%。后半段自己泼冷水：欧洲价格战、公共部门决策变慢、美元升值，2026 指引压到 4%-6%。读法要点：把已发生的数字和附条件的预测分开看。",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "Consolidated net revenue for fiscal 2025 was $4.82 billion, an increase of 6.1% on a reported basis and 8.4% on an FX-neutral basis, reflecting continued momentum in the subscription franchise, partially offset by the anticipated runoff of legacy perpetual licences. Organic growth, which excludes the contribution of the Halstead acquisition completed in the second quarter, was 5.2%.",
+        "cn": "2025 财年合并净收入 48.2 亿美元，按报告口径增长 6.1%，按固定汇率口径增长 8.4%，增长来自订阅业务势头不减，一部分被预期之内的旧版永久授权收入退坡抵消掉了。剔除第二季度完成的 Halstead 收购的贡献后，有机增长为 5.2%。",
+        "vocab": [
+          {
+            "word": "consolidated",
+            "ipa": "kənˈsɒlɪdeɪtɪd",
+            "pos": "adj.",
+            "cn": "合并口径的（把子公司并进来算的）",
+            "syn": [
+              "combined",
+              "group-level"
+            ],
+            "note": "并表口径，不是「巩固」"
+          },
+          {
+            "word": "FX-neutral",
+            "ipa": "ˌef eks ˈnjuːtrəl",
+            "pos": "adj.",
+            "cn": "固定汇率口径的，剔除汇率波动后的",
+            "syn": [
+              "constant-currency"
+            ],
+            "note": "与 reported 口径对照看"
+          },
+          {
+            "word": "runoff",
+            "ipa": "ˈrʌnɒf",
+            "pos": "n.",
+            "cn": "存量业务到期不续、逐步归零",
+            "syn": [
+              "wind-down",
+              "gradual expiry"
+            ],
+            "note": "不是「流走」，也不是「决胜局」"
+          }
+        ],
+        "sentence": {
+          "text": "Consolidated net revenue for fiscal 2025 was $4.82 billion, an increase of 6.1% on a reported basis and 8.4% on an FX-neutral basis, reflecting continued momentum in the subscription franchise, partially offset by the anticipated runoff of legacy perpetual licences.",
+          "main_clause": "Consolidated net revenue was $4.82 billion",
+          "chunks": [
+            {
+              "text": "Consolidated net revenue for fiscal 2025",
+              "role": "主语"
+            },
+            {
+              "text": "was $4.82 billion",
+              "role": "谓语"
+            },
+            {
+              "text": "an increase of 6.1% on a reported basis and 8.4% on an FX-neutral basis",
+              "role": "同位语"
+            },
+            {
+              "text": "reflecting continued momentum in the subscription franchise",
+              "role": "非谓语（现在分词，说明来源）"
+            },
+            {
+              "text": "partially offset by the anticipated runoff of legacy perpetual licences",
+              "role": "非谓语（过去分词，说明反向力）"
+            }
+          ],
+          "translation_tip": "两个分词一正一反，别都译成挂在主语后的长定语。推荐拆成三个短句：「收入 48.2 亿美元，增长 6.1%；动力来自订阅业务，一部分被旧授权退坡抵消。」"
+        }
+      },
+      {
+        "id": "s2",
+        "en": "Gross margin expanded 140 basis points to 71.3%, driven principally by mix shift toward higher-margin recurring revenue and by the datacentre consolidation programme substantially completed in the third quarter, partially offset by elevated cloud hosting costs and by a one-time charge relating to the retirement of two owned facilities.",
+        "cn": "毛利率提高 140 个基点至 71.3%，主要靠收入结构向高毛利的经常性收入倾斜，以及第三季度基本完成的数据中心整合；升高的云托管成本、以及两处自有场所退役产生的一次性费用，抵消掉了其中一部分。",
+        "vocab": [
+          {
+            "word": "mix shift",
+            "ipa": "mɪks ʃɪft",
+            "pos": "n.",
+            "cn": "业务结构变化（高毛利收入占比上升）",
+            "syn": [
+              "change in revenue mix"
+            ],
+            "note": "解释毛利率变动的头号说法"
+          },
+          {
+            "word": "recurring revenue",
+            "ipa": "rɪˈkɜːrɪŋ ˈrevənjuː",
+            "pos": "n.",
+            "cn": "经常性收入：订阅、续费这类会反复发生的收入",
+            "syn": [
+              "subscription revenue"
+            ],
+            "note": "反面是 one-time"
+          },
+          {
+            "word": "substantially",
+            "ipa": "səbˈstænʃəli",
+            "pos": "adv.",
+            "cn": "大体上、基本上（这里指「基本完成」）",
+            "syn": [
+              "largely",
+              "for the most part"
+            ],
+            "note": "这里不是「大量地」"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "en": "Operating expenses rose 4.9% year over year — below the rate of revenue growth — as disciplined headcount management more than absorbed the incremental amortisation associated with acquired intangibles. Free cash flow of $912 million represented a conversion rate of 94% of non-GAAP net income, compared with 88% in the prior year.",
+        "cn": "运营费用同比上涨 4.9%，低于收入增速——人员管理的克制不仅消化掉了收购无形资产带来的新增摊销，还有富余。自由现金流 9.12 亿美元，相当于非公认会计准则净利润的 94%，上年这一转化率是 88%。",
+        "vocab": [
+          {
+            "word": "amortisation",
+            "ipa": "əˌmɔːtaɪˈzeɪʃn",
+            "pos": "n.",
+            "cn": "（无形资产的）摊销",
+            "syn": [
+              "writing off over time"
+            ],
+            "note": "英式拼写，美式 -ization"
+          },
+          {
+            "word": "absorbed",
+            "ipa": "əbˈzɔːbd",
+            "pos": "v.",
+            "cn": "（把成本）消化掉、自行吸收，不外溢到利润",
+            "syn": [
+              "offset",
+              "covered"
+            ],
+            "note": "more than = 消化后有富余"
+          },
+          {
+            "word": "conversion rate",
+            "ipa": "kənˈvɜːʃn reɪt",
+            "pos": "n.",
+            "cn": "（现金）转化率：自由现金流占净利润的比例",
+            "syn": [
+              "cash conversion"
+            ],
+            "note": "与营销的「转化率」无关"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "en": "Management notes several headwinds entering fiscal 2026. Pricing pressure in the EMEA mid-market channel has intensified; public-sector deal cycles have lengthened by approximately three weeks on average; and the dollar, if sustained at current spot rates, would represent an estimated 150 basis point drag on reported revenue.",
+        "cn": "管理层点出进入 2026 财年的几股逆风：欧洲、中东与非洲中端市场的价格压力在加剧；公共部门的成交周期平均拉长了大约三周；美元若维持在当前即期汇率，估计会对报告口径收入造成约 150 个基点的拖累。",
+        "vocab": [
+          {
+            "word": "headwinds",
+            "ipa": "ˈhedwɪndz",
+            "pos": "n.",
+            "cn": "逆风：让业绩变难的不利因素",
+            "syn": [
+              "adverse factors"
+            ],
+            "note": "反义是 tailwinds 顺风"
+          },
+          {
+            "word": "intensified",
+            "ipa": "ɪnˈtensɪfaɪd",
+            "pos": "v.",
+            "cn": "加剧了、变得更激烈",
+            "syn": [
+              "escalated",
+              "sharpened"
+            ],
+            "note": "完成时：已经发生且仍在持续"
+          },
+          {
+            "word": "spot rates",
+            "ipa": "spɒt reɪts",
+            "pos": "n.",
+            "cn": "即期汇率，眼下市场上的汇率水平",
+            "syn": [
+              "current exchange rates"
+            ],
+            "note": "spot 在金融里是「当下成交」"
+          }
+        ],
+        "sentence": {
+          "text": "Pricing pressure in the EMEA mid-market channel has intensified; public-sector deal cycles have lengthened by approximately three weeks on average; and the dollar, if sustained at current spot rates, would represent an estimated 150 basis point drag on reported revenue.",
+          "main_clause": "Pricing pressure has intensified; deal cycles have lengthened; and the dollar would represent a drag",
+          "chunks": [
+            {
+              "text": "Pricing pressure in the EMEA mid-market channel has intensified",
+              "role": "并列分句一（主谓）"
+            },
+            {
+              "text": "public-sector deal cycles have lengthened by approximately three weeks on average",
+              "role": "并列分句二（主谓＋状语）"
+            },
+            {
+              "text": "and the dollar",
+              "role": "并列分句三的主语"
+            },
+            {
+              "text": "if sustained at current spot rates",
+              "role": "插入语（条件状语）"
+            },
+            {
+              "text": "would represent an estimated 150 basis point drag on reported revenue",
+              "role": "谓语＋宾语"
+            }
+          ],
+          "translation_tip": "两个分号等于「其一…其二…其三」，别硬串成一句。第三条的 if 从句卡在主语和谓语中间，先把它挪到句首再译：「美元若维持当前汇率，将拖累报告口径收入约 150 个基点。」"
+        }
+      }
+    ],
+    "background": "MD&A（管理层讨论与分析）是年报里管理层自述业绩的部分，经法务打磨：已发生的数字说得硬，前瞻的话一律裹条件。软件公司近十年在把永久授权换成按年订阅，所以「订阅在涨」与「旧授权退坡」并存。三个口径别混：reported 含汇率，FX-neutral 剔汇率，organic 再剔。",
+    "confusables": [
+      {
+        "word": "basis points",
+        "ipa": "ˈbeɪsɪs pɔɪnts",
+        "cn": "基点，1 个基点 = 0.01 个百分点",
+        "confused_with": "percentage points",
+        "confused_cn": "百分点，1 个百分点 = 1%",
+        "how_to_tell": "看量级差 100 倍：expanded 140 basis points 是毛利率提高 1.4 个百分点，不是 140%，也不是 140 个百分点。"
+      },
+      {
+        "word": "FX-neutral",
+        "ipa": "ˌef eks ˈnjuːtrəl",
+        "cn": "固定汇率口径：剔掉汇率波动后的增速",
+        "confused_with": "organic growth",
+        "confused_cn": "有机增长：剔掉并购贡献后的内生增速",
+        "how_to_tell": "看它剔的是什么：FX-neutral 剔汇率，organic 剔并购（本文 excludes 后面跟的是 acquisition），reported 两样都不剔。"
+      },
+      {
+        "word": "amortisation",
+        "ipa": "əˌmɔːtaɪˈzeɪʃn",
+        "cn": "摊销：无形资产按年分摊成本",
+        "confused_with": "depreciation",
+        "confused_cn": "折旧：厂房设备等有形资产分摊成本",
+        "how_to_tell": "看分摊的是什么资产：本文跟着 acquired intangibles，就只能是摊销；跟 property/equipment 才是折旧。"
+      }
+    ],
+    "hedging": {
+      "intro_cn": "通篇只有管理层一个声音，但硬度分层很清楚：讲已经发生的数字不留余地，讲 2026 的变量则层层加条件——把确信度当旋钮在拧。",
+      "ladder": [
+        {
+          "en": "if sustained at current spot rates",
+          "cn": "纯假设：只说「万一停在现在的汇率」，不判断它会不会停。",
+          "strength": 1,
+          "whose": "作者"
+        },
+        {
+          "en": "would represent an estimated 150 basis point drag",
+          "cn": "条件成立才兑现，estimated 再补一刀：这是测算，不是已发生。",
+          "strength": 2,
+          "whose": "作者"
+        },
+        {
+          "en": "have lengthened by approximately three weeks on average",
+          "cn": "事已发生，但用 approximately + on average 给数字留误差。",
+          "strength": 3,
+          "whose": "作者"
+        },
+        {
+          "en": "driven principally by mix shift toward higher-margin recurring revenue",
+          "cn": "归因留口子：principally 是「主要靠它」，不排除还有别的原因。",
+          "strength": 4,
+          "whose": "作者"
+        },
+        {
+          "en": "Pricing pressure in the EMEA mid-market channel has intensified",
+          "cn": "不留余地的断言：完成时直接认账，价格战已经在打了。",
+          "strength": 5,
+          "whose": "作者"
+        }
+      ]
+    },
+    "argument_map": {
+      "claim_cn": "2025 的增长质量是真的变好了，但 2026 增速要降档，而且降到哪一档取决于外部变量。",
+      "steps": [
+        {
+          "marker": "因果",
+          "text_cn": "先摆成绩：收入增 6.1%，剔汇率增 8.4%，动力来自订阅业务。"
+        },
+        {
+          "marker": "让步",
+          "text_cn": "主动认账：这里面有并购贡献，剔掉后有机增长只有 5.2%。"
+        },
+        {
+          "marker": "递进",
+          "text_cn": "再证质量：毛利率 +140bp、费用增速低于收入、现金转化率 88%→94%。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "笔锋一转，点出 2026 三股逆风：欧洲价格战、公共部门变慢、美元。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "所以指引降到 4%-6%，低端对应宏观走软延续、续约跨季的情形。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 30-50 词英文写一段「投资者速览」：一句话讲 2025 的增长质量，一句话讲 2026 最大的不确定项，其中汇率必须用一个 if 条件句处理。",
+      "hint_cn": "支架：Revenue rose 8.4% on an FX-neutral basis, with margins ... Management flags ... If the dollar stays at current spot rates, growth would ..."
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "推理判断",
+        "q": "Why was reported revenue growth lower than FX-neutral growth in fiscal 2025?",
+        "options": [
+          "A. Currency movements held the reported figure below the FX-neutral figure",
+          "B. The Halstead acquisition was excluded from the reported figure",
+          "C. Subscription momentum slowed during the second half of the year",
+          "D. Perpetual licence runoff turned out larger than management expected"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "an increase of 6.1% on a reported basis and 8.4% on an FX-neutral basis"
+        },
+        "why_correct": "引文把两个口径并排给出：报告口径 6.1%，固定汇率口径 8.4%。两者唯一的差别就是汇率——固定汇率口径把汇率影响剔掉后更高，说明汇率正好把报告增速往下拽了约 2.3 个百分点，A 说的就是这个差值的来源。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "张冠李戴",
+            "why_wrong": "被剔掉 Halstead 收购的是后一句的 organic growth，不是报告口径。选项把两个口径的定义对调了。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "原文对订阅业务的表述是 continued momentum，势头不减；全文没有任何半年度放缓的说法，这是凭空加的。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "原文写的是 anticipated runoff——预期之内的退坡；选项把「预期之内」改成「超出预期」，多走了一步。"
+          }
+        ],
+        "takeaway": "看到 reported 与 FX-neutral 两个增速并排，先做减法：差额就是汇率的方向和幅度。"
+      },
+      {
+        "id": "q2",
+        "type": "词义猜测",
+        "q": "「the anticipated runoff of legacy perpetual licences」里的 runoff 最接近哪个意思？",
+        "options": [
+          "A. 旧版永久授权的收入按预期自然到期、逐步归零",
+          "B. 资金从旧授权业务里流走，形成现金外流",
+          "C. 客户成批流失，转投竞争对手的产品",
+          "D. 旧授权收入的下滑幅度超出了管理层的预期"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s1",
+          "quote": "reflecting continued momentum in the subscription franchise, partially offset by the anticipated runoff of legacy perpetual licences"
+        },
+        "why_correct": "引文说增长来自订阅业务的持续势头，而这股势头被「预期之内的 legacy perpetual licences 的 runoff」部分抵消。它与增长方向相反，又冠以 anticipated，只能是旧授权收入按计划到期、逐年归零。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "望文生义",
+            "why_wrong": "把 run off 拆成「跑掉、流走」按字面理解成现金外流；但原文里它修饰的是 licences 这类收入来源，不是现金。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "原文只说旧授权在退坡，没有交代客户去了哪里，更没提竞争对手，抢客这层意思是选项自己加的。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "anticipated 明确说这是预期之内的事；选项把它反读成超预期，篡改的正是这个修饰语。"
+          }
+        ],
+        "takeaway": "猜词先看它在句中的力学位置：被 partially offset by 领着，就一定是与增长反向的那股力。"
+      },
+      {
+        "id": "q3",
+        "type": "语气强度",
+        "q": "关于美元对 2026 财年报告收入的影响，管理层的语气最接近哪一项？",
+        "options": [
+          "A. 已经确认发生的 150 个基点收入拖累",
+          "B. 只有汇率停在当前水平才会兑现的一个测算",
+          "C. 管理层判断美元不会维持在当前水平",
+          "D. 汇率是三股逆风里最确定会兑现的一项"
+        ],
+        "answer": "B",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "the dollar, if sustained at current spot rates, would represent an estimated 150 basis point drag"
+        },
+        "why_correct": "引文一句话上了三重限定：if sustained 是条件，would 是虚拟语气，an estimated 说明数字是测算值。三样叠在一起，意思是「汇率若停在眼下的位置，才会有约 150 个基点的拖累」，B 正是这个附条件的测算。",
+        "distractors": [
+          {
+            "option": "A",
+            "trap": "绝对化表述",
+            "why_wrong": "把 if…would 的条件预测读成既成事实，抹掉了整句的假设前提，这是财报语言最常被误读的地方。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "if sustained 只是设定前提，管理层对美元会不会维持当前水平根本不表态，选项替他们下了判断。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "三股逆风原文用分号平列，没比过确定性；何况汇率恰恰是唯一被条件句包住的一项。"
+          }
+        ],
+        "takeaway": "看到 if … would … an estimated 三件套，先把那个数字降级成「情景测算」再往下读。"
+      },
+      {
+        "id": "q4",
+        "type": "逻辑判断",
+        "q": "「Operating expenses rose 4.9% year over year — below the rate of revenue growth」这句话可以直接支持下面哪一条判断？",
+        "options": [
+          "A. 费用增速低于收入增速，经营杠杆开始起作用",
+          "B. 公司在 2025 财年削减了员工总数",
+          "C. 收购带来的摊销费用在本财年下降了",
+          "D. 自由现金流转化率的提升来自费用管控"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "Operating expenses rose 4.9% year over year — below the rate of revenue growth"
+        },
+        "why_correct": "引文说运营费用同比涨 4.9%，并当场用破折号标注「低于收入增速」。收入涨 6.1%、费用只涨 4.9%，同样一块钱收入摊到的费用变少，利润率会被自然撑开——这就是 A 说的经营杠杆。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "过度推断",
+            "why_wrong": "disciplined headcount management 只说人员管理克制，可能是放缓招聘；选项直接推成裁员，多走了一步。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "incremental amortisation 是收购带来的新增摊销，原文说它被费用纪律消化掉了，不是它自己在下降。"
+          },
+          {
+            "option": "D",
+            "trap": "逻辑错位",
+            "why_wrong": "转化率 88% 升到 94% 是另一句给的事实，原文没把它归因到费用管控，这条因果是选项自己搭的。"
+          }
+        ],
+        "takeaway": "「A rose X% — below the rate of B」这种破折号插入式比较，是财报里说经营杠杆的固定写法。"
+      }
+    ],
+    "review": [
+      {
+        "word": "consolidated",
+        "ipa": "kənˈsɒlɪdeɪtɪd",
+        "pos": "adj.",
+        "cn": "合并口径的"
+      },
+      {
+        "word": "runoff",
+        "ipa": "ˈrʌnɒf",
+        "pos": "n.",
+        "cn": "存量业务到期不续、逐步归零"
+      },
+      {
+        "word": "mix shift",
+        "ipa": "mɪks ʃɪft",
+        "pos": "n.",
+        "cn": "业务结构变化（高毛利占比上升）"
+      },
+      {
+        "word": "amortisation",
+        "ipa": "əˌmɔːtaɪˈzeɪʃn",
+        "pos": "n.",
+        "cn": "无形资产摊销"
+      },
+      {
+        "word": "absorb",
+        "ipa": "əbˈzɔːb",
+        "pos": "v.",
+        "cn": "消化、自行吸收（成本）"
+      },
+      {
+        "word": "headwind",
+        "ipa": "ˈhedwɪnd",
+        "pos": "n.",
+        "cn": "逆风，不利因素"
+      }
+    ]
+  }
+}

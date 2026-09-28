@@ -1,0 +1,488 @@
+{
+  "article": "This article examines the relationship between municipal fiscal decentralisation and the durability of local civic associations, a relationship that has been asserted rather more frequently than it has been tested. Drawing on a panel of 214 mid-sized municipalities observed between 1998 and 2019, and exploiting a sequence of staggered statutory reforms that reallocated property-tax authority from provincial to municipal administrations, it is argued that the effect of decentralisation on associational density is conditional upon pre-existing administrative capacity, such that municipalities entering the reform period with comparatively professionalised bureaucracies exhibit a sustained increase in the formation and survival of voluntary organisations, whereas municipalities lacking such capacity experience an initial expansion followed by a pronounced contraction within approximately seven years. The mechanism proposed here is one of credible commitment: where local administrations are perceived as capable of honouring multi-year funding arrangements, associations prove willing to incur the fixed costs of formalisation. Alternative explanations grounded in population composition, regional labour-market conditions, and partisan control of the municipal council are considered and are not found to account for the observed heterogeneity. The findings qualify a substantial body of scholarship in which decentralisation is treated as uniformly enabling for civil society, and they suggest that the sequencing of administrative reform relative to fiscal reform merits considerably greater analytical attention than it has hitherto received. Limitations arising from the coarseness of the associational register, and from the exclusion of informal groupings, are discussed at length.",
+  "data": {
+    "title": "Decentralisation Helps Only Where Capacity Exists",
+    "title_cn": "分权未必赋能：行政能力才是分水岭",
+    "summary_cn": "本文检验一个「被断言多、被检验少」的说法：财政分权是否让地方社团更长命。作者用 214 个中等市镇的面板数据，借交错推行的房产税权下放改革做识别，结论是有条件的——改革前官僚体系较专业化的市镇，社团成立与存活持续上升；能力不足的市镇先扩张、约七年后大幅收缩。机制是可信承诺，作者据此限定「分权一律赋能公民社会」的旧说。",
+    "source": "测试语料 · 原创（academic）",
+    "level": "考研英语一",
+    "read_time": "12 分钟",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "This article examines the relationship between municipal fiscal decentralisation and the durability of local civic associations, a relationship that has been asserted rather more frequently than it has been tested. Drawing on a panel of 214 mid-sized municipalities observed between 1998 and 2019, and exploiting a sequence of staggered statutory reforms that reallocated property-tax authority from provincial to municipal administrations,",
+        "cn": "本文考察市镇财政分权与地方公民社团存续之间的关系——这层关系被人反复断言，真正拿去检验的次数却少得多。研究依托 214 个中等规模市镇 1998 至 2019 年的面板数据，并利用一连串分批错开推行的立法改革：这些改革把房产税权限从省级行政机构下放到了市镇一级。",
+        "vocab": [
+          {
+            "word": "asserted",
+            "ipa": "əˈsɜːtɪd",
+            "pos": "v.",
+            "cn": "断言、（未经检验地）主张",
+            "syn": [
+              "claimed",
+              "maintained"
+            ],
+            "note": "与 tested 对举，暗含「缺检验」"
+          },
+          {
+            "word": "staggered",
+            "ipa": "ˈstæɡəd",
+            "pos": "adj.",
+            "cn": "分批错开推行的",
+            "syn": [
+              "phased",
+              "sequenced"
+            ],
+            "note": "计量里 staggered reform＝交错改革"
+          },
+          {
+            "word": "statutory",
+            "ipa": "ˈstætʃʊtəri",
+            "pos": "adj.",
+            "cn": "法定的、由立法确立的",
+            "syn": [
+              "legislated",
+              "legally mandated"
+            ],
+            "note": "指改革走的是立法程序"
+          }
+        ],
+        "sentence": {
+          "text": "This article examines the relationship between municipal fiscal decentralisation and the durability of local civic associations, a relationship that has been asserted rather more frequently than it has been tested.",
+          "main_clause": "This article examines the relationship",
+          "chunks": [
+            {
+              "text": "This article",
+              "role": "主语"
+            },
+            {
+              "text": "examines",
+              "role": "谓语"
+            },
+            {
+              "text": "the relationship between municipal fiscal decentralisation and the durability of local civic associations",
+              "role": "宾语"
+            },
+            {
+              "text": "a relationship that has been asserted rather more frequently than it has been tested",
+              "role": "同位语"
+            }
+          ],
+          "translation_tip": "坎在同位语的 rather more frequently than：推荐译「被断言的次数远多于被检验的次数」。别译成「相当频繁地被断言而非被检验」——那是把比较结构读成了并列。"
+        }
+      },
+      {
+        "id": "s2",
+        "en": "it is argued that the effect of decentralisation on associational density is conditional upon pre-existing administrative capacity, such that municipalities entering the reform period with comparatively professionalised bureaucracies exhibit a sustained increase in the formation and survival of voluntary organisations,",
+        "cn": "作者主张：分权对结社密度的影响，取决于既有的行政能力——改革期开始时官僚体系相对专业化的市镇，志愿组织的成立与存活会持续上升。",
+        "vocab": [
+          {
+            "word": "conditional upon",
+            "ipa": "kənˈdɪʃənl əˈpɒn",
+            "pos": "phr.",
+            "cn": "取决于、以……为条件",
+            "syn": [
+              "dependent on",
+              "contingent on"
+            ],
+            "note": "全篇枢纽，见它就找条件项"
+          },
+          {
+            "word": "professionalised",
+            "ipa": "prəˈfeʃənəlaɪzd",
+            "pos": "adj.",
+            "cn": "（官僚体系）已专业化的",
+            "syn": [
+              "expert-staffed",
+              "well-trained"
+            ],
+            "note": "英式 -ised，美式 -ized"
+          },
+          {
+            "word": "sustained",
+            "ipa": "səˈsteɪnd",
+            "pos": "adj.",
+            "cn": "持续不衰的（已观察到）",
+            "syn": [
+              "lasting",
+              "enduring"
+            ],
+            "note": "≠ sustainable，见易混词卡"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "en": "whereas municipalities lacking such capacity experience an initial expansion followed by a pronounced contraction within approximately seven years. The mechanism proposed here is one of credible commitment: where local administrations are perceived as capable of honouring multi-year funding arrangements, associations prove willing to incur the fixed costs of formalisation.",
+        "cn": "而缺乏这种能力的市镇，会经历一轮最初的扩张，约七年内便转为明显的收缩。本文提出的机制是可信承诺：凡是地方行政机构被认为有能力兑现多年期拨款安排的地方，社团才肯为正式化付出那笔固定成本。",
+        "vocab": [
+          {
+            "word": "pronounced",
+            "ipa": "prəˈnaʊnst",
+            "pos": "adj.",
+            "cn": "显著的、幅度很大的",
+            "syn": [
+              "marked",
+              "steep"
+            ],
+            "note": "不是「发音的」；修饰程度"
+          },
+          {
+            "word": "honouring",
+            "ipa": "ˈɒnərɪŋ",
+            "pos": "v.",
+            "cn": "兑现、履行（承诺、协议）",
+            "syn": [
+              "fulfilling",
+              "meeting"
+            ],
+            "note": "honour a commitment＝守约"
+          },
+          {
+            "word": "incur",
+            "ipa": "ɪnˈkɜː",
+            "pos": "v.",
+            "cn": "承担、招致（成本）",
+            "syn": [
+              "take on",
+              "bear"
+            ],
+            "note": "宾语多为 cost / debt / risk"
+          }
+        ],
+        "sentence": {
+          "text": "The mechanism proposed here is one of credible commitment: where local administrations are perceived as capable of honouring multi-year funding arrangements, associations prove willing to incur the fixed costs of formalisation.",
+          "main_clause": "The mechanism proposed here is one of credible commitment",
+          "chunks": [
+            {
+              "text": "The mechanism proposed here",
+              "role": "主语（proposed here 为后置定语）"
+            },
+            {
+              "text": "is one of credible commitment",
+              "role": "系表结构"
+            },
+            {
+              "text": "where local administrations are perceived as capable of honouring multi-year funding arrangements",
+              "role": "条件状语从句"
+            },
+            {
+              "text": "associations prove willing to incur the fixed costs of formalisation",
+              "role": "主句"
+            }
+          ],
+          "translation_tip": "冒号后的 where 是条件不是地点，译「凡是……的地方/只要……」。推荐：只要地方政府被认为兑得起多年拨款，社团就肯承担正式化的固定成本。"
+        }
+      },
+      {
+        "id": "s4",
+        "en": "The findings qualify a substantial body of scholarship in which decentralisation is treated as uniformly enabling for civil society, and they suggest that the sequencing of administrative reform relative to fiscal reform merits considerably greater analytical attention than it has hitherto received.",
+        "cn": "这些发现限定了一大批既有研究——那些研究把分权当成对公民社会一律有益的东西；作者进而主张：行政改革与财政改革孰先孰后，值得远比迄今为止更多的分析关注。",
+        "vocab": [
+          {
+            "word": "qualify",
+            "ipa": "ˈkwɒlɪfaɪ",
+            "pos": "v.",
+            "cn": "限定、修正（某个说法）",
+            "syn": [
+              "temper",
+              "restrict"
+            ],
+            "note": "学术高频；≠「使合格」"
+          },
+          {
+            "word": "merits",
+            "ipa": "ˈmerɪts",
+            "pos": "v.",
+            "cn": "值得、理应得到",
+            "syn": [
+              "deserves",
+              "warrants"
+            ],
+            "note": "此处是动词，不是「优点」"
+          },
+          {
+            "word": "hitherto",
+            "ipa": "ˌhɪðəˈtuː",
+            "pos": "adv.",
+            "cn": "迄今为止",
+            "syn": [
+              "until now",
+              "so far"
+            ],
+            "note": "正式书面语，常配完成时"
+          }
+        ]
+      }
+    ],
+    "background": "社科论文摘要有固定套路：先点出前人「断言多、检验少」的空档，再交代数据与识别策略，然后给一个带条件的结论，最后自曝局限。财政分权指把征税权与支出权从上级政府下放到地方；结社密度则是衡量公民社会活跃程度的常用指标。考研的社科阅读几乎都长这样——读之前先找那个条件句，半篇就抓住了。",
+    "confusables": [
+      {
+        "word": "staggered",
+        "ipa": "ˈstæɡəd",
+        "cn": "（时间上）分批错开推行的",
+        "confused_with": "staggering",
+        "confused_cn": "惊人的、令人震惊的",
+        "how_to_tell": "看它修饰什么：修饰 reforms、schedule 这类「安排」是分批错开；修饰 amount、growth 这类「量」才是惊人。"
+      },
+      {
+        "word": "sustained",
+        "ipa": "səˈsteɪnd",
+        "cn": "持续不衰的（已发生并维持住）",
+        "confused_with": "sustainable",
+        "confused_cn": "可持续的（有能力长期维持）",
+        "how_to_tell": "sustained 陈述已观察到的事实，常配 increase、growth；sustainable 是对未来能力的评价，常配 development。"
+      },
+      {
+        "word": "qualify",
+        "ipa": "ˈkwɒlɪfaɪ",
+        "cn": "限定、修正（削弱某说法的适用范围）",
+        "confused_with": "quantify",
+        "confused_cn": "量化、用数字衡量",
+        "how_to_tell": "看宾语：宾语是 findings、scholarship 这类「说法」就是限定；宾语是 risk、cost 这类可测的东西才是量化。"
+      }
+    ],
+    "hedging": {
+      "intro_cn": "全篇没有一个情态动词，作者靠被动式和报告动词调节确信度——这是学术摘要最典型的收放方式，比 may/might 更常见。本文展示的片段里没有反驳算子那一档。",
+      "ladder": [
+        {
+          "en": "are perceived as capable of honouring multi-year funding arrangements",
+          "cn": "只说「被认为」有能力，作者不为这份能力背书。感知层，最弱。",
+          "strength": 1,
+          "whose": "引述"
+        },
+        {
+          "en": "The mechanism proposed here is one of credible commitment",
+          "cn": "proposed here＝本文提出的一种解释，尚未被证成定论。",
+          "strength": 2,
+          "whose": "作者"
+        },
+        {
+          "en": "they suggest that",
+          "cn": "suggest 是学术里的软主张：值得往这个方向想，不下断言。",
+          "strength": 3,
+          "whose": "作者"
+        },
+        {
+          "en": "it is argued that",
+          "cn": "无人称被动，把「谁在说」藏起来；主张已经下了，只是不署名。",
+          "strength": 4,
+          "whose": "作者"
+        },
+        {
+          "en": "exhibit a sustained increase in the formation and survival of voluntary organisations",
+          "cn": "直陈句、零缓冲，作者最硬的一档：摆的是结果本身。",
+          "strength": 5,
+          "whose": "作者"
+        }
+      ]
+    },
+    "argument_map": {
+      "claim_cn": "财政分权对民间社团不是一律有利：只有原本行政能力就强的市镇，才能把社团留住。",
+      "steps": [
+        {
+          "marker": "让步",
+          "text_cn": "承认前人反复断言分权有利于社团，但这条关系鲜有人真去检验。"
+        },
+        {
+          "marker": "递进",
+          "text_cn": "于是拿 214 个市镇 22 年面板和交错改革来做检验，不停在断言。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "结论是有条件的：行政能力强的持续增长，能力弱的先涨后崩。"
+        },
+        {
+          "marker": "因果",
+          "text_cn": "机制是可信承诺——政府兑得起多年拨款，社团才肯付正式化成本。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "所以「分权一律赋能公民社会」这套说法必须被限定，不能照搬。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用 30—50 词英文概括本文的核心发现，必须写出「条件」这一层——写成「分权促进社团发展」就算没读懂。",
+      "hint_cn": "可套句型：The effect of X on Y is conditional upon Z, such that ... whereas ...。先立条件，再分两支写结果。"
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "细节理解",
+        "q": "According to the passage, what does the effect of decentralisation on associational density depend on?",
+        "options": [
+          "A. The administrative capacity municipalities already had before the reforms",
+          "B. The scale of property-tax revenue transferred to municipalities",
+          "C. Which party controlled the municipal council during the reform period",
+          "D. The number of voluntary organisations formed after 1998"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "the effect of decentralisation on associational density is conditional upon pre-existing administrative capacity"
+        },
+        "why_correct": "引文直说：分权对结社密度的影响「以既有行政能力为条件」。pre-existing 指改革之前就有的能力，正是 A 说的「改革前已具备的行政能力」，条件项与结果项一一对上。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "张冠李戴",
+            "why_wrong": "原文下放的是 property-tax authority（征税权限），不是税收规模；把「权限转移」换成了「收入体量」。"
+          },
+          {
+            "option": "C",
+            "trap": "无中生有",
+            "why_wrong": "本段的条件只有 administrative capacity 一项，党派控制在这里根本没出现，是凭空加的变量。"
+          },
+          {
+            "option": "D",
+            "trap": "逻辑错位",
+            "why_wrong": "志愿组织的数量是被解释的结果（associational density），却被当成决定影响大小的条件，因果颠了个位。"
+          }
+        ],
+        "takeaway": "看到 conditional upon / contingent on，立刻圈出后面的名词——那是全篇论点的开关。"
+      },
+      {
+        "id": "q2",
+        "type": "词义猜测",
+        "q": "在 The findings qualify a substantial body of scholarship 中，qualify 最接近下列哪个意思？",
+        "options": [
+          "A. limit and modify the claims of that scholarship",
+          "B. formally certify that scholarship as methodologically sound",
+          "C. completely overturn the central conclusions of that scholarship",
+          "D. show that decentralisation always enables civil society"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "The findings qualify a substantial body of scholarship in which decentralisation is treated as uniformly enabling"
+        },
+        "why_correct": "引文说这批研究把分权当作「一律有益」，而本文发现分权只在特定条件下有益。用发现去削掉那个「一律」，正是 A 说的限定与修正，而不是全盘接受或全盘推翻。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "望文生义",
+            "why_wrong": "按 qualify「使合格」的常见义硬套。原文动作是拿发现去收窄旧结论，不是给旧研究发合格证。"
+          },
+          {
+            "option": "C",
+            "trap": "绝对化表述",
+            "why_wrong": "把「限定适用范围」升级成「彻底推翻」。作者只否掉 uniformly 这个词，没否掉分权有益本身。"
+          },
+          {
+            "option": "D",
+            "trap": "方向颠倒",
+            "why_wrong": "uniformly enabling 是作者要修正的旧看法，不是本文结论；把被修正的对象当成了作者的主张。"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "type": "语气强度",
+        "q": "The mechanism proposed here is one of credible commitment 体现了作者怎样的确信程度？",
+        "options": [
+          "A. He offers it as one proposed account, not a proven fact",
+          "B. He reports it as an established finding of earlier research",
+          "C. He rejects it as inconsistent with the panel evidence",
+          "D. He treats it as the only possible reading of the data"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "The mechanism proposed here is one of credible commitment"
+        },
+        "why_correct": "引文里 proposed here 说明这套机制是本文提出来的一种解释，one of 又把它摆成若干可能之一。两处措辞叠加，等于作者主动降档：这是待检的解释，不是已证的事实，正合 A。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "张冠李戴",
+            "why_wrong": "proposed here 的 here 指本文，机制是作者自己提的；说成前人已确立的结论，把出处安错了人。"
+          },
+          {
+            "option": "C",
+            "trap": "方向颠倒",
+            "why_wrong": "作者是在正面提出这个机制并用它解释差异，不是否定它，语气方向整个反了。"
+          },
+          {
+            "option": "D",
+            "trap": "绝对化表述",
+            "why_wrong": "one of 明摆着留了余地，D 却把它读成唯一解释，正好抹掉作者刻意留的那道口子。"
+          }
+        ],
+        "takeaway": "学术文没有情态动词也能降档：proposed / one of / be perceived as 都是缓冲器。"
+      },
+      {
+        "id": "q4",
+        "type": "逻辑判断",
+        "q": "What happened in municipalities that lacked professionalised bureaucracies?",
+        "options": [
+          "A. Associations grew at first and then fell back sharply",
+          "B. Associations showed no growth at all after the reforms",
+          "C. Associations expanded steadily across the whole period",
+          "D. Associations began shrinking the moment reforms took effect"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "municipalities lacking such capacity experience an initial expansion followed by a pronounced contraction"
+        },
+        "why_correct": "引文给的是一个先后序列：能力不足的市镇先有一轮 initial expansion，随后才是 pronounced contraction。A 把「先涨、后大幅回落」两段都保留了，与引文的时间顺序完全吻合。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "方向颠倒",
+            "why_wrong": "引文明写 an initial expansion，先涨这一段是存在的；B 直接抹掉了序列的前半段。"
+          },
+          {
+            "option": "C",
+            "trap": "张冠李戴",
+            "why_wrong": "持续增长是 professionalised 那一组的结果，被搬到了缺乏能力的这一组身上，两组对调了。"
+          },
+          {
+            "option": "D",
+            "trap": "逻辑错位",
+            "why_wrong": "收缩出现在扩张「之后」、约七年之内，D 把它提前到改革一生效就发生，序列被压平了。"
+          }
+        ]
+      }
+    ],
+    "review": [
+      {
+        "word": "assert",
+        "ipa": "əˈsɜːt",
+        "pos": "v.",
+        "cn": "断言、（未经检验地）主张"
+      },
+      {
+        "word": "stagger",
+        "ipa": "ˈstæɡə",
+        "pos": "v.",
+        "cn": "使错开时间、分批推行"
+      },
+      {
+        "word": "sustain",
+        "ipa": "səˈsteɪn",
+        "pos": "v.",
+        "cn": "维持、使持续"
+      },
+      {
+        "word": "incur",
+        "ipa": "ɪnˈkɜː",
+        "pos": "v.",
+        "cn": "承担、招致（成本）"
+      },
+      {
+        "word": "qualify",
+        "ipa": "ˈkwɒlɪfaɪ",
+        "pos": "v.",
+        "cn": "限定、修正（某说法）"
+      },
+      {
+        "word": "hitherto",
+        "ipa": "ˌhɪðəˈtuː",
+        "pos": "adv.",
+        "cn": "迄今为止"
+      }
+    ]
+  }
+}

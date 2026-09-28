@@ -1,0 +1,181 @@
+{
+ "fomc": {
+  "id": "fomc",
+  "file_written": true,
+  "segments": 4,
+  "omitted_devices": [
+   "confusables / hedging / argument_map 三个可选装置一个都没省——这篇是央行声明，三个都真撑得起：hedging 密度极高（appear…somewhat / could / suggest / is judged / decided 天然排得出 5 档，且全部逐字来自原文）；confusables 有 tight vs tightening、restraint vs constraint 这种同源却分属两个领域的真陷阱；argument_map 有 although→but→while→so 的完整让步-转折-因果链，不是平铺叙述。所以本篇不构成「宁缺毋滥」的验证样本。",
+   "argument_map 只给 4 步（规范允许 3-5）：第 5 步只能写成「逐次会议再定」，那句原文（meeting by meeting）没进任何 segment，硬加就是为了凑步数，故停在 4 步。",
+   "s1、s3 不给 sentence（长难句）字段：卡片张数已顶到 18 张上限（rcsEstimatePublicCards=18），第 3 张长难句卡会超；s1 的破折号插入语教学点因此被丢掉，只保留 s2 的 while+分词完成式与 s4 的 should 倒装。",
+   "部分 vocab 不给 note（可选）：interest-sensitive、payroll gains、impede、attentive to、target range 这几个没有真正的搭配考点，写 note 就是复述释义。",
+   "原文有两句没进 segment（P2 的 In determining the extent… 与 P3 末句 No decision regarding the timing…）：3-4 段的上限下只能取 4 段，这两句的教学价值低于已选的 4 段。"
+  ],
+  "spec_tensions": [
+   "【最硬的一条】「每段 40-60 词」与「按语义切分 + en 必须是原文逐字连续片段」在本文不可兼得：这篇句长是 22/28/23/42/42/29/22/26 词，任何不切断句子的组合要么 37 词（首句单独成段），要么 65 词（首句+次句）。我选了 37 词的完整句——因为切在句中会让「英文首读卡」出现以逗号结尾、下一张以 but 开头的碎片，那比字数差 3 词更伤。规范应把 40-60 明确为「软目标，句子完整性优先」。",
+   "「引文 8-25 词」与「引文要能独立支撑答案」在语气强度题上正面冲突：q2 要证明的是 appear + somewhat 的双重弱化，而这两个词中间隔着一个破折号插入语，不带就不是逐字连续片段，带上就是 22 词，已顶到上限；若还想含 since the Committee last met 这个时间锚点（用来排除 D「预测未来」），就必然超 25 词。最后是靠 why_wrong 补的这一步，引文本身没能独立支撑对 D 的排除。",
+   "「why_correct 60-120 字」与「必须先复述 evidence.quote 的意思再论证」的字数不够用：复述一句 17-23 词的英文引文本身就吃掉 35-45 字，留给论证的只剩 70 字左右。q1/q2/q3 分别是 116/115/118 字，三次改写才压进去，几乎没有余量；一旦引文接近 25 词上限，这两条就会真正互斥。",
+   "卡片容量（18 张公开上限）反向约束了内容规范：4 段 × 2 卡 + 3 个教学装置 + 封面/回忆/任务/2 张题卡 = 16，只剩 2 张给长难句。规范说「全文挑 1-3 句」，但只要出 4 段 + 三个装置齐全，实际就只能挑 2 句。规范里这两处（3-4 段、1-3 句、装置可选）没有说明它们共用同一个 18 张预算。",
+   "hedging 的 whose 三分类不够用：本文没有任何反驳算子（not necessarily 这类），而 is judged to remain elevated 这种无施动者被动——判断人其实就是委员会自己，但语法上刻意隐去——算「作者」还是「引述」，规范没有给判据。我标了「作者」，但标「引述」同样说得通。",
+   "confusables 要求「从本文实际出现的词里挑」，本文真正过硬的只有 2 组（tight/tightening、restraint/constraint）；第 3 组 firming/firm(n.) 是够到边的：它确实是望文生义高发点，但严格说是「同形不同词性」而非规范说的形近/同源/义近。若规范允许只给 2 组，我会砍掉第 3 组。",
+   "prompt.js 与 validate.js 的阈值不一致，会让模型学到宽的那套：片段词数规范 40-60、程序 30-75 才告警；why_wrong 规范 30-70、程序 20-80；why_correct 规范 60-120、程序 40-140。我这次按 prompt.js 的严值收（初稿有 4 处落在「程序不报、规范超标」的灰带里，全部改了）。这层灰带是本次最容易被模型钻的空子。"
+  ],
+  "low_confidence": "hedging.ladder 的 strength 排序与 whose 标注。具体是中间三档：「could, depending on the evolution of incoming data, involve」标 2、「Recent indicators suggest」标 3、「is judged to remain elevated」标 4——但 suggest 谈的是已发生的事实推断，could 谈的是未来动作的可能性，两者严格说不在同一根确信轴上，硬排成 2<3 是我为了凑出阶梯做的取舍；同理「Recent indicators suggest」标为「引述」（委员会退到数据后面）与「is judged」标为「作者」，这两个归属都可以反过来辩。其次没把握的是 read_time「7 分钟」，纯属自估，无依据。"
+ },
+ "earnings": {
+  "id": "earnings",
+  "file_written": true,
+  "segments": 4,
+  "omitted_devices": [
+   "无。三个可选装置全部保留：confusables（3 组：basis points/percentage points、FX-neutral/organic growth、amortisation/depreciation，都是本文实际出现且中国学习者真会混的）、hedging（原文有 if sustained / would / an estimated / approximately / principally，材料充足）、argument_map（MD&A 有明确的『先摆成绩→主动认账并购贡献→证增长质量→转折点出逆风→给指引』推理链）。",
+   "但 argument_map 是我保留得最勉强的一个：MD&A 本质更接近『陈述+归因』而非论证，规范说『平铺叙述无论证则省略』。我判定它过线的依据是文中确有让步（organic 只有 5.2%、partially offset by）和转折（Management notes several headwinds）两个真实的论证动作。如果审校认为这是叙述而非论证，删掉此字段是合理的，卡片会从 18 张降到 17 张。",
+   "内容层面确实省略了一句：全文最后的 Guidance 句（4%-6% 指引 + 低端情形）没有进 segments，原因见 spec_tensions 第 1 条。"
+  ],
+  "spec_tensions": [
+   "【分段 40-60 词】与【覆盖全文最有教学价值的部分】直接冲突。原文末句 Guidance accordingly contemplates... 只有 33 词，单独成段低于下限；与前一句合并是 80 词，超上限；从句中截断又会破坏『首读卡不出现半截句』。结果只能把全文语气教学价值最高的一句（contemplates / a scenario in which / the low end reflecting）排除在 segments 之外。副作用：summary_cn 和 argument_map 结论步提到了 4%-6% 指引，但读者在英文首读卡上从未见过这句原文——规范没规定 summary/argument_map 是否只能覆盖 segments 范围，我按『summary_cn = 全文主题概括』的字面理解处理。",
+   "【引文 8-25 词】与【引文要能独立支撑答案】冲突，q1 最明显。答案『汇率把报告增速拉低了』需要读者对 6.1% 与 8.4% 两个口径自己做减法，引文本身只并排给出两个数字，并不含 currency 字样。要让引文真正自证，得把整句连 reflecting 分词一起引（41 词），必然超上限。我选择守词数上限，把推导步骤放进 why_correct。",
+   "【why_correct 60-120 字】与【必须先复述引文原意再论证】冲突。复述占去 30-40 字，只剩 60-80 字做论证，装不下『为什么正确项对 + 顺带排除最像的那个干扰项』。规范另有『一张卡一个教学动作』要求，所以我放弃在 why_correct 里做选项对比，全丢给 distractors。",
+   "【每题必须给 3 条干扰项 + 陷阱只能从九类里选】容易逼出同题重复陷阱。最自然的第一题（毛利率的抵消项）里，两个驱动项被写成阻力项都只能标『方向颠倒』。我为避开重复把 q1 改成汇率口径推理题，代价是 s2（毛利率段）成了唯一没有题目落点的片段——出题覆盖与陷阱多样性二选一。",
+   "【卡片容量上限】与【张数上限 18】互相咬死。3 组易混词只有在每组 how_to_tell+cn+confused_cn ≤200 字符时才打包成 1 张卡；任何一组写细一点就变 2 张、总数 19 张、超小红书上限。也就是说『讲透一个点』在这里会被张数硬约束反噬，我是贴着 200 字符写的。",
+   "【hedging.whose 三分类】在这个体裁下退化。MD&A 全篇只有管理层一个声音，没有引述、没有反驳算子，5 档全是『作者』。规范设这个字段是为了防止 could 与 not necessarily 混排，但本篇它不产生任何信息量，纯占版面。",
+   "【vocab.note ≤20 字】装不下『搭配 + 考点』两件事，每条只能二选一（例如 amortisation 我选了英美拼写差异，放弃了『与 depreciation 对立』——那个只好挪进 confusables）。"
+  ],
+  "low_confidence": "hedging.ladder 里 strength 3 与 4 的相对顺序。第 3 档 have lengthened by approximately three weeks on average（已发生事实 + 约数）和第 4 档 driven principally by mix shift...（已发生事实 + 归因留口子）根本不在同一条语气轴上：一个模糊的是『量』，一个模糊的是『因果归属』。规范要求排成 1-5 的单一阶梯，我只能按『读者会觉得哪句更硬』硬拉出先后，这两档对调也说得通。相比之下 1/2 档（if sustained → would...an estimated）和第 5 档（has intensified）的位置我有把握。次不确定的是 argument_map 该不该出（见 omitted_devices 第 2 条），以及 title_cn『利润率在变好，增速却要降档』把重心放在对比上是否比直述式标题更合适。"
+ },
+ "ftcolumn": {
+  "id": "ftcolumn",
+  "file_written": true,
+  "segments": 3,
+  "omitted_devices": [
+   "hedging（语气刻度）：全文没有一处认识情态或模糊限制语——没有 may/might/could/likely/cannot rule out/we believe/base case。有的只是让步连接词（not a foolish one / That said / In fairness / Although）和义务情态 must，前者属于论证结构不属于确信度轴，后者是「必须」不是「大概」。规范要求 ladder 4-6 档且 en 逐字来自原文并按 strength 1-5 排序，本篇凑不出 4 档真实的确信度表达；硬把让步标记排成阶梯正是规范第 9 条自己警告的「混在一起排」，所以整个字段省略。",
+   "（未省略但已收缩）confusables 只给 3 组且全部来自被选中的片段：原本最佳的一组 unilaterally / unanimously 因为其所在句子没能进入任何 segment 而放弃——validate.js 按 segments 拼接文本查词，不在片段里会告警。"
+  ],
+  "spec_tensions": [
+   "引文 8-25 词 vs 引文要能独立支撑答案：矛盾在词义猜测题上最尖锐。q3 考 unearned，含该词的原句是 30 词（超上限），且引它等于把答案抄给读者；只能引相邻分句（15 词），于是引文只能间接支撑答案，靠推理补一步。规范同时要求「不能是虚词碎片、要能独立支撑」，这两条在词义题里无法同时满足。",
+   "分段规则（3-4 段 × 每段 40-60 词 × 必须是原文逐字连续片段）在短文本上几乎唯一解。本篇 12 句、句长 4-32 词，穷举后段内可行窗口极少：第一段只有「前三句=60 词」一种切法，第二段和第三段的可行窗口互相重叠。结果只能做 3 段并丢掉 4 个句子，其中包括全文最有教学价值的两句（To abstain unilaterally is not to restore neutrality… 和结尾的 Although 让步句）。要拿到它们就得跨段落把 \\n\\n 写进 en。「宁可少而精」与「选最有教学价值的部分」在这里打架。",
+   "每个选项 ≤14 词 vs 干扰项要真有迷惑性。原文的关键名词短语本身就长（frictionless textbook market / state balance sheets / no plausible route to viability），14 词内既要复用原文措辞又要埋陷阱，空间非常紧；结果是干扰项偏短、比理想状态更容易一眼排掉。",
+   "why_correct 60-120 字 vs 必须先复述引文原意再论证 vs 禁用「根据原文可知」这类简写。复述引文吃掉 30-40 字，留给「它如何支撑该选项」的只有 60-80 字，主旨题这种需要把让步段和结论段区分开的题目会被压得很紧。",
+   "argument_map 的 marker 只有五类（让步/转折/因果/递进/结论），而本文是「让步—转折—因果—再让步—结论」的双让步结构，卡片上会出现两个同名「让步」标记，读者容易误以为重复；规范没有给「二次让步/自我限定」这种标记。",
+   "vocab[].word 必须用原文屈折形式（scrapping/incumbents/outliving），review 又要求用原形（scrap/incumbent/outlive）。同一个词在词汇卡与复盘卡上形态不同，读者要自己完成还原；这是刻意设计（跨类重复不算冲突），但对初次阅读的人是两条不同条目。"
+  ],
+  "low_confidence": "questions[2]（q3，词义猜测题 unearned）的 evidence.quote —— 引文 It has been stretched to justify propping up firms with no plausible route to viability 只能间接支撑「unearned = 不配得」，读者需要自己走一步推理（被救的企业本就没活路 → 「战略性」这顶帽子担了它撑不起的论证）。真正一击命中的证据是含该词的整句，但那句 30 词、超出 8-25 词上限，且引它等于泄题。次没把握的是 s2 的 translation_tip：为压到 110 字以内砍掉了「不是将来时」的对照说明，只剩判断没剩理由。"
+ },
+ "techanalysis": {
+  "id": "techanalysis",
+  "file_written": true,
+  "segments": 3,
+  "omitted_devices": [
+   "hedging —— 省略。全文只有 rarely scale 和 usually the quarter 两处真 hedge，其余 never / always / precisely 都是修辞性断言。ladder 硬性要求 4-6 档，凑够就必须把「频率轴」(rarely/usually/always) 当成「确信度轴」排，而且 whose 会四档全是「作者」，没有引述、没有反驳算子——规则 9 设 whose 字段就是为了防这种混排。这篇是通篇断言的评论文，语气刻度卡做出来会教错东西，所以整个字段不出。",
+   "argument_map 与 confusables 均保留：前者有清晰的「先摘除技术 → 归因注意力 → 递进第二层陷阱 → 转折给解法 → 结论重定义成本」五步；后者 scope↔scale、regime↔region 两组的两个词都在原文里正面对撞，判据可验证。"
+  ],
+  "spec_tensions": [
+   "「3-4 个 segment」×「每段 40-60 词」在这篇上无解，只能出 3 段。按句子边界穷举：第 1 段唯一合法切法 56 词，第 2 段唯一合法切法 54 词，第 3 段唯一合法切法 55 词——任何 4 段方案都必须跨段落把 \\n\\n 包进 en，或者从句中截断。宁可少而精，出了 3 段。",
+   "上一条的连带后果更严重：全文最有分量的收尾句（migration 的真实成本是没能推进的 roadmap）落在所有 40-60 窗口之外——它自己 36 词，与前一句合并 71 词。而 evidence.quote 只能取自 segments，所以这句话既进不了首读卡，也永远出不了题。段长窗口在无意中决定了「哪句话有资格被考」。",
+   "「引文 8-25 词」与「引文要能独立支撑答案」在 q3（指代题）正面冲突。指代题必须同时呈现 which 的先行内容和它引出的结论，完整句 35 词。只能截到 23 词、止于 can absorb，句子是断的——读者在答案卡上看到的是半句话。25 词上限是为排版设的，但指代/逻辑类题目天然需要跨从句的证据。",
+   "chunks 的 role 枚举缺「表语」和「宾语补足语」。s3 的 treat A as B 结构里 as a product with real users 本质是宾补，为了不越出枚举，只能把它并进「谓语」这一块，拆解精度被枚举表限制了。s1 的 It was that… 表语从句同理。",
+   "why_correct 的「先复述引文原意，再论证」加上 60-120 字上限内部挤压：复述一句 16-23 词的英文引文本身就要占 40-50 字，留给「它如何支撑该选项」的只剩一半。四道题的 why_correct 都压在 87-105 字，没有余量。"
+  ],
+  "low_confidence": "confusables 第三组 chore ↔ core。前两组（scope↔scale、regime↔region）的两个词都在原文里出现且正面对撞——原文同一句里就有 a new region or a new compliance regime，判据「能不能画在地图上」当场可验。chore↔core 则是我按「中国学习者形近误读」补的：core 不在原文里，这组更接近词典搬运，规则 8「从本文实际出现的词里挑」我只满足了一半（word 在，对照词不在）。真要砍，砍这组，只留两组。次没把握的是 q3 那道指代题的 takeaway——「非限定 which 先试指代整个前句」这条读法在这句成立，但作为可迁移规则说得偏绝对。"
+ },
+ "academic": {
+  "id": "academic",
+  "file_written": true,
+  "segments": 4,
+  "omitted_devices": [
+   "三个可选教学装置（confusables / hedging / argument_map）我都保留了 —— 社科摘要三样都真实撑得起：易混词有 staggered≠staggering、sustained≠sustainable、qualify≠quantify 三组真陷阱；论证链是标准的『让步→递进→转折→因果→结论』五步；语气见下条说明。",
+   "segments[].sentence：s2、s4 两段不出长难句卡。schema 把 sentence 挂在每个 segment 下，但内容规范 rule 4 说『全文挑 1-3 句』——按 rule 4 只做 2 句（s1 的同位语句、s3 的冒号+where 条件句）。附带效果是公开卡正好压在 18 张上限；4 段全给 sentence 会变成 20 张，超限。",
+   "hedging 的『反驳算子』一档：全文唯一的反驳算子是 are not found to account for the observed heterogeneity，它落在『Alternative explanations…』那句里，而那句没被选进任何 segment。en 虽然逐字来自原文，但读者在卡片上核对不到，所以从阶梯里删掉了（初稿有 6 档，删到 5 档），并在 intro_cn 里明写『本文展示的片段里没有反驳算子那一档』。",
+   "questions[].takeaway：只给了 q1、q4… 实际只给 q1 和 q3。q2、q4 不给——这两题的可迁移读法已经写在 why_correct 里，再加一行是同话重说。",
+   "vocab[].note 全给了；没有省略任何必填字段。落选的 6 个 vocab（statutory / professionalised / pronounced / honouring / merits 等）按 rule 12 不进 review，规范没交代落选词的去处。"
+  ],
+  "spec_tensions": [
+   "【最硬的一条】引文 8-25 词 vs 引文要能独立支撑答案：本文『Alternative explanations grounded in population composition, regional labour-market conditions, and partisan control of the municipal council are considered and are not found to account for the observed heterogeneity.』是 28 词的单句。任何 ≤25 词的截取都必然砍掉主语（Alternative explanations，读者不知道『什么』没被解释）或砍掉谓语（are not found to account for，读者不知道结论）。这句没有任何合法长度的自足引文——我的处置是把整句排除在 segments 之外，代价是丢掉了『排除替代解释』这个很好的出题点。",
+   "schema 与 rule 4 直接打架：数据契约把 sentence 写在 segments[] 每一项里（读起来像每段必给），rule 4 却说『全文挑 1-3 句』。3-4 段就必然冲突。validate.js 里 sentence 是可选的（第 173 行 if 判断），但 prompt 本身没有任何一句告诉模型『可以不给』——只读 prompt 的模型会 4 段全给。",
+   "公开卡 18 张上限根本不在 prompt 里，只在 CLAUDE.md 和 validate.js 的 RCS_MAX_PUBLIC_CARDS。而卡数是可选装置数量 × 长难句数量 × 题数算出来的，模型是唯一能控制这些数量的人，却拿不到这个约束。我这份是 1+4×2+2+1+1+1+1+1+2=18，正好卡满；再多一句长难句就爆。",
+   "反驳算子的 strength 无处安放：rule 9 说反驳算子『不在确信轴上』，但 schema 强制每档必填 strength 1-5，validate.js 还要求 ladder 按 strength 单调非减排序。一个『不在轴上』的东西必须被指定一个轴上的坐标并参与排序——这在逻辑上是自相矛盾的。（我通过删掉这一档回避了，但换一篇有 not necessarily 的文章就躲不掉。）",
+   "hedging 的触发判据太窄：rule 9 举的例子清一色是情态动词和第一人称（may/might/could/not necessarily/cannot rule out/we believe/base case/likely）。本篇一个情态动词都没有，但它靠无人称被动（it is argued that）、报告动词（suggest）、来源标记（proposed here）、感知动词（are perceived as）做 hedging——这是学术摘要的标准做法。『原文有 hedging 措辞就必须做』的边界没定义，我判定为有并做了阶梯，但这完全是我的裁量。",
+   "40-60 词分段 vs en 逐字连续 vs 语义完整，三者在长句文本上不可兼得：本文第二句 88 词，超过单段上限。只能在从句边界腰斩——s1 结尾停在逗号（…municipal administrations,），s2 以小写 it is argued that 开头。规范只说『逐字连续』，没说片段能不能从句子中间起头；『英文首读卡』上出现一个小写开头、逗号结尾的残句，排版上是别扭的。",
+   "干扰项长度两处数字不一致：prompt rule 7 写『每个选项不超过 14 个单词』，validate.js 第 292 行的告警阈值是 18 词。同一约束两个数，模型该听哪个不清楚（我按更严的 14 做，实测最长 11 词）。",
+   "evidence.quote 只能落在 segments 内（validate 第 366 行按 segment_id 查），但 confusables / hedging 的 en 规范只说『来自原文』。同一份规范里对『原文』的定义不统一：一处指被选中的片段，一处指整篇输入。"
+  ],
+  "low_confidence": "hedging 整块，具体两层：(1) 前置判断——本篇零情态动词，到底算不算『原文有 hedging』，规范没给判据，我判了『算』；(2) strength 的相对次序，尤其 they suggest that=3 与 it is argued that=4 的高低。argue 比 suggest 更强是我按学术语用惯例定的，但 it is argued that 用的是无人称被动（作者藏起了主体，本身就是降档手段），说它比 suggest 更确信是可以被反驳的。这两档对调，整张语气刻度卡的教学结论就变了。次一级没把握的是 s1 那句的 translation_tip：rather more frequently than 我给的推荐译法是『被断言的次数远多于被检验的次数』，把 rather 的『略微』意味压掉了，严格说 rather more 是『多一些』不是『远多于』——但按文意作者显然在讽刺，译成『略多于』又丢了态度。这是取舍，不是错误，但我不确定审校会不会同意。"
+ },
+ "interview": {
+  "id": "interview",
+  "file_written": true,
+  "segments": 4,
+  "omitted_devices": [
+   "三个可选装置一个都没省——不是为了凑齐，是这篇确实都撑得起：hedging 是这段素材最强的装置（maybe / I think / Probably / you know 密集，且有作者语气与转述语气之分）；argument_map 成立是因为访谈不是平铺叙述，说话人围绕『别把它讲成传奇』做了让步→转折→递进→结论→再自贬的五步，文中有 But the thing is / I'm not — look / Would I do it again 这些显性节点；confusables 是三者里最勉强的一个，见下条。",
+   "confusables 保留但降级处理：只做了 2 组（phase/phrase、fair/fare），且两组都是形近/同音对，不是研报那种『同领域专门含义对撞』（overhang≠overweight）。口语素材里没有术语，判据只能落到『看搭配、看词性』这一层，教学密度明显低于语气刻度卡。如果审校觉得这张卡撑不起一版，删掉它不影响其余结构（张数从 18 降到 17）。",
+   "真正省略的是素材第三段整段（\"I'm not — look. I don't want to make it sound romantic. It wasn't. … if I'm being straight with you.\"）没有进 segments。原因是硬张数：rcsEstimatePublicCards 算下来 4 段 + 2 个长难句 + 三个装置 = 正好 18 张，卡死小红书上限，再加第五段就溢出。代价是全文语气最硬的两句（It wasn't. / That's most of the job, actually, if I'm being straight with you.）无法进语气刻度卡。",
+   "hedging 里没有放『反驳算子』档。本文有一个教科书级的反驳算子 \"I don't want to make it sound romantic\"（否定听者可能推出的结论），但 schema 要求每档必填 strength 1-5，而规范自己又说反驳算子『不在确信轴上』。给它编号就会被读成某一档确信度，正是规范想避免的误导，所以宁可不收。"
+  ],
+  "spec_tensions": [
+   "【引文 8-25 词】×【引文要能独立支撑答案】——口语素材里最能定案的句子往往极短。q3 问的是 'Yeah. Probably.' 的语气，这句本身只有 3 词、13 字符，会被 validate 判成『短到不构成依据』的 error；只能改引旁边那句 18 词的 Ask me on a bad week…。结果是：引文合规了，但它不是题干直接指向的那句，读者要多跨一步。转录/对话类素材上这条规则会系统性地把证据推到旁句。",
+   "【hedging.en 必须逐字来自原文】×【卡片只展示 segments】——规范说 en 来自『原文』，validate 也不校验它是否在 segments 内。但本文最硬的两档在没能进 segments 的第三段，照字面执行会让语气卡上出现读者从未读过的句子。我自行加严成『只从已展示片段取』，因此丢掉了最典型的 5 档断言，退而用 \"honestly? I didn't\" 顶格。规范应该明确 en 的取材范围是原文还是已展示片段。",
+   "【三装置全上】×【18 张公开卡上限】不能同时满足。prompt.js 只规定单卡字数上限，完全没提总张数；而 CLAUDE.md 里 18 张是硬门槛。实际约束是：4 段 + 2 长难句 + 三装置 = 恰好 18。可规范第 4 条允许挑『1-3 句』长难句，取满 3 句就是 19 张必溢出。模型光看 prompt 无从知道这个换算。",
+   "【why_correct 60-120 字】×【必须先复述引文原意再论证】——把一句 18-22 词的英文引文复述成中文，光复述就吃掉 40-50 字，留给『它如何支撑该选项』的只剩 50 来字。四道题我都卡在 87-101 字，是被上限压着写的，不是自然长度。",
+   "【chunks[].role 的词表】装不下口语句式。契约给的是主语/谓语/宾语/定语从句/状语/同位语/插入语/非谓语，但 s3 那句是四个 and 串起来的并列分句链，任何一个列内标签都不准确，我用了『并列分句』（validate 不校验取值，所以不报错，但脱离了契约词表）。",
+   "【confusables 返回空数组】×【hedging/argument_map 省略整个字段】——同为可选装置，规范给的『不适用』出口写法不一致（第 8 条说返空数组，第 9/10 条说省略字段）。rcsEstimatePublicCards 对两者等价，但契约文字自相矛盾，会让模型在别的素材上做出不一致的选择。",
+   "【每段最多 3 个考点词】×【禁止选初级词】——这篇 232 词的口语转录里几乎没有大词，真正的考点是话语标记（I mean / honestly / the whole time / only ever / got a point）。这些词单看都『初级』，考点在语用功能而不在词形。规范用『禁止 important、company 这类初级词』做判据，在口语素材上会误伤这批真正该讲的词。"
+  ],
+  "low_confidence": "hedging.ladder 的 strength 编号，尤其是把姐夫那句 \"you know, a phase\"（whose=引述）标成 2，和作者自己的 \"I think it was the second winter\" 并列同档。规范自己就说引述与作者语气不在同一根轴上，可 schema 又强制每档给 1-5 并按非降序排（validate 会因乱序报 error）。所以这个 2 的真实含义只是『排在这里能过程序检查』，不是『它的确信度等于 I think』。次之没把握的是 s1 的三个 vocab（honestly / I mean / Forty-something）够不够考研英语一的考点门槛——功能上该讲，但对着『禁止初级词』这条会显得薄。"
+ },
+ "literary": {
+  "id": "literary",
+  "file_written": true,
+  "segments": 4,
+  "omitted_devices": [
+   "hedging —— 原文没有任何认识情态（no may/might/could/likely/we believe/cannot rule out）。唯一沾边的是 'a kind of'、'somewhere' 这类模糊限定，那是叙事的含混，不是作者对命题确信度的调节，排不出 strength 1-5 的阶梯；而且全篇第三人称限知叙述，没有引述、没有反驳算子，whose 三档只剩「作者」一档，字段本身失去意义。要凑够 4-6 档只能自造例句，直接违反规范第 9 条『en 必须逐字来自原文』。故整个字段省略。",
+   "argument_map —— 全篇是平铺叙述加一次心理转折（She had expected… → What she felt instead was…），没有 claim，没有让步/因果链。第 3 段那句 'grief… eventually turns into a list of tasks' 是叙述者的感想，不是论证结论；把它当 claim_cn 再倒推 3 步，推理链会是我替作者编的。规范第 10 条明说『文章若只是平铺叙述无论证，省略此字段』，照做。",
+   "confusables 保留但只给 3 组（length≠lengthy / turned to≠turned into / grief≠grievance）—— 文学素材没有研报那种 overhang≠overweight 式的行业专名对，这 3 组是我认为唯一撑得住『可操作判据』的；再多就是词典搬运。"
+  ],
+  "spec_tensions": [
+   "【最硬的一条】『每段 40-60 词』与『段落/句子完整、en 必须是原文逐字连续片段』直接打架。原文第 2 段共 72 词，前半 36 词、后半 36 词，两半单独都短于 40，合起来又超 60——除非从句中间切开（那会踩另一条更硬的规则）。末段整段仅 38 词。结果我被迫放弃了第 2 段前半和结尾段，而那两处恰恰是全文语言点最密的地方：'hung an inch shy of their frames'（shy of = 差…不到）、'the effect was of a house holding its breath'（现成的 effect≠affect 辨析）、以及主题落点 'she began, because there was nothing else to begin with, with the pot'（begin with 的双关 + 插入语）。规范让我为了词数达标丢掉了最该教的内容。建议把段长写成软区间（如 35-60，或允许『整段优先』覆盖词数）。",
+   "『evidence.quote 8-25 词』与『引文要能独立支撑答案』在低信息密度的文学文本里冲突明显。q2（词义猜测 flat）若只引 'in the flat white light of eleven o'clock' 是 8 词但根本证不出词义，必须把后面的 'the heat had already gone out of the morning' 一起拉进来才有旁证，quote 顶到 24 词，几乎撞上限。研报一句话就能自足，叙事文往往要两句才自足。",
+   "『why_correct 60-120 字』与『必须先复述 evidence.quote 的意思再论证』。复述引文本身就要吃掉 30-40 字，剩 60-80 字既要说清它如何支撑正确项、又不能落进『根据原文可知』这类空话，四题里有两题（q2 104 字、q1 94 字）是压着上限写的。",
+   "『每段最多 3 个考点词』+『禁止 important/company 这类初级词』默认素材是术语密集型文本。文学叙事的难点在句法和熟词僻义，不在生词——properly（正经住着，不是『正确地』）、flat（光线无明暗层次）、would not shut（would 表死物『就是不肯』）都是熟词。硬凑 3 个『看起来像考点』的词时，很容易把 gutters 这种『只是不认识的名词』当考点。我全部用熟词僻义顶上了，但这条规范没有为叙事体给出选词标准。",
+   "第 11 条『必须包含一道 语气强度/指代关系/逻辑判断 类』与第 9 条『原文没 hedging 就省略 hedging』隐含耦合：语气强度题在没有 hedging 的素材上根本出不来。我只能走指代关系（That 的回指）。规范应该说明这三类不是等价可选。",
+   "规范没有对『四题答案的字母分布』作任何约束。我第一版四道题答案全落在 A，validate.js 完全不报错，但人工审校一眼就会打回。这是一个只有人眼能抓的缺口，建议要么写进 prompt，要么加进 validate.js。"
+  ],
+  "low_confidence": "confusables 第 1 组 length ≠ lengthy —— 我不确定这对词对中国学习者是不是真的高频混淆（不像 grief≠grievance、turn to≠turn into 那样有明确的语法/搭配判据）。它更像是我为了凑到『1-3 组』的中位数而选的，如果只留 2 组，第一个该砍的就是它。次一级没把握的是多词短语的 ipa：'crowded into' 我写成 ˈkraʊdɪd ˈɪntuː，但 into 在辅音前实际多弱读为 ˈɪntə；'gone out of'、'turned to' 的连读同理。单词的英式音标我有把握，短语的是凭记忆拼的，建议人工核一遍。"
+ },
+ "football": {
+  "id": "football",
+  "file_written": true,
+  "segments": 4,
+  "omitted_devices": [
+   "hedging：整篇是断言式战术复盘，动词全是过去时实指，没有 may/might/could/likely/we believe/cannot rule out 这类情态或认识型模糊语。唯一沾边的两处，一是 as most of the stadium suspected it would（把预期归给看台，是叙事视角而非作者自降确信度），二是 almost exclusively（数量限定，不在确信度轴上）。规范要求 ladder 排 4-6 档且 en 必须逐字来自原文，本文凑不出 4 档真实语料，硬做只能自造例句混进去——规则 9 明令禁止。故整个 hedging 字段省略，questions 也相应不出「语气强度」题（改用「指代关系」与「逻辑判断」满足规则 11 的深度题要求）。",
+   "（未省略，但说明取舍）confusables 和 argument_map 都保留了：本文有真实的术语混淆源（overload/turnover/pivot），也有清晰的论证链（先排除强度解释 → 给出触发机制 → 结构性归因 → 让步收尾），不是平铺叙述。"
+  ],
+  "spec_tensions": [
+   "规则1「每段 40-60 词」+「逐字连续」与「切在句子边界」三者在本文无解。全文只有 3 段 9 句，句长是 20/43/18 · 15/27/23 · 13/50/30，没有任何一种句边界组合能凑出 4 个 40-60 词的块。要么切一次句中，要么退回 3 段并丢掉最后一句（而那句既是 argument_map 的落点，也是 q3 的唯一证据源）。我选择切在 s3/s4 之间的 looks like chaos | and is in fact，让断点本身变成教学悬念。",
+   "规则4 说「全文挑 1-3 句长难句」，但 RCS_SCHEMA_DOC 把 sentence 放在每个 segment 对象里，4 段就有 4 个槽。规范没说哪个优先，也没说 sentence 是否可省。我按规则4 只填 3 个（s3 留空）。（顺带：validate.js 实际把 sentence 当可选，但 prompt 本身没写明，模型只能猜。）",
+   "chunks[].role 的枚举「主语/谓语/宾语/定语从句/状语/同位语/插入语/非谓语」缺「表语」和「并列分句」。s1 的 not A but B 是系表结构，我只能越出枚举写「表语」；s4 的 and 并列分句无处安放，干脆没进 chunks，把它挪到 translation_tip 里讲。",
+   "规则5（引文 8-25 词、要能独立支撑答案、why_correct 必须先复述引文）与规则13（why_correct 60-120 字）在中英混排时直接打架。复述一条 20 词引文本身就吃掉 40-50 个字符，留给论证的只剩一半。q2 为了讲清 not A but B 的平行关系必须原样写出 the intensity of the press / the timing of the press，这两串就 51 字符，我删到 119 才压进上限。这条上限显然是按纯中文估的。",
+   "接上条：规则13 的上限用「字」表述，但校验按 .length 算，英文单词一个字母算一「字」。同一条 110 字的解说，纯中文能讲透一个点，中英混排只剩半个点。建议规范区分「中文字符数」与「总字符数」。",
+   "规则9 只给了两种极端：有 hedging→必须做 4-6 档；完全没有→整体省略。没有给「有一两处但撑不起 4-6 档」的处置办法。本文正好落在中间（有 almost exclusively 一处真 hedge），我按「不足 4 档即省略」处理，但这是我自己补的判据，不是规范给的。",
+   "规则2（每段最多 3 个考点词）在术语密集文本上偏紧。s2-s4 挤着 mid-block / half-space / inverted full-back / wing-back / back three / overload / transition / turnover 至少 8 个真术语，3 个/段的帽子逼我丢掉 inverted、isolated、wing-back，而它们同样是读懂本文的门槛词。",
+   "规则8 要求 confusables 的 confused_with 是「另一个词」，这排除了最常见的一类混淆——同一个词的跨领域义项。turnover 真正会坑考研读者的是「营业额/人员流动率」，但那不是另一个词，我只能塞进 vocab.note，再凑一个形近的 takeover 来满足字段形状。"
+  ],
+  "low_confidence": "questions[3]（q4，推理判断）的 evidence.quote 是否真能「独立支撑答案」。引文 \"A turnover thirty yards from the visitors' box, four passes, not a defender within touching distance of the ball carrier\" 直接说的是「距离」——没人在触碰距离内；而正确项 A 写的是 \"Nobody was close enough to slow the man on the ball\"，slow（延阻）这个动作维度是我推的一步。作为推理判断题这一步很短、也合法，但如果审校员按「引文能否逐词覆盖选项」的严标准判，这题会被打回。次一级没把握的是 confusables 里 turnover ↔ takeover 这组：takeover 是为满足字段形状凑的形近词，教学价值明显不如被我挤进 note 的「营业额」义项。再次是 read_time «6 分钟»——纯属自估，无依据。"
+ },
+ "filmcraft": {
+  "id": "filmcraft",
+  "file_written": true,
+  "segments": 4,
+  "omitted_devices": [
+   "hedging —— 全文零 hedging。逐句扫过：没有 may/might/could/likely/probably/seem/tend/not necessarily/we believe 中的任何一个。唯一带情态的是 \"more than any reverse would have\"（反事实条件句）和 \"You can read it... you cannot fake\"（能力，非认识情态）。作者通篇是断言语气（\"Worth it.\" \"Small thing.\"），排不出 1→5 的确信度阶梯；硬凑就只能自造例句，而规范第 9 条明令禁止。故整个字段省略。",
+   "（未省略，但说明取舍）confusables 和 argument_map 都保留了。argument_map 不是平铺叙述：文章有清楚的「让步（本能想拍全套）→ 转折（走位已在叙事）→ 因果（只留两机位）→ 递进（表演变了）→ 结论（现场质感后期补不出）」链条，撑得起 5 步。confusables 用了 coverage/footage、take/shot、grade/degree 三组行业专有含义。"
+  ],
+  "spec_tensions": [
+   "引文 8-25 词 vs 引文要能独立支撑答案：Q3（指代关系）最典型。要证明 it 回指「提前落针」，需要 The one cheat is the transition out. + we drop the needle... + But it stops... 三句共同作用，合起来远超 25 词。我只能引中间 14 词，why_correct 里被迫引入引文之外的信息（the one cheat、段末「很小的事」）——严格说这条引文并不独立支撑答案。规范这两条在指代题上无法同时满足。",
+   "分段 40-60 词 + 只切 3-4 段 + en 必须是原文连续片段：本文四个自然段是 84/41/57/60 词。第一段必须切开，但按句切出的余数「Then we blocked it... any reverse would have.」只有 36 词，低于 40 下限；要凑够只能跨段落拼接（会把 \\n\\n 写进卡片）或做成第 5 段（违反 3-4 段）。结果是全文最好的一句「She crosses behind him exactly once, and that single cross carries more than any reverse would have.」整句被丢弃。规范没有给「允许一个 30-39 词的收尾段」这个出口。",
+   "上一条的连锁后果：confusables 要求辨析词「本文出现」（validate 只在 segments 里找）。这篇最该辨析的两个词是 blocking（≠阻挡，是走位调度）和 reverse（≠反转，是反打镜头），偏偏都落在被迫舍弃的那半段里。我只能退而用 grade/degree——它是望文生义点，但教学价值不如 blocking/framing。",
+   "why_correct 60-120 字 vs「必须先复述引文原意再论证」：复述引文吃掉 30-40 字后，只剩 20-30 字讲「它如何支撑该选项」。Q1 写到 110 字才把并列结构这个推理讲完，已经贴着上限；再要求排除干扰项就必然超。这一条实际是 80-120 字的活动空间，60 字下限那一档写不出合格的两段式论证。",
+   "干扰项 ≤14 词 vs「利用原文词语重组制造迷惑性」：Q2 要在选项里塞进一整条因果链（少机位→不切角度→长镜头→表演变化），四个选项全部压到 11-12 词才达标，句子已经紧到接近电报体，牺牲了「用原文词语重组」的自然度。",
+   "rule 2「word 必须用原文确切拼写（含屈折变化）」vs rule 12「review 里 word 用原形」：同一个词在同一份数据里必须写成两种形式（setups/setup、beats/beat）。复习卡上的词形与词汇卡高亮的词形对不上，读者要自己做还原。这是规范内部的直接冲突，不是我的取舍。",
+   "schema 里 chunks[].role 给的是封闭枚举（主语/谓语/宾语/定语从句/状语/同位语/插入语/非谓语），但真实句子有并列分句、系表结构、省略句。s3 的「Practical effects for the light as well — ...」是无谓语的省略句，拆开后没有一个 role 装得下，我干脆放弃了这一段的长难句卡（全文只做 2 句，规范允许 1-3 句）。"
+  ],
+  "low_confidence": "questions[2]（q3，指代关系题）的 answer 与 evidence.quote。原文里 it 的先行词没有形式标记，存在两种都能自圆其说的读法：(a) it = 提前落针这一处理（我选的 B），(b) it = the one cheat 这个整体转场方案，即 cut on action + 提前落针一起——而我设的干扰项 A「Cutting on her reaching for the door」正好是读法 (b) 的一半。若审校者采读法 (b)，B 与 A 就不再互斥，这道题会塌。次一级没把握的是 vocab 里 'cut on action'、'drop the needle' 两个短语条目的英式音标写法（ipa 字段本身规范只要求「英式、不带斜杠」，但短语音标没有权威写法可依）。"
+ }
+}

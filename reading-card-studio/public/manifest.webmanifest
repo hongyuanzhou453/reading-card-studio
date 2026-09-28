@@ -1,0 +1,20 @@
+{
+  "name": "精读卡片工坊 · Reading Card Studio",
+  "short_name": "精读工坊",
+  "description": "专业级外刊研报精读拆解、AI 教练出题与个人弱点生词记忆系统",
+  "start_url": "./train.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ea",
+  "theme_color": "#fbf6ea",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"]
+}

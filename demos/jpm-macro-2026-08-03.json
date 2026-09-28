@@ -1,0 +1,488 @@
+{
+  "_note": "自用工作草稿。素材为 J.P. Morgan 研报的合理引用限度内片段，仅供本机审校与内部质量标尺，不作公开发布。",
+  "article": "We see room for further steepening over the near term, driven by rising inflation expectations and rising term premium: we raise our YE 10-year and 30-year targets to 4.85% and 5.40%, respectively, and initiate 2s/10s steepeners. We expect no changes to nominal coupon auction sizes and next week's refunding.\n\nWe think Treasury should remove \"at least\" from forward guidance. However, with political factors at play, it may wish to avoid clearly signaling that an expected increase in duration supply is drawing nearer, which risks pushing the curve steeper. Given the November refunding's proximity to the midterm elections, if the guidance remains unchanged next week, Treasury may reserve guidance changes until 2027.\n\nOver the past couple of weeks, DM yields bear steepened across the board given a further rise in energy prices, fuelled by a continued re-escalation in the US-Iran conflict and Houthi threats in the Bab-el-Mandeb Strait, combined with renewed tariff headlines and rising doubts over Fed credibility following this week's meeting.\n\nIn terms of strategy, we see risks of further bear steepening in the US amid concerns over the Fed's credibility. In Europe, we remain bullish on duration, seeing limited risks from the US-Iran conflict and expecting any near-term yield drift higher alongside a US sell-off to prove short lived.",
+  "data": {
+    "title": "Room for Further Steepening, If Politics Allows",
+    "title_cn": "研报潜台词：我建议改，但我赌他们不改",
+    "source": "J.P. Morgan《Global Macro Outlook and Strategy》· 2026-08-03",
+    "level": "考研英语一",
+    "read_time": "8 min",
+    "summary_cn": "摩根大通 8 月 3 日全球宏观展望，主线是美债曲线还会更陡。第一段给结论和头寸：通胀预期与期限溢价同抬，上调 10 年、30 年目标位。第二段转向财政部前瞻指引，作者认为措辞该改，却预判中期选举会把改动拖到 2027 年。第三、四段拉到全球：作者对美国只提示熊陡风险，对欧洲才是明确看多久期。",
+    "segments": [
+      {
+        "id": "s1",
+        "en": "We see room for further steepening over the near term, driven by rising inflation expectations and rising term premium: we raise our YE 10-year and 30-year targets to 4.85% and 5.40%, respectively, and initiate 2s/10s steepeners. We expect no changes to nominal coupon auction sizes and next week's refunding.",
+        "cn": "我们认为近期收益率曲线还有进一步陡峭化的空间，推动力来自通胀预期上行和期限溢价上行：我们把 10 年期和 30 年期收益率的年底目标分别上调至 4.85% 和 5.40%，并开始建立做陡 2 年-10 年利差的头寸。我们预计名义付息国债的招标规模不会调整，下周的再融资安排也不会变。",
+        "vocab": [
+          {
+            "word": "room",
+            "ipa": "ruːm",
+            "pos": "n.",
+            "cn": "（进一步变动的）空间、余地",
+            "syn": [
+              "scope",
+              "leeway"
+            ],
+            "note": "不可数，非「房间」"
+          },
+          {
+            "word": "initiate",
+            "ipa": "ɪˈnɪʃieɪt",
+            "pos": "v.",
+            "cn": "开始建立（头寸）、建仓",
+            "syn": [
+              "start",
+              "open"
+            ],
+            "note": "交易语境=建仓"
+          },
+          {
+            "word": "coupon",
+            "ipa": "ˈkuːpɒn",
+            "pos": "n.",
+            "cn": "（债券的）票息；此处指付息国债",
+            "syn": [
+              "interest payment"
+            ],
+            "note": "不是「优惠券」"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "en": "We think Treasury should remove \"at least\" from forward guidance. However, with political factors at play, it may wish to avoid clearly signaling that an expected increase in duration supply is drawing nearer, which risks pushing the curve steeper. Given the November refunding's proximity to the midterm elections, if the guidance remains unchanged next week, Treasury may reserve guidance changes until 2027.",
+        "cn": "我们认为财政部应当把前瞻指引里的 \"at least\"（至少）删掉。不过，由于政治因素正在起作用，财政部可能不愿明确释放「久期供给（长债发行量）的预期增加正在临近」这一信号，因为这有可能把收益率曲线推得更陡。考虑到 11 月的再融资安排离中期选举很近，如果下周指引维持不变，财政部可能会把指引的调整推迟到 2027 年。",
+        "vocab": [
+          {
+            "word": "at play",
+            "ipa": "ət ˈpleɪ",
+            "pos": "phr.",
+            "cn": "在起作用、在发挥影响",
+            "syn": [
+              "at work",
+              "in operation"
+            ],
+            "note": "with...at play，不是「在玩」"
+          },
+          {
+            "word": "proximity",
+            "ipa": "prɒkˈsɪməti",
+            "pos": "n.",
+            "cn": "（时间或空间上的）临近、接近",
+            "syn": [
+              "closeness",
+              "nearness"
+            ],
+            "note": "proximity to sth，此处指时间上靠近"
+          },
+          {
+            "word": "reserve",
+            "ipa": "rɪˈzɜːv",
+            "pos": "v.",
+            "cn": "保留（到以后再做）、推迟",
+            "syn": [
+              "postpone",
+              "defer"
+            ],
+            "note": "reserve A until B = 留到 B 时再做 A"
+          }
+        ],
+        "sentence": {
+          "text": "However, with political factors at play, it may wish to avoid clearly signaling that an expected increase in duration supply is drawing nearer, which risks pushing the curve steeper.",
+          "main_clause": "it may wish to avoid clearly signaling that an expected increase in duration supply is drawing nearer",
+          "chunks": [
+            {
+              "text": "However, with political factors at play,",
+              "role": "with 独立主格作背景状语"
+            },
+            {
+              "text": "it may wish to avoid clearly signaling",
+              "role": "主句主干；it 指 Treasury"
+            },
+            {
+              "text": "that an expected increase in duration supply is drawing nearer,",
+              "role": "that 宾语从句，作 signaling 的宾语"
+            },
+            {
+              "text": "which risks pushing the curve steeper.",
+              "role": "which 非限定定语从句"
+            }
+          ],
+          "translation_tip": "最大的坎是 which 指什么。它指「明确发出信号」这个动作，不是 duration supply。推荐译「而这有可能把曲线推得更陡」。常见偏差是译成「久期供给增加会推陡曲线」，把因果主语搞错了。"
+        }
+      },
+      {
+        "id": "s3",
+        "en": "Over the past couple of weeks, DM yields bear steepened across the board given a further rise in energy prices, fuelled by a continued re-escalation in the US-Iran conflict and Houthi threats in the Bab-el-Mandeb Strait, combined with renewed tariff headlines and rising doubts over Fed credibility following this week's meeting.",
+        "cn": "过去两周，发达市场收益率全线熊陡（长端上行更快、曲线变陡），原因是能源价格进一步上涨——美伊冲突持续再度升级、胡塞武装威胁曼德海峡，为油价火上浇油——同时又叠加新一轮关税消息，以及本周议息会议后市场对美联储公信力的疑虑上升。",
+        "vocab": [
+          {
+            "word": "across the board",
+            "ipa": "əˌkrɒs ðə ˈbɔːd",
+            "pos": "phr.",
+            "cn": "全线地、无一例外地",
+            "syn": [
+              "universally",
+              "without exception"
+            ],
+            "note": "作状语，强调「所有品种都」"
+          },
+          {
+            "word": "fuelled",
+            "ipa": "ˈfjuːəld",
+            "pos": "v.(p.p.)",
+            "cn": "（被）助推、加剧",
+            "syn": [
+              "driven",
+              "stoked"
+            ],
+            "note": "过去分词作定语；英式双 l，美式 fueled"
+          },
+          {
+            "word": "headlines",
+            "ipa": "ˈhedlaɪnz",
+            "pos": "n.",
+            "cn": "（引发行情的）消息面、新闻风声",
+            "syn": [
+              "news",
+              "reports"
+            ],
+            "note": "研报里 ≠「标题」，指相关新闻本身"
+          }
+        ],
+        "sentence": {
+          "text": "Over the past couple of weeks, DM yields bear steepened across the board given a further rise in energy prices, fuelled by a continued re-escalation in the US-Iran conflict and Houthi threats in the Bab-el-Mandeb Strait, combined with renewed tariff headlines and rising doubts over Fed credibility following this week's meeting.",
+          "main_clause": "DM yields bear steepened across the board",
+          "chunks": [
+            {
+              "text": "Over the past couple of weeks,",
+              "role": "时间状语"
+            },
+            {
+              "text": "DM yields bear steepened across the board",
+              "role": "主干：主语+谓语+范围状语"
+            },
+            {
+              "text": "given a further rise in energy prices,",
+              "role": "given 引原因①：油价涨"
+            },
+            {
+              "text": "fuelled by a continued re-escalation in the US-Iran conflict and Houthi threats in the Bab-el-Mandeb Strait,",
+              "role": "分词作定语：说明油价为何涨"
+            },
+            {
+              "text": "combined with renewed tariff headlines and rising doubts over Fed credibility",
+              "role": "并列原因②③"
+            }
+          ],
+          "translation_tip": "三层原因套娃：given 给第一层（油价涨），fuelled by 说油价为什么涨，combined with 再并列后两层。中文拆成「原因是…—因为…—同时叠加…」就顺了。"
+        }
+      },
+      {
+        "id": "s4",
+        "en": "In terms of strategy, we see risks of further bear steepening in the US amid concerns over the Fed's credibility. In Europe, we remain bullish on duration, seeing limited risks from the US-Iran conflict and expecting any near-term yield drift higher alongside a US sell-off to prove short lived.",
+        "cn": "就策略而言，在市场对美联储公信力的担忧之下，我们认为美国存在进一步熊陡的风险。欧洲方面，我们维持看多久期（即看多长债）的观点：我们认为美伊冲突带来的风险有限，并预计欧债收益率即便随美债抛售在短期内小幅走高，这种上行也将是短暂的。",
+        "vocab": [
+          {
+            "word": "amid",
+            "ipa": "əˈmɪd",
+            "pos": "prep.",
+            "cn": "在……的背景下、由于",
+            "syn": [
+              "given"
+            ],
+            "note": "表伴随背景，不表严格因果"
+          },
+          {
+            "word": "drift",
+            "ipa": "drɪft",
+            "pos": "n.",
+            "cn": "（收益率的）小幅漂移、缓慢移动",
+            "syn": [
+              "gradual move",
+              "creep"
+            ],
+            "note": "drift higher=小幅走高"
+          },
+          {
+            "word": "prove",
+            "ipa": "pruːv",
+            "pos": "v.",
+            "cn": "结果是、最终被证明是",
+            "syn": [
+              "turn out"
+            ],
+            "note": "系动词，to be 可省"
+          }
+        ]
+      }
+    ],
+    "background": "先垫几个词。收益率曲线陡峭化：长端与短端的利差拉大——可能是长端涨得更快（熊陡），也可能是短端跌得更快（牛陡）。期限溢价：投资者长期锁定资金、承担利率风险，额外多要的补偿；它涨，长端利率被顶上去。refunding 不是退款，是财政部季度发债安排。2s/10s steepener：押 10 年利率比 2 年涨得更多的头寸。",
+    "confusables": [
+      {
+        "word": "bear steepening",
+        "ipa": "beə ˈstiːpənɪŋ",
+        "cn": "熊陡：长端利率涨得比短端快，曲线在「利率整体上行」中变陡",
+        "confused_with": "bull steepening",
+        "confused_cn": "牛陡：短端利率跌得比长端快，曲线在「利率整体下行」中变陡",
+        "how_to_tell": "拆成两半读：bear/bull 定利率方向（bear = 利率上行、债价跌），steepen/flatten 只管曲线形状。两个词各管一件事，别混着记。"
+      },
+      {
+        "word": "Treasury",
+        "ipa": "ˈtreʒəri",
+        "cn": "美国财政部——负责发债，管国债发行规模与期限",
+        "confused_with": "Fed",
+        "confused_cn": "美联储——负责定利率，管货币政策",
+        "how_to_tell": "看它管什么：发债、招标、refunding 归财政部；利率、议息会议是美联储。本文 forward guidance 是发债指引，不是货币政策指引。"
+      },
+      {
+        "word": "duration",
+        "ipa": "djʊˈreɪʃn",
+        "cn": "久期：债券对利率变动的敏感度；研报里也代指长期限债券",
+        "confused_with": "maturity",
+        "confused_cn": "到期期限：合同写死的剩余年限",
+        "how_to_tell": "10 年期国债的 maturity 永远是 10 年，duration 会随票息和利率变。研报说 long duration 是在说利率敏感度高，不是「期限长」。"
+      }
+    ],
+    "hedging": {
+      "intro_cn": "这条梯子量的是作者的「投入度」：1-2 档在猜财政部会怎么想怎么做，3-5 档在表自己的立场。跨组之间别直接比强弱——先分清这句说的是「谁该做什么」还是「我押什么」。",
+      "ladder": [
+        {
+          "en": "it may wish to avoid clearly signaling",
+          "cn": "最弱一档：推测财政部的主观意愿，连行为预测都算不上，余地留足。",
+          "strength": 1,
+          "whose": "作者"
+        },
+        {
+          "en": "Treasury may reserve guidance changes until 2027",
+          "cn": "条件预测：前面挂着 if 从句，只有「指引不变」成立才生效，仍是猜别人。",
+          "strength": 2,
+          "whose": "作者"
+        },
+        {
+          "en": "we see risks of further bear steepening",
+          "cn": "风险提示 ≠ 基准预测：只说这个方向有风险，没说一定发生。",
+          "strength": 3,
+          "whose": "作者"
+        },
+        {
+          "en": "We think Treasury should remove",
+          "cn": "规范性建议：亮明自己认为该怎么做，比推测硬，但管不了对方做不做。",
+          "strength": 4,
+          "whose": "作者"
+        },
+        {
+          "en": "we remain bullish on duration",
+          "cn": "最强一档：真金白银的持仓判断，remain 还暗示立场一直没变。",
+          "strength": 5,
+          "whose": "作者"
+        }
+      ]
+    },
+    "argument_map": {
+      "claim_cn": "作者主张财政部改掉前瞻指引里的措辞，但预判它为规避政治风险，会把改动推迟到 2027 年。",
+      "steps": [
+        {
+          "marker": "主张",
+          "text_cn": "先亮建议：前瞻指引里的 \"at least\" 该删掉。注意作者没给理由，直接下判断。"
+        },
+        {
+          "marker": "转折",
+          "text_cn": "However 掉头：政治因素在场，财政部未必愿意明示长债供给要增加。"
+        },
+        {
+          "marker": "因果",
+          "text_cn": "不愿明示的理由：信号一放出去，收益率曲线会被推得更陡。"
+        },
+        {
+          "marker": "结论",
+          "text_cn": "条件预测：下周指引若不变，考虑到中期选举，改动或推到 2027 年。"
+        }
+      ]
+    },
+    "task": {
+      "prompt_cn": "用英文写 3 句话（60 词内），复刻 s2 的「我建议 X，但我预计他们不会做」结构：先给建议，再用 However 承认现实约束，最后用 if 给条件预测。",
+      "hint_cn": "支架：We think A should… / However, with … at play, A may wish to avoid… / If … remains unchanged, A may reserve … until …。should 管建议、may 管推测，别混用。"
+    },
+    "questions": [
+      {
+        "id": "q1",
+        "type": "细节理解",
+        "q": "According to the passage, what drove DM yields to bear steepen over the past couple of weeks?",
+        "options": [
+          "A. Higher energy prices, tariff headlines and doubts over Fed credibility",
+          "B. Falling energy prices as the US-Iran conflict eased",
+          "C. Treasury's decision to remove 'at least' from forward guidance",
+          "D. A rate cut announced by the Fed this week"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s3",
+          "quote": "given a further rise in energy prices, fuelled by a continued re-escalation in the US-Iran conflict and Houthi threats in the Bab-el-Mandeb Strait, combined with renewed tariff headlines and rising doubts over Fed credibility"
+        },
+        "why_correct": "引文用 given 给第一层原因（能源价格上涨），fuelled by 解释油价为何涨，再用 combined with 并列关税消息与对美联储公信力的疑虑。A 把这三条原因原样搬出，与原句因果结构一一对应。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "方向颠倒",
+            "why_wrong": "原文是能源价格 further rise、冲突 re-escalation，B 改成价格下跌、冲突缓和，两处方向全反了。"
+          },
+          {
+            "option": "C",
+            "trap": "张冠李戴",
+            "why_wrong": "删 at least 出现在 s2，且只是作者的建议，财政部并未决定；把另一段的未发生动作搬来当本段涨势的原因。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "原文只说会后市场对美联储公信力的疑虑上升，全篇没有降息这一动作，把 doubts 脑补成了政策决定。"
+          }
+        ],
+        "takeaway": "找原因先锁定 given / fuelled by / combined with 这类介词短语，它们才是原因链，主干只给结果。"
+      },
+      {
+        "id": "q2",
+        "type": "推理判断",
+        "q": "What can be inferred about the authors' view of European yields in the near term?",
+        "options": [
+          "A. Any rise in European yields from a US sell-off will not last",
+          "B. European yields will stay flat as the conflict poses no risk",
+          "C. Europe will follow the US into sustained bear steepening",
+          "D. The authors advise selling European duration now"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s4",
+          "quote": "expecting any near-term yield drift higher alongside a US sell-off to prove short lived"
+        },
+        "why_correct": "引文说作者预计：任何伴随美债抛售出现的欧洲收益率短期上行，最终都会被证明是短暂的。承认会涨、但不持久，正是 A。这与 bullish on duration（看多久期＝预期收益率下行）也相互印证。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "绝对化表述",
+            "why_wrong": "原文是 limited risks 风险有限，不是没有风险；且作者预期先上行后回落，并非「持平」，把有限说成了零。"
+          },
+          {
+            "option": "C",
+            "trap": "张冠李戴",
+            "why_wrong": "熊陡是 in the US 的判断，被整片搬到 In Europe；欧洲部分作者的表态是看多久期，与之相反。"
+          },
+          {
+            "option": "D",
+            "trap": "方向颠倒",
+            "why_wrong": "bullish on duration 是看多久期即买入、押收益率下行，D 读成卖出，把「看多」做了反向理解。"
+          }
+        ],
+        "takeaway": "同一段里 In the US 和 In Europe 分区表态时，先把每个判断挂回它的地区标签，再谈推理。"
+      },
+      {
+        "id": "q3",
+        "type": "语气强度",
+        "q": "How do 'We think Treasury should remove...' and 'it may wish to avoid...' differ?",
+        "options": [
+          "A. The first is advice; the second guesses Treasury's preference",
+          "B. Both say the authors think Treasury is certain to act",
+          "C. The first reports Treasury's plan; the second is advice",
+          "D. Both neutrally describe Treasury's announced policy"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "We think Treasury should remove \"at least\" from forward guidance. However, with political factors at play, it may wish to avoid"
+        },
+        "why_correct": "引文前半 We think…should 是作者自己开的处方：财政部应当删掉 at least。However 转折后主语换成 it（财政部），may wish to 只是作者对对方倾向的猜测。一句是建议、一句是推测，主体和确定性都变了。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "绝对化表述",
+            "why_wrong": "should 是建议、may 是推测，两处都留了余地；B 说成作者认定财政部必然如何，把 may 直接拔高成确定。"
+          },
+          {
+            "option": "C",
+            "trap": "偷换主语",
+            "why_wrong": "说话人被对调：We think 的主语是作者，it may wish 的主语是财政部。C 把建议方和被建议方掉了个个儿。"
+          },
+          {
+            "option": "D",
+            "trap": "无中生有",
+            "why_wrong": "财政部并未宣布任何新政策；should 与 may 都带作者立场，属于建议与推测，不是中立转述。"
+          }
+        ],
+        "takeaway": "读到情态动词先问两件事：谁在说、说的是应然还是可能。should 与 may 不在同一档。"
+      },
+      {
+        "id": "q4",
+        "type": "逻辑判断",
+        "q": "Which statement about Treasury's guidance next week fits the authors' view?",
+        "options": [
+          "A. Guidance may stay unchanged; any change possibly deferred",
+          "B. Treasury will remove 'at least' next week as recommended",
+          "C. Treasury has already decided to postpone changes to 2027",
+          "D. Midterms make an immediate rise in duration supply certain"
+        ],
+        "answer": "A",
+        "evidence": {
+          "segment_id": "s2",
+          "quote": "if the guidance remains unchanged next week, Treasury may reserve guidance changes until 2027"
+        },
+        "why_correct": "引文说：如果下周指引维持不变，财政部可能把调整推迟到 2027 年。if 加 may 是双重不确定——「下周不改」只是被认真设想的一种情形，推迟也只是可能。A 把这两层不确定都保留了。",
+        "distractors": [
+          {
+            "option": "B",
+            "trap": "逻辑错位",
+            "why_wrong": "作者认为「应该删」不等于预测「下周会删」；原文紧接着就设想了维持不变的情形，把规范判断当成了事实预测。"
+          },
+          {
+            "option": "C",
+            "trap": "绝对化表述",
+            "why_wrong": "原文是 if…may reserve，条件加可能；C 说成已经决定推迟全部调整，把假设情形写成了既成事实。"
+          },
+          {
+            "option": "D",
+            "trap": "过度推断",
+            "why_wrong": "原文只说久期供给增加是 an expected increase，且财政部想回避明示，从未说选举会让供给立刻必然增加。"
+          }
+        ],
+        "takeaway": "作者的「应该」和作者的「预计」要分开读：should 是开处方，if…may 只是设想的一种情形，两者都不是基准预测。"
+      }
+    ],
+    "review": [
+      {
+        "word": "room",
+        "ipa": "ruːm",
+        "pos": "n.",
+        "cn": "（变动的）空间、余地"
+      },
+      {
+        "word": "at play",
+        "ipa": "ət ˈpleɪ",
+        "pos": "phr.",
+        "cn": "在起作用"
+      },
+      {
+        "word": "proximity",
+        "ipa": "prɒkˈsɪməti",
+        "pos": "n.",
+        "cn": "临近、接近"
+      },
+      {
+        "word": "across the board",
+        "ipa": "əˌkrɒs ðə ˈbɔːd",
+        "pos": "phr.",
+        "cn": "全线地"
+      },
+      {
+        "word": "amid",
+        "ipa": "əˈmɪd",
+        "pos": "prep.",
+        "cn": "在……背景下"
+      },
+      {
+        "word": "prove",
+        "ipa": "pruːv",
+        "pos": "v.",
+        "cn": "结果是、最终被证明是"
+      }
+    ]
+  }
+}
