@@ -10,6 +10,14 @@ const READ_TIMER_SECONDS = 240;
 
 const DEMO_TRAIN_PASSAGE = `Central banks navigating the post-inflation landscape face a delicate calibration problem. While headline inflation has receded toward target ranges across major advanced economies, persistent wage pressures in the services sector continue to complicate the path forward. Policymakers cannot rule out the possibility that neutral policy rates are structurally higher than in the pre-pandemic decade. If sustained at current levels, financial conditions will inevitably exert downward pressure on capital expenditure. Management teams remain cautious, anticipating that any near-term rebound in consumer sentiment may prove short-lived amid lingering geopolitical uncertainty.`;
 
+const DEMO_COMPARE_PAIR = {
+  target: '英伟达 (NVIDIA: Blackwell Ramp & Data Center Capex)',
+  brokerA: '高盛 (Goldman Sachs) · 买入评级',
+  passageA: `We reiterate our Buy rating on NVIDIA and raise our 12-month target price, predicated on accelerated enterprise adoption of Blackwell architecture and expanding gross margin visibility into 2H26. While consensus remains apprehensive regarding near-term packaging bottleneck constraints at key foundry partners, our proprietary supply chain channel checks indicate that CoWoS capacity allocations have structurally de-risked the production timeline. Crucially, hyperscaler capital expenditure shows zero evidence of digestion fatigue; instead, cloud providers are extending multi-year compute commitments. Although we acknowledge that customer concentration poses an optical headwind, we believe market skepticism around return-on-investment (ROI) timing is overblown, creating an attractive entry point ahead of the next sovereign AI monetization inflection.`,
+  brokerB: '摩根士丹利 (Morgan Stanley) · 平配评级',
+  passageB: `We maintain an Equal-weight stance on NVIDIA, arguing that the risk-reward profile is increasingly balanced following the recent multiple expansion. While we do not dispute NVIDIA's architectural supremacy in accelerated computing, we cannot rule out the possibility that consensus expectations for CY26 data center revenue are overly optimistic. Management commentary suggests robust pipeline visibility, but our channel feedback indicates that tier-2 cloud service providers and enterprise customers are exhibiting growing discipline around token unit economics and power availability. Barring an unforeseen step-function decline in power interconnect costs, datacenter deployment cycles may face lengthening lead times. That said, any valuation rerating from current levels is contingent upon broader software ecosystem monetization rather than pure hardware capex velocity.`,
+};
+
 function updatePassageWordCount() {
   const text = $('#passage')?.value || '';
   state.passage = text;
@@ -41,6 +49,43 @@ function updatePassageWordCount() {
   }
 }
 
+function updateCompareWordCounts() {
+  const tA = $('#passageA')?.value || '';
+  const tB = $('#passageB')?.value || '';
+  state.passageA = tA;
+  state.passageB = tB;
+  state.brokerA = $('#brokerA')?.value || '机构 A';
+  state.brokerB = $('#brokerB')?.value || '机构 B';
+  state.compareTarget = $('#compareTarget')?.value || '';
+
+  const countWord = (txt) => (typeof rcsWordCount === 'function' ? rcsWordCount(txt) : txt.trim().split(/\s+/).filter(Boolean).length);
+  const renderWc = (elId, words) => {
+    const el = $(elId);
+    if (!el) return;
+    const wcText = el.querySelector('.wc-text');
+    const wcHealth = el.querySelector('.wc-health');
+    if (wcText) wcText.textContent = `${words} 词`;
+    if (wcHealth) {
+      wcHealth.className = 'wc-health';
+      if (words === 0) {
+        wcHealth.textContent = '未输入';
+        wcHealth.classList.add('wc-empty');
+      } else if (words < 50) {
+        wcHealth.textContent = '偏短（不足 50 词）';
+        wcHealth.classList.add('wc-short');
+      } else if (words <= 350) {
+        wcHealth.textContent = '容量合适（50-350 词）';
+        wcHealth.classList.add('wc-ok');
+      } else {
+        wcHealth.textContent = '偏长（建议截取核心段）';
+        wcHealth.classList.add('wc-long');
+      }
+    }
+  };
+  renderWc('#passageWordCountA', countWord(tA));
+  renderWc('#passageWordCountB', countWord(tB));
+}
+
 // 通用 5 轮训练弧线：每轮一个阅读技能。最后一轮必须是输出任务（prompt 规则依赖这一点）
 const ARC5 = [
   { focus: '核心判断与整体理解', desc: '定位作者核心观点、语境猜词、句子主干与指代关系' },
@@ -52,7 +97,7 @@ const ARC5 = [
 // 通用 3 轮版取「理解 → 语气 → 输出」，保证收尾仍是输出任务
 const ARC3 = [ARC5[0], ARC5[1], ARC5[4]];
 
-// 投行研报专精 5 轮弧线（专为 Sell-side / Buy-side 机构研报深度解剖定制）
+// 投行研报单篇专精 5 轮弧线（专为 Sell-side / Buy-side 机构研报深度解剖定制）
 const ARC_RESEARCH_5 = [
   { focus: '预期差与核心论点 (Variant View & Core Thesis)', desc: '识别分析师相对市场主流共识（consensus）的预期偏离点、评级/目标价驱动逻辑与行业关键术语' },
   { focus: '认识论对冲与机构立场 (Epistemic Hedging & Stance)', desc: '剖析机构审慎确信度、基准/乐观/悲观情景（base/bull/bear case）边界与前提假设约束从句' },
@@ -61,16 +106,40 @@ const ARC_RESEARCH_5 = [
   { focus: '投行式论述输出 (Institutional Synthesis)', desc: '中文复述投资逻辑与估值因果 + 提炼 30-50 词机构 Morning Note 风格的高密度英文执行摘要' },
 ];
 
-// 投行研报专精 3 轮版
+// 投行研报单篇专精 3 轮版
 const ARC_RESEARCH_3 = [
   ARC_RESEARCH_5[0],
   { focus: '认识论对冲与因果链 (Epistemic Hedging & Transmission)', desc: '剖析机构立场确信度、情景限定边界及业务动能到财务估值的传导逻辑' },
   ARC_RESEARCH_5[4],
 ];
 
+// 投行研报多篇对比专精 5 轮弧线 (Comparative Reading Track)
+const ARC_COMPARE_5 = [
+  { focus: '核心评级与共识基准 (Rating & Consensus Anchor)', desc: '识别两家机构对标的资产的评级、目标价与对市场共识的偏离方向（A 看多 vs B 谨慎）' },
+  { focus: '认识论对冲与确信度温差 (Hedging Nuance & Conviction Gap)', desc: '对比两家机构在语用语气、情景分析（base case vs bull/bear case）与约束条件从句上的审慎度差异' },
+  { focus: '关键假设与风险防御对决 (Assumption Clash & Downside Defense)', desc: '剖析两家机构在核心商业变量（如 ASP 价格预期、毛利率杠杆、供应链交付、地缘/监管阻力）上的假设冲突与防御性让步（despite / that said）' },
+  { focus: '估值模型与传导逻辑分野 (Valuation Transmission & Multiple Divergence)', desc: '对比两家机构由催化剂到财务报表再到估值倍数（P/E, EV/EBITDA, DCF WACC）的因果传导分歧' },
+  { focus: '买方视角决策与横向综合输出 (Buy-side Synthesis & Comparative Note)', desc: '中文复述两家机构核心分歧与论证盲区 + 撰写 40-60 词 Institutional Comparative Memo 阐明买方权衡结论' },
+];
+
+// 投行研报多篇对比专精 3 轮版
+const ARC_COMPARE_3 = [
+  ARC_COMPARE_5[0],
+  { focus: '认识论对冲与传导对决 (Hedging & Transmission Clash)', desc: '对比两家机构的语气审慎度温差、前提假设约束及商业动能向财务估值的传导逻辑分野' },
+  ARC_COMPARE_5[4],
+];
+
 function rcsIsResearchGenre(genre) {
   const g = String(genre || (typeof state !== 'undefined' ? state.genre : '') || '').trim();
   return /研报|research|broker|sell-side|equity|report/i.test(g) || g === '投行研报';
+}
+
+function rcsIsComparativeMode() {
+  return typeof state !== 'undefined' && state.trainMode === 'compare';
+}
+
+function rcsGetComparativeArc(total) {
+  return Number(total) === 3 ? ARC_COMPARE_3 : ARC_COMPARE_5;
 }
 
 function rcsGetArc(genre, total) {
@@ -82,7 +151,14 @@ function rcsGetArc(genre, total) {
 }
 
 const state = {
+  trainMode: 'single', // 'single' | 'compare'
   passage: '',
+  passageA: '',
+  passageB: '',
+  brokerA: '高盛 (Goldman Sachs) · 买入评级',
+  brokerB: '摩根士丹利 (Morgan Stanley) · 平配评级',
+  compareTarget: '英伟达 (NVIDIA): AI 算力与终端生态预期差',
+  readerCompareTab: 'A', // 'A' | 'B' | 'both'
   genre: '投行研报',
   level: '考研英语',
   total: 5,
@@ -92,6 +168,9 @@ const state = {
 };
 
 function arc() {
+  if (rcsIsComparativeMode()) {
+    return rcsGetComparativeArc(state.total);
+  }
   const g = state.genre || (typeof $ === 'function' ? $('#genre')?.value : '') || '投行研报';
   return rcsGetArc(g, state.total);
 }
@@ -252,7 +331,13 @@ function hideWordPopover() {
 function renderPassageReader() {
   const view = $('#passageReaderView');
   const inputView = $('#passageInputView');
-  if (!state.passage || !state.passage.trim()) {
+  const isCompare = rcsIsComparativeMode();
+
+  const hasText = isCompare
+    ? Boolean(state.passageA && state.passageA.trim() && state.passageB && state.passageB.trim())
+    : Boolean(state.passage && state.passage.trim());
+
+  if (!hasText) {
     if (view) view.hidden = true;
     if (inputView) inputView.hidden = false;
     return;
@@ -260,41 +345,103 @@ function renderPassageReader() {
   if (view) view.hidden = false;
   if (inputView) inputView.hidden = true;
 
-  const gEl = $('#readerGenre'); if (gEl) gEl.textContent = state.genre;
+  const gEl = $('#readerGenre'); if (gEl) gEl.textContent = isCompare ? '研报对比' : state.genre;
   const lEl = $('#readerLevel'); if (lEl) lEl.textContent = state.level;
   const trackEl = $('#readerTrackBadge');
   if (trackEl) {
-    trackEl.style.display = rcsIsResearchGenre(state.genre) ? 'inline-block' : 'none';
+    trackEl.style.display = (!isCompare && rcsIsResearchGenre(state.genre)) ? 'inline-block' : 'none';
   }
-  const words = typeof rcsWordCount === 'function' ? rcsWordCount(state.passage) : state.passage.trim().split(/\s+/).filter(Boolean).length;
-  const wcEl = $('#readerWc'); if (wcEl) wcEl.textContent = `${words} 词`;
+  const compareBadge = $('#readerCompareBadge');
+  if (compareBadge) {
+    compareBadge.style.display = isCompare ? 'inline-block' : 'none';
+  }
+
+  const countW = (t) => (typeof rcsWordCount === 'function' ? rcsWordCount(t) : (t || '').trim().split(/\s+/).filter(Boolean).length);
+  const totalWords = isCompare ? (countW(state.passageA) + countW(state.passageB)) : countW(state.passage);
+  const wcEl = $('#readerWc'); if (wcEl) wcEl.textContent = isCompare ? `对比共 ${totalWords} 词` : `${totalWords} 词`;
+
+  const tabsEl = $('#readerCompareTabs');
+  if (tabsEl) {
+    tabsEl.style.display = isCompare ? 'flex' : 'none';
+    const labelA = $('#readerTabLabelA');
+    const labelB = $('#readerTabLabelB');
+    if (labelA) labelA.textContent = (state.brokerA || '研报 A').split(/\s+/)[0];
+    if (labelB) labelB.textContent = (state.brokerB || '研报 B').split(/\s+/)[0];
+  }
 
   const container = $('#passageReaderBody');
   if (!container) return;
 
-  const paragraphs = state.passage.split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
-  container.innerHTML = paragraphs.map((para, idx) => {
-    let sentHtml = '';
-    if (typeof rcsSplitSentencesForSpeech === 'function') {
-      const sentences = rcsSplitSentencesForSpeech(para);
-      sentHtml = sentences.map((s, sIdx) => `<span class="reader-sentence" data-p-idx="${idx}" data-s-idx="${sIdx}">${formatSentenceWordsHtml(s)} </span>`).join('');
+  function renderParagraphsHtml(text, prefix = '', pOffset = 0) {
+    const paragraphs = (text || '').split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+    return paragraphs.map((para, idx) => {
+      let sentHtml = '';
+      if (typeof rcsSplitSentencesForSpeech === 'function') {
+        const sentences = rcsSplitSentencesForSpeech(para);
+        sentHtml = sentences.map((s, sIdx) => `<span class="reader-sentence" data-p-idx="${idx + pOffset}" data-s-idx="${sIdx}">${formatSentenceWordsHtml(s)} </span>`).join('');
+      } else {
+        sentHtml = formatSentenceWordsHtml(para);
+      }
+      const marker = prefix ? `¶ ${prefix}-${idx + 1}` : `¶ ${idx + 1}`;
+      return `
+        <div class="reader-para" data-p="${idx + pOffset}" data-prefix="${prefix}">
+          <span class="para-marker">${marker}</span>
+          <button type="button" class="btn-para-speech" data-p-idx="${idx + pOffset}" title="朗读此段">🔊</button>
+          <span class="para-text">${sentHtml}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (isCompare) {
+    const tab = state.readerCompareTab || 'A';
+    if (tab === 'A') {
+      container.innerHTML = renderParagraphsHtml(state.passageA, 'A', 0);
+    } else if (tab === 'B') {
+      container.innerHTML = renderParagraphsHtml(state.passageB, 'B', 100);
     } else {
-      sentHtml = formatSentenceWordsHtml(para);
+      // dual-panel side-by-side
+      container.innerHTML = `
+        <div class="reader-dual-body">
+          <div class="reader-half-col" id="readerColA">
+            <div class="col-label">${esc(state.brokerA || '研报 A')}</div>
+            ${renderParagraphsHtml(state.passageA, 'A', 0)}
+          </div>
+          <div class="reader-half-col" id="readerColB">
+            <div class="col-label">${esc(state.brokerB || '研报 B')}</div>
+            ${renderParagraphsHtml(state.passageB, 'B', 100)}
+          </div>
+        </div>
+      `;
     }
-    return `
-      <div class="reader-para" data-p="${idx}">
-        <span class="para-marker">¶ ${idx + 1}</span>
-        <button type="button" class="btn-para-speech" data-p-idx="${idx}" title="朗读第 ${idx + 1} 段">🔊</button>
-        <span class="para-text">${sentHtml}</span>
-      </div>
-    `;
-  }).join('');
+  } else {
+    container.innerHTML = renderParagraphsHtml(state.passage, '', 0);
+  }
 }
 
 let syncHighlightTimer = null;
 function highlightPassageText(targetText) {
   if (!targetText || !targetText.trim()) return;
   const query = targetText.trim();
+  const isCompare = rcsIsComparativeMode();
+
+  // 若处于对比模式且目标在未激活的 tab 中，自动切换 tab
+  if (isCompare && state.readerCompareTab !== 'both') {
+    const inA = typeof rcsLocate === 'function' ? rcsLocate(state.passageA, query).found : (state.passageA || '').includes(query);
+    const inB = typeof rcsLocate === 'function' ? rcsLocate(state.passageB, query).found : (state.passageB || '').includes(query);
+    if (!inA && inB && state.readerCompareTab === 'A') {
+      state.readerCompareTab = 'B';
+      $('#tabReaderA')?.classList.remove('is-active');
+      $('#tabReaderB')?.classList.add('is-active');
+      renderPassageReader();
+    } else if (inA && !inB && state.readerCompareTab === 'B') {
+      state.readerCompareTab = 'A';
+      $('#tabReaderB')?.classList.remove('is-active');
+      $('#tabReaderA')?.classList.add('is-active');
+      renderPassageReader();
+    }
+  }
+
   const container = $('#passageReaderBody');
   if (!container) return;
 
@@ -452,8 +599,18 @@ async function callLLM(messages, { json = true } = {}) {
 function saveTrain() {
   try {
     localStorage.setItem(TRAIN_KEY, JSON.stringify({
-      passage: state.passage, genre: state.genre, level: state.level,
-      total: state.total, rounds: state.rounds, finalReport: state.finalReport,
+      trainMode: state.trainMode,
+      passage: state.passage,
+      passageA: state.passageA,
+      passageB: state.passageB,
+      brokerA: state.brokerA,
+      brokerB: state.brokerB,
+      compareTarget: state.compareTarget,
+      genre: state.genre,
+      level: state.level,
+      total: state.total,
+      rounds: state.rounds,
+      finalReport: state.finalReport,
       savedAt: new Date().toISOString(),
     }));
     $('#draftInfo').textContent = `进度已保存 ${new Date().toLocaleTimeString('zh-CN')}`;
@@ -465,14 +622,41 @@ function saveTrain() {
 function resumeTrain() {
   let d = null;
   try { d = JSON.parse(localStorage.getItem(TRAIN_KEY) || 'null'); } catch { /* ignore */ }
-  if (!d || !d.passage || !Array.isArray(d.rounds) || !d.rounds.length) return false;
+  if (!d || (!d.passage && (!d.passageA || !d.passageB)) || !Array.isArray(d.rounds) || !d.rounds.length) return false;
   Object.assign(state, {
-    passage: d.passage, genre: d.genre, level: d.level, total: d.total,
-    rounds: d.rounds, finalReport: d.finalReport || null,
+    trainMode: d.trainMode || 'single',
+    passage: d.passage || '',
+    passageA: d.passageA || '',
+    passageB: d.passageB || '',
+    brokerA: d.brokerA || '机构 A',
+    brokerB: d.brokerB || '机构 B',
+    compareTarget: d.compareTarget || '',
+    genre: d.genre,
+    level: d.level,
+    total: d.total,
+    rounds: d.rounds,
+    finalReport: d.finalReport || null,
   });
   state.rounds.forEach((r) => { if (!r.chats) r.chats = {}; });
-  $('#passage').value = state.passage;
-  updatePassageWordCount();
+  if (state.trainMode === 'compare') {
+    $('#tabModeCompare')?.classList.add('is-active');
+    $('#tabModeSingle')?.classList.remove('is-active');
+    const sBox = $('#singlePassageBox'); if (sBox) sBox.hidden = true;
+    const cBox = $('#comparePassageBox'); if (cBox) cBox.hidden = false;
+    const pA = $('#passageA'); if (pA) pA.value = state.passageA;
+    const pB = $('#passageB'); if (pB) pB.value = state.passageB;
+    const bA = $('#brokerA'); if (bA) bA.value = state.brokerA;
+    const bB = $('#brokerB'); if (bB) bB.value = state.brokerB;
+    const ct = $('#compareTarget'); if (ct) ct.value = state.compareTarget;
+    updateCompareWordCounts();
+  } else {
+    $('#tabModeSingle')?.classList.add('is-active');
+    $('#tabModeCompare')?.classList.remove('is-active');
+    const sBox = $('#singlePassageBox'); if (sBox) sBox.hidden = false;
+    const cBox = $('#comparePassageBox'); if (cBox) cBox.hidden = true;
+    const p = $('#passage'); if (p) p.value = state.passage;
+    updatePassageWordCount();
+  }
   $('#genre').value = state.genre;
   $('#tlevel').value = state.level;
   $('#totalRounds').value = String(state.total);
@@ -515,6 +699,57 @@ function historyText() {
   if (!done.length) return '（这是第一轮，尚无历史）';
   return done.map((r, i) =>
     `第${i + 1}轮「${r.gen.title}」${r.grade.overall_score}/100。${String(r.grade.summary_cn || '').slice(0, 140)}`).join('\n');
+}
+
+function rcsBuildComparativePromptRules(roundNo, total) {
+  const is3 = Number(total) === 3;
+  if (is3) {
+    if (roundNo === 1) {
+      return `【本轮重点：第 1 轮 核心评级与共识基准 (Rating & Consensus Anchor)】
+- 考察核心：两家机构针对标的资产的评级立场、目标价及相对于市场普遍预期（consensus）的预期差（variant view）偏离方向。
+- 机构对比要求：明确辨析机构 A 与机构 B 谁更激进乐观、谁更保守谨慎，以及各自依托的核心基准论点。
+- 出题建议：出 1-2 道 choice 题考察两家机构预期差偏离方向与核心论点对立点，1 道关键金融术语释义题。`;
+    }
+    if (roundNo === 2) {
+      return `【本轮重点：第 2 轮 认识论对冲与传导对决 (Hedging & Transmission Clash)】
+- 考察核心：对比两家机构的认识论审慎语气强弱（如 GS 的 "we are confident" vs MS 的 "remain cautious pending visibility"）与前提约束从句；剖析两家机构商业动能向财务估值的传导假设分野。
+- 出题建议：出 1 道 choice 题考察对冲语气温差与情景约束边界，1 道 open/choice 题考察两家机构在业绩传导链条上的关键假设分歧。`;
+    }
+    return `【本轮重点：第 3 轮 买方视角决策与横向综合输出 (Buy-side Synthesis & Comparative Note)】
+- 考察核心：买方投资经理视角的横向综合权衡与跨机构决策备忘录。
+- 出题要求：
+  - 题 1 (open)：用中文客观复述两家机构的核心分歧点（驱动逻辑差异 + 关键不确定性边界），并阐明买方视角的关键决策权衡。
+  - 题 2 (open)：撰写 40-60 词 Institutional Comparative Memo 风格的英文执行摘要，要求严格调用两家机构的关键词汇与对冲表达。`;
+  }
+
+  // 5 轮模式
+  if (roundNo === 1) {
+    return `【本轮重点：第 1 轮 核心评级与共识基准 (Rating & Consensus Anchor)】
+- 考察核心：识别两家机构对标的资产的评级、目标价与对市场共识（consensus）的预期差（variant view）偏离方向（A 看多 vs B 谨慎）。
+- 机构对比要求：对比两家机构给出的核心投资主题（investment thesis），谁在主张超额收益（alpha / rerating），谁在强调行业基准限制（beta / bounded multiple）。
+- 出题建议：出 1-2 道 choice 题考察学员对两家机构评级动因及相对市场共识偏离点的识别，1 道术语释义题。`;
+  }
+  if (roundNo === 2) {
+    return `【本轮重点：第 2 轮 认识论对冲与确信度温差 (Hedging Nuance & Conviction Gap)】
+- 考察核心：剖析两家机构在语用语气、情景分析（base case vs bull/bear case）与约束条件从句上的审慎度温差（conviction gap）。
+- 机构对比要求：识别一家机构在强调用词（conviction, clear runway, catalyst）时，另一家机构如何使用认识论对冲（contingent upon, barring unexpected slowdown, visibility remains muted）进行制衡。
+- 出题建议：出 1-2 道 choice 题考察两家机构措辞强弱梯度的微妙差异，设置「把机构 B 的防御性从句误读为全面看空」等典型思维陷阱。`;
+  }
+  if (roundNo === 3) {
+    return `【本轮重点：第 3 轮 关键假设与风险防御对决 (Assumption Clash & Downside Defense)】
+- 考察核心：剖析两家机构在核心商业变量（如 ASP 价格预期、毛利率杠杆、供应链交付、地缘/监管阻力、终端资本开支持续性）上的假设冲突与防御性让步（despite / that said / while acknowledging）。
+- 出题建议：考察学员能否精准定位两家机构在哪个具体变量假设上产生决裂，以及各自如何防守下行风险。`;
+  }
+  if (roundNo === 4) {
+    return `【本轮重点：第 4 轮 估值模型与传导逻辑分野 (Valuation Transmission & Multiple Divergence)】
+- 考察核心：对比两家机构由业务运营动能到财务报表（revenue, margin, free cash flow）再到估值倍数（P/E, EV/EBITDA, DCF WACC）的因果传导分歧。
+- 出题建议：出 1 道 choice 或 open 题考察学员能否理清两家机构目标价差距的财务来源（是盈利预测 EPS 差异，还是估值乘数 Multiple 扩张/压缩差异）。`;
+  }
+  return `【本轮重点：第 5 轮 买方视角决策与横向综合输出 (Buy-side Synthesis & Comparative Note)】
+- 考察核心：买方投资委员会视角（Buy-side Investment Committee）的横向权衡复述与高密度英文比较备忘录。
+- 出题要求：
+  - 题 1 (open)：中文复述两家机构最根本的预期差决裂点，并指出各自论述中的盲区或过度乐观/悲观之处。
+  - 题 2 (open)：撰写 40-60 词的高密度 Institutional Comparative Memo 风格英文执行摘要，要求融合机构 A 与机构 B 的核心术语并保持高阶买方平衡对冲风格。`;
 }
 
 function rcsBuildResearchPromptRules(roundNo, total) {
@@ -564,9 +799,37 @@ function rcsBuildResearchPromptRules(roundNo, total) {
 }
 
 function roundGenMessages(roundNo, regenNote) {
+  const isCompare = rcsIsComparativeMode();
   const isResearch = rcsIsResearchGenre(state.genre);
-  const sys = isResearch
-    ? `你是一位精通华尔街外资投行（高盛、摩根士丹利、摩根大通、瑞银等）卖方研报（Sell-side Research）与买方投资研究的资深英语精读教练。学员定位：${state.level}。材料类型：${state.genre}。
+
+  let sys;
+  if (isCompare) {
+    sys = `你是一位精通华尔街外资投行（如高盛、摩根士丹利、摩根大通、瑞银等）研报宏观与个股对比研究、以及买方投资决策分析的资深英语精读教练。
+当前训练模式：【多篇研报宏观对比模式（Comparative Reading）】。
+研究标的：${state.compareTarget || '重点关注标的'}。
+机构 A：${state.brokerA}。
+机构 B：${state.brokerB}。
+学员定位：${state.level}。材料类型：${state.genre}。
+
+研报对比精读特征：剖析两家机构的“预期差分歧”（Variant View Divergence）、认识论确信度温差（Conviction Gap）、底层关键假设冲突（Assumption Clash）以及估值传导分野。
+
+训练弧线（共 ${state.total} 轮，本次生成第 ${roundNo} 轮）：
+${arcText()}
+
+${rcsBuildComparativePromptRules(roundNo, state.total)}
+
+出题规范：
+1. 涉及引文时必须指明出处机构（例如：机构 A 或机构 B），且引文（excerpt / text_en）必须逐字来自机构 A 或机构 B 的选段，禁止跨段篡改、拼接或改写。
+2. 每轮 3-6 题。题型：open（中文自由作答）、choice（单选，3-4 个选项，以 A. B. C. 开头）、translate（翻译）。
+3. 题目设计重点：紧扣两家机构的「预期差、语气温差、假设分歧与估值传导」，设置具有买方实战鉴别度的干扰项（如颠倒两家立场、混淆机构 A 的乐观驱动与机构 B 的审慎边界、将机构 B 的基准情景误判为极限悲观等）。
+4. background_notes：解释读懂两篇选段必需的投行黑话、缩写与行业特定语境，注明机构背景，不得剧透答案。
+5. intro_cn：本轮对比目标与作答要求，口吻像资深买方研究总监（Buy-side CIO/Director），敏锐、直接、富有洞见。
+6. 有历史错题明细时，针对性检验薄弱维度。
+7. 最后一轮（第 ${state.total} 轮）是综合输出：包含一道中文买方横向权衡复述题和一道 40-60 词机构比较备忘录（Comparative Memo）风格的高密度英文摘要题。
+8. 严格输出 JSON（不要 markdown 代码块）：
+{"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"选段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"引用的原句（必须逐字来自选段 A 或 B；open 题可省略）","options":["A. ...","B. ..."]}]}`;
+  } else if (isResearch) {
+    sys = `你是一位精通华尔街外资投行（高盛、摩根士丹利、摩根大通、瑞银等）卖方研报（Sell-side Research）与买方投资研究的资深英语精读教练。学员定位：${state.level}。材料类型：${state.genre}。
 
 研报语言特征：高信息密度、精密的认识论对冲（epistemic hedging）、严密的商业到财务估值传导链、以及针对市场共识的预期差（variant view）。
 
@@ -584,8 +847,9 @@ ${rcsBuildResearchPromptRules(roundNo, state.total)}
 6. 有历史错题明细时，本轮必须至少出 1 题直接针对其中的错误类型（同类词汇混淆、同类语气误判、同类因果颠倒），并在 intro_cn 里点明"上轮你在 X 上失分，本轮重点检验"。
 7. 最后一轮（第 ${state.total} 轮）是输出任务：至少包含一道中文复述题（还原投资逻辑推导链）和一道 30-50 词机构 Morning Note 风格的英文执行摘要题（要求严谨使用原文关键术语与对冲表达）。
 8. 严格输出 JSON（不要 markdown 代码块）：
-{"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"原文连续片段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"涉及的原句（逐字来自原文；open 题可省略）","options":["A. ...","B. ..."]}]}`
-    : `你是一位严谨的英语精读教练，为一名中国学员做逐轮精读训练。学员定位：${state.level}。材料类型：${state.genre}。
+{"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"原文连续片段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"涉及的原句（逐字来自原文；open 题可省略）","options":["A. ...","B. ..."]}]}`;
+  } else {
+    sys = `你是一位严谨的英语精读教练，为一名中国学员做逐轮精读训练。学员定位：${state.level}。材料类型：${state.genre}。
 
 训练弧线（共 ${state.total} 轮，本次生成第 ${roundNo} 轮）：
 ${arcText()}
@@ -599,14 +863,26 @@ ${arcText()}
 6. 最后一轮（第 ${state.total} 轮）是输出任务：至少包含一道中文复述题和一道 30-50 词英文摘要题（要求使用原文的关键表达）。
 7. 严格输出 JSON（不要 markdown 代码块）：
 {"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"原文连续片段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"涉及的原句（逐字来自原文；open 题可省略）","options":["A. ...","B. ..."]}]}`;
+  }
 
-  const user = `【学员粘贴的英文原文】\n${state.passage}\n\n【历史表现】\n${historyText()}${weaknessDetail()}`
-    + (regenNote ? `\n\n【换题要求】学员对上一套题不满意（${regenNote}），请换一个切入角度重新出题，不要重复上一套的题目。` : '')
-    + `\n\n请生成第 ${roundNo} 轮。`;
+  let user;
+  if (isCompare) {
+    user = `【研究标的】${state.compareTarget || '重点关注标的'}\n\n`
+      + `【机构 A 选段（${state.brokerA}）】\n${state.passageA}\n\n`
+      + `【机构 B 选段（${state.brokerB}）】\n${state.passageB}\n\n`
+      + `【历史表现】\n${historyText()}${weaknessDetail()}`
+      + (regenNote ? `\n\n【换题要求】学员对上一套题不满意（${regenNote}），请换一个对比切入角度重新出题，不要重复上一套题目。` : '')
+      + `\n\n请生成第 ${roundNo} 轮对比精读题。`;
+  } else {
+    user = `【学员粘贴的英文原文】\n${state.passage}\n\n【历史表现】\n${historyText()}${weaknessDetail()}`
+      + (regenNote ? `\n\n【换题要求】学员对上一套题不满意（${regenNote}），请换一个切入角度重新出题，不要重复上一套的题目。` : '')
+      + `\n\n请生成第 ${roundNo} 轮。`;
+  }
   return [{ role: 'system', content: sys }, { role: 'user', content: user }];
 }
 
 function gradeMessages(round) {
+  const isCompare = rcsIsComparativeMode();
   const isResearch = rcsIsResearchGenre(state.genre);
   const qa = round.gen.questions.map((q) => {
     const a = round.answers[q.id];
@@ -616,8 +892,28 @@ function gradeMessages(round) {
       + `\n学员回答：${a && a.trim() ? a.trim() : '（未作答）'}`;
   }).join('\n\n');
 
-  const sys = isResearch
-    ? `你是一位精通华尔街卖方研报（Sell-side Research）与买方投资研究的严谨精读教练，正在批改学员的研报精读作业。学员定位：${state.level}。
+  let sys;
+  if (isCompare) {
+    sys = `你是一位精通华尔街外资投行研报横向对比与买方投资研究的严谨精读教练，正在批改学员在【多篇研报宏观对比模式】下的精读作答。
+研究标的：${state.compareTarget || '重点关注标的'}。
+机构 A：${state.brokerA}。
+机构 B：${state.brokerB}。
+学员定位：${state.level}。
+
+批改规范：
+1. 逐项批改。verdict 只能是 correct / partial / wrong，按理解深度和对比辨析能力评判，未作答记 wrong。
+2. feedback_cn 必须做到：
+   - 明确指出学员是否准确把握了两家机构的分歧本质；
+   - 引用机构 A 或机构 B 的原文原句作为纠错依据；
+   - 确信度温差审查：若学员混淆了机构 A 的激进断言与机构 B 的审慎限定（如把 B 的风险对冲误读为全面否定），必须点明其“确信度温差辨析失准”；
+   - 假设与估值传导审查：若学员混淆了两家在价格、毛利或估值倍数上的关键假设，明确指出两家机构的分歧源头；
+   - 术语与买方视角提炼：纠正金融词汇误区，并补足买方投资决策维度的洞见。
+3. 语气专业、敏锐、直接。model_answer_cn 给出凝练精准的参考对比答案。
+4. overall_score 为 0-100 整数。summary_cn 总结本轮对比分析强项与盲点。focus_next_cn 说明下一轮对比侧重点。
+5. 严格输出 JSON（不要 markdown 代码块）：
+{"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`;
+  } else if (isResearch) {
+    sys = `你是一位精通华尔街卖方研报（Sell-side Research）与买方投资研究的严谨精读教练，正在批改学员的研报精读作业。学员定位：${state.level}。
 
 批改规范：
 1. 逐项批改。verdict 只能是 correct / partial / wrong，判断标准是理解是否到位，不是措辞是否与参考答案雷同。未作答记 wrong。
@@ -630,8 +926,9 @@ function gradeMessages(round) {
 4. model_answer_cn：你的参考答案，简洁干练。
 5. overall_score 为 0-100 整数：主干理解正确即在 70 以上，细节与语气全对才上 90。summary_cn 用 2-3 句总结本轮强项与最需要加强的点。focus_next_cn 一句话说明下一轮应侧重什么。
 6. 严格输出 JSON（不要 markdown 代码块）：
-{"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`
-    : `你是一位严谨的英语精读教练，正在批改学员的精读作业。学员定位：${state.level}。
+{"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`;
+  } else {
+    sys = `你是一位严谨的英语精读教练，正在批改学员的精读作业。学员定位：${state.level}。
 
 批改规范：
 1. 逐项批改。verdict 只能是 correct / partial / wrong，判断标准是理解是否到位，不是措辞是否与参考答案雷同。未作答记 wrong。
@@ -641,24 +938,48 @@ function gradeMessages(round) {
 5. overall_score 为 0-100 整数：主干理解正确即在 70 以上，细节与语气全对才上 90。summary_cn 用 2-3 句总结本轮强项与最需要加强的点。focus_next_cn 一句话说明下一轮应侧重什么。
 6. 严格输出 JSON（不要 markdown 代码块）：
 {"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`;
+  }
 
-  const user = `【英文原文】\n${state.passage}\n\n【本轮选段】\n${round.gen.excerpt || '（见各题原句）'}\n\n【题目与学员回答】\n${qa}`;
+  let user;
+  if (isCompare) {
+    user = `【研究标的】${state.compareTarget || '重点关注标的'}\n\n`
+      + `【机构 A（${state.brokerA}）】\n${state.passageA}\n\n`
+      + `【机构 B（${state.brokerB}）】\n${state.passageB}\n\n`
+      + `【本轮选段】\n${round.gen.excerpt || '（见各题原句）'}\n\n`
+      + `【题目与学员回答】\n${qa}`;
+  } else {
+    user = `【英文原文】\n${state.passage}\n\n【本轮选段】\n${round.gen.excerpt || '（见各题原句）'}\n\n【题目与学员回答】\n${qa}`;
+  }
   return [{ role: 'system', content: sys }, { role: 'user', content: user }];
 }
 
 function askMessages(round, q, thread, userMsg) {
   const item = (round.grade?.items || []).find((x) => x.id === q.id);
+  const isCompare = rcsIsComparativeMode();
   const isResearch = rcsIsResearchGenre(state.genre);
-  const sys = isResearch
-    ? `你是一位精通华尔街卖方研报与投资逻辑的严谨精读教练。学员就一道已批改的研报题目继续追问。用中文直接回答（纯文本，不是 JSON）：
+
+  let sys;
+  if (isCompare) {
+    sys = `你是一位精通华尔街外资投行研报对比与买方投资研究的资深精读教练。学员就一道已批改的多篇研报对比题目继续追问。用中文直接回答（纯文本，不是 JSON）：
+- 引用机构 A（${state.brokerA}）或机构 B（${state.brokerB}）的原文原句作为证据，剖析两家机构预期差与认识论语气的对立实质；
+- 学员若质疑批改，实事求是：批改有误就承认，没错就从两家机构的买方权衡语境解释清楚；
+- 不超过 280 字，直接、透彻、具买方洞见，不吹捧。`;
+  } else if (isResearch) {
+    sys = `你是一位精通华尔街卖方研报与投资逻辑的严谨精读教练。学员就一道已批改的研报题目继续追问。用中文直接回答（纯文本，不是 JSON）：
 - 引用原文原句做证据，点明分析师真实用词背后的机构动机与逻辑传导
 - 学员若质疑批改，实事求是：批改有误就承认并改正，没错就从研报专业语境解释清楚为什么
-- 不超过 250 字，直接、透彻，不吹捧`
-    : `你是一位严谨的英语精读教练。学员就一道已批改的题继续追问。用中文直接回答（纯文本，不是 JSON）：
+- 不超过 250 字，直接、透彻，不吹捧`;
+  } else {
+    sys = `你是一位严谨的英语精读教练。学员就一道已批改的题继续追问。用中文直接回答（纯文本，不是 JSON）：
 - 引用原文原句做证据，别泛泛而谈
 - 学员若质疑批改，实事求是：批改有误就承认并改正，没错就解释清楚为什么
 - 不超过 250 字，不吹捧，可以用简短对比表述（如 A 与 B 的差别是…）`;
-  const ctx = `【英文原文】\n${state.passage}\n\n【题目】${q.prompt_cn}`
+  }
+
+  const ctx = (isCompare
+    ? `【机构 A（${state.brokerA}）】\n${state.passageA}\n\n【机构 B（${state.brokerB}）】\n${state.passageB}\n\n`
+    : `【英文原文】\n${state.passage}\n\n`)
+    + `【题目】${q.prompt_cn}`
     + (q.text_en ? `\n【涉及原句】${q.text_en}` : '')
     + (q.options ? `\n【选项】${q.options.join(' ')}` : '')
     + `\n【学员当时的回答】${round.answers[q.id] || '（未作答）'}`
@@ -670,6 +991,7 @@ function askMessages(round, q, thread, userMsg) {
 }
 
 function finalReportMessages() {
+  const isCompare = rcsIsComparativeMode();
   const isResearch = rcsIsResearchGenre(state.genre);
   const detail = state.rounds.map((r, i) => {
     const wrongs = (r.grade.items || []).filter((it) => it.verdict !== 'correct').map((it) => {
@@ -679,13 +1001,21 @@ function finalReportMessages() {
     return `第${i + 1}轮「${r.gen.title}」${r.grade.overall_score}/100\n${wrongs.join('\n') || '  - 全对'}`;
   }).join('\n');
 
-  const sys = isResearch
-    ? `你是精通外资投行研报的精读教练，为学员写整场研报精读总评。语气直接不吹捧。严格输出 JSON（不要 markdown 代码块）：
-{"overall_cn":"3-4 句整体评价，点明学员在外资投行研报阅读上的段位（预期差敏感度、对冲边界把握、估值传导清晰度）与最大短板","error_patterns":["错误模式 1（如：将防御性让步误判为评级反转）","错误模式 2（如：忽视前提约束从句导致误判确定性）"],"advice_cn":"下一步研报精读建议，具体到该读什么机构、关注什么章节（如 Morning Note / Valuation / Risks）、注意什么表达，2-3 句","next_material_cn":"推荐的下一篇研报选题与机构类型（如高盛半导体行业深度、大摩宏观策略），1 句"}`
-    : `你是精读教练，为学员写整场训练总评。语气直接不吹捧。严格输出 JSON（不要 markdown 代码块）：
+  let sys;
+  if (isCompare) {
+    sys = `你是精通华尔街投行研报横向对比与买方投资决策的高级教练，为学员写整场【多篇研报宏观对比训练】的总评。语气敏锐、客观，严格输出 JSON（不要 markdown 代码块）：
+{"overall_cn":"3-4 句整体评价，点明学员在识别机构预期差分歧、确信度温差、关键假设冲突及估值传导分野上的买方实战段位与薄弱环节","error_patterns":["错误模式 1（如：混淆机构 A 的基准预测与机构 B 的审慎约束边界）","错误模式 2（如：忽视机构在关键商业假设上的深层决裂）"],"advice_cn":"下一步多篇研报对比阅读建议，具体到如何对照两家机构的 Morning Note、Valuation 表格与 Risks 章节，2-3 句","next_material_cn":"推荐的下一组对比研报标的与机构组合（如苹果/特斯拉之大摩 vs 瑞银），1 句"}`;
+  } else if (isResearch) {
+    sys = `你是精通外资投行研报的精读教练，为学员写整场研报精读总评。语气直接不吹捧。严格输出 JSON（不要 markdown 代码块）：
+{"overall_cn":"3-4 句整体评价，点明学员在外资投行研报阅读上的段位（预期差敏感度、对冲边界把握、估值传导清晰度）与最大短板","error_patterns":["错误模式 1（如：将防御性让步误判为评级反转）","错误模式 2（如：忽视前提约束从句导致误判确定性）"],"advice_cn":"下一步研报精读建议，具体到该读什么机构、关注什么章节（如 Morning Note / Valuation / Risks）、注意什么表达，2-3 句","next_material_cn":"推荐的下一篇研报选题与机构类型（如高盛半导体行业深度、大摩宏观策略），1 句"}`;
+  } else {
+    sys = `你是精读教练，为学员写整场训练总评。语气直接不吹捧。严格输出 JSON（不要 markdown 代码块）：
 {"overall_cn":"3-4 句整体评价，点明水平位置与最大短板","error_patterns":["错误模式 1（如：金融语境词义按日常义理解）","..."],"advice_cn":"下一步训练建议，具体到该读什么、注意什么，2-3 句","next_material_cn":"推荐的下一篇素材类型与难度，1 句"}`;
+  }
 
-  const user = `学员定位：${state.level}。材料类型：${state.genre}。\n\n【各轮成绩与错题】\n${detail}`;
+  const user = (isCompare
+    ? `学员定位：${state.level}。材料类型：多篇研报宏观对比（${state.compareTarget || '标的对比'}：${state.brokerA} vs ${state.brokerB}）。\n\n【各轮成绩与错题】\n${detail}`
+    : `学员定位：${state.level}。材料类型：${state.genre}。\n\n【各轮成绩与错题】\n${detail}`);
   return [{ role: 'system', content: sys }, { role: 'user', content: user }];
 }
 
@@ -704,12 +1034,24 @@ function checkRoundGen(gen) {
       warnings.push(`题 ${q.id} 的选项残缺，已降级为自由作答`);
     }
   });
-  if (gen.excerpt && !rcsLocate(state.passage, gen.excerpt).found) {
-    warnings.push('AI 给的选段与你的原文比对不一致（可能被改写），引用时以你粘贴的原文为准');
+
+  const isCompare = rcsIsComparativeMode();
+  if (gen.excerpt) {
+    const found = isCompare
+      ? ((state.passageA && rcsLocate(state.passageA, gen.excerpt).found) || (state.passageB && rcsLocate(state.passageB, gen.excerpt).found))
+      : rcsLocate(state.passage, gen.excerpt).found;
+    if (!found) {
+      warnings.push('AI 给的选段与你的原文比对不一致（可能被改写），引用时以你粘贴的原文为准');
+    }
   }
   gen.questions.forEach((q) => {
-    if (q.text_en && !rcsLocate(state.passage, q.text_en).found) {
-      warnings.push(`题 ${q.id} 引用的句子在原文里找不到，作答时注意核对`);
+    if (q.text_en) {
+      const found = isCompare
+        ? ((state.passageA && rcsLocate(state.passageA, q.text_en).found) || (state.passageB && rcsLocate(state.passageB, q.text_en).found))
+        : rcsLocate(state.passage, q.text_en).found;
+      if (!found) {
+        warnings.push(`题 ${q.id} 引用的句子在原文里找不到，作答时注意核对`);
+      }
     }
   });
   return warnings;
@@ -1527,6 +1869,7 @@ function saveSettings() {
 // ---------- 绑定 ----------
 
 function updateArcDisplay() {
+  const isCompare = rcsIsComparativeMode();
   const g = state.genre || (typeof $ === 'function' ? $('#genre')?.value : '') || '投行研报';
   const isResearch = rcsIsResearchGenre(g);
   const arcListEl = $('#arcList');
@@ -1535,11 +1878,19 @@ function updateArcDisplay() {
   }
   const badgeEl = $('#researchTrackBadge');
   if (badgeEl) {
-    badgeEl.style.display = isResearch ? 'flex' : 'none';
+    badgeEl.style.display = (isResearch && !isCompare) ? 'flex' : 'none';
+  }
+  const compareBadgeEl = $('#compareTrackBadge');
+  if (compareBadgeEl) {
+    compareBadgeEl.style.display = isCompare ? 'flex' : 'none';
   }
   const readerTrackEl = $('#readerTrackBadge');
   if (readerTrackEl) {
-    readerTrackEl.style.display = isResearch ? 'inline-block' : 'none';
+    readerTrackEl.style.display = (isResearch && !isCompare) ? 'inline-block' : 'none';
+  }
+  const readerCompareEl = $('#readerCompareBadge');
+  if (readerCompareEl) {
+    readerCompareEl.style.display = isCompare ? 'inline-block' : 'none';
   }
 }
 
@@ -1552,6 +1903,125 @@ function bind() {
   $('#genre').addEventListener('change', () => {
     state.genre = $('#genre').value;
     updateArcDisplay();
+  });
+
+  // 单篇与宏观对比模式切换
+  $('#tabModeSingle')?.addEventListener('click', () => {
+    state.trainMode = 'single';
+    $('#tabModeSingle')?.classList.add('is-active');
+    $('#tabModeCompare')?.classList.remove('is-active');
+    const sBox = $('#singlePassageBox'); if (sBox) sBox.hidden = false;
+    const cBox = $('#comparePassageBox'); if (cBox) cBox.hidden = true;
+    updateArcDisplay();
+  });
+
+  $('#tabModeCompare')?.addEventListener('click', () => {
+    state.trainMode = 'compare';
+    $('#tabModeCompare')?.classList.add('is-active');
+    $('#tabModeSingle')?.classList.remove('is-active');
+    const sBox = $('#singlePassageBox'); if (sBox) sBox.hidden = true;
+    const cBox = $('#comparePassageBox'); if (cBox) cBox.hidden = false;
+    updateCompareWordCounts();
+    updateArcDisplay();
+  });
+
+  // 标杆对比示例一键填入 (NVIDIA: GS vs MS)
+  $('#btnDemoComparePair')?.addEventListener('click', () => {
+    if (($('#passageA')?.value.trim() || $('#passageB')?.value.trim()) && !confirm('用示例对比研报覆盖当前输入？')) return;
+    if ($('#compareTarget')) $('#compareTarget').value = DEMO_COMPARE_PAIR.target;
+    if ($('#brokerA')) $('#brokerA').value = DEMO_COMPARE_PAIR.brokerA;
+    if ($('#passageA')) $('#passageA').value = DEMO_COMPARE_PAIR.passageA;
+    if ($('#brokerB')) $('#brokerB').value = DEMO_COMPARE_PAIR.brokerB;
+    if ($('#passageB')) $('#passageB').value = DEMO_COMPARE_PAIR.passageB;
+    updateCompareWordCounts();
+    setStatus('已载入英伟达 (Goldman Sachs vs Morgan Stanley) 标杆对比示例，点击「开始对比训练」即可体验。', 'ok');
+  });
+
+  // 研报库精选对比组
+  $('#btnOpenComparePairs')?.addEventListener('click', () => {
+    if (typeof window.rcsOpenResearchLibrary === 'function') {
+      window.rcsOpenResearchLibrary('compare_pairs');
+    }
+  });
+
+  // 对比槽 A / B 独立呼出研报智库
+  $('#btnOpenPickerA')?.addEventListener('click', () => {
+    if (typeof window.rcsOpenResearchLibrary === 'function') {
+      window.rcsOpenResearchLibrary('A');
+    }
+  });
+  $('#btnOpenPickerB')?.addEventListener('click', () => {
+    if (typeof window.rcsOpenResearchLibrary === 'function') {
+      window.rcsOpenResearchLibrary('B');
+    }
+  });
+
+  // 对比选段智能切片器
+  $('#btnSlicerA')?.addEventListener('click', () => {
+    const pA = $('#passageA')?.value || '';
+    if ($('#slicerInput')) $('#slicerInput').value = pA;
+    openTrainSlicerDialog();
+  });
+  $('#btnSlicerB')?.addEventListener('click', () => {
+    const pB = $('#passageB')?.value || '';
+    if ($('#slicerInput')) $('#slicerInput').value = pB;
+    openTrainSlicerDialog();
+  });
+
+  // 对比选段排版清洗
+  $('#btnCleanA')?.addEventListener('click', () => {
+    const raw = $('#passageA')?.value || '';
+    if (!raw.trim()) return;
+    const { cleaned, stats } = typeof rcsCleanPassage === 'function' ? rcsCleanPassage(raw) : { cleaned: raw, stats: {} };
+    if (cleaned !== raw) {
+      $('#passageA').value = cleaned;
+      updateCompareWordCounts();
+      setStatus(`已整理研报 A 排版：修复 ${stats.fixedHyphens || 0} 处折行，合并 ${stats.joinedLines || 0} 处换行。`, 'ok');
+    } else {
+      setStatus('研报 A 排版规整，无需处理。', 'info');
+    }
+  });
+  $('#btnCleanB')?.addEventListener('click', () => {
+    const raw = $('#passageB')?.value || '';
+    if (!raw.trim()) return;
+    const { cleaned, stats } = typeof rcsCleanPassage === 'function' ? rcsCleanPassage(raw) : { cleaned: raw, stats: {} };
+    if (cleaned !== raw) {
+      $('#passageB').value = cleaned;
+      updateCompareWordCounts();
+      setStatus(`已整理研报 B 排版：修复 ${stats.fixedHyphens || 0} 处折行，合并 ${stats.joinedLines || 0} 处换行。`, 'ok');
+    } else {
+      setStatus('研报 B 排版规整，无需处理。', 'info');
+    }
+  });
+
+  // 对比输入框事件监听
+  $('#passageA')?.addEventListener('input', updateCompareWordCounts);
+  $('#passageB')?.addEventListener('input', updateCompareWordCounts);
+  $('#brokerA')?.addEventListener('input', updateCompareWordCounts);
+  $('#brokerB')?.addEventListener('input', updateCompareWordCounts);
+  $('#compareTarget')?.addEventListener('input', updateCompareWordCounts);
+
+  // 阅读器对比 Tab 切换
+  $('#tabReaderA')?.addEventListener('click', () => {
+    state.readerCompareTab = 'A';
+    $('#tabReaderA')?.classList.add('is-active');
+    $('#tabReaderB')?.classList.remove('is-active');
+    $('#tabReaderBoth')?.classList.remove('is-active');
+    renderPassageReader();
+  });
+  $('#tabReaderB')?.addEventListener('click', () => {
+    state.readerCompareTab = 'B';
+    $('#tabReaderB')?.classList.add('is-active');
+    $('#tabReaderA')?.classList.remove('is-active');
+    $('#tabReaderBoth')?.classList.remove('is-active');
+    renderPassageReader();
+  });
+  $('#tabReaderBoth')?.addEventListener('click', () => {
+    state.readerCompareTab = 'both';
+    $('#tabReaderBoth')?.classList.add('is-active');
+    $('#tabReaderA')?.classList.remove('is-active');
+    $('#tabReaderB')?.classList.remove('is-active');
+    renderPassageReader();
   });
 
   $('#btnDemoPassage')?.addEventListener('click', () => {
@@ -1584,11 +2054,30 @@ function bind() {
 
   $('#btnStart').addEventListener('click', () => {
     if (state.busy) return;
-    const passage = $('#passage').value.trim();
-    if (!passage) return setStatus('请先粘贴英文选段', 'err');
-    if (passage.split(/\s+/).length < 60) return setStatus('选段太短（不足 60 词），撑不起一场训练', 'err');
-    if (state.rounds.length && !confirm('已有进行中的训练，开始新训练会清掉它。继续？')) return;
-    state.passage = passage;
+    const isCompare = rcsIsComparativeMode();
+    if (isCompare) {
+      const pA = ($('#passageA')?.value || '').trim();
+      const pB = ($('#passageB')?.value || '').trim();
+      if (!pA) return setStatus('请先粘贴或选入研报 A 选段', 'err');
+      if (!pB) return setStatus('请先粘贴或选入研报 B 选段', 'err');
+      const wA = pA.split(/\s+/).length;
+      const wB = pB.split(/\s+/).length;
+      if (wA < 40) return setStatus('研报 A 选段偏短（不足 40 词），撑不起对比训练', 'err');
+      if (wB < 40) return setStatus('研报 B 选段偏短（不足 40 词），撑不起对比训练', 'err');
+      if (state.rounds.length && !confirm('已有进行中的训练，开始新训练会清掉它。继续？')) return;
+      state.passageA = pA;
+      state.passageB = pB;
+      state.brokerA = ($('#brokerA')?.value || '机构 A').trim();
+      state.brokerB = ($('#brokerB')?.value || '机构 B').trim();
+      state.compareTarget = ($('#compareTarget')?.value || '').trim();
+      state.passage = `【${state.brokerA}】\n${pA}\n\n【${state.brokerB}】\n${pB}`;
+    } else {
+      const passage = $('#passage').value.trim();
+      if (!passage) return setStatus('请先粘贴英文选段', 'err');
+      if (passage.split(/\s+/).length < 60) return setStatus('选段太短（不足 60 词），撑不起一场训练', 'err');
+      if (state.rounds.length && !confirm('已有进行中的训练，开始新训练会清掉它。继续？')) return;
+      state.passage = passage;
+    }
     state.genre = $('#genre').value;
     state.level = $('#tlevel').value;
     state.total = Number($('#totalRounds').value);
@@ -2218,8 +2707,14 @@ if (typeof module !== 'undefined' && module.exports) {
     ARC3,
     ARC_RESEARCH_5,
     ARC_RESEARCH_3,
+    ARC_COMPARE_5,
+    ARC_COMPARE_3,
+    DEMO_COMPARE_PAIR,
     rcsIsResearchGenre,
+    rcsIsComparativeMode,
     rcsGetArc,
+    rcsGetComparativeArc,
     rcsBuildResearchPromptRules,
+    rcsBuildComparativePromptRules,
   };
 }

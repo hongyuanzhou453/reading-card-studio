@@ -11,10 +11,13 @@
   const state = {
     isOpen: false,
     curated: null,
-    activeTab: 'macro', // 'macro' | 'tech' | 'mega_cap' | 'consumer_global' | 'search'
+    comparativePairs: null,
+    targetSlot: 'single', // 'single' | 'A' | 'B' | 'compare_pairs'
+    activeTab: 'macro', // 'macro' | 'tech' | 'mega_cap' | 'consumer_global' | 'compare_pairs' | 'search'
     searchQuery: '',
     searchResults: [],
     selectedReport: null,
+    selectedPair: null,
     extractedData: null,
     goldenSlices: [],
     selectedSliceIndex: 0,
@@ -27,6 +30,7 @@
     tech: '🚀 前沿科技与芯片',
     mega_cap: '🏢 跨国巨头深度',
     consumer_global: '🌏 消费与全球化',
+    compare_pairs: '⚔️ 机构对比精选组',
     search: '🔍 全库即时检索',
   };
 
@@ -117,7 +121,10 @@
   function initDrawerDom() {
     // 查找打开选材抽屉的按钮
     const btnTrain = document.querySelector('#btnOpenResearchLibrary');
-    if (btnTrain) btnTrain.addEventListener('click', openDrawer);
+    if (btnTrain) btnTrain.addEventListener('click', () => openDrawer('single'));
+    document.querySelector('#btnOpenPickerA')?.addEventListener('click', () => openDrawer('A'));
+    document.querySelector('#btnOpenPickerB')?.addEventListener('click', () => openDrawer('B'));
+    document.querySelector('#btnOpenComparePairs')?.addEventListener('click', () => openDrawer('compare_pairs'));
 
     // 制卡工坊也允许有入口
     const btnArticleClean = document.querySelector('#btnCleanArticle');
@@ -130,7 +137,7 @@
       btnStudio.style.fontWeight = '600';
       btnStudio.title = '从本地 2.8 万篇外资投行研报库直接选材与黄金切片';
       btnStudio.textContent = '📚 研报智库选材';
-      btnStudio.addEventListener('click', openDrawer);
+      btnStudio.addEventListener('click', () => openDrawer('single'));
       btnArticleClean.parentNode.insertBefore(btnStudio, btnArticleClean);
     }
 
@@ -159,6 +166,7 @@
             <button class="drawer-tab" data-tab="tech">🚀 前沿科技与芯片</button>
             <button class="drawer-tab" data-tab="mega_cap">🏢 跨国巨头深度</button>
             <button class="drawer-tab" data-tab="consumer_global">🌏 消费与出海</button>
+            <button class="drawer-tab" data-tab="compare_pairs">⚔️ 机构对比精选组</button>
             <button class="drawer-tab" data-tab="search">🔍 全库搜索</button>
           </div>
 
@@ -207,7 +215,13 @@
     // 绑定抽屉交互
     document.getElementById('btnCloseResearchPicker').addEventListener('click', closeDrawer);
     document.getElementById('researchPickerBackdrop').addEventListener('click', closeDrawer);
-    document.getElementById('btnRefreshResearchPicker').addEventListener('click', loadCuratedReports);
+    document.getElementById('btnRefreshResearchPicker').addEventListener('click', () => {
+      if (state.activeTab === 'compare_pairs') {
+        loadComparativePairs();
+      } else {
+        loadCuratedReports();
+      }
+    });
 
     // Tab 切换
     document.querySelectorAll('#researchPickerDrawer .drawer-tab').forEach((tab) => {
@@ -219,6 +233,9 @@
         if (state.activeTab === 'search') {
           if (searchBar) searchBar.style.display = 'flex';
           renderReportList(state.searchResults, '请输入关键词搜索 28,000+ 篇研报');
+        } else if (state.activeTab === 'compare_pairs') {
+          if (searchBar) searchBar.style.display = 'none';
+          loadComparativePairs();
         } else {
           if (searchBar) searchBar.style.display = 'none';
           renderCurrentTabReports();
@@ -242,7 +259,8 @@
     }
   }
 
-  function openDrawer() {
+  function openDrawer(slot = 'single') {
+    state.targetSlot = slot;
     const drawer = document.getElementById('researchPickerDrawer');
     if (!drawer) return;
     drawer.hidden = false;
@@ -251,9 +269,17 @@
     drawer.classList.add('is-open');
     state.isOpen = true;
 
-    // 加载推荐列表
-    if (!state.curated) {
-      loadCuratedReports();
+    if (slot === 'compare_pairs') {
+      const tab = document.querySelector('#researchPickerDrawer .drawer-tab[data-tab="compare_pairs"]');
+      if (tab) tab.click();
+    } else {
+      // 若处于普通分类 Tab
+      if (state.activeTab === 'compare_pairs') {
+        const defaultTab = document.querySelector('#researchPickerDrawer .drawer-tab[data-tab="macro"]');
+        if (defaultTab) defaultTab.click();
+      } else if (!state.curated) {
+        loadCuratedReports();
+      }
     }
   }
 
@@ -309,6 +335,235 @@
     if (!state.curated) return;
     const reports = state.curated[state.activeTab] || [];
     renderReportList(reports, '暂无该分类推荐研报');
+  }
+
+  async function loadComparativePairs() {
+    const listEl = document.getElementById('researchReportList');
+    const previewEl = document.getElementById('researchReportPreview');
+    if (listEl) {
+      listEl.innerHTML = `<div style="text-align:center; padding:30px; color:var(--ink-soft);">⏳ 正在获取机构对比研报精选组...</div>`;
+    }
+    if (previewEl) {
+      previewEl.innerHTML = `
+        <div style="color:var(--ink-soft); font-size:13px; text-align:center; padding:60px 0;">
+          👈 请在左侧选择一组机构研报对，查看两家机构的预期差与分歧论点
+        </div>`;
+    }
+
+    try {
+      const res = await fetch(`${REPORT_SERVER}/api/study-pairs`, { signal: AbortSignal.timeout(5000) });
+      const data = await res.json();
+      state.comparativePairs = data.pairs || [];
+      state.serverConnected = true;
+      updateServerStatus('online', '已连接本地研报智库 (8765)');
+    } catch (err) {
+      // 离线/服务未开时的内置标杆对比组兜底
+      state.comparativePairs = [
+        {
+          pair_id: 'demo_nvda',
+          target: '英伟达 (NVIDIA)',
+          theme: 'AI 算力与终端生态预期差',
+          passageA: typeof DEMO_COMPARE_PAIR !== 'undefined' ? DEMO_COMPARE_PAIR.passageA : '',
+          passageB: typeof DEMO_COMPARE_PAIR !== 'undefined' ? DEMO_COMPARE_PAIR.passageB : '',
+          report_a: { broker: '高盛 (Goldman Sachs)', rating: '买入 (Buy)', topic: 'Blackwell NVL72 资本开支持续性深度测算', date: '2025-01' },
+          report_b: { broker: '摩根士丹利 (Morgan Stanley)', rating: '平配 (Equal-weight)', topic: 'CSP 资本回报率放缓与定制 ASIC 分流预警', date: '2025-01' },
+        },
+        {
+          pair_id: 'demo_aapl',
+          target: '苹果 (Apple)',
+          theme: '端侧 AI 换机周期与生态变现',
+          passageA: '', passageB: '',
+          report_a: { broker: '摩根士丹利 (Morgan Stanley)', rating: '超配 (Overweight)', topic: 'Apple Intelligence 驱动 iPhone 换机超级周期', date: '2025-02' },
+          report_b: { broker: '瑞银 (UBS)', rating: '中性 (Neutral)', topic: '大中华区竞争加剧与端侧算力变现节奏递延', date: '2025-02' },
+        },
+        {
+          pair_id: 'demo_fomc',
+          target: '美联储与宏观降息',
+          theme: '中性利率与政策宽松路径分歧',
+          passageA: '', passageB: '',
+          report_a: { broker: '摩根大通 (J.P. Morgan)', rating: '宽松加速 (Dovish)', topic: '就业下行风险加剧与预防式连续降息路线图', date: '2025-01' },
+          report_b: { broker: '高盛 (Goldman Sachs)', rating: '循序渐进 (Hawkish Hold)', topic: '结构性生产率繁荣与中性利率抬升假说', date: '2025-01' },
+        }
+      ];
+    }
+    renderComparativePairsList();
+  }
+
+  function renderComparativePairsList() {
+    const listEl = document.getElementById('researchReportList');
+    if (!listEl) return;
+    const pairs = state.comparativePairs || [];
+    if (!pairs.length) {
+      listEl.innerHTML = `<div style="text-align:center; padding:40px 16px; color:var(--ink-soft); font-size:13px;">暂无可用对比组</div>`;
+      return;
+    }
+
+    listEl.innerHTML = pairs.map((p, idx) => {
+      const isSelected = state.selectedPair && state.selectedPair.pair_id === p.pair_id;
+      const bA = p.report_a?.broker || '机构 A';
+      const bB = p.report_b?.broker || '机构 B';
+
+      return `
+        <div class="report-item-card pair-item-card" data-pair-idx="${idx}" style="
+          padding: 11px 13px; border-radius: var(--radius-xs); border: 1px solid ${isSelected ? 'var(--accent)' : 'var(--line)'};
+          background: ${isSelected ? '#fffdfa' : '#fff'}; cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        ">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:11px; font-weight:700; color:#8a5a1f; background:#faede0; padding:2px 6px; border-radius:3px;">
+              ⚔️ 对比组 #${idx + 1}
+            </span>
+            <span style="font-size:11px; color:var(--ink-soft); font-weight:600;">${p.target}</span>
+          </div>
+          <div style="font-size:13px; font-weight:700; color:var(--ink); line-height:1.4; margin-bottom:5px;">
+            ${p.theme || '预期差分歧'}
+          </div>
+          <div style="display:flex; gap:6px; font-size:11px; color:var(--ink-soft);">
+            <span style="background:#f4f1ea; padding:2px 5px; border-radius:3px;">🏢 ${bA}</span>
+            <span style="color:#b45309; font-weight:700;">vs</span>
+            <span style="background:#f4f1ea; padding:2px 5px; border-radius:3px;">🏢 ${bB}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.pair-item-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.dataset.pairIdx, 10);
+        const pair = pairs[idx];
+        if (pair) selectComparativePair(pair);
+      });
+    });
+
+    // 默认高亮选择第一组
+    if (!state.selectedPair && pairs[0]) {
+      selectComparativePair(pairs[0]);
+    }
+  }
+
+  function selectComparativePair(pair) {
+    state.selectedPair = pair;
+    // 高亮选中项
+    document.querySelectorAll('#researchReportList .pair-item-card').forEach((c) => {
+      c.style.borderColor = 'var(--line)';
+      c.style.background = '#fff';
+    });
+    const clicked = document.querySelector(`#researchReportList .pair-item-card[data-pair-idx="${state.comparativePairs.indexOf(pair)}"]`);
+    if (clicked) {
+      clicked.style.borderColor = 'var(--accent)';
+      clicked.style.background = '#fffdfa';
+    }
+
+    const previewEl = document.getElementById('researchReportPreview');
+    if (!previewEl) return;
+
+    const rA = pair.report_a || {};
+    const rB = pair.report_b || {};
+
+    previewEl.innerHTML = `
+      <div style="border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:10px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <span style="font-size:16px;">⚔️</span>
+          <span style="font-size:15px; font-weight:700; color:var(--ink);">${pair.target}</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--ink-soft); line-height:1.45;">
+          核心分歧：<b>${pair.theme || '预期差与估值传导分歧'}</b>
+        </div>
+      </div>
+
+      <!-- 机构 A 与 机构 B 对决卡片 -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+        <div style="border:1px solid var(--line); border-radius:var(--radius-xs); padding:10px 12px; background:#faf9f5;">
+          <div style="font-size:11px; font-weight:700; color:#1e40af; margin-bottom:3px;">🏢 机构 A 视角</div>
+          <div style="font-size:13px; font-weight:700; color:var(--ink);">${rA.broker || '高盛'}</div>
+          <div style="font-size:11px; color:#15803d; font-weight:600; margin-top:2px;">${rA.rating || '买入评级'}</div>
+          <div style="font-size:11.5px; color:var(--ink-soft); line-height:1.4; margin-top:5px;">${rA.topic || ''}</div>
+        </div>
+
+        <div style="border:1px solid var(--line); border-radius:var(--radius-xs); padding:10px 12px; background:#faf9f5;">
+          <div style="font-size:11px; font-weight:700; color:#b45309; margin-bottom:3px;">🏢 机构 B 视角</div>
+          <div style="font-size:13px; font-weight:700; color:var(--ink);">${rB.broker || '大摩'}</div>
+          <div style="font-size:11px; color:#b45309; font-weight:600; margin-top:2px;">${rB.rating || '平配/审慎'}</div>
+          <div style="font-size:11.5px; color:var(--ink-soft); line-height:1.4; margin-top:5px;">${rB.topic || ''}</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <button type="button" class="btn btn-accent" id="btnAdoptComparePair" style="width:100%; padding:9px; font-weight:700; font-size:13.5px;">
+          ⚔️ 采纳此机构对比组并开始精读
+        </button>
+      </div>
+
+      <div style="font-size:12px; color:var(--ink-soft); line-height:1.5; background:#f4f1ea; padding:10px 12px; border-radius:var(--radius-xs);">
+        💡 <b>AI 教练导引提点</b>：本组研报将自动填入精读训练的「研报 A」与「研报 B」输入槽，由 AI 教练带领你完成 5 轮针对「预期差共识偏离 · 语气确信度温差 · 关键假设对决 · 估值乘数分野」的深度博弈训练。
+      </div>
+    `;
+
+    document.getElementById('btnAdoptComparePair')?.addEventListener('click', () => {
+      adoptComparativePair(pair);
+    });
+  }
+
+  async function adoptComparativePair(pair) {
+    const isTrain = window.location.pathname.includes('train.html');
+    if (!isTrain) return;
+
+    // 切换至对比模式
+    const tabCompare = document.querySelector('#tabModeCompare');
+    if (tabCompare) tabCompare.click();
+
+    const elTarget = document.querySelector('#compareTarget');
+    if (elTarget) elTarget.value = `${pair.target}: ${pair.theme || '预期差分歧'}`;
+    const elBrokerA = document.querySelector('#brokerA');
+    if (elBrokerA) elBrokerA.value = `${pair.report_a?.broker || '机构 A'} · ${pair.report_a?.rating || '买入评级'}`;
+    const elBrokerB = document.querySelector('#brokerB');
+    if (elBrokerB) elBrokerB.value = `${pair.report_b?.broker || '机构 B'} · ${pair.report_b?.rating || '平配评级'}`;
+
+    let textA = pair.passageA || '';
+    let textB = pair.passageB || '';
+
+    // 若有远程报告文件名且本地未存纯净正文，尝试抓取提取正文
+    if (!textA && pair.report_a?.filename) {
+      try {
+        const resA = await fetch(`${REPORT_SERVER}/api/extract-study-text?filename=${encodeURIComponent(pair.report_a.filename)}&pages=3`);
+        const dataA = await resA.json();
+        if (dataA.status === 'success') {
+          if (typeof rcsSlicePassage === 'function') {
+            const slices = rcsSlicePassage(dataA.clean_text);
+            textA = (slices && slices[0]) ? slices[0].text : dataA.clean_text;
+          } else {
+            textA = dataA.clean_text;
+          }
+        }
+      } catch (e) {}
+    }
+
+    if (!textB && pair.report_b?.filename) {
+      try {
+        const resB = await fetch(`${REPORT_SERVER}/api/extract-study-text?filename=${encodeURIComponent(pair.report_b.filename)}&pages=3`);
+        const dataB = await resB.json();
+        if (dataB.status === 'success') {
+          if (typeof rcsSlicePassage === 'function') {
+            const slices = rcsSlicePassage(dataB.clean_text);
+            textB = (slices && slices[0]) ? slices[0].text : dataB.clean_text;
+          } else {
+            textB = dataB.clean_text;
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 若仍为空则回退到 DEMO 标杆段落
+    if (!textA && typeof DEMO_COMPARE_PAIR !== 'undefined') textA = DEMO_COMPARE_PAIR.passageA;
+    if (!textB && typeof DEMO_COMPARE_PAIR !== 'undefined') textB = DEMO_COMPARE_PAIR.passageB;
+
+    const elPassageA = document.querySelector('#passageA');
+    if (elPassageA) elPassageA.value = textA;
+    const elPassageB = document.querySelector('#passageB');
+    if (elPassageB) elPassageB.value = textB;
+
+    if (typeof updateCompareWordCounts === 'function') updateCompareWordCounts();
+    closeDrawer();
+    showToastBanner(`⚔️ 已载入机构对比组：《${pair.target}》！可直接点击「开始对比训练」`);
   }
 
   async function executeSearch(query) {
@@ -480,13 +735,25 @@
       </div>
 
       <!-- 操作按钮条 -->
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <button type="button" class="btn btn-sm" id="btnAdoptGoldenSlice" style="flex:1; font-weight:600;">
-          ✓ 采纳黄金选段并开始
-        </button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btnAdoptFullClean" style="flex:1;">
-          📄 采纳整篇正文 (${data.word_count} 词)
-        </button>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
+        ${window.location.pathname.includes('train.html') ? `
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-sm btn-adopt-slot" data-slot="A" style="flex:1; font-weight:600; background:#1e3a8a; color:#fff;" title="将当前黄金选段填入研报 A 槽位">
+              🏢 填入研报 A
+            </button>
+            <button type="button" class="btn btn-sm btn-adopt-slot" data-slot="B" style="flex:1; font-weight:600; background:#854d0e; color:#fff;" title="将当前黄金选段填入研报 B 槽位">
+              🏢 填入研报 B
+            </button>
+          </div>
+        ` : ''}
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm" id="btnAdoptGoldenSlice" style="flex:1; font-weight:600;">
+            ✓ 采纳黄金选段并开始
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnAdoptFullClean" style="flex:1;">
+            📄 采纳整篇正文 (${data.word_count} 词)
+          </button>
+        </div>
       </div>
 
       <!-- 黄金切片推荐区 -->
@@ -513,6 +780,16 @@
       });
     });
 
+    // 填入 Slot A 或 B
+    previewEl.querySelectorAll('.btn-adopt-slot').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slot = btn.dataset.slot;
+        const slice = (state.goldenSlices && state.goldenSlices[state.selectedSliceIndex]) || null;
+        const textToUse = slice ? slice.text : data.clean_text;
+        adoptPassage(textToUse, report, slice ? slice.word_count : data.word_count, slot);
+      });
+    });
+
     // 采纳切片
     const btnAdoptSlice = document.getElementById('btnAdoptGoldenSlice');
     if (btnAdoptSlice) {
@@ -532,9 +809,33 @@
     }
   }
 
-  function adoptPassage(text, report, wordCount) {
+  function adoptPassage(text, report, wordCount, targetSlot) {
     if (!text) return;
     const isTrain = window.location.pathname.includes('train.html');
+    const slot = targetSlot || state.targetSlot;
+
+    if (isTrain && (slot === 'A' || slot === 'B')) {
+      const tabCompare = document.querySelector('#tabModeCompare');
+      if (tabCompare) tabCompare.click();
+
+      if (slot === 'A') {
+        const pA = document.querySelector('#passageA');
+        if (pA) pA.value = text;
+        const bA = document.querySelector('#brokerA');
+        if (bA) bA.value = `${report.broker || '外资券商'} · ${report.rating || '买入评级'}`;
+      } else {
+        const pB = document.querySelector('#passageB');
+        if (pB) pB.value = text;
+        const bB = document.querySelector('#brokerB');
+        if (bB) bB.value = `${report.broker || '外资券商'} · ${report.rating || '平配评级'}`;
+      }
+
+      if (typeof updateCompareWordCounts === 'function') updateCompareWordCounts();
+      closeDrawer();
+      showToastBanner(`✓ 已将《${report.topic || report.company_name || '研报'}》填入研报 ${slot}（${wordCount} 词）！`);
+      return;
+    }
+
     const targetInput = isTrain ? document.querySelector('#passage') : document.querySelector('#article');
     if (!targetInput) return;
 

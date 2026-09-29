@@ -33,26 +33,86 @@
     <aside class="panel">
       <!-- 视图 A：输入与配置（开始前或编辑时显示） -->
       <div id="passageInputView">
+        <div class="train-mode-toggle-group">
+          <button type="button" class="mode-tab is-active" id="tabModeSingle" data-mode="single">📄 单篇精读</button>
+          <button type="button" class="mode-tab" id="tabModeCompare" data-mode="compare">⚔️ 机构对比精读</button>
+        </div>
+
         <h2>训练素材</h2>
-        <div class="field">
-          <div class="field-header">
-            <label for="passage">英文选段（150–400 词最佳。仅本机自用）</label>
-            <div style="display:flex;gap:6px">
-              <button type="button" class="btn-text-tool" id="btnOpenResearchLibrary" style="color:var(--accent,#8a5a1f);font-weight:600" title="从本地 2.8 万篇外资投行研报库直接选材与黄金切片">📚 研报智库选材</button>
-              <button type="button" class="btn-text-tool" id="btnOpenSlicer" title="针对长文研报自动推荐最佳 150-380 词黄金选段">✂️ 长文切片</button>
-              <button type="button" class="btn-text-tool" id="btnDemoPassage" title="载入原创示范研报选段">💡 示例选段</button>
-              <button type="button" class="btn-text-tool" id="btnCleanPassage" title="自动合并折行断词、去除软回车">✨ 整理排版</button>
+        
+        <!-- 单篇模式输入区 -->
+        <div id="singlePassageBox">
+          <div class="field">
+            <div class="field-header">
+              <label for="passage">英文选段（150–400 词最佳。仅本机自用）</label>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn-text-tool" id="btnOpenResearchLibrary" style="color:var(--accent,#8a5a1f);font-weight:600" title="从本地 2.8 万篇外资投行研报库直接选材与黄金切片">📚 研报智库选材</button>
+                <button type="button" class="btn-text-tool" id="btnOpenSlicer" title="针对长文研报自动推荐最佳 150-380 词黄金选段">✂️ 长文切片</button>
+                <button type="button" class="btn-text-tool" id="btnDemoPassage" title="载入原创示范研报选段">💡 示例选段</button>
+                <button type="button" class="btn-text-tool" id="btnCleanPassage" title="自动合并折行断词、去除软回车">✨ 整理排版</button>
+              </div>
+            </div>
+            <textarea id="passage" rows="12" placeholder="Paste the English passage here…"></textarea>
+            <div class="word-count-bar" id="passageWordCount">
+              <span class="wc-text">0 词</span> · <span class="wc-health wc-empty">未输入</span>
+            </div>
+            <div id="slicerHintBar" class="slicer-hint-bar" style="display:none">
+              <span class="slicer-hint-text">💡 检测到当前长文超出最佳训练容量（150-380 词）。</span>
+              <button type="button" class="btn btn-ghost btn-xs slicer-hint-btn" id="btnTriggerSlicer">✂️ 智能推荐黄金选段</button>
             </div>
           </div>
-          <textarea id="passage" rows="12" placeholder="Paste the English passage here…"></textarea>
-          <div class="word-count-bar" id="passageWordCount">
-            <span class="wc-text">0 词</span> · <span class="wc-health wc-empty">未输入</span>
+        </div>
+
+        <!-- 机构对比模式输入区 -->
+        <div id="comparePassageBox" style="display:none">
+          <div class="field" style="margin-bottom:12px">
+            <div class="field-header">
+              <label for="compareTarget">标的资产与对比主题 (Target & Theme)</label>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn-text-tool" id="btnOpenComparePairs" style="color:var(--accent,#8a5a1f);font-weight:600" title="从外资研报库挑选针对同一标的的两家顶级投行研报对">⚔️ 智库精选对决</button>
+                <button type="button" class="btn-text-tool" id="btnDemoComparePair" title="载入标杆示范：英伟达 Blackwell 产能与 Capex 预期差（高盛 vs 大摩）">💡 示例对比组</button>
+              </div>
+            </div>
+            <input type="text" id="compareTarget" class="compare-broker-input" placeholder="例如：英伟达 (NVDA) 算力基准与资本开支预期差" value="英伟达 (NVIDIA): AI 算力与终端生态预期差" />
           </div>
-          <div id="slicerHintBar" class="slicer-hint-bar" style="display:none">
-            <span class="slicer-hint-text">💡 检测到当前长文超出最佳训练容量（150-380 词）。</span>
-            <button type="button" class="btn btn-ghost btn-xs slicer-hint-btn" id="btnTriggerSlicer">✂️ 智能推荐黄金选段</button>
+
+          <div class="dual-passage-grid">
+            <!-- 研报 A -->
+            <div class="compare-slot-card">
+              <div class="compare-slot-header">
+                <span class="compare-slot-title">🏢 研报 A</span>
+                <div style="display:flex;gap:4px">
+                  <button type="button" class="btn-text-tool" id="btnOpenPickerA" title="从研报库选材填入研报 A">📚 选材</button>
+                  <button type="button" class="btn-text-tool" id="btnSlicerA" title="切片研报 A">✂️ 切片</button>
+                  <button type="button" class="btn-text-tool" id="btnCleanA" title="排版整理研报 A">✨ 整理</button>
+                </div>
+              </div>
+              <input type="text" id="brokerA" class="compare-broker-input" placeholder="机构 A 来源与评级（如：高盛 · 买入）" value="高盛 (Goldman Sachs) · 买入评级" />
+              <textarea id="passageA" rows="9" placeholder="Paste Report A English excerpt here…"></textarea>
+              <div class="word-count-bar" id="passageWordCountA">
+                <span class="wc-text">0 词</span> · <span class="wc-health wc-empty">未输入</span>
+              </div>
+            </div>
+
+            <!-- 研报 B -->
+            <div class="compare-slot-card">
+              <div class="compare-slot-header">
+                <span class="compare-slot-title">🏢 研报 B</span>
+                <div style="display:flex;gap:4px">
+                  <button type="button" class="btn-text-tool" id="btnOpenPickerB" title="从研报库选材填入研报 B">📚 选材</button>
+                  <button type="button" class="btn-text-tool" id="btnSlicerB" title="切片研报 B">✂️ 切片</button>
+                  <button type="button" class="btn-text-tool" id="btnCleanB" title="排版整理研报 B">✨ 整理</button>
+                </div>
+              </div>
+              <input type="text" id="brokerB" class="compare-broker-input" placeholder="机构 B 来源与评级（如：大摩 · 平配）" value="摩根士丹利 (Morgan Stanley) · 平配评级" />
+              <textarea id="passageB" rows="9" placeholder="Paste Report B English excerpt here…"></textarea>
+              <div class="word-count-bar" id="passageWordCountB">
+                <span class="wc-text">0 词</span> · <span class="wc-health wc-empty">未输入</span>
+              </div>
+            </div>
           </div>
         </div>
+
         <div class="field-row">
           <div class="field">
             <label for="genre">材料类型</label>
@@ -94,6 +154,17 @@
           </div>
         </div>
 
+        <div class="research-track-banner compare-track-banner" id="compareTrackBadge" style="display:none">
+          <div class="rtb-header">
+            <span class="rtb-icon">⚔️</span>
+            <span class="rtb-title">机构横向对比精读模式已激活</span>
+            <span class="rtb-pill">Comparative Track</span>
+          </div>
+          <div class="rtb-desc">
+            两家顶级投行同台对决：AI 教练引导拆解「共识基准 · 预期差温差 · 关键假设对决 · 估值模型分野 · 买方决策复述」。
+          </div>
+        </div>
+
         <div class="actions">
           <button class="btn" id="btnStart">▶ 开始训练</button>
           <button class="btn btn-ghost" id="btnReset">重新开始</button>
@@ -119,6 +190,7 @@
             <span class="badge" id="readerGenre">投行研报</span>
             <span class="badge" id="readerLevel">考研英语</span>
             <span class="badge badge-gold" id="readerTrackBadge" style="display:none">🏢 研报专精</span>
+            <span class="badge badge-accent" id="readerCompareBadge" style="display:none">⚔️ 机构对比</span>
             <span class="reader-wc" id="readerWc">0 词</span>
           </div>
           <div class="reader-tools">
@@ -127,6 +199,12 @@
             <button type="button" class="btn-text-tool" id="btnToggleVocabHl" title="在正文中高亮显示生词本单词">🏷 标生词</button>
             <button type="button" class="btn-text-tool" id="btnEditPassage" title="修改或查看选段表单">✏️ 编辑选段</button>
           </div>
+        </div>
+        <!-- 对比模式下的研报 A/B 切换导航条 -->
+        <div class="reader-compare-tabs" id="readerCompareTabs" style="display:none">
+          <button type="button" class="rc-tab is-active" id="tabReaderA" data-target="A">研报 A: <span id="readerTabLabelA">高盛</span></button>
+          <button type="button" class="rc-tab" id="tabReaderB" data-target="B">研报 B: <span id="readerTabLabelB">大摩</span></button>
+          <button type="button" class="rc-tab" id="tabReaderBoth" data-target="both">双栏并排</button>
         </div>
         <div class="reader-tts-bar" id="readerTtsBar">
           <div class="tts-play-group">

@@ -255,6 +255,31 @@ node server.js    # 再手动过一遍：加载示例 → 0 错误 0 提示 → 
   - 支持一键采纳填入（制卡工坊 `#article` 或训练端 `#passage`）；
   - 支持「+ 前一段 / + 后一段」灵活微调扩展。
 
+## 多篇研报宏观对比模式与智库生态协同 (Comparative Reading & Research Bridge)（2026-09 加）
+
+针对同一核心投资标的（如英伟达、苹果、特斯拉、美联储 FOMC 等）在不同顶级外资投行（高盛 vs 大摩、小摩 vs 瑞银等）之间的**预期差与认知分歧（Variant View Divergence）**，推出多篇宏观对比模式：
+
+- **双槽位录入与比对**：
+  - 训练端支持切换「单篇精读」与「多篇宏观对比」两种模式；
+  - 提供研报 A 与研报 B 独立输入槽位、券商评级标签与字数容量指示条；
+  - 配套英伟达（Goldman Sachs 买入 vs Morgan Stanley 平配）标杆对比案例，断网也可离线开练。
+- **专精对比训练弧线 (`ARC_COMPARE_5` / `ARC_COMPARE_3`)**：
+  - 第 1 轮：核心评级与共识基准 (Rating & Consensus Anchor) —— 剖析相对市场普遍预期的偏离方向；
+  - 第 2 轮：认识论对冲与确信度温差 (Hedging Nuance & Conviction Gap) —— 辨析审慎语气强弱与约束从句；
+  - 第 3 轮：关键假设与风险防御对决 (Assumption Clash & Downside Defense) —— 撕开底层核心变量假设冲突；
+  - 第 4 轮：估值模型与传导逻辑分野 (Valuation Transmission & Multiple Divergence) —— 对比 EPS vs Multiple 乘数来源；
+  - 第 5 轮：买方视角决策与横向综合输出 (Buy-side Synthesis & Comparative Note) —— 撰写 40-60 词机构比较备忘录。
+- **沉浸式双栏伴读与题文联动**：
+  - 阅读器支持「研报 A / 研报 B / 双栏并排」无缝切换；
+  - 区分 `¶ A-1`, `¶ B-1` 自然段标识，引文点击跨栏自动定位并高亮；
+- **跨项目研报智库选材抽屉 (`research_picker.js`)**：
+  - 直通外资研报库本地服务 (`127.0.0.1:8765`)，支持 28,000+ 篇研报检索；
+  - 提供「⚔️ 机构对比精选组」标签页（调取 `/api/study-pairs`），一键装载同一标的顶级投行对比对；
+  - 单篇研报详情页支持「🏢 填入研报 A」与「🏢 填入研报 B」精准定点注入；
+- **弱点档案与 NotebookLM 辩论播客**：
+  - 弱点档案新增 `comparative_divergence` (机构对比与分歧) 分类；
+  - 导出专精多空对决 Prompt（`comparative_debate`），在 Google NotebookLM Audio Overview 中让两位主播分别扮演机构 A 与 B 首席分析师展开闭门辩论。
+
 ## 明确不做（2026-08-13 定调）
 
 更多主题模板、答案合集 PDF、账号/数据库/云同步/积分/SRS、同时扩展多个应试人群、靠换模型解决内容质量。

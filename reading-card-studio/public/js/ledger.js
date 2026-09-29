@@ -13,6 +13,7 @@
 
 function rcsCategorizeQuestion(q, round) {
   const text = `${round?.gen?.title || ''} ${round?.focus || ''} ${q?.prompt_cn || ''} ${q?.type || ''}`.toLowerCase();
+  if (/对比|两家|横向|机构 a|机构 b|机构对比|comparative|divergence|contrast/.test(text)) return 'comparative_divergence';
   if (/预期差|分歧|variant|共识|consensus|thesis|评级|rating|catalyst|目标价/.test(text)) return 'variant_view';
   if (/估值|valuation|传导|multiple|wacc|capex|ebitda|pe|p\/e|现金流|dcf|财务|指标/.test(text)) return 'valuation_logic';
   if (/语气|hedging|态度|立场|审慎|确信|情景|base case|bull|bear/.test(text)) return 'epistemic_hedging';
@@ -24,6 +25,7 @@ function rcsCategorizeQuestion(q, round) {
 }
 
 const RCS_CATEGORY_NAMES = {
+  comparative_divergence: '机构对比与分歧',
   variant_view: '预期差与论点',
   valuation_logic: '估值与因果链',
   epistemic_hedging: '语气与立场',
@@ -255,6 +257,15 @@ Include detailed explanations for each option, explicitly identifying the distra
 2. Dissect the analyst's Epistemic Hedging: map out the Base Case assumptions versus Bull/Bear stress-test boundary conditions and caveats (contingent upon / subject to).
 3. Reconstruct the Financial Transmission Chain: trace from operational/macro drivers to financial metrics (margins, capex) and valuation multiples (P/E, WACC).
 4. Point out where the student's interpretation deviated from institutional sell-side logic.`,
+    },
+    {
+      id: 'comparative_debate',
+      title: '⚔️ 投行多空双雄闭门辩论播客',
+      desc: '引导 NotebookLM 的两位主播分别扮演机构 A 与机构 B 的首席分析师，就同一标的展开激烈的逻辑交锋与买方权衡。',
+      prompt: `In the Audio Overview (Deep Dive podcast), configure the two hosts to roleplay a high-level institutional debate between Institution A and Institution B regarding the target company/theme:
+1. Host 1 champions the thesis and forward assumptions of Institution A, citing their proprietary channel checks and valuation multiple justification.
+2. Host 2 challenges with Institution B's skeptical view, emphasizing downplayed bottlenecks, epistemic hedging caveats, and margin dilution risks.
+3. Both hosts debate the student's recurrent misunderstanding points documented in Part 2, demonstrating how a seasoned Buy-side Portfolio Manager resolves this exact divergence.`,
     },
   ];
 }

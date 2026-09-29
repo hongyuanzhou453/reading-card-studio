@@ -565,10 +565,10 @@ console.log('[7] 弱点档案与 NotebookLM 协同包');
 // 5. NotebookLM 专属黄金 Prompt 库
 {
   const prompts = API.rcsGetNotebookLMPrompts();
-  ok('Prompt 库数量完整', Array.isArray(prompts) && prompts.length === 5, 'Prompt 数量不等于 5 组');
+  ok('Prompt 库数量完整', Array.isArray(prompts) && prompts.length === 6, 'Prompt 数量不等于 6 组');
   const ids = prompts.map((p) => p.id);
-  ok('Prompt 库涵盖播客、画像、变式题、速查单与投行研报专精',
-    ids.includes('podcast') && ids.includes('profiler') && ids.includes('quiz') && ids.includes('studyguide') && ids.includes('research_thesis'),
+  ok('Prompt 库涵盖播客、画像、变式题、速查单、研报专精与多空辩论',
+    ids.includes('podcast') && ids.includes('profiler') && ids.includes('quiz') && ids.includes('studyguide') && ids.includes('research_thesis') && ids.includes('comparative_debate'),
     '缺少特定场景的 Prompt');
   ok('播客 Prompt 明确指引双人对谈分析',
     prompts[0].prompt.includes('Audio Overview') && prompts[0].prompt.includes('epistemic hedging'),
@@ -576,6 +576,9 @@ console.log('[7] 弱点档案与 NotebookLM 协同包');
   ok('投行专精 Prompt 明确指引预期差与估值传导链',
     prompts.some((p) => p.id === 'research_thesis' && p.prompt.includes('Variant View') && p.prompt.includes('Financial Transmission')),
     '投行研报专精 Prompt 关键词缺失');
+  ok('多空辩论 Prompt 明确指引双机构角色扮演辩论',
+    prompts.some((p) => p.id === 'comparative_debate' && p.prompt.includes('institutional debate between Institution A and Institution B') && p.prompt.includes('Buy-side Portfolio Manager')),
+    '投行多空辩论 Prompt 关键词缺失');
 }
 
 // ============ 8. 长文智能切片与黄金选段建议器 ============
@@ -1171,6 +1174,97 @@ ok('研报专精·页面 UI 包含专精激活标识与伴读徽标',
   SRC.trainHtml.includes('投行研报专精模式已激活') &&
   SRC.style.includes('research-track-banner') &&
   SRC.style.includes('badge-gold'));
+
+// ============ 15. 多篇研报宏观对比模式 (Comparative Reading Track) ============
+console.log('\n[15] 多篇研报宏观对比模式 (Comparative Reading Track)');
+
+ok('研报对比·5 轮专精弧线包含 5 阶段', Array.isArray(TRAIN.ARC_COMPARE_5) && TRAIN.ARC_COMPARE_5.length === 5);
+ok('研报对比·3 轮快速弧线包含 3 阶段', Array.isArray(TRAIN.ARC_COMPARE_3) && TRAIN.ARC_COMPARE_3.length === 3);
+
+ok('研报对比·第 1 轮为核心评级与共识基准 (Rating & Consensus Anchor)',
+  TRAIN.ARC_COMPARE_5[0].focus.includes('核心评级与共识基准') && TRAIN.ARC_COMPARE_5[0].desc.includes('偏离方向'));
+
+ok('研报对比·第 2 轮为认识论对冲与确信度温差 (Hedging Nuance & Conviction Gap)',
+  TRAIN.ARC_COMPARE_5[1].focus.includes('认识论对冲与确信度温差') && TRAIN.ARC_COMPARE_5[1].desc.includes('审慎度'));
+
+ok('研报对比·第 3 轮为关键假设与风险防御对决 (Assumption Clash & Downside Defense)',
+  TRAIN.ARC_COMPARE_5[2].focus.includes('关键假设与风险防御对决') && TRAIN.ARC_COMPARE_5[2].desc.includes('假设冲突'));
+
+ok('研报对比·第 4 轮为估值模型与传导逻辑分野 (Valuation Transmission & Multiple Divergence)',
+  TRAIN.ARC_COMPARE_5[3].focus.includes('估值模型与传导逻辑分野') && TRAIN.ARC_COMPARE_5[3].desc.includes('倍数'));
+
+ok('研报对比·最后一轮为买方视角决策与横向综合输出 (Buy-side Synthesis & Comparative Note)',
+  TRAIN.ARC_COMPARE_5[4].focus.includes('买方视角决策') && TRAIN.ARC_COMPARE_5[4].desc.includes('Institutional Comparative Memo') &&
+  TRAIN.ARC_COMPARE_3[2].focus.includes('买方视角决策'));
+
+ok('研报对比·对比弧线切弧函数精准返回',
+  TRAIN.rcsGetComparativeArc(5) === TRAIN.ARC_COMPARE_5 &&
+  TRAIN.rcsGetComparativeArc(3) === TRAIN.ARC_COMPARE_3);
+
+const compR1Prompt = TRAIN.rcsBuildComparativePromptRules(1, 5);
+ok('研报对比·第 1 轮规则指引预期差与共识基准对比',
+  compR1Prompt.includes('Rating & Consensus Anchor') && compR1Prompt.includes('variant view') && compR1Prompt.includes('consensus'));
+
+const compR2Prompt = TRAIN.rcsBuildComparativePromptRules(2, 5);
+ok('研报对比·第 2 轮规则指引确信度温差与约束从句对比',
+  compR2Prompt.includes('Conviction Gap') && compR2Prompt.includes('contingent upon') && compR2Prompt.includes('对冲'));
+
+const compR3Prompt = TRAIN.rcsBuildComparativePromptRules(3, 5);
+ok('研报对比·第 3 轮规则指引关键假设冲突与让步防御',
+  compR3Prompt.includes('Assumption Clash') && compR3Prompt.includes('despite') && compR3Prompt.includes('假设冲突'));
+
+const compR4Prompt = TRAIN.rcsBuildComparativePromptRules(4, 5);
+ok('研报对比·第 4 轮规则指引估值乘数分野与财务传导',
+  compR4Prompt.includes('Valuation Transmission') && compR4Prompt.includes('Multiple Divergence') && compR4Prompt.includes('P/E'));
+
+const compR5Prompt = TRAIN.rcsBuildComparativePromptRules(5, 5);
+ok('研报对比·第 5 轮规则指引买方投资委员会备忘录撰写',
+  compR5Prompt.includes('Institutional Comparative Memo') && compR5Prompt.includes('40-60 词') && compR5Prompt.includes('Buy-side'));
+
+const comp3R2Prompt = TRAIN.rcsBuildComparativePromptRules(2, 3);
+ok('研报对比·3 轮快速版第 2 轮融合对冲与传导对决',
+  comp3R2Prompt.includes('Hedging & Transmission Clash') && comp3R2Prompt.includes('温差'));
+
+ok('研报对比·标杆对比案例数据完备 (NVIDIA: GS vs MS)',
+  TRAIN.DEMO_COMPARE_PAIR &&
+  TRAIN.DEMO_COMPARE_PAIR.target.includes('英伟达') &&
+  TRAIN.DEMO_COMPARE_PAIR.brokerA.includes('Goldman Sachs') &&
+  TRAIN.DEMO_COMPARE_PAIR.passageA.length > 300 &&
+  TRAIN.DEMO_COMPARE_PAIR.brokerB.includes('Morgan Stanley') &&
+  TRAIN.DEMO_COMPARE_PAIR.passageB.length > 300);
+
+ok('研报对比·弱点档案支持机构对比与分歧分类',
+  API.RCS_CATEGORY_NAMES.comparative_divergence === '机构对比与分歧' &&
+  API.rcsCategorizeQuestion({ prompt_cn: '请对比高盛与大摩对英伟达的预期差分歧' }) === 'comparative_divergence' &&
+  API.rcsCategorizeQuestion({ prompt_cn: '两家机构评级对比与立场对立点' }) === 'comparative_divergence');
+
+ok('研报对比·页面 UI 与沉浸式阅读器双栏排版要素完整',
+  SRC.trainHtml.includes('tabModeSingle') &&
+  SRC.trainHtml.includes('tabModeCompare') &&
+  SRC.trainHtml.includes('comparePassageBox') &&
+  SRC.trainHtml.includes('passageA') &&
+  SRC.trainHtml.includes('passageB') &&
+  SRC.trainHtml.includes('btnDemoComparePair') &&
+  SRC.trainHtml.includes('btnOpenComparePairs') &&
+  SRC.trainHtml.includes('compareTrackBadge') &&
+  SRC.trainHtml.includes('readerCompareTabs') &&
+  SRC.trainHtml.includes('tabReaderA') &&
+  SRC.trainHtml.includes('tabReaderB') &&
+  SRC.trainHtml.includes('tabReaderBoth') &&
+  SRC.trainHtml.includes('readerCompareBadge'));
+
+ok('研报对比·CSS 样式包含双选段网格与阅读器双栏分栏',
+  SRC.style.includes('train-mode-toggle-group') &&
+  SRC.style.includes('dual-passage-grid') &&
+  SRC.style.includes('compare-slot-card') &&
+  SRC.style.includes('reader-compare-tabs') &&
+  SRC.style.includes('reader-dual-body') &&
+  SRC.style.includes('reader-half-col'));
+
+ok('研报对比·选材抽屉支持机构对比组与槽位填充',
+  SRC.research_picker.includes('compare_pairs') &&
+  SRC.research_picker.includes('btn-adopt-slot') &&
+  SRC.research_picker.includes('adoptComparativePair'));
 
 // ============ 汇总 ============
 console.log(`\n${'='.repeat(46)}`);
