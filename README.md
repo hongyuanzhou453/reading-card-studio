@@ -8,16 +8,27 @@
 ## 🌟 核心双模式与功能矩阵
 
 ### 1. 🎯 交互式精读训练 (`/train.html`)
-- **5 轮技能递进训练弧线**：
-  1. **第 1 轮 · 核心判断与整体理解**：定位核心观点、语境猜词、句子主干与代词指代；
-  2. **第 2 轮 · 审慎措辞与语气强弱**：识别认识论 Hedging（`base case`, `rule out`, `could`, `not necessarily` 等确信度梯级）；
-  3. **第 3 轮 · 让步与转折结构**：剖析 `while`, `even if`, `that said` 在论证中的逻辑功能；
-  4. **第 4 轮 · 隐藏因果与推论**：因果链还原、反事实推断与逻辑有效性检视；
-  5. **第 5 轮 · 综合输出**：中文复述核心论证 + 借用原文地道表达撰写 30–50 词英文摘要。
+
+支持 **「单篇精读」** 与 **「多篇宏观对比」** 双模式自由切换：
+
+- **⚔️ 多篇研报宏观对比模式（Comparative Reading · 独家重磅）**：
+  - **双槽位独立录入与容量监控**：提供研报 A 与研报 B 独立输入槽位、券商评级标签与字数健康指示条（50–350 词最佳容量）；
+  - **5 轮预期差博弈专精弧线 (`ARC_COMPARE_5`)**：
+    1. **第 1 轮 · 核心评级与共识基准 (Rating & Consensus Anchor)**：识别两家机构对标的资产的评级、目标价与对市场共识的偏离方向（A 看多 vs B 谨慎）；
+    2. **第 2 轮 · 认识论对冲与确信度温差 (Hedging Nuance & Conviction Gap)**：剖析两家机构在语用语气、情景分析（base case vs bull/bear case）与约束条件从句上的审慎度温差（conviction gap）；
+    3. **第 3 轮 · 关键假设与风险防御对决 (Assumption Clash & Downside Defense)**：剖析两家机构在核心商业变量（如 ASP 价格预期、毛利率杠杆、供应链交付、下游客户 capex）上的假设决裂与防御性让步（`despite` / `that said`）；
+    4. **第 4 轮 · 估值模型与传导逻辑分野 (Valuation Transmission & Multiple Divergence)**：对比两家机构由催化剂到财务报表再到估值倍数（P/E, EV/EBITDA, DCF WACC）的因果传导分歧，理清目标价差距的财务来源（EPS 预测差还是 Multiple 乘数扩张差）；
+    5. **第 5 轮 · 买方视角决策与横向综合输出 (Buy-side Synthesis & Comparative Note)**：中文复述两家机构核心分歧与论证盲区 + 撰写 **40–60 词 Institutional Comparative Memo** 风格的英文比较备忘录；
+  - **沉浸式双栏伴读与题文联动**：阅读器支持「研报 A / 研报 B / 双栏并排 (Side-by-Side)」无缝切换，打标 `¶ A-1`, `¶ B-1`，引文点击跨栏自动定位并高亮；
+  - **标杆离线对决案例**：内置英伟达（Goldman Sachs 买入 vs Morgan Stanley 平配）高密度标杆对比选段，离线即开即练；
+  - **NotebookLM 多空双雄闭门辩论播客**：一键导出 `comparative_debate` Prompt，在 Google NotebookLM Audio Overview 中让两位主播分别扮演机构 A 与 B 首席分析师展开激烈逻辑交锋。
+- **🏢 投行研报单篇专精模式 (`ARC_RESEARCH_5` / `ARC_RESEARCH_3`)**：
+  - 针对外资投行卖方研报（Sell-side Research）高信息密度、认识论对冲（Epistemic Hedging）与估值传导链特征，专精拆解预期差、情景边界、防御性让步与 30–50 词机构 Morning Note 执行摘要。
 - **📚 外资研报智库选材抽屉 (`research_picker.js`)**：
   - 本地直连外资研报库（端口 8765），聚合 28,000+ 篇高盛、大摩、小摩等顶级外资研报；
-  - 4 大精选推荐流（宏观与策略、前沿科技与芯片、跨国巨头深度、消费与出海）+ 全库即时关键词检索；
-  - 无缝联动 Slicer 测算黄金段落，一键采纳注入训练。
+  - **「⚔️ 机构对比精选组」标签页**：调取 `/api/study-pairs` 接口，一键装载针对英伟达 (NVDA)、苹果 (AAPL)、微软 (MSFT)、特斯拉 (TSLA)、台积电 (TSM)、美联储 (FOMC) 等 10 大核心标的的顶级投行对决组；
+  - 4 大常规精选推荐流（宏观策略、前沿科技与芯片、跨国巨头深度、消费出海）+ 全库即时关键词检索；
+  - 支持「🏢 填入研报 A」与「🏢 填入研报 B」定向槽位注入。
 - **✂️ 长文智能切片器 (`slicer.js`)**：
   - 针对 1000~3000 词长研报，本地测算认识论语气（Hedging）、转折论证（Logic）、长难句密度（Syntax）与语篇完整性四维价值，推荐 150~380 词黄金选段。
 - **📖 划词点查与个人生词本闭环 (`vocab.js`)**：
@@ -25,7 +36,7 @@
   - 内置 200+ 投行研报与经济学人高频核心金融词汇（覆盖 `capex`, `rerating`, `underweight`, `monetization`, `inflection`, `visibility` 等）；
   - 支持一键导出符合 RFC 4180 双引号转义标准的 **Anki CSV 卡片包**。
 - **🎯 弱点档案与 NotebookLM 协同包 (`ledger.js`)**：
-  - 自动捕获需强化错题，五维智能考点分类；
+  - 自动捕获需强化错题，新增 `comparative_divergence` (机构对比与分歧) 专属考点归类；
   - 一键导出专为 Google NotebookLM 调优的双人播客（Audio Overview）Prompt 指令与精读智库源。
 - **🔊 原生 Web Speech 伴读引擎 (`tts.js`)**：
   - 单句防截断智能切分、英/美双音色优选、单句流水线队列与视口跟随。
@@ -56,20 +67,20 @@
     ├── server.js                # 本地静态服务 + DeepSeek API 代理（零 npm 依赖）
     ├── package.json             # 项目元信息（Node >= 18）
     ├── CLAUDE.md                # 架构设计原则、契约阈值与三条红线约定
-    ├── test.js                  # 184 项全功能自动化回归测试套件
+    ├── test.js                  # 221 项全功能自动化回归测试套件
     ├── public/                  # 前端静态源码
     │   ├── index.html           # 制卡工坊主页
-    │   ├── train.html           # 交互式精读训练主页
+    │   ├── train.html           # 交互式精读训练主页（单篇精读 + 多篇宏观对比）
     │   ├── manifest.webmanifest # PWA 独立安装清单配置
     │   ├── sw.js                # 原生离线 Service Worker 缓存脚本
-    │   ├── css/style.css        # 全局设计规范、排版主题与自适应微调样式
+    │   ├── css/style.css        # 全局设计规范、双栏排版、主题与自适应微调样式
     │   └── js/                  # 模块化纯原生 JavaScript 引擎库
-    │       ├── research_picker.js # 研报智库选材抽屉与跨项目通信桥接
+    │       ├── research_picker.js # 研报智库选材抽屉、对比组装载与跨项目通信桥接
     │       ├── slicer.js        # 长文四维教学价值测算与黄金切片器
     │       ├── vocab.js         # 即时划词点查、词干还原与生词宝库
     │       ├── tts.js           # 原生 Web Speech 朗读伴读引擎
-    │       ├── ledger.js        # 弱点错题沉淀与 NotebookLM 协同包
-    │       ├── train.js         # 5 轮技能递进出题与批改核心业务流
+    │       ├── ledger.js        # 弱点错题沉淀与 NotebookLM 协同包（含多空辩论 Prompt）
+    │       ├── train.js         # 5 轮技能递进、投行专精与多篇对比出题批改核心业务流
     │       ├── prompt.js        # 制卡数据契约与 System Prompt 定义
     │       ├── validate.js      # 形式合规性与排版预算程序校验器
     │       ├── critic.js        # AI Critic 深度审校与补丁合成引擎
@@ -104,7 +115,7 @@ node server.js
 
 ## 🧪 自动化测试套件
 
-本项目配备了完整的自动化回归测试（涵盖契约一致性、基准回归、注入错误有效性、边界鲁棒性、Slicer、TTS、Vocab 及研报智库协同）：
+本项目配备了完整的自动化回归测试（涵盖契约一致性、基准回归、注入错误有效性、边界鲁棒性、Slicer、TTS、Vocab、研报智库协同、投行研报专精模式及多篇宏观对比模式）：
 
 ```bash
 cd reading-card-studio
@@ -126,9 +137,11 @@ node test.js
 [11] 版式美学与排版自适应 (Visual Typography & Dynamic Fitting)
 [12] 离线 PWA 与移动端手势 (PWA & Touch Gestures)
 [13] 研报智库选材与生态协同 (Research Library & Ecosystem Bridge)
+[14] 投行研报精读专精模式 (Institutional Research Track)
+[15] 多篇研报宏观对比模式 (Comparative Reading Track)
 
 ==============================================
-✓ 全部 184 项通过
+✓ 全部 221 项通过
 ```
 
 ---

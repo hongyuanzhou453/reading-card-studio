@@ -1,18 +1,20 @@
 # HANDOFF — Reading Card Studio 工程交接与架构维护指南
 
-> 最后更新：2026-09-28 · 工作目录：`/Users/zhouhongyuan/Desktop/English`
+> 最后更新：2026-10-01 · 工作目录：`/Users/zhouhongyuan/Desktop/English`
 > GitHub 私有仓库：`https://github.com/hongyuanzhou453/reading-card-studio`
-> 接手第一步：`cd reading-card-studio && node test.js`（确保 184 项全绿）→ 读本文件 → 读 `CLAUDE.md`
+> 接手第一步：`cd reading-card-studio && node test.js`（确保 221 项全绿）→ 读本文件 → 读 `CLAUDE.md`
 
 ---
 
 ## 1. 系统现状与最新里程碑
 
-- **最新进展 (2026-09)**：已全面打通本地 **[外资研报智能分析系统 (foreign-research-reports)](https://github.com/hongyuanzhou453/foreign-research-reports)**。
-  - 新增 `public/js/research_picker.js`：原生嵌入抽屉，支持与本地 8765 端口研报浏览器进行双向跨域握手（`postMessage` 与 REST API 协同）；
-  - `public/js/vocab.js` 扩充 50+ 投行专精金融核心术语；
-  - 配套生态一键协同启动脚本 `start_learning_ecosystem.sh`；
-  - 自动化测试用例扩充至 184 项（100% 通过）。
+- **最新进展 (2026-10)**：**多篇研报宏观对比模式（Comparative Reading Track）全面交付**，与本地 **[外资研报智能分析系统 (foreign-research-reports)](https://github.com/hongyuanzhou453/foreign-research-reports)** 深度协同。
+  - **双通道研报录入与并排阅读器**：`public/train.html` 与 `public/js/train.js` 支持 Passage A 与 Passage B 独立装载、券商评级标签与字数健康指示，支持 Side-by-Side 并排及折叠伴读；
+  - **宏观对比教研弧线 (`ARC_COMPARE_5` / `ARC_COMPARE_3`)**：围绕「评级锚点与共识偏离」、「认识论对冲与确信度温差」、「商业假设与下行防御对决」、「估值传导与乘数分野」、「买方决策与横向英文 Memo」5 轮渐进出题；
+  - **智库对比组桥接 (`research_picker.js`)**：对接研报库 `/api/study-pairs` 接口，支持 10 组核心标的（NVDA, AAPL, MSFT, TSLA, TSM, FOMC 等）顶级投行对决组一键装入 A/B 槽位，并内置离线 Benchmark Fallback；
+  - **认知盲区与 NotebookLM 多空辩论播客 (`ledger.js`)**：新增 `comparative_divergence` 考点分类，生成投行双首席分析师闭门交锋 Prompt；
+  - **投行单篇研报专精模式 (`ARC_RESEARCH_5` / `ARC_RESEARCH_3`)**：已在上阶段就绪并稳定运行；
+  - **自动化测试套件扩充至 221 项（15 个测试大项，100% 全部通过）**。
 - **零 npm 运行时依赖与零构建契约**：
   - 前端为纯原生 Vanilla JS 全局脚本，切勿引入 Webpack/Vite/Rollup 等构建打包器；
   - 服务端使用 Node.js 18+ 内置原生 `http` 模块，保持单文件极简架构。
@@ -24,17 +26,17 @@
 | 文件路径 | 职责定位 | 维护要点与红线约束 |
 |---|---|---|
 | `reading-card-studio/server.js` | 静态服务 + DeepSeek API 代理 | 仅监听 `127.0.0.1:4870`；API Key 绝不落盘；放行环回地址 HTTP 以支持本地模型。 |
-| `reading-card-studio/public/train.html` | 精读训练模式前端单页 | 5 轮交互对练主界面；引入 `research_picker.js`、`tts.js`、`vocab.js` 等核心引擎。 |
+| `reading-card-studio/public/train.html` | 精读训练模式前端单页 | 5 轮单篇/对比对练主界面；引入 `research_picker.js`、`tts.js`、`vocab.js` 等核心引擎。 |
 | `reading-card-studio/public/index.html` | 精读制卡工坊前端单页 | 小红书尺寸（1242×1656）套图制作；人工审校与门禁系统。 |
-| `reading-card-studio/public/js/research_picker.js` | 研报智库选材与跨项目桥接 | 连接 `http://127.0.0.1:8765`；支持 4 类推荐流与关键词检索；联动 Slicer 黄金切片。 |
+| `reading-card-studio/public/js/research_picker.js` | 研报智库选材与跨项目桥接 | 连接 `http://127.0.0.1:8765`；支持 4 类推荐流、10 组对比精选与关键词检索；联动 A/B 槽位与 Slicer 黄金切片。 |
 | `reading-card-studio/public/js/slicer.js` | 长文智能切片建议器 | 纯前端四维教学价值测算；严格遵循连续逐字子串原则（Strict Continuous Substring）。 |
 | `reading-card-studio/public/js/vocab.js` | 划词点查与生词本引擎 | 三级阶梯匹配（Deck教研 > 内置核心词库 > 词干派生）；RFC 4180 Anki CSV 导出。 |
-| `reading-card-studio/public/js/ledger.js` | 弱点错题与 NotebookLM 协同 | 5 维考点分类；导出带段落编号锚点的 Markdown 专精源与播客调优 Prompt。 |
-| `reading-card-studio/public/js/train.js` | 5 轮进阶 AI 精读教练业务流 | 弱点追打机制；每题上限 3 次追问；整场总评生成。 |
+| `reading-card-studio/public/js/ledger.js` | 弱点错题与 NotebookLM 协同 | 6 维考点分类（含 `comparative_divergence`）；导出带段落编号锚点的 Markdown 专精源与多空辩论播客调优 Prompt。 |
+| `reading-card-studio/public/js/train.js` | AI 精读教练业务流 | 5 轮单篇进阶、投行专精与多篇宏观对比对练；弱点追打机制；每题上限 3 次追问；整场总评生成。 |
 | `reading-card-studio/public/js/prompt.js` | 制卡数据契约与规范 | 严格限制卡片容量预算；必须与 `validate.js` 保持完全一致的阈值。 |
 | `reading-card-studio/public/js/validate.js` | 形式合规性程序校验 | 拦截一切改写原文、引文无依据、选项不全或排版溢出的错误。 |
 | `reading-card-studio/public/sw.js` | 原生离线 Service Worker | 离线断网预缓存清单；添加新 JS 文件时务必同步加入 `PRECACHE_ASSETS`。 |
-| `reading-card-studio/test.js` | 自动化全栈回归测试套件 | 184 项断言覆盖契约一致、错误注入与生态联动；任何修改必须全部通过。 |
+| `reading-card-studio/test.js` | 自动化全栈回归测试套件 | 221 项断言覆盖契约一致、错误注入、生态联动、投行研报专精与宏观对比模式；任何修改必须全部通过。 |
 
 ---
 
