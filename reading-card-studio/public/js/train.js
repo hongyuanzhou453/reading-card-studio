@@ -2228,7 +2228,31 @@ function bind() {
     } else if (speechCtrl.state.status === 'paused') {
       speechCtrl.resume();
     } else {
-      if (state.passage) speechCtrl.playFull(state.passage);
+      if (rcsIsComparativeMode()) {
+        const tab = state.readerCompareTab || 'A';
+        if (tab === 'A') {
+          if (state.passageA) speechCtrl.playFull(state.passageA);
+        } else if (tab === 'B') {
+          if (state.passageB) {
+            const altVoice = ($('#ttsVoice')?.value === 'us' ? 'uk' : 'us');
+            speechCtrl.playParagraph(100, state.passageB, { accent: altVoice });
+          }
+        } else {
+          // 双栏并排模式：双角色多模态演播 (Broker A: 主口音 / Broker B: 互补口音)
+          const baseVoice = $('#ttsVoice')?.value || 'us';
+          const altVoice = baseVoice === 'us' ? 'uk' : 'us';
+          if (typeof speechCtrl.playComparative === 'function') {
+            speechCtrl.playComparative(state.passageA, state.passageB, {
+              accentA: baseVoice,
+              accentB: altVoice,
+            });
+          } else {
+            speechCtrl.playFull(state.passage);
+          }
+        }
+      } else {
+        if (state.passage) speechCtrl.playFull(state.passage);
+      }
     }
   });
 
@@ -2251,11 +2275,28 @@ function bind() {
     const btn = e.target.closest('.btn-para-speech');
     if (btn && btn.dataset.pIdx !== undefined) {
       const pIdx = Number(btn.dataset.pIdx);
-      const paragraphs = state.passage.split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
-      const paraText = paragraphs[pIdx];
+      let paraText = '';
+      let accent = $('#ttsVoice')?.value || 'us';
+
+      if (rcsIsComparativeMode()) {
+        if (pIdx < 100) {
+          const parasA = (state.passageA || '').split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+          paraText = parasA[pIdx] || '';
+          accent = $('#ttsVoice')?.value || 'us';
+        } else {
+          const parasB = (state.passageB || '').split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+          paraText = parasB[pIdx - 100] || '';
+          // 机构 B 采用互补口音，突出双机构演播温差
+          accent = ($('#ttsVoice')?.value === 'us' ? 'uk' : 'us');
+        }
+      } else {
+        const paragraphs = (state.passage || '').split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+        paraText = paragraphs[pIdx] || '';
+      }
+
       if (paraText) {
         if (!speechCtrl) initSpeechController();
-        if (speechCtrl) speechCtrl.playParagraph(pIdx, paraText);
+        if (speechCtrl) speechCtrl.playParagraph(pIdx, paraText, { accent });
       }
       return;
     }

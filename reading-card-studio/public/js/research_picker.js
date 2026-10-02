@@ -8,10 +8,21 @@
 (function () {
   const REPORT_SERVER = 'http://127.0.0.1:8765';
 
+  function esc(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   const state = {
     isOpen: false,
     curated: null,
     comparativePairs: null,
+    compareSearchQuery: '',
     targetSlot: 'single', // 'single' | 'A' | 'B' | 'compare_pairs'
     activeTab: 'macro', // 'macro' | 'tech' | 'mega_cap' | 'consumer_global' | 'compare_pairs' | 'search'
     searchQuery: '',
@@ -337,11 +348,14 @@
     renderReportList(reports, '暂无该分类推荐研报');
   }
 
-  async function loadComparativePairs() {
+  let compareSearchDebounceTimer = null;
+
+  async function loadComparativePairs(query = '') {
+    state.compareSearchQuery = query;
     const listEl = document.getElementById('researchReportList');
     const previewEl = document.getElementById('researchReportPreview');
     if (listEl) {
-      listEl.innerHTML = `<div style="text-align:center; padding:30px; color:var(--ink-soft);">⏳ 正在获取机构对比研报精选组...</div>`;
+      listEl.innerHTML = `<div style="text-align:center; padding:30px; color:var(--ink-soft);">⏳ 正在获取机构对比研报${query ? `（检索 “${query}”）` : '精选组'}...</div>`;
     }
     if (previewEl) {
       previewEl.innerHTML = `
@@ -350,15 +364,16 @@
         </div>`;
     }
 
+    const url = query ? `${REPORT_SERVER}/api/study-pairs?q=${encodeURIComponent(query)}` : `${REPORT_SERVER}/api/study-pairs`;
     try {
-      const res = await fetch(`${REPORT_SERVER}/api/study-pairs`, { signal: AbortSignal.timeout(5000) });
+      const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
       const data = await res.json();
       state.comparativePairs = data.pairs || [];
       state.serverConnected = true;
       updateServerStatus('online', '已连接本地研报智库 (8765)');
     } catch (err) {
       // 离线/服务未开时的内置标杆对比组兜底
-      state.comparativePairs = [
+      const basePairs = [
         {
           pair_id: 'demo_nvda',
           target: '英伟达 (NVIDIA)',
@@ -385,20 +400,73 @@
           report_b: { broker: '高盛 (Goldman Sachs)', rating: '循序渐进 (Hawkish Hold)', topic: '结构性生产率繁荣与中性利率抬升假说', date: '2025-01' },
         }
       ];
+
+      if (query) {
+        const qL = query.toLowerCase();
+        state.comparativePairs = basePairs.filter((p) =>
+          (p.target || '').toLowerCase().includes(qL) ||
+          (p.theme || '').toLowerCase().includes(qL) ||
+          (p.report_a?.broker || '').toLowerCase().includes(qL) ||
+          (p.report_b?.broker || '').toLowerCase().includes(qL)
+        );
+      } else {
+        state.comparativePairs = basePairs;
+      }
     }
     renderComparativePairsList();
+  }
+
+  function bindCompareSearchEvents() {
+    const input = document.getElementById('comparePairsQuickSearch');
+    if (input) {
+      input.addEventListener('input', (e) => {
+        clearTimeout(compareSearchDebounceTimer);
+        const val = e.target.value.trim();
+        compareSearchDebounceTimer = setTimeout(() => {
+          loadComparativePairs(val);
+        }, 350);
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          clearTimeout(compareSearchDebounceTimer);
+          loadComparativePairs(e.target.value.trim());
+        }
+      });
+    }
+
+    document.querySelectorAll('.btn-compare-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chip = btn.dataset.chip || '';
+        loadComparativePairs(chip);
+      });
+    });
   }
 
   function renderComparativePairsList() {
     const listEl = document.getElementById('researchReportList');
     if (!listEl) return;
     const pairs = state.comparativePairs || [];
+
+    const searchBarHtml = `
+      <div class="compare-search-header" style="padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:6px;">
+        <input type="text" id="comparePairsQuickSearch" placeholder="🔍 检索标的/公司/代码（如 NVDA, 比亚迪, ASML, 降息...）" value="${esc(state.compareSearchQuery || '')}" style="width:100%; padding:6px 10px; font-size:12px; border:1px solid var(--line); border-radius:4px; box-sizing:border-box;">
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          <button type="button" class="btn-compare-chip ${!state.compareSearchQuery ? 'is-active' : ''}" data-chip="" style="font-size:11px; padding:2px 7px; border-radius:3px; border:1px solid var(--line); background:${!state.compareSearchQuery ? 'var(--accent)' : '#f4f1ea'}; color:${!state.compareSearchQuery ? '#fff' : 'var(--ink)'}; cursor:pointer;">全部</button>
+          <button type="button" class="btn-compare-chip ${state.compareSearchQuery === 'NVDA' ? 'is-active' : ''}" data-chip="NVDA" style="font-size:11px; padding:2px 7px; border-radius:3px; border:1px solid var(--line); background:${state.compareSearchQuery === 'NVDA' ? 'var(--accent)' : '#f4f1ea'}; color:${state.compareSearchQuery === 'NVDA' ? '#fff' : 'var(--ink)'}; cursor:pointer;">英伟达</button>
+          <button type="button" class="btn-compare-chip ${state.compareSearchQuery === '苹果' ? 'is-active' : ''}" data-chip="苹果" style="font-size:11px; padding:2px 7px; border-radius:3px; border:1px solid var(--line); background:${state.compareSearchQuery === '苹果' ? 'var(--accent)' : '#f4f1ea'}; color:${state.compareSearchQuery === '苹果' ? '#fff' : 'var(--ink)'}; cursor:pointer;">苹果</button>
+          <button type="button" class="btn-compare-chip ${state.compareSearchQuery === '美联储' ? 'is-active' : ''}" data-chip="美联储" style="font-size:11px; padding:2px 7px; border-radius:3px; border:1px solid var(--line); background:${state.compareSearchQuery === '美联储' ? 'var(--accent)' : '#f4f1ea'}; color:${state.compareSearchQuery === '美联储' ? '#fff' : 'var(--ink)'}; cursor:pointer;">美联储</button>
+          <button type="button" class="btn-compare-chip ${state.compareSearchQuery === '比亚迪' ? 'is-active' : ''}" data-chip="比亚迪" style="font-size:11px; padding:2px 7px; border-radius:3px; border:1px solid var(--line); background:${state.compareSearchQuery === '比亚迪' ? 'var(--accent)' : '#f4f1ea'}; color:${state.compareSearchQuery === '比亚迪' ? '#fff' : 'var(--ink)'}; cursor:pointer;">比亚迪</button>
+        </div>
+      </div>
+    `;
+
     if (!pairs.length) {
-      listEl.innerHTML = `<div style="text-align:center; padding:40px 16px; color:var(--ink-soft); font-size:13px;">暂无可用对比组</div>`;
+      listEl.innerHTML = searchBarHtml + `<div style="text-align:center; padding:30px 16px; color:var(--ink-soft); font-size:13px;">未在研报库中找到匹配的机构对比组，可尝试更换关键词或点击「全部」</div>`;
+      bindCompareSearchEvents();
       return;
     }
 
-    listEl.innerHTML = pairs.map((p, idx) => {
+    const cardsHtml = pairs.map((p, idx) => {
       const isSelected = state.selectedPair && state.selectedPair.pair_id === p.pair_id;
       const bA = p.report_a?.broker || '机构 A';
       const bB = p.report_b?.broker || '机构 B';
@@ -412,19 +480,22 @@
             <span style="font-size:11px; font-weight:700; color:#8a5a1f; background:#faede0; padding:2px 6px; border-radius:3px;">
               ⚔️ 对比组 #${idx + 1}
             </span>
-            <span style="font-size:11px; color:var(--ink-soft); font-weight:600;">${p.target}</span>
+            <span style="font-size:11px; color:var(--ink-soft); font-weight:600;">${esc(p.target)}</span>
           </div>
           <div style="font-size:13px; font-weight:700; color:var(--ink); line-height:1.4; margin-bottom:5px;">
-            ${p.theme || '预期差分歧'}
+            ${esc(p.theme || '预期差分歧')}
           </div>
           <div style="display:flex; gap:6px; font-size:11px; color:var(--ink-soft);">
-            <span style="background:#f4f1ea; padding:2px 5px; border-radius:3px;">🏢 ${bA}</span>
+            <span style="background:#f4f1ea; padding:2px 5px; border-radius:3px;">🏢 ${esc(bA)}</span>
             <span style="color:#b45309; font-weight:700;">vs</span>
-            <span style="background:#f4f1ea; padding:2px 5px; border-radius:3px;">🏢 ${bB}</span>
+            <span style="background:#f4f1ea; padding:2px 5px; border-radius:3px;">🏢 ${esc(bB)}</span>
           </div>
         </div>
       `;
     }).join('');
+
+    listEl.innerHTML = searchBarHtml + cardsHtml;
+    bindCompareSearchEvents();
 
     listEl.querySelectorAll('.pair-item-card').forEach((card) => {
       card.addEventListener('click', () => {

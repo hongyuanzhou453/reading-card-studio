@@ -992,6 +992,18 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
   border-bottom: 1px dashed var(--line);
   text-transform: uppercase;
 }
+.btn-compare-chip {
+  transition: all 0.15s ease;
+}
+.btn-compare-chip:hover {
+  background: var(--accent-light, #fbf7ee);
+  border-color: var(--accent, #8a5a1f);
+}
+.btn-compare-chip.is-active {
+  background: var(--accent, #8a5a1f) !important;
+  color: #fff !important;
+  border-color: var(--accent, #8a5a1f) !important;
+}
 .reader-meta .badge-accent {
   background: rgba(37, 99, 235, 0.1);
   border-color: rgba(37, 99, 235, 0.3);

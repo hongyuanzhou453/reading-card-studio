@@ -25,6 +25,7 @@ const SRC = {
   tts: read('tts.js'),
   vocab: read('vocab.js'),
   touch: read('touch.js'),
+  train: read('train.js'),
   research_picker: read('research_picker.js'),
   style: fs.readFileSync(path.join(__dirname, 'public', 'css', 'style.css'), 'utf8'),
   manifest: fs.readFileSync(path.join(__dirname, 'public', 'manifest.webmanifest'), 'utf8'),
@@ -829,6 +830,17 @@ console.log('\n[9] 语音朗读与多模态伴读引擎 (Web Speech TTS)');
   const prevCount = spokenUtterances.length;
   ctrl.speakSnippet('Vocabulary snippet');
   ok('控制器·speakSnippet 触发即时发音', spokenUtterances.length === prevCount + 1, 'speakSnippet 未触发朗读');
+
+  // 研报对比双角色伴读 (playComparative)
+  ctrl.playComparative('Broker A sentence one. Sentence two.', 'Broker B sentence three.', { accentA: 'us', accentB: 'uk' });
+  ok('控制器·playComparative 成功构建双角色流水线',
+    ctrl.state.status === 'playing' &&
+    ctrl.state.queue.length === 3 &&
+    ctrl.state.queue[0].accent === 'us' &&
+    ctrl.state.queue[2].accent === 'uk' &&
+    ctrl.state.queue[2].paraIdx >= 100,
+    '研报对比双角色伴读队列构建失败');
+  ctrl.stop();
 }
 
 // ============ 10. 划词即查与生词本引擎 (Vocab Ledger) ============
@@ -887,6 +899,15 @@ ok('三级检索·投行研报金融专精词库命中 (capex, rerating)',
   lookupCapex && lookupCapex.cn.includes('资本支出') &&
   lookupRerating && lookupRerating.cn.includes('估值重估'),
   '研报核心金融术语未能准确命中词库');
+
+const lookupDivergence = API.rcsLookupWord('divergence', null);
+const lookupDerating = API.rcsLookupWord('derating', null);
+const lookupConsensus = API.rcsLookupWord('consensus', null);
+ok('三级检索·研报对比宏观核心词库命中 (divergence, derating, consensus)',
+  lookupDivergence && lookupDivergence.cn.includes('分歧') &&
+  lookupDerating && lookupDerating.cn.includes('估值下修') &&
+  lookupConsensus && lookupConsensus.cn.includes('一致预期'),
+  '对比研报专精词汇未能命中内置词库');
 
 // 保底回退
 const lookupUnknown = API.rcsLookupWord('unheardofexpression', null);
@@ -1265,6 +1286,16 @@ ok('研报对比·选材抽屉支持机构对比组与槽位填充',
   SRC.research_picker.includes('compare_pairs') &&
   SRC.research_picker.includes('btn-adopt-slot') &&
   SRC.research_picker.includes('adoptComparativePair'));
+
+ok('研报对比·选材抽屉支持即时检索标的与分类快速芯片',
+  SRC.research_picker.includes('comparePairsQuickSearch') &&
+  SRC.research_picker.includes('btn-compare-chip') &&
+  SRC.research_picker.includes('compareSearchDebounceTimer'));
+
+ok('研报对比·伴读工具条与阅读器单段发音具备多角色音色温差适配',
+  SRC.train.includes('playComparative') &&
+  SRC.train.includes('pIdx < 100') &&
+  SRC.train.includes('parasB[pIdx - 100]'));
 
 // ============ 汇总 ============
 console.log(`\n${'='.repeat(46)}`);

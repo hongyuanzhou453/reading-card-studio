@@ -210,6 +210,33 @@ const RCS_BUILTIN_LEXICON = {
   drawdown: { ipa: 'ˈdrɔːdaʊn', pos: 'n.', cn: '回撤；净值跌幅', ctx: '资产价格从历史峰值跌落至谷底的幅度' },
   headroom: { ipa: 'ˈhedruːm', pos: 'n.', cn: '余裕空间；缓冲余量', ctx: '距离负债上限或监管警戒线之间的安全缓冲距离' },
   visibility: { ipa: 'ˌvɪzəˈbɪləti', pos: 'n.', cn: '能见度；确定性', ctx: '管理层或分析师对中长期在手订单与收入的可预测程度' },
+
+  // --- 机构研报宏观对比与卖方投研专精核心词汇 ---
+  divergence: { ipa: 'daɪˈvɜːdʒəns', pos: 'n.', cn: '分歧；走势背离', ctx: '研报中指两家机构在评级、目标价或核心商业假设上的对立分化' },
+  dispersion: { ipa: 'dɪˈspɜːʃn', pos: 'n.', cn: '离散度；预期离散', ctx: '市场分析师预测值（如每股收益或营收）的离散差异程度' },
+  outperform: { ipa: 'ˌaʊtpəˈfɔːm', pos: 'v.', cn: '跑赢大市；超额收益', ctx: '券商评级术语，预计个股表现将超越行业基准或大盘' },
+  underperform: { ipa: 'ˌʌndəpəˈfɔːm', pos: 'v.', cn: '跑输大市；落后基准', ctx: '券商评级术语，预计个股走势将弱于行业平均表现' },
+  rerating: { ipa: 'riːˈreɪtɪŋ', pos: 'n.', cn: '估值重估；倍数扩张', ctx: '因基本面拐点或护城河拓宽，市场给予更高的市盈率或估值倍数' },
+  derating: { ipa: 'diːˈreɪtɪŋ', pos: 'n.', cn: '估值下修；倍数压缩', ctx: '因行业增速放缓或竞争恶化，市场压缩其估值倍数' },
+  conviction: { ipa: 'kənˈvɪkʃn', pos: 'n.', cn: '确信度；坚定信心', ctx: '机构对核心投资逻辑的确定程度，如 high-conviction buy' },
+  thesis: { ipa: 'ˈθiːsɪs', pos: 'n.', cn: '投资论点；核心假设框架', ctx: '支撑买入或卖出决策的最本质逻辑基石' },
+  consensus: { ipa: 'kənˈsensəs', pos: 'n.', cn: '市场一致预期', ctx: '卖方所有分析师对业绩、营收及目标价的平均中位预测' },
+  catalyst: { ipa: 'ˈkætəlɪst', pos: 'n.', cn: '催化剂；触发事件', ctx: '推动股价向内在价值回归的具体事件（如新品发布、财报超预期）' },
+  headwind: { ipa: 'ˈhedwɪnd', pos: 'n.', cn: '逆风；不利阻力', ctx: '对营收、毛利或行业增长构成压制的外部负面因素' },
+  tailwind: { ipa: 'ˈteɪlwɪnd', pos: 'n.', cn: '顺风；利好推力', ctx: '宏观政策、技术浪潮或供需红利带来的顺势正向驱动' },
+  downside: { ipa: 'ˈdaʊnsaɪd', pos: 'n.', cn: '下行风险；潜在跌幅', ctx: '在悲观情景（bear case）下资产价值的回撤空间' },
+  upside: { ipa: 'ˈʌpsaɪd', pos: 'n.', cn: '上行空间；潜在涨幅', ctx: '当前股价距离券商目标价或内在价值的上涨百分比' },
+  capex: { ipa: 'ˈkæpeks', pos: 'n.', cn: '资本支出；资本开支 (Capital Expenditure)', ctx: '企业用于购置厂房设备、算力芯片或数据中心的长期重资产投入' },
+  traction: { ipa: 'ˈtrækʃn', pos: 'n.', cn: '市场牵引力；业务起量', ctx: '新产品或服务在客户侧获得实质采用与订单动能的商业表现' },
+  guidance: { ipa: 'ˈɡaɪdns', pos: 'n.', cn: '业绩指引；管理层展望', ctx: '上市公司在财报季对下季度或全财年营收利润的官方预期' },
+  leverage: { ipa: 'ˈliːvərɪdʒ', pos: 'n.', cn: '经营杠杆；财务杠杆', ctx: '固定成本效应（经营杠杆）或负债资金比例（财务杠杆）' },
+  deleveraging: { ipa: 'diːˈliːvərɪdʒɪŋ', pos: 'n.', cn: '去杠杆；偿债降负', ctx: '企业通过自由现金流偿还债务、压缩资产负债率的过程' },
+  ebitda: { ipa: 'ɪˈbɪtdɑː', pos: 'n.', cn: '息税折旧摊销前利润', ctx: '衡量核心主营业务实际经营获利能力的现金流代理指标' },
+  moat: { ipa: 'məʊt', pos: 'n.', cn: '经济护城河；竞争壁垒', ctx: '企业阻击竞争对手侵蚀超额利润率的可持续竞争优势' },
+  overhang: { ipa: 'ˈəʊvəhæŋ', pos: 'n.', cn: '悬顶利空；估值压制', ctx: '悬而未决的监管调查、大股东减持或地缘风险对股价的持续压制' },
+  runway: { ipa: 'ˈrʌnweɪ', pos: 'n.', cn: '现金跑道；资金维持期', ctx: '企业在无需外部股权融资下仅靠存量现金可支撑正常运营的月数' },
+  defensibility: { ipa: 'dɪˌfensəˈbɪləti', pos: 'n.', cn: '防御性；抗风险壁垒', ctx: '商业模式在宏观下行周期或价格战中维系利润率的韧性' },
+  unwind: { ipa: 'ʌnˈwaɪnd', pos: 'v.', cn: '平仓；逻辑逆转拆解', ctx: '对冲基金平掉套利头寸或宏观拥挤交易逻辑的迅速逆转' },
 };
 
 // ---------- 3. 智能查词 (三级阶梯匹配：Deck教研 > 内置核心词库 > 词干派生) ----------

@@ -1,7 +1,7 @@
 // Reading Card Studio — 原生离线 Service Worker (PWA)
 // 零外部 npm 依赖，提供断网离线精读训练、弱点生词复盘与即时资产缓存
 
-const CACHE_NAME = 'rcs-v1-cache';
+const CACHE_NAME = 'rcs-v2-cache';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

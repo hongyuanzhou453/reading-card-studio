@@ -157,8 +157,10 @@ function rcsCreateSpeechController(synthInstance, options = {}) {
     }
 
     const item = state.queue[state.currentIndex];
+    const itemAccent = item.accent || state.accent;
+    const itemRate = (typeof item.rate === 'number') ? item.rate : state.rate;
     const voices = getVoices();
-    const voice = rcsFindBestVoice(voices, state.accent);
+    const voice = item.voice || rcsFindBestVoice(voices, itemAccent);
 
     let utterance;
     try {
@@ -176,9 +178,9 @@ function rcsCreateSpeechController(synthInstance, options = {}) {
     }
 
     if (voice) utterance.voice = voice;
-    utterance.rate = Math.max(0.5, Math.min(2.0, state.rate));
+    utterance.rate = Math.max(0.5, Math.min(2.0, itemRate));
     utterance.pitch = Math.max(0.5, Math.min(1.5, state.pitch));
-    utterance.lang = state.accent === 'uk' ? 'en-GB' : 'en-US';
+    utterance.lang = itemAccent === 'uk' ? 'en-GB' : 'en-US';
 
     utterance.onstart = () => {
       if (typeof listeners.onSentenceStart === 'function') {
@@ -232,7 +234,7 @@ function rcsCreateSpeechController(synthInstance, options = {}) {
     paras.forEach((para, pIdx) => {
       const sentences = rcsSplitSentencesForSpeech(para);
       sentences.forEach((sent, sIdx) => {
-        queue.push({ paraIdx: pIdx, sentIdx: sIdx, text: sent });
+        queue.push({ paraIdx: pIdx, sentIdx: sIdx, text: sent, accent: state.accent, rate: state.rate });
       });
     });
 
@@ -243,17 +245,69 @@ function rcsCreateSpeechController(synthInstance, options = {}) {
     speakNextInQueue();
   }
 
-  // 播放单个指定段落
-  function playParagraph(paraIdx, paraText) {
+  // 研报对比双角色多模态伴读：研报 A 与研报 B 差异化音色流水线
+  function playComparative(parasAInput, parasBInput, opt = {}) {
+    if (!synth) return;
+    stop();
+
+    let parasA = [];
+    if (Array.isArray(parasAInput)) {
+      parasA = parasAInput;
+    } else if (typeof parasAInput === 'string') {
+      parasA = parasAInput.split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+    }
+
+    let parasB = [];
+    if (Array.isArray(parasBInput)) {
+      parasB = parasBInput;
+    } else if (typeof parasBInput === 'string') {
+      parasB = parasBInput.split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+    }
+
+    if (!parasA.length && !parasB.length) return;
+
+    const accentA = opt.accentA || state.accent || 'us';
+    const accentB = opt.accentB || (accentA === 'us' ? 'uk' : 'us');
+    const rate = (typeof opt.rate === 'number') ? opt.rate : state.rate;
+
+    const queue = [];
+    parasA.forEach((para, pIdx) => {
+      const sentences = rcsSplitSentencesForSpeech(para);
+      sentences.forEach((sent, sIdx) => {
+        queue.push({ paraIdx: pIdx, sentIdx: sIdx, text: sent, accent: accentA, rate });
+      });
+    });
+
+    parasB.forEach((para, pIdx) => {
+      const sentences = rcsSplitSentencesForSpeech(para);
+      sentences.forEach((sent, sIdx) => {
+        queue.push({ paraIdx: 100 + pIdx, sentIdx: sIdx, text: sent, accent: accentB, rate });
+      });
+    });
+
+    if (!queue.length) return;
+    state.queue = queue;
+    state.currentIndex = -1;
+    setStatus('playing');
+    speakNextInQueue();
+  }
+
+  // 播放单个指定段落 (支持指定专属 accent，如研报对比模式)
+  function playParagraph(paraIdx, paraText, opt = {}) {
     if (!synth) return;
     stop();
     if (!paraText || !paraText.trim()) return;
+
+    const accent = opt.accent || state.accent;
+    const rate = (typeof opt.rate === 'number') ? opt.rate : state.rate;
 
     const sentences = rcsSplitSentencesForSpeech(paraText);
     const queue = sentences.map((sent, sIdx) => ({
       paraIdx,
       sentIdx: sIdx,
       text: sent,
+      accent,
+      rate,
     }));
 
     if (!queue.length) return;
@@ -312,6 +366,7 @@ function rcsCreateSpeechController(synthInstance, options = {}) {
   return {
     state,
     playFull,
+    playComparative,
     playParagraph,
     pause,
     resume,
