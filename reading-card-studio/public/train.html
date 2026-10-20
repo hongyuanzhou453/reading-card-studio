@@ -22,7 +22,10 @@
       <a class="mode-link is-active" href="train.html">🎯 精读训练</a>
     </nav>
     <div class="spacer"></div>
+    <button class="btn btn-ghost btn-sm" id="btnSrsReview" title="艾宾浩斯间隔重复记忆流与 3D 翻转闪卡">🔔 闪卡复习 (<span id="srsBadge">0</span>)</button>
+    <button class="btn btn-ghost btn-sm" id="btnDashboard">📊 成长画像</button>
     <button class="btn btn-ghost btn-sm" id="btnOpenDrawer">📚 弱点档案 (<span id="ledgerBadge">0</span>)</button>
+    <button class="btn btn-ghost btn-sm" id="btnFinGlossary" title="华尔街投行核心术语库与研报指标抽取">🏛 投行术语库</button>
     <button class="btn btn-ghost btn-sm" id="btnNotebookLM" title="导出专为 NotebookLM 调优的来源并查看精读播客 Prompt">🪐 NotebookLM 协同</button>
     <button class="btn btn-ghost btn-sm" id="btnCopyMd" disabled>📋 复制记录</button>
     <button class="btn btn-ghost btn-sm" id="btnExportMd" disabled>⇣ 导出记录</button>
@@ -50,6 +53,7 @@
                 <button type="button" class="btn-text-tool" id="btnOpenSlicer" title="针对长文研报自动推荐最佳 150-380 词黄金选段">✂️ 长文切片</button>
                 <button type="button" class="btn-text-tool" id="btnDemoPassage" title="载入原创示范研报选段">💡 示例选段</button>
                 <button type="button" class="btn-text-tool" id="btnCleanPassage" title="自动合并折行断词、去除软回车">✨ 整理排版</button>
+                <button type="button" class="btn-text-tool" id="btnDeepCleanPassage" title="深度剥离券商免责合规噪音、修复连字符断词与印刷合字">⚡ 深度清洗</button>
               </div>
             </div>
             <textarea id="passage" rows="12" placeholder="Paste the English passage here…"></textarea>
@@ -85,6 +89,7 @@
                   <button type="button" class="btn-text-tool" id="btnOpenPickerA" title="从研报库选材填入研报 A">📚 选材</button>
                   <button type="button" class="btn-text-tool" id="btnSlicerA" title="切片研报 A">✂️ 切片</button>
                   <button type="button" class="btn-text-tool" id="btnCleanA" title="排版整理研报 A">✨ 整理</button>
+                  <button type="button" class="btn-text-tool" id="btnDeepCleanA" title="深度清洗研报 A 免责噪音与断词">⚡ 深度清洗</button>
                 </div>
               </div>
               <input type="text" id="brokerA" class="compare-broker-input" placeholder="机构 A 来源与评级（如：高盛 · 买入）" value="高盛 (Goldman Sachs) · 买入评级" />
@@ -102,6 +107,7 @@
                   <button type="button" class="btn-text-tool" id="btnOpenPickerB" title="从研报库选材填入研报 B">📚 选材</button>
                   <button type="button" class="btn-text-tool" id="btnSlicerB" title="切片研报 B">✂️ 切片</button>
                   <button type="button" class="btn-text-tool" id="btnCleanB" title="排版整理研报 B">✨ 整理</button>
+                  <button type="button" class="btn-text-tool" id="btnDeepCleanB" title="深度清洗研报 B 免责噪音与断词">⚡ 深度清洗</button>
                 </div>
               </div>
               <input type="text" id="brokerB" class="compare-broker-input" placeholder="机构 B 来源与评级（如：大摩 · 平配）" value="摩根士丹利 (Morgan Stanley) · 平配评级" />
@@ -118,6 +124,8 @@
             <label for="genre">材料类型</label>
             <select id="genre">
               <option>投行研报</option>
+              <option>AI4S 科研论文</option>
+              <option>AI 顶会/生物计算论文</option>
               <option>财经外刊</option>
               <option>新闻报道</option>
               <option>访谈/演讲</option>
@@ -151,6 +159,17 @@
           </div>
           <div class="rtb-desc">
             针对高盛、大摩等卖方研报深度定制：穿透外交辞令，专精拆解「预期差 · 认识论对冲 · 风险边界 · 估值传导链」。
+          </div>
+        </div>
+
+        <div class="research-track-banner" id="ai4sTrackBadge" style="display:none;background:rgba(59,130,246,0.06);border-color:rgba(59,130,246,0.3)">
+          <div class="rtb-header">
+            <span class="rtb-icon">🧬</span>
+            <span class="rtb-title" style="color:var(--accent,#2563eb)">AI4S 顶刊科研论文专精模式已激活</span>
+            <span class="rtb-pill" style="background:#2563eb;color:#fff">Science Track</span>
+          </div>
+          <div class="rtb-desc">
+            针对 Nature / Science / ICLR 等顶刊顶会深度定制：拆解「研究范式 · 科学先验约束 · 消融因果链 · 认识论审慎 · 审稿视角输出」。
           </div>
         </div>
 
@@ -196,6 +215,7 @@
           <div class="reader-tools">
             <button type="button" class="btn-icon" id="btnZoomOut" title="缩小字号">A-</button>
             <button type="button" class="btn-icon" id="btnZoomIn" title="放大字号">A+</button>
+            <button type="button" class="btn-text-tool" id="btnToggleCloze" title="开启/关闭核心考点完形填空模式">🧠 挖空回忆</button>
             <button type="button" class="btn-text-tool" id="btnToggleVocabHl" title="在正文中高亮显示生词本单词">🏷 标生词</button>
             <button type="button" class="btn-text-tool" id="btnEditPassage" title="修改或查看选段表单">✏️ 编辑选段</button>
           </div>
@@ -291,6 +311,9 @@
             <button type="button" class="filter-pill" data-cat="causality_logic">论证逻辑</button>
             <button type="button" class="filter-pill" data-cat="confusables">易混词搭配</button>
             <button type="button" class="filter-pill" data-cat="output_synthesis">复述输出</button>
+            <button type="button" class="filter-pill" data-cat="variant_view">预期差</button>
+            <button type="button" class="filter-pill" data-cat="valuation_logic">估值传导</button>
+            <button type="button" class="filter-pill" data-cat="comparative_divergence">机构对比</button>
           </div>
           <div class="drawer-filter-row">
             <select id="drawerStatusFilter" class="drawer-select">
@@ -307,6 +330,7 @@
         <div class="drawer-footer">
           <button type="button" class="btn btn-sm" id="btnExportSessionNLM">📥 导出当前篇 NotebookLM 源</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btnExportAllNLM">📦 导出全量错题智库包</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopySkillErrorLog" title="一键复制符合 SKILL.md Section 7 规范的单行错误日志">📋 复制 SKILL.md 错题行</button>
           <button type="button" class="btn btn-ghost btn-xs" id="btnClearMistakes" style="color:var(--err)">清空错题</button>
         </div>
       </div>
@@ -402,6 +426,63 @@
     </div>
   </div>
 
+  <!-- 口语跟读评测弹窗 (Shadowing Dialog) -->
+  <dialog id="shadowDialog" class="shadow-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;font-size:16px;color:var(--ink)">🎙 原生口语跟读评测</h3>
+      <button class="btn btn-ghost btn-sm" id="btnShadowClose">✕</button>
+    </div>
+    <div class="shadow-target-box" id="shadowTargetSentence"></div>
+    <div class="shadow-mic-wrap">
+      <button type="button" class="shadow-mic-btn" id="btnShadowRecord" title="点击开始/停止录音">🎙</button>
+      <div class="shadow-interim-text" id="shadowInterimText">点击麦克风，清晰朗读上方英文句子</div>
+    </div>
+    <div class="shadow-result-box" id="shadowResultBox" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="shadow-score-badge" id="shadowScoreBadge">92% 优异</span>
+        <button class="btn btn-ghost btn-xs" id="btnSaveShadowMistake">➕ 存入弱点待复习</button>
+      </div>
+      <div class="shadow-words-flow" id="shadowWordsFlow"></div>
+    </div>
+  </dialog>
+
+  <!-- 个人精读成长看板 (Dashboard Dialog) -->
+  <dialog id="dashDialog" class="dash-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;font-size:16px;color:var(--ink)">📊 个人外刊精读能力画像</h3>
+      <button class="btn btn-ghost btn-sm" id="btnDashClose">✕</button>
+    </div>
+    <div id="dashBody"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">
+      <button class="btn btn-ghost btn-sm" id="btnDashClose2">完成</button>
+    </div>
+  </dialog>
+
+  <!-- 艾宾浩斯间隔重复 3D 翻转闪卡复习弹窗 (SRS Dialog) -->
+  <dialog id="srsDialog" class="srs-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;font-size:16px;color:var(--ink)">🔔 艾宾浩斯记忆闪卡 (Spaced Repetition)</h3>
+      <button class="btn btn-ghost btn-sm" id="btnSrsClose">✕</button>
+    </div>
+    <div id="srsBody"></div>
+  </dialog>
+
+  <!-- 投行研报术语库与指标抽取速查弹窗 (Financial Glossary Dialog) -->
+  <dialog id="finGlossaryDialog" class="fin-glossary-dialog" style="max-width:680px;width:90vw;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;font-size:16px;color:var(--ink)">🏛 华尔街核心财务估值术语库 (<span id="finGlossaryCount">0</span>)</h3>
+      <button class="btn btn-ghost btn-sm" id="btnFinGlossaryClose">✕</button>
+    </div>
+    <div class="fin-search-bar" style="margin-bottom:12px;display:flex;gap:8px;">
+      <input type="text" id="finSearchInput" class="compare-broker-input" placeholder="输入术语检索（如 WACC、EBITDA、Rerating、Terminal Value…）" />
+      <button type="button" class="btn btn-ghost btn-sm" id="btnDetectPassageFin" title="从当前研报提取所有行话与共识指标">⚡ 探测当前选段</button>
+    </div>
+    <div id="finGlossaryBody" style="max-height:60vh;overflow-y:auto;"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)">
+      <button class="btn btn-ghost btn-sm" id="btnFinGlossaryClose2">关闭</button>
+    </div>
+  </dialog>
+
   <!-- 移动端单手操作快捷底栏 -->
   <nav class="mobile-thumb-bar">
     <button type="button" class="mobile-thumb-btn" id="mBtnPlayFull" title="伴读全文"><span>▶</span>伴读</button>
@@ -411,10 +492,20 @@
   </nav>
 
   <script src="js/validate.js"></script>
+  <script src="js/typeset.js"></script>
+  <script src="js/financial_glossary.js"></script>
+  <script src="js/retention_calendar.js"></script>
+  <script src="js/briefing.js"></script>
   <script src="js/ledger.js"></script>
   <script src="js/slicer.js"></script>
+  <script src="js/syntax.js"></script>
+  <script src="js/cleaner.js"></script>
+  <script src="js/srs.js"></script>
   <script src="js/tts.js"></script>
   <script src="js/vocab.js"></script>
+  <script src="js/cloze.js"></script>
+  <script src="js/shadow.js"></script>
+  <script src="js/dashboard.js"></script>
   <script src="js/touch.js"></script>
   <script src="js/train.js"></script>
   <script src="js/research_picker.js"></script>

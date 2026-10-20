@@ -551,6 +551,7 @@ dialog .hint { font-size: 12px; color: var(--ink-soft); line-height: 1.7; margin
 .card.is-exporting .rcs-edit,
 .card.is-exporting .rcs-edit:hover,
 .card.is-exporting .rcs-edit:focus { background: transparent; box-shadow: none; caret-color: transparent; }
+.card.is-exporting .grid-overlay-svg { display: none !important; }
 
 /* 通用元素 */
 .seg-label {
@@ -2038,5 +2039,1103 @@ mark.hl-logic {
 }
 .reader-sentence .vocab-highlight:hover {
   background-color: #fef3c7;
+}
+
+/* ============================================================
+   方向八：智能完形填空与主动回忆流 (Cloze Retrieval)
+   ============================================================ */
+.cloze-slot {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 2px;
+  background: #fbf7ee;
+  border-bottom: 2px dashed #b45309;
+  border-radius: 3px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease;
+  font-family: var(--font-en);
+  font-weight: 600;
+  color: #78350f;
+}
+.cloze-slot:hover {
+  background: #fef3c7;
+  border-bottom-color: #d97706;
+  transform: translateY(-1px);
+}
+.cloze-slot.is-revealed {
+  background: #ecfdf5;
+  border-bottom: 2px solid #059669;
+  color: #065f46;
+}
+.cloze-slot.is-wrong {
+  background: #fef2f2;
+  border-bottom: 2px solid #dc2626;
+  color: #991b1b;
+}
+.cloze-mask {
+  display: inline-block;
+  letter-spacing: 1px;
+}
+.cloze-revealed {
+  display: inline-block;
+  font-weight: 700;
+}
+.btn-cloze-toggle.is-active {
+  background: #b45309;
+  color: #fff;
+  border-color: #92400e;
+}
+
+/* ============================================================
+   方向九：创作者定制印章美学与荧光笔高亮 (Creator Styling)
+   ============================================================ */
+/* 荧光笔与富文本修饰标记 */
+mark.hl-yellow {
+  background: rgba(255, 235, 59, 0.45);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.hl-green {
+  background: rgba(105, 240, 174, 0.4);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.hl-underline {
+  background: transparent;
+  color: inherit;
+  border-bottom: 2px solid var(--text, #2c2523);
+  padding-bottom: 1px;
+}
+mark.hl-wavy {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline wavy var(--danger, #c44040);
+  text-underline-offset: 4px;
+}
+
+/* 创作者印章与期号样式 */
+.card-stamp {
+  position: absolute;
+  top: 18px;
+  right: 68px;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  user-select: none;
+}
+
+/* 1. 火漆印章 (Wax Seal) */
+.card-stamp.stamp-wax_seal {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #a82828 0%, #701414 75%, #4f0a0a 100%);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.35), inset 0 -2px 4px rgba(0,0,0,0.5);
+  border: 1.5px solid rgba(255,215,0,0.4);
+  transform: rotate(-8deg);
+  color: #ffebaa;
+  font-family: 'Georgia', serif;
+}
+.card-stamp.stamp-wax_seal .stamp-text {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-shadow: 0 -1px 1px rgba(0,0,0,0.6);
+  line-height: 1.1;
+}
+.card-stamp.stamp-wax_seal .stamp-sub {
+  font-size: 7px;
+  opacity: 0.85;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+/* 2. 双红圆印 (Red Ink Stamp) */
+.card-stamp.stamp-red_stamp {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px dashed #b92b27;
+  outline: 1.5px solid #b92b27;
+  outline-offset: -5px;
+  color: #b92b27;
+  transform: rotate(-12deg);
+  background: rgba(185, 43, 39, 0.04);
+  font-family: 'Kaiti SC', 'Songti SC', serif;
+}
+.card-stamp.stamp-red_stamp .stamp-text {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.card-stamp.stamp-red_stamp .stamp-sub {
+  font-size: 7px;
+  font-family: monospace;
+}
+
+/* 3. 极简胶带标签 (Tape Tag) */
+.card-stamp.stamp-tape_tag {
+  top: 14px;
+  right: 76px;
+  padding: 3px 10px;
+  background: rgba(230, 225, 215, 0.85);
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  transform: rotate(3deg);
+  font-family: monospace;
+  color: #333;
+}
+.card-stamp.stamp-tape_tag .stamp-text {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.card-stamp.stamp-tape_tag .stamp-sub {
+  font-size: 7px;
+  color: #777;
+}
+
+/* 4. 金箔浮雕 (Gold Foil) */
+.card-stamp.stamp-gold_foil {
+  padding: 4px 12px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #d4af37 0%, #f9e29b 50%, #aa820a 100%);
+  color: #2b1f02;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18), inset 0 1px 1px rgba(255,255,255,0.6);
+  border: 1px solid #997508;
+  transform: rotate(-4deg);
+  font-family: 'Georgia', serif;
+}
+.card-stamp.stamp-gold_foil .stamp-text {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+}
+.card-stamp.stamp-gold_foil .stamp-sub {
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   方向十：原生口语跟读评测 (Shadowing & Pronunciation)
+   ============================================================ */
+.shadow-dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  max-width: 580px;
+  width: 92vw;
+  padding: 22px;
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+}
+.shadow-dialog::backdrop {
+  background: rgba(24, 24, 27, 0.45);
+  backdrop-filter: blur(2px);
+}
+.shadow-target-box {
+  background: #fbf9f5;
+  border: 1px solid #ede4d6;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: var(--font-en);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.shadow-mic-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+.shadow-mic-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.shadow-mic-btn.is-recording {
+  background: #fee2e2;
+  border-color: #ef4444;
+  animation: pulseRecording 1.4s infinite;
+}
+@keyframes pulseRecording {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { transform: scale(1.08); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+.shadow-interim-text {
+  font-family: var(--font-en);
+  font-size: 13px;
+  color: var(--ink-soft);
+  min-height: 24px;
+  text-align: center;
+  font-style: italic;
+}
+.shadow-result-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: 12px;
+}
+.shadow-score-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.shadow-score-excellent { background: #dcfce7; color: #166534; }
+.shadow-score-good { background: #fef9c3; color: #854d0e; }
+.shadow-score-needs_practice { background: #fee2e2; color: #991b1b; }
+.shadow-words-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-en);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.shadow-word-tag {
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.shadow-word-perfect { color: #15803d; background: #f0fdf4; font-weight: 600; }
+.shadow-word-near { color: #b45309; background: #fffbeb; }
+.shadow-word-omitted { color: #b91c1c; background: #fef2f2; text-decoration: line-through; }
+
+/* ============================================================
+   方向十一：个人精读成长看板 (Mastery Dashboard)
+   ============================================================ */
+.dash-dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  max-width: 620px;
+  width: 92vw;
+  max-height: 90vh;
+  padding: 24px;
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+}
+.dash-dialog::backdrop {
+  background: rgba(24, 24, 27, 0.45);
+  backdrop-filter: blur(2px);
+}
+.dash-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.dash-avatar {
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  background: #fdf6ec;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f4dfbe;
+}
+.dash-title {
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink);
+}
+.dash-badge-rank {
+  font-size: 12px;
+  color: #8c531b;
+  margin-top: 3px;
+}
+.dash-grid-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.dash-stat-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  text-align: center;
+}
+.dash-stat-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: var(--font-en);
+}
+.dash-stat-sub {
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--ink-soft);
+}
+.dash-stat-lbl {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.dash-radar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  background: #faf8f5;
+  border: 1px solid #f0eae1;
+  border-radius: var(--radius-sm);
+  padding: 14px 10px;
+}
+.dash-radar-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #634325;
+  margin-bottom: 10px;
+}
+.dash-radar-wrap {
+  display: flex;
+  justify-content: center;
+}
+.dash-dimension-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dash-dim-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.dash-dim-name {
+  width: 130px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.dash-dim-bar {
+  flex: 1;
+  height: 8px;
+  background: #eee8de;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dash-dim-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #caa565, #a0522d);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.dash-dim-score {
+  width: 40px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--font-en);
+}
+
+/* ============================================================
+   方向十二：艾宾浩斯间隔重复与 3D 翻转闪卡 (SRS Flashcards)
+   ============================================================ */
+.srs-dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  max-width: 500px;
+  width: 92vw;
+  background: var(--panel);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+}
+.srs-flashcard-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  perspective: 1200px;
+}
+.srs-progress-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.srs-item-type {
+  background: #f0eae1;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--ink);
+}
+.srs-card-flip {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radius-md);
+}
+.srs-card-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+.srs-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+.srs-front {
+  background: #fff;
+  border: 2px solid #e2d9cd;
+}
+.srs-back {
+  background: #fbf7ee;
+  border: 2px solid #c2a68c;
+  transform: rotateY(180deg);
+}
+.srs-face-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.srs-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  background: #fdf5e8;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.srs-tag.is-back {
+  color: #166534;
+  background: #dcfce7;
+}
+.srs-hint-flip {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.srs-front-main, .srs-back-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.srs-front-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: var(--font-en);
+  margin-bottom: 8px;
+}
+.srs-front-ipa {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-family: var(--font-en);
+  margin-bottom: 14px;
+}
+.srs-quote-box {
+  font-size: 12.5px;
+  color: #4b5563;
+  line-height: 1.5;
+  font-style: italic;
+  max-width: 90%;
+  background: #f9f9f9;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+.srs-back-meaning {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.6;
+  text-align: left;
+  max-width: 90%;
+}
+.srs-rating-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.btn-srs-rate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-srs-rate:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.srs-btn-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+.srs-btn-interval {
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+.rate-again { border-color: #fca5a5; background: #fff5f5; }
+.rate-again .srs-btn-title { color: #dc2626; }
+.rate-hard { border-color: #fed7aa; background: #fffaf0; }
+.rate-hard .srs-btn-title { color: #d97706; }
+.rate-good { border-color: #bbf7d0; background: #f0fdf4; }
+.rate-good .srs-btn-title { color: #16a34a; }
+.rate-easy { border-color: #bfdbfe; background: #eff6ff; }
+.rate-easy .srs-btn-title { color: #2563eb; }
+
+.srs-empty-box {
+  padding: 40px 20px;
+  text-align: center;
+}
+.srs-empty-icon { font-size: 42px; margin-bottom: 12px; }
+
+/* ============================================================
+   方向十三：小红书爆款封面模板样式 (Viral Cover Templates)
+   ============================================================ */
+/* 1. 大字报冲击风 (headline_impact) */
+.cover-tmpl-headline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.cover-kicker-impact {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  background: #dc2626;
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+.cover-title-impact {
+  font-size: 38px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.cover-cn-impact-box {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 10px 14px;
+  border-left: 5px solid #dc2626;
+  margin-bottom: 18px;
+  border-radius: 0 6px 6px 0;
+}
+.cover-cn-impact {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.chips-impact {
+  margin-bottom: 16px;
+}
+.summary-box-impact {
+  flex: 1;
+}
+.cover-hint-impact {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 800;
+  color: #dc2626;
+  letter-spacing: 0.5px;
+}
+
+/* 2. 左右社论风 (editorial_split) */
+.cover-tmpl-editorial {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.editorial-topbar {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.cover-title-editorial {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  font-family: "Georgia", serif;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+.editorial-rule {
+  height: 1px;
+  background: var(--line);
+  margin-bottom: 14px;
+}
+.editorial-split-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.editorial-col-quote {
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+}
+.editorial-quote-mark {
+  position: absolute;
+  top: -12px;
+  left: 4px;
+  font-size: 36px;
+  color: var(--accent);
+  opacity: 0.4;
+  font-family: Georgia, serif;
+}
+.editorial-cn {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.editorial-col-meta .chips-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.summary-box-editorial {
+  flex: 1;
+}
+
+/* 3. 瑞士极简风 (minimal_clean) */
+.cover-tmpl-minimal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.minimal-header {
+  border-bottom: 1px solid rgba(0,0,0,0.12);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+.minimal-mono {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+}
+.cover-title-minimal {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.cover-cn-minimal {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+.chips-minimal {
+  margin-bottom: 16px;
+}
+.summary-box-minimal {
+  flex: 1;
+  background: transparent !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
+}
+.minimal-footer-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-family: "SF Mono", Menlo, monospace;
+  color: var(--ink-soft);
+  border-top: 1px solid rgba(0,0,0,0.12);
+  padding-top: 10px;
+  margin-top: 14px;
+}
+
+/* ============================================================
+   方向十四：长难句句法挂靠弧线图 (Syntax Dependency Arcs)
+   ============================================================ */
+.syntax-visualizer-box {
+  background: #faf8f5;
+  border: 1px solid #ebd9c4;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin: 10px 0;
+}
+.syntax-viz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.syntax-viz-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #78350f;
+}
+.syntax-viz-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.syntax-svg-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 6px;
+  padding: 8px 4px;
+  border: 1px solid #f0eae1;
+}
+.syntax-diagram-svg {
+  display: block;
+  min-width: 520px;
+}
+.syntax-arc-group {
+  transition: opacity 0.2s;
+}
+.syntax-arc-group:hover path {
+  stroke-width: 3;
+}
+.syntax-node-group {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.syntax-node-group:hover rect {
+  filter: brightness(0.96);
+}
+.syntax-roles-legend {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.syntax-legend-item {
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.syntax-legend-role {
+  font-weight: 700;
+  color: #854d0e;
+  margin-right: 4px;
+}
+.syntax-legend-text {
+  color: #374151;
+  font-style: italic;
+}
+.btn-syntax-tree {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  background: #fdf5e8;
+  border: 1px solid #ebd9c4;
+  color: #854d0e;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.12s;
+}
+.btn-syntax-tree:hover {
+  background: #fae8cc;
+  border-color: #854d0e;
+}
+
+/* ============================================================
+   投行财务估值深度卡与术语库抽屉
+   ============================================================ */
+.financial-card-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+.fin-card-intro {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.fin-terms-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.fin-term-item {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.fin-term-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.fin-term-en {
+  font-family: var(--font-en, serif);
+  font-weight: 700;
+  font-size: 15px;
+  color: #1e3a8a;
+}
+.fin-term-cn {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--ink);
+}
+.fin-term-badge {
+  margin-left: auto;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+.fin-term-def {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0 0 6px 0;
+}
+.fin-term-pitfall {
+  font-size: 11.5px;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: flex;
+  gap: 6px;
+}
+.pitfall-tag {
+  font-weight: 700;
+}
+.fin-card-footer {
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-align: right;
+  letter-spacing: 0.5px;
+}
+
+/* 训练端投行术语弹窗与抽屉 */
+.fin-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fin-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.fin-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+.fin-metric-pill {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+}
+.metric-lbl {
+  font-size: 11px;
+  color: #64748b;
+}
+.metric-val {
+  font-size: 13px;
+  color: #0f172a;
+}
+.fin-terms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fin-drawer-term-row {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.fin-row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.fin-row-top .fin-en {
+  color: #1e3a8a;
+  font-size: 14px;
+}
+.fin-row-top .fin-cn {
+  font-size: 12.5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.fin-desc {
+  font-size: 12px;
+  color: #334155;
+  margin: 0 0 6px 0;
+  line-height: 1.45;
+}
+.fin-pitfall-box {
+  font-size: 11.5px;
+  color: #b45309;
+  background: #fefce8;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border-left: 3px solid #f59e0b;
+}
+.fin-empty {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 20px;
+}
+
+/* ============================================================
+   精读学习热力图与艾宾浩斯复习排程日历
+   ============================================================ */
+.retention-calendar-panel {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.retention-streak-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.streak-pill {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.streak-pill.is-current {
+  border-color: #f97316;
+  background: #fff7ed;
+}
+.streak-icon {
+  font-size: 20px;
+}
+.streak-info {
+  display: flex;
+  flex-direction: column;
+}
+.streak-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.streak-lbl {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.retention-section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.retention-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.retention-header h4 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.retention-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.retention-svg-box {
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+}
+.heatmap-svg, .retention-forecast-svg {
+  display: block;
+  max-width: 100%;
+}
+.grid-overlay-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
 }
 

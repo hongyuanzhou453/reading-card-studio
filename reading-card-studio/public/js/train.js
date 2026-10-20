@@ -129,9 +129,30 @@ const ARC_COMPARE_3 = [
   ARC_COMPARE_5[4],
 ];
 
+// AI4S (AI for Science) 顶刊科研论文专精 5 轮弧线
+const ARC_AI4S_5 = [
+  { focus: '研究范式与核心突破 (Paradigm Shift & Core Contribution)', desc: '定位论文解决的科学瓶颈（bottleneck）、方法论创新点及相对传统基线（baselines / SOTA）的范式跃迁' },
+  { focus: '模型架构与物理/生物先验约束 (Architecture & Inductive Bias)', desc: '拆解等变性（equivariance）、对称性守恒、能量函数或跨尺度表征等科学先验向神经网络的映射逻辑' },
+  { focus: '实验设计与消融因果链 (Ablation Logic & Empirical Rigor)', desc: '还原基准测试指标（metrics）、泛化外推（out-of-distribution generalization）与消融实验（ablation study）的归因链条' },
+  { focus: '认识论审慎与局限性边界 (Epistemic Hedging & Limitations)', desc: '辨析作者对适用范围、计算开销（scaling bottleneck）、湿实验验证缺口（in vitro / in vivo validation）的审慎限定' },
+  { focus: '顶刊审稿视角复述与摘要输出 (Peer-Review Synthesis & Abstract)', desc: '中文复述论文「问题-方法-机制-局限」闭环 + 撰写 35-55 词 Nature / ICLR 风格高密度英文审稿总结' },
+];
+
+// AI4S 科研论文专精 3 轮版
+const ARC_AI4S_3 = [
+  ARC_AI4S_5[0],
+  { focus: '科学先验机制与实验归因 (Inductive Bias & Ablation Logic)', desc: '剖析核心模型先验假设、消融实验因果链及作者对泛化局限边界的审慎措辞' },
+  ARC_AI4S_5[4],
+];
+
 function rcsIsResearchGenre(genre) {
   const g = String(genre || (typeof state !== 'undefined' ? state.genre : '') || '').trim();
   return /研报|research|broker|sell-side|equity|report/i.test(g) || g === '投行研报';
+}
+
+function rcsIsAi4sGenre(genre) {
+  const g = String(genre || (typeof state !== 'undefined' ? state.genre : '') || '').trim();
+  return /ai4s|科研|论文|science|nature|neurips|iclr|biorxiv|arxiv/i.test(g) || g === 'AI4S 科研论文';
 }
 
 function rcsIsComparativeMode() {
@@ -143,6 +164,9 @@ function rcsGetComparativeArc(total) {
 }
 
 function rcsGetArc(genre, total) {
+  if (rcsIsAi4sGenre(genre)) {
+    return Number(total) === 3 ? ARC_AI4S_3 : ARC_AI4S_5;
+  }
   const isResearch = rcsIsResearchGenre(genre);
   if (isResearch) {
     return Number(total) === 3 ? ARC_RESEARCH_3 : ARC_RESEARCH_5;
@@ -328,6 +352,8 @@ function hideWordPopover() {
   currentPopoverSentence = '';
 }
 
+let isClozeMode = false;
+
 function renderPassageReader() {
   const view = $('#passageReaderView');
   const inputView = $('#passageInputView');
@@ -349,7 +375,15 @@ function renderPassageReader() {
   const lEl = $('#readerLevel'); if (lEl) lEl.textContent = state.level;
   const trackEl = $('#readerTrackBadge');
   if (trackEl) {
-    trackEl.style.display = (!isCompare && rcsIsResearchGenre(state.genre)) ? 'inline-block' : 'none';
+    if (!isCompare && rcsIsAi4sGenre(state.genre)) {
+      trackEl.style.display = 'inline-block';
+      trackEl.textContent = '🧬 AI4S 专精';
+    } else if (!isCompare && rcsIsResearchGenre(state.genre)) {
+      trackEl.style.display = 'inline-block';
+      trackEl.textContent = '🏢 研报专精';
+    } else {
+      trackEl.style.display = 'none';
+    }
   }
   const compareBadge = $('#readerCompareBadge');
   if (compareBadge) {
@@ -374,11 +408,15 @@ function renderPassageReader() {
 
   function renderParagraphsHtml(text, prefix = '', pOffset = 0) {
     const paragraphs = (text || '').split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+    const userVocabWords = (typeof rcsGetVocabLedger === 'function' ? rcsGetVocabLedger() : []).map((v) => v.word).filter(Boolean);
     return paragraphs.map((para, idx) => {
       let sentHtml = '';
-      if (typeof rcsSplitSentencesForSpeech === 'function') {
+      if (isClozeMode && typeof rcsGenerateClozeTest === 'function') {
+        const clozeRes = rcsGenerateClozeTest(para, { level: 1, maxBlanks: 4, vocab: userVocabWords });
+        sentHtml = clozeRes.html;
+      } else if (typeof rcsSplitSentencesForSpeech === 'function') {
         const sentences = rcsSplitSentencesForSpeech(para);
-        sentHtml = sentences.map((s, sIdx) => `<span class="reader-sentence" data-p-idx="${idx + pOffset}" data-s-idx="${sIdx}">${formatSentenceWordsHtml(s)} </span>`).join('');
+        sentHtml = sentences.map((s, sIdx) => `<span class="reader-sentence" data-p-idx="${idx + pOffset}" data-s-idx="${sIdx}">${formatSentenceWordsHtml(s)} <button type="button" class="btn-speak-inline btn-shadow-trigger" data-sentence="${esc(s)}" title="口语跟读与发音评测">🎙</button></span>`).join(' ');
       } else {
         sentHtml = formatSentenceWordsHtml(para);
       }
@@ -613,6 +651,14 @@ function saveTrain() {
       finalReport: state.finalReport,
       savedAt: new Date().toISOString(),
     }));
+    try {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const sessions = JSON.parse(localStorage.getItem('rcs.train.sessions.v1') || '[]');
+      if (Array.isArray(sessions) && !sessions.includes(todayStr)) {
+        sessions.push(todayStr);
+        localStorage.setItem('rcs.train.sessions.v1', JSON.stringify(sessions));
+      }
+    } catch (_) {}
     $('#draftInfo').textContent = `进度已保存 ${new Date().toLocaleTimeString('zh-CN')}`;
   } catch (e) {
     $('#draftInfo').textContent = '进度保存失败：' + e.message;
@@ -798,8 +844,55 @@ function rcsBuildResearchPromptRules(roundNo, total) {
   - 题 2 (open)：撰写 30-50 词的高密度机构 Morning Note 风格英文执行摘要，要求必须调用原文的核心术语（如 rerating, headroom, visibility 等）并保持专业的审慎对冲风格。`;
 }
 
+function rcsBuildAi4sPromptRules(roundNo, total) {
+  const is3 = Number(total) === 3;
+  if (is3) {
+    if (roundNo === 1) {
+      return `【本轮重点：第 1 轮 研究范式与核心突破 (Paradigm Shift & Core Contribution)】
+- 考察核心：作者试图解决什么底层科学瓶颈（scientific bottleneck）？相对已有基线（SOTA / baselines）的核心范式跃迁（paradigm shift）是什么？
+- 出题建议：出 1-2 道辨析核心科学问题与方法论贡献的 choice 题（设置「混淆已有方法局限与本文创新点」等学术陷阱），1 道核心 AI4S 术语释义题。`;
+    }
+    if (roundNo === 2) {
+      return `【本轮重点：第 2 轮 科学先验机制与实验归因 (Inductive Bias & Ablation Logic)】
+- 考察核心：模型如何引入物理/生物先验约束（如 SE(3)-equivariance, conservation laws, energy landscape）？消融实验（ablation study）与泛化结果证明了什么因果归因？作者对局限性做了何种审慎限定？
+- 出题建议：出 1 道 choice 题考察先验约束或消融归因逻辑，1 道 translate/open 题考察带认识论对冲的实验结论或局限性长难句。`;
+    }
+    return `【本轮重点：第 3 轮 顶刊审稿视角复述与摘要输出 (Peer-Review Synthesis & Abstract)】
+- 考察核心：顶刊审稿人（Nature / Science / ICLR Reviewer）视角的闭环复述与高密度英文审稿总结。
+- 出题建议：1 道中文复述题（按「科学瓶颈 → 先验机制 → 实验归因 → 局限边界」复述）；1 道 35-55 词顶刊 Peer-Review Summary 风格英文摘要题（要求调用原文学术表达与审慎措辞）。`;
+  }
+
+  // 5 轮模式
+  if (roundNo === 1) {
+    return `【本轮重点：第 1 轮 研究范式与核心突破 (Paradigm Shift & Core Contribution)】
+- 考察核心：论文旨在攻克哪个长期存在的科学计算或实验瓶颈（bottleneck）？其方法论与传统物理模拟（如 DFT / MD）或传统深度学习基线相比有何本质突破？
+- 出题建议：出 1-2 道 choice 题考察科学问题界定与核心贡献，设置「把前人基线工作误判为本文贡献」等干扰项；1 道核心学术词汇释义题。`;
+  }
+  if (roundNo === 2) {
+    return `【本轮重点：第 2 轮 模型架构与物理/生物先验约束 (Architecture & Inductive Bias)】
+- 考察核心：剖析作者如何将科学领域的硬约束或归纳偏置（inductive bias，如旋转平移等变性 equivariance、热力学守恒、序列-结构共演化）编码进网络表征中。
+- 出题建议：至少出 1 道考察架构机制与科学先验对应关系的题目，检验学员是否真正读懂机制描述句而非仅看懂表面词汇。`;
+  }
+  if (roundNo === 3) {
+    return `【本轮重点：第 3 轮 实验设计与消融因果链 (Ablation Logic & Empirical Rigor)】
+- 考察核心：基准测试（benchmark metrics）、零样本/分布外泛化（zero-shot / OOD generalization）与消融实验（ablation study）如何证明性能增益来自所提出的机制而非单纯算力/参数堆叠。
+- 出题建议：考察学员还原「移除模块 X → 指标 Y 退化 → 证明机制 Z 必要性」的科学归因链条。`;
+  }
+  if (roundNo === 4) {
+    return `【本轮重点：第 4 轮 认识论审慎与局限性边界 (Epistemic Hedging & Limitations)】
+- 考察核心：辨析作者对实验结论的认识论对冲（remains to be validated, suggests plausible mechanism, contingent upon high-quality crystal structures）与方法局限边界（scaling overhead, in vitro / in vivo gap）。
+- 出题建议：设置「将体外/计算机模拟结论（in silico）过度外推为临床/真实物理定论」的典型科研阅读陷阱。`;
+  }
+  return `【本轮重点：第 5 轮 顶刊审稿视角复述与摘要输出 (Peer-Review Synthesis & Abstract)】
+- 考察核心：科学论证全链条复述与 Nature / ICLR 审稿人风格英文总结撰写。
+- 出题要求：
+  - 题 1 (open)：中文完整复述论文的科学逻辑闭环（核心瓶颈 + 先验架构机制 + 归因验证 + 边界局限）。
+  - 题 2 (open)：撰写 35-55 词的 Peer-Review Executive Summary 风格英文摘要，要求严谨调用原文学术术语并保持客观审慎的科学评价口吻。`;
+}
+
 function roundGenMessages(roundNo, regenNote) {
   const isCompare = rcsIsComparativeMode();
+  const isAi4s = rcsIsAi4sGenre(state.genre);
   const isResearch = rcsIsResearchGenre(state.genre);
 
   let sys;
@@ -828,6 +921,26 @@ ${rcsBuildComparativePromptRules(roundNo, state.total)}
 7. 最后一轮（第 ${state.total} 轮）是综合输出：包含一道中文买方横向权衡复述题和一道 40-60 词机构比较备忘录（Comparative Memo）风格的高密度英文摘要题。
 8. 严格输出 JSON（不要 markdown 代码块）：
 {"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"选段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"引用的原句（必须逐字来自选段 A 或 B；open 题可省略）","options":["A. ...","B. ..."]}]}`;
+  } else if (isAi4s) {
+    sys = `你是一位精通 Nature / Science / Cell 子刊与 NeurIPS / ICLR / ICML 顶会 AI for Science (AI4S) 科研论文精读与审稿分析的资深学术英语教练。学员定位：${state.level}。材料类型：${state.genre}。
+
+AI4S 科研论文语言特征：高度凝练的科学问题界定、物理/生物归纳偏置（inductive bias）向深度架构的映射、严密的消融实验归因链（ablation & causal attribution）、以及对分布外泛化与湿实验边界的认识论审慎（epistemic hedging）。
+
+训练弧线（共 ${state.total} 轮，本次生成第 ${roundNo} 轮）：
+${arcText()}
+
+${rcsBuildAi4sPromptRules(roundNo, state.total)}
+
+出题规范：
+1. excerpt 必须是学员原文中逐字连续的片段，禁止改写、删节、拼接标点。
+2. 每轮 3-6 题。题型只有三种：open（用中文自由作答）、choice（单选，3-4 个选项，选项以 A. B. C. 开头）、translate（把 text_en 翻译成自然准确的学术中文）。
+3. 选项陷阱设计：choice 题必须设置具有顶刊审稿鉴别度的干扰项（如：混淆传统基线瓶颈与本文方法论突破、将相关性误读为消融验证的因果必然性、将计算机模拟结论 in silico 过度外推为湿实验定论）。
+4. background_notes：解释读懂选段必需的 AI4S 学科术语与缩写（如 SE(3)-equivariance、pLDDT、ab initio、zero-shot generalization），每条一行，不得剧透答案。
+5. intro_cn：本轮目标与作答要求，口吻像严谨的顶刊 Senior Area Chair / 课题组 PI，敏锐、扎实、直击科学逻辑本质。
+6. 有历史错题明细时，本轮必须至少出 1 题针对其中的错误类型。
+7. 最后一轮（第 ${state.total} 轮）是输出任务：包含一道中文科学闭环复述题和一道 35-55 词顶刊 Peer-Review Summary 风格的英文摘要题。
+8. 严格输出 JSON（不要 markdown 代码块）：
+{"title":"本轮标题","skill_focus":"技能焦点","intro_cn":"...","excerpt":"原文连续片段或空字符串","background_notes":["..."],"questions":[{"id":"q1","type":"open|choice|translate","prompt_cn":"题目要求","text_en":"涉及的原句（逐字来自原文；open 题可省略）","options":["A. ...","B. ..."]}]}`;
   } else if (isResearch) {
     sys = `你是一位精通华尔街外资投行（高盛、摩根士丹利、摩根大通、瑞银等）卖方研报（Sell-side Research）与买方投资研究的资深英语精读教练。学员定位：${state.level}。材料类型：${state.genre}。
 
@@ -883,6 +996,7 @@ ${arcText()}
 
 function gradeMessages(round) {
   const isCompare = rcsIsComparativeMode();
+  const isAi4s = rcsIsAi4sGenre(state.genre);
   const isResearch = rcsIsResearchGenre(state.genre);
   const qa = round.gen.questions.map((q) => {
     const a = round.answers[q.id];
@@ -911,6 +1025,21 @@ function gradeMessages(round) {
 3. 语气专业、敏锐、直接。model_answer_cn 给出凝练精准的参考对比答案。
 4. overall_score 为 0-100 整数。summary_cn 总结本轮对比分析强项与盲点。focus_next_cn 说明下一轮对比侧重点。
 5. 严格输出 JSON（不要 markdown 代码块）：
+{"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`;
+  } else if (isAi4s) {
+    sys = `你是一位精通 Nature / Science 子刊与 AI4S 顶会审稿标准的严谨学术精读教练，正在批改学员的 AI4S 科研论文精读作业。学员定位：${state.level}。
+
+批改规范：
+1. 逐项批改。verdict 只能是 correct / partial / wrong，按科学机制理解深度评判，未作答记 wrong。
+2. feedback_cn 必须做到：
+   - 指出对在哪、错在哪，纠错时必须引用原文原句做证据；
+   - AI4S 学科术语纠偏：遇到交叉学科词汇指出精准学术译法与常见误区（如 inductive bias 译为归纳偏置、equivariance 译为等变性而非不变性 invariance、ablation 译为消融实验、in silico 译为计算机模拟）；
+   - 科学审慎边界审查：若学员忽略作者的适用边界或实验限定词而作过度外推，必须点明其“突破科学审慎边界”；
+   - 归因逻辑审查：若学员混淆了相关性与消融实验证明的因果机制，指出具体逻辑偏差。
+3. 语气如资深课题组 PI / 顶刊审稿人，敏锐、扎实、直接。
+4. model_answer_cn：你的参考答案，简洁干练。
+5. overall_score 为 0-100 整数。summary_cn 总结本轮强项与盲点。focus_next_cn 说明下一轮侧重点。
+6. 严格输出 JSON（不要 markdown 代码块）：
 {"items":[{"id":"q1","verdict":"correct|partial|wrong","feedback_cn":"...","model_answer_cn":"..."}],"overall_score":75,"summary_cn":"...","focus_next_cn":"..."}`;
   } else if (isResearch) {
     sys = `你是一位精通华尔街卖方研报（Sell-side Research）与买方投资研究的严谨精读教练，正在批改学员的研报精读作业。学员定位：${state.level}。
@@ -1104,7 +1233,7 @@ function questionHtml(q, idx, roundIdx, savedAnswer) {
   }
   return `<div class="tq" data-qid="${esc(q.id)}">
     <div class="tq-prompt"><span class="tq-no">${idx + 1}</span>${esc(q.prompt_cn)}</div>
-    ${q.text_en ? `<blockquote class="tq-en" data-quote="${esc(q.text_en)}" title="点击在左侧阅读器中高亮定位原文"><span class="sync-hint">📍 定位原文</span>${esc(q.text_en)}<button type="button" class="btn-speak-inline" data-speak="${esc(q.text_en)}" title="朗读此句">🔊 朗读</button></blockquote>` : ''}
+    ${q.text_en ? `<blockquote class="tq-en" data-quote="${esc(q.text_en)}" title="点击在左侧阅读器中高亮定位原文"><span class="sync-hint">📍 定位原文</span>${esc(q.text_en)}<button type="button" class="btn-speak-inline" data-speak="${esc(q.text_en)}" title="朗读此句">🔊 朗读</button><button type="button" class="btn-syntax-tree" data-sentence="${esc(q.text_en)}" title="透视长难句主谓宾骨架与修饰挂靠弧线">🌳 句法拓扑</button></blockquote><div class="syntax-tree-container" hidden></div>` : ''}
     ${inputHtml}
     <div class="tq-feedback" hidden></div>
   </div>`;
@@ -1509,6 +1638,7 @@ function syncSessionMistakesToLedger() {
       ledger[existingIdx] = {
         ...m,
         status: ledger[existingIdx].status || 'pending',
+        srs: ledger[existingIdx].srs,
       };
     } else {
       ledger.unshift(m);
@@ -1526,6 +1656,12 @@ function updateLedgerBadge() {
   const badge = $('#ledgerBadge');
   if (badge) badge.textContent = pendingMistakes.length + pendingVocab.length;
 
+  if (typeof rcsGetDueSrsItems === 'function') {
+    const srsDue = rcsGetDueSrsItems();
+    const srsBadge = $('#srsBadge');
+    if (srsBadge) srsBadge.textContent = srsDue.dueCount;
+  }
+
   const total = $('#drawerTotalCount');
   if (total) {
     total.textContent = activeDrawerTab === 'mistakes'
@@ -1537,6 +1673,64 @@ function updateLedgerBadge() {
   if (mTab) mTab.textContent = pendingMistakes.length;
   const vTab = $('#drawerVocabTabCount');
   if (vTab) vTab.textContent = pendingVocab.length;
+}
+
+// ---------- 艾宾浩斯间隔重复 3D 闪卡复习流 (SRS Flashcards) ----------
+
+let currentSrsQueue = [];
+let currentSrsIndex = 0;
+
+function openSrsReviewDialog() {
+  if (typeof rcsGetDueSrsItems !== 'function') return;
+  const { dueItems } = rcsGetDueSrsItems();
+  currentSrsQueue = dueItems;
+  currentSrsIndex = 0;
+
+  const dlg = $('#srsDialog');
+  if (!dlg) return;
+
+  renderCurrentSrsCard();
+  dlg.showModal();
+}
+
+function renderCurrentSrsCard() {
+  const body = $('#srsBody');
+  if (!body) return;
+
+  if (!currentSrsQueue.length || currentSrsIndex >= currentSrsQueue.length) {
+    body.innerHTML = (typeof rcsRenderFlashcardHtml === 'function')
+      ? rcsRenderFlashcardHtml(null)
+      : '<div class="srs-empty-box">🎉 今日复习已全部完成！</div>';
+    return;
+  }
+
+  const item = currentSrsQueue[currentSrsIndex];
+  body.innerHTML = rcsRenderFlashcardHtml(item, currentSrsIndex, currentSrsQueue.length);
+
+  // 绑定卡片翻转
+  const flipCard = $('#srsFlipCard');
+  if (flipCard) {
+    flipCard.addEventListener('click', () => {
+      flipCard.classList.toggle('is-flipped');
+    });
+  }
+
+  // 绑定 4 档打分反馈
+  const ratingBar = $('#srsRatingBar');
+  if (ratingBar) {
+    ratingBar.querySelectorAll('.btn-srs-rate').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const q = Number(btn.dataset.q) || 3;
+        if (typeof rcsUpdateItemSrs === 'function') {
+          rcsUpdateItemSrs(item.type, item.id, q);
+        }
+        currentSrsIndex++;
+        renderCurrentSrsCard();
+        updateLedgerBadge();
+      });
+    });
+  }
 }
 
 let activeDrawerTab = 'mistakes';
@@ -1871,6 +2065,7 @@ function saveSettings() {
 function updateArcDisplay() {
   const isCompare = rcsIsComparativeMode();
   const g = state.genre || (typeof $ === 'function' ? $('#genre')?.value : '') || '投行研报';
+  const isAi4s = rcsIsAi4sGenre(g);
   const isResearch = rcsIsResearchGenre(g);
   const arcListEl = $('#arcList');
   if (arcListEl) {
@@ -1878,7 +2073,11 @@ function updateArcDisplay() {
   }
   const badgeEl = $('#researchTrackBadge');
   if (badgeEl) {
-    badgeEl.style.display = (isResearch && !isCompare) ? 'flex' : 'none';
+    badgeEl.style.display = (isResearch && !isAi4s && !isCompare) ? 'flex' : 'none';
+  }
+  const ai4sBadgeEl = $('#ai4sTrackBadge');
+  if (ai4sBadgeEl) {
+    ai4sBadgeEl.style.display = (isAi4s && !isCompare) ? 'flex' : 'none';
   }
   const compareBadgeEl = $('#compareTrackBadge');
   if (compareBadgeEl) {
@@ -1886,7 +2085,15 @@ function updateArcDisplay() {
   }
   const readerTrackEl = $('#readerTrackBadge');
   if (readerTrackEl) {
-    readerTrackEl.style.display = (isResearch && !isCompare) ? 'inline-block' : 'none';
+    if (!isCompare && isAi4s) {
+      readerTrackEl.style.display = 'inline-block';
+      readerTrackEl.textContent = '🧬 AI4S 专精';
+    } else if (!isCompare && isResearch) {
+      readerTrackEl.style.display = 'inline-block';
+      readerTrackEl.textContent = '🏢 研报专精';
+    } else {
+      readerTrackEl.style.display = 'none';
+    }
   }
   const readerCompareEl = $('#readerCompareBadge');
   if (readerCompareEl) {
@@ -1956,19 +2163,15 @@ function bind() {
     }
   });
 
-  // 对比选段智能切片器
+  // 对比选段智能切片器与清洗
   $('#btnSlicerA')?.addEventListener('click', () => {
-    const pA = $('#passageA')?.value || '';
-    if ($('#slicerInput')) $('#slicerInput').value = pA;
-    openTrainSlicerDialog();
+    openTrainSlicerDialog('A');
   });
   $('#btnSlicerB')?.addEventListener('click', () => {
-    const pB = $('#passageB')?.value || '';
-    if ($('#slicerInput')) $('#slicerInput').value = pB;
-    openTrainSlicerDialog();
+    openTrainSlicerDialog('B');
   });
 
-  // 对比选段排版清洗
+  // 对比选段排版整理
   $('#btnCleanA')?.addEventListener('click', () => {
     const raw = $('#passageA')?.value || '';
     if (!raw.trim()) return;
@@ -1991,6 +2194,28 @@ function bind() {
       setStatus(`已整理研报 B 排版：修复 ${stats.fixedHyphens || 0} 处折行，合并 ${stats.joinedLines || 0} 处换行。`, 'ok');
     } else {
       setStatus('研报 B 排版规整，无需处理。', 'info');
+    }
+  });
+
+  // 对比选段深度清洗（免责噪音剥离与断词修复）
+  $('#btnDeepCleanA')?.addEventListener('click', () => {
+    const raw = $('#passageA')?.value || '';
+    if (!raw.trim()) return setStatus('请先粘贴研报 A 选段', 'err');
+    if (typeof rcsDeepCleanPassage === 'function') {
+      const res = rcsDeepCleanPassage(raw);
+      $('#passageA').value = res.cleaned;
+      updateCompareWordCounts();
+      setStatus(`研报 A 深度清洗完成：剥离 ${res.disclaimersRemoved} 行免责噪音，修复 ${res.hyphensRepaired} 处断词（${res.cleanedWordCount} 词）。`, 'ok');
+    }
+  });
+  $('#btnDeepCleanB')?.addEventListener('click', () => {
+    const raw = $('#passageB')?.value || '';
+    if (!raw.trim()) return setStatus('请先粘贴研报 B 选段', 'err');
+    if (typeof rcsDeepCleanPassage === 'function') {
+      const res = rcsDeepCleanPassage(raw);
+      $('#passageB').value = res.cleaned;
+      updateCompareWordCounts();
+      setStatus(`研报 B 深度清洗完成：剥离 ${res.disclaimersRemoved} 行免责噪音，修复 ${res.hyphensRepaired} 处断词（${res.cleanedWordCount} 词）。`, 'ok');
     }
   });
 
@@ -2041,6 +2266,17 @@ function bind() {
       setStatus(`已整理排版：修复 ${stats.fixedHyphens || 0} 处折行断词，合并 ${stats.joinedLines || 0} 处段内折行，整理后 ${stats.cleanedWords || 0} 词。`, 'ok');
     } else {
       setStatus('文本排版规整，无需处理。', 'info');
+    }
+  });
+
+  $('#btnDeepCleanPassage')?.addEventListener('click', () => {
+    const raw = $('#passage').value;
+    if (!raw.trim()) return setStatus('请先粘贴英文选段', 'err');
+    if (typeof rcsDeepCleanPassage === 'function') {
+      const res = rcsDeepCleanPassage(raw);
+      $('#passage').value = res.cleaned;
+      updatePassageWordCount();
+      setStatus(`深度清洗完成：剥离 ${res.disclaimersRemoved} 行免责噪音，修复 ${res.hyphensRepaired} 处断词，规整为 ${res.paragraphsCount} 段（${res.cleanedWordCount} 词）。`, 'ok');
     }
   });
 
@@ -2173,9 +2409,29 @@ function bind() {
 
     // 题文联动高亮：点击引文或定位按钮在左侧阅读器中居中高亮
     const quoteTrigger = e.target.closest('[data-quote]');
-    if (quoteTrigger && !e.target.closest('.tq-answer, .ask-input, .btn-submit, .btn-regen, .btn-ask, .btn-speak-inline')) {
+    if (quoteTrigger && !e.target.closest('.tq-answer, .ask-input, .btn-submit, .btn-regen, .btn-ask, .btn-speak-inline, .btn-syntax-tree')) {
       const quote = quoteTrigger.dataset.quote;
       if (quote) highlightPassageText(quote);
+    }
+
+    // 长难句句法挂靠拓扑展开/折叠
+    const syntaxBtn = e.target.closest('.btn-syntax-tree');
+    if (syntaxBtn && syntaxBtn.dataset.sentence) {
+      const parentTq = syntaxBtn.closest('.tq');
+      const container = parentTq?.querySelector('.syntax-tree-container');
+      if (container) {
+        if (!container.hidden) {
+          container.hidden = true;
+          syntaxBtn.textContent = '🌳 句法拓扑';
+        } else {
+          if (!container.innerHTML.trim() && typeof rcsRenderSyntaxVisualizerHtml === 'function') {
+            container.innerHTML = rcsRenderSyntaxVisualizerHtml({ text: syntaxBtn.dataset.sentence });
+          }
+          container.hidden = false;
+          syntaxBtn.textContent = '✕ 收起拓扑';
+        }
+      }
+      return;
     }
 
     const submit = e.target.closest('.btn-submit');
@@ -2382,6 +2638,28 @@ function bind() {
   });
   $('#btnExportSessionNLM')?.addEventListener('click', exportSessionNotebookLM);
   $('#btnExportAllNLM')?.addEventListener('click', exportAllMistakesNotebookLM);
+  $('#btnCopySkillErrorLog')?.addEventListener('click', async () => {
+    const ledger = getLedger();
+    if (!ledger.length) return setStatus('当前弱点档案为空，暂无错题可复制', 'err');
+    if (typeof rcsExportSkillErrorLog === 'function') {
+      const log = rcsExportSkillErrorLog(ledger);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(log);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = log;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        setStatus(`已复制 ${ledger.length} 条错题记录（已转为 SKILL.md Section 7 标准单行日志）`, 'ok');
+      } catch {
+        setStatus('复制失败，请手动划选复制', 'err');
+      }
+    }
+  });
   $('#btnClearMistakes')?.addEventListener('click', clearAllMistakes);
 
   // 抽屉分类筛选胶囊
@@ -2506,14 +2784,14 @@ function bind() {
   });
 
   // 长文智能切片弹窗
-  $('#btnOpenSlicer')?.addEventListener('click', openTrainSlicerDialog);
-  $('#btnTriggerSlicer')?.addEventListener('click', openTrainSlicerDialog);
+  $('#btnOpenSlicer')?.addEventListener('click', () => openTrainSlicerDialog('single'));
+  $('#btnTriggerSlicer')?.addEventListener('click', () => openTrainSlicerDialog('single'));
   $('#btnSlicerClose')?.addEventListener('click', () => $('#slicerDialog')?.close());
   $('#btnSlicerDismiss')?.addEventListener('click', () => $('#slicerDialog')?.close());
   $('#btnRunSlicer')?.addEventListener('click', renderTrainSlicerResults);
 
   // 移动端单手操作底栏
-  $('#mBtnPlayFull')?.addEventListener('click', () => $('#btnPlayFull')?.click());
+  $('#mBtnPlayFull')?.addEventListener('click', () => $('#btnTtsPlay')?.click());
   $('#mBtnToggleVocab')?.addEventListener('click', () => $('#btnToggleVocabHl')?.click());
   $('#mBtnDrawer')?.addEventListener('click', () => openDrawer());
   $('#mBtnSettings')?.addEventListener('click', () => $('#settingsDialog')?.showModal());
@@ -2523,18 +2801,237 @@ function bind() {
     rcsInitDrawerTouchDismiss($('#mistakeDrawer'), $('#drawerDragHandle'), closeDrawer);
   }
 
+  // 智能完形填空模式开关
+  $('#btnToggleCloze')?.addEventListener('click', () => {
+    isClozeMode = !isClozeMode;
+    $('#btnToggleCloze')?.classList.toggle('is-active', isClozeMode);
+    renderPassageReader();
+    setStatus(isClozeMode ? '已开启【智能挖空回忆模式】点击空白处可翻牌检验' : '已返回正常精读模式', 'info');
+  });
+
+  // 阅读器点击代理（完形填空翻牌 & 跟读唤起）
+  $('#passageReaderBody')?.addEventListener('click', (e) => {
+    const slot = e.target.closest('.cloze-slot');
+    if (slot) {
+      const isRev = slot.classList.contains('is-revealed');
+      if (!isRev) {
+        slot.classList.add('is-revealed');
+        const mask = slot.querySelector('.cloze-mask');
+        const rev = slot.querySelector('.cloze-revealed');
+        if (mask) mask.style.display = 'none';
+        if (rev) rev.style.display = 'inline';
+        slot.title = '已翻牌检验 · 再次点击可将此盲区词收录至弱点档案';
+      } else if (!slot.dataset.logged && typeof rcsCreateClozeMistake === 'function' && typeof rcsAddMistake === 'function') {
+        const rev = slot.querySelector('.cloze-revealed');
+        const targetWord = slot.dataset.word || rev?.textContent || '';
+        const paraText = slot.closest('.para-text')?.textContent || '';
+        const m = rcsCreateClozeMistake({
+          targetWord,
+          userGuess: '（挖空回想盲区）',
+          sentence: paraText,
+          category: slot.dataset.cat || 'confusables',
+          genre: state.genre || '投行研报',
+        });
+        rcsAddMistake(m);
+        slot.dataset.logged = '1';
+        slot.title = '✓ 已收录至弱点档案';
+        updateLedgerBadge();
+        setStatus(`已将挖空盲区词 "${targetWord}" 收录至弱点档案`, 'ok');
+      }
+      return;
+    }
+
+    const shadowBtn = e.target.closest('.btn-shadow-trigger');
+    if (shadowBtn && shadowBtn.dataset.sentence) {
+      openShadowDialog(shadowBtn.dataset.sentence);
+      return;
+    }
+  });
+
+  // 个人精读成长看板
+  $('#btnDashboard')?.addEventListener('click', openDashboardDialog);
+  $('#btnDashClose')?.addEventListener('click', () => $('#dashDialog')?.close());
+  $('#btnDashClose2')?.addEventListener('click', () => $('#dashDialog')?.close());
+
+  // 艾宾浩斯间隔重复 3D 闪卡复习
+  $('#btnSrsReview')?.addEventListener('click', openSrsReviewDialog);
+  $('#btnSrsClose')?.addEventListener('click', () => $('#srsDialog')?.close());
+
+  // 华尔街核心财务估值术语库
+  $('#btnFinGlossary')?.addEventListener('click', openFinGlossaryDialog);
+  $('#btnFinGlossaryClose')?.addEventListener('click', () => $('#finGlossaryDialog')?.close());
+  $('#btnFinGlossaryClose2')?.addEventListener('click', () => $('#finGlossaryDialog')?.close());
+
+  initShadowEvents();
+
   updateLedgerBadge();
+}
+
+// ---------- 口语跟读与发音评测 ----------
+let shadowController = null;
+let currentShadowSentence = '';
+let currentShadowResult = null;
+
+function openShadowDialog(sentence) {
+  currentShadowSentence = sentence;
+  currentShadowResult = null;
+  const dialog = $('#shadowDialog');
+  if (!dialog) return;
+  $('#shadowTargetSentence').textContent = sentence;
+  $('#shadowInterimText').textContent = '点击下方麦克风，清晰朗读上方英文句子';
+  $('#shadowResultBox').style.display = 'none';
+  $('#btnShadowRecord')?.classList.remove('is-recording');
+  dialog.showModal();
+}
+
+function initShadowEvents() {
+  if (typeof rcsCreateShadowController === 'function') {
+    shadowController = rcsCreateShadowController({ lang: 'en-US' });
+  }
+
+  $('#btnShadowClose')?.addEventListener('click', () => {
+    if (shadowController && shadowController.isListening()) shadowController.stop();
+    $('#shadowDialog')?.close();
+  });
+
+  $('#btnShadowRecord')?.addEventListener('click', () => {
+    if (!shadowController) {
+      alert('当前浏览器环境不支持原生语音识别，建议在 Chrome / Edge 中体验');
+      return;
+    }
+    const btn = $('#btnShadowRecord');
+    if (shadowController.isListening()) {
+      shadowController.stop();
+      btn.classList.remove('is-recording');
+    } else {
+      btn.classList.add('is-recording');
+      $('#shadowInterimText').textContent = '正在聆听录音，请清晰跟读…';
+      shadowController.start(currentShadowSentence, {
+        onInterim: (txt) => {
+          $('#shadowInterimText').textContent = txt || '正在聆听…';
+        },
+        onComplete: (res) => {
+          btn.classList.remove('is-recording');
+          currentShadowResult = res;
+          $('#shadowInterimText').textContent = `跟读识别结果："${res.spokenText}"`;
+          const scoreEl = $('#shadowScoreBadge');
+          if (scoreEl) {
+            scoreEl.className = `shadow-score-badge shadow-score-${res.rating}`;
+            scoreEl.textContent = `★ 吻合度 ${res.score}% (${res.rating === 'excellent' ? '优异' : res.rating === 'good' ? '良好' : '需强化'})`;
+          }
+          const flow = $('#shadowWordsFlow');
+          if (flow) {
+            flow.innerHTML = res.words.map((w) =>
+              `<span class="shadow-word-tag shadow-word-${w.status}" title="${w.status}">${esc(w.word)}</span>`
+            ).join(' ');
+          }
+          $('#shadowResultBox').style.display = 'block';
+        },
+        onError: (err) => {
+          btn.classList.remove('is-recording');
+          $('#shadowInterimText').textContent = `录音提示：${err}`;
+        }
+      });
+    }
+  });
+
+  $('#btnSaveShadowMistake')?.addEventListener('click', () => {
+    if (!currentShadowResult) return;
+    if (typeof rcsCreateShadowMistake === 'function' && typeof rcsAddMistake === 'function') {
+      const mistake = rcsCreateShadowMistake(currentShadowResult, currentShadowSentence, state.genre || '口语跟读');
+      rcsAddMistake(mistake);
+      updateLedgerBadge();
+      setStatus('已成功收录跟读难句至弱点档案', 'ok');
+      $('#shadowDialog')?.close();
+    }
+  });
+}
+
+// ---------- 个人精读成长画像 ----------
+function openDashboardDialog() {
+  const dialog = $('#dashDialog');
+  if (!dialog) return;
+  if (typeof rcsAggregateDashboardStats === 'function' && typeof rcsRenderDashboardContent === 'function') {
+    const stats = rcsAggregateDashboardStats();
+    $('#dashBody').innerHTML = rcsRenderDashboardContent(stats);
+  }
+  dialog.showModal();
+}
+
+// ---------- 华尔街核心财务估值术语库与研报指标速查 ----------
+function openFinGlossaryDialog() {
+  const dialog = $('#finGlossaryDialog');
+  if (!dialog) return;
+
+  function renderList(terms, metrics = []) {
+    const body = $('#finGlossaryBody');
+    if (!body) return;
+    if (typeof rcsRenderFinancialDrawerHtml === 'function') {
+      body.innerHTML = rcsRenderFinancialDrawerHtml(terms, metrics);
+    }
+    const countEl = $('#finGlossaryCount');
+    if (countEl) countEl.textContent = terms.length;
+  }
+
+  const allTerms = (typeof RCS_FINANCIAL_GLOSSARY !== 'undefined') ? RCS_FINANCIAL_GLOSSARY : [];
+  renderList(allTerms);
+
+  const searchInput = $('#finSearchInput');
+  if (searchInput) {
+    searchInput.value = '';
+    searchInput.oninput = () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        renderList(allTerms);
+      } else {
+        const filtered = allTerms.filter(t =>
+          t.term.toLowerCase().includes(q) ||
+          t.cn.toLowerCase().includes(q) ||
+          t.definition.toLowerCase().includes(q)
+        );
+        renderList(filtered);
+      }
+    };
+  }
+
+  const btnDetect = $('#btnDetectPassageFin');
+  if (btnDetect) {
+    btnDetect.onclick = () => {
+      const curText = [
+        $('#passage')?.value || '',
+        state?.passage || '',
+        $('#passageA')?.value || '',
+        $('#passageB')?.value || '',
+        state?.passageA || '',
+        state?.passageB || ''
+      ].join(' ');
+      const detected = (typeof rcsDetectFinancialTerms === 'function') ? rcsDetectFinancialTerms(curText) : [];
+      const metrics = (typeof rcsExtractConsensusMetrics === 'function') ? rcsExtractConsensusMetrics(curText) : [];
+      renderList(detected.length ? detected : allTerms, metrics);
+    };
+  }
+
+  dialog.showModal();
 }
 
 // ---------- 训练端长文智能切片建议器 ----------
 
 let trainSlicerParagraphs = [];
+let trainSlicerTarget = 'single'; // 'single' | 'A' | 'B'
 
-function openTrainSlicerDialog() {
+function openTrainSlicerDialog(target = 'single') {
+  trainSlicerTarget = target;
   const dlg = $('#slicerDialog');
   if (!dlg) return;
   const input = $('#slicerInput');
-  const curPassage = ($('#passage')?.value || '').trim();
+  let curPassage = '';
+  if (target === 'A') {
+    curPassage = ($('#passageA')?.value || '').trim();
+  } else if (target === 'B') {
+    curPassage = ($('#passageB')?.value || '').trim();
+  } else {
+    curPassage = ($('#passage')?.value || '').trim();
+  }
   if (curPassage && (!input.value || input.value.trim() === '')) {
     input.value = curPassage;
   }
@@ -2615,10 +3112,20 @@ function renderTrainSlicerResults() {
     btnAdopt.className = `btn ${idx === 0 ? 'btn-accent' : 'btn-sm'}`;
     btnAdopt.textContent = `✓ 采用此段开始精读训练 (${slice.wordCount} 词)`;
     btnAdopt.addEventListener('click', () => {
-      $('#passage').value = slice.text;
-      updatePassageWordCount();
+      if (trainSlicerTarget === 'A') {
+        $('#passageA').value = slice.text;
+        updateCompareWordCounts();
+        setStatus(`已采用选段至研报 A（第 ${slice.startParaIndex + 1}–${slice.endParaIndex + 1} 段，${slice.wordCount} 词）✓`, 'ok');
+      } else if (trainSlicerTarget === 'B') {
+        $('#passageB').value = slice.text;
+        updateCompareWordCounts();
+        setStatus(`已采用选段至研报 B（第 ${slice.startParaIndex + 1}–${slice.endParaIndex + 1} 段，${slice.wordCount} 词）✓`, 'ok');
+      } else {
+        $('#passage').value = slice.text;
+        updatePassageWordCount();
+        setStatus(`已采用选段（第 ${slice.startParaIndex + 1}–${slice.endParaIndex + 1} 段，${slice.wordCount} 词）✓ 可直接点击「开始训练」`, 'ok');
+      }
       $('#slicerDialog')?.close();
-      setStatus(`已采用选段（第 ${slice.startParaIndex + 1}–${slice.endParaIndex + 1} 段，${slice.wordCount} 词）✓ 可直接点击「开始训练」`, 'ok');
     });
 
     const expandBtns = document.createElement('div');
@@ -2704,10 +3211,20 @@ function adjustTrainSliceWindow(startIdx, endIdx) {
   btnAdopt.className = 'btn btn-accent btn-sm';
   btnAdopt.textContent = `✓ 采用调整后选段 (${analysis.wordCount} 词)`;
   btnAdopt.addEventListener('click', () => {
-    $('#passage').value = analysis.text;
-    updatePassageWordCount();
+    if (trainSlicerTarget === 'A') {
+      $('#passageA').value = analysis.text;
+      updateCompareWordCounts();
+      setStatus(`已采用微调选段至研报 A（${analysis.wordCount} 词）✓`, 'ok');
+    } else if (trainSlicerTarget === 'B') {
+      $('#passageB').value = analysis.text;
+      updateCompareWordCounts();
+      setStatus(`已采用微调选段至研报 B（${analysis.wordCount} 词）✓`, 'ok');
+    } else {
+      $('#passage').value = analysis.text;
+      updatePassageWordCount();
+      setStatus(`已采用微调选段（${analysis.wordCount} 词）✓ 可直接点击「开始训练」`, 'ok');
+    }
     $('#slicerDialog')?.close();
-    setStatus(`已采用微调选段（${analysis.wordCount} 词）✓ 可直接点击「开始训练」`, 'ok');
   });
 
   const expandBtns = document.createElement('div');
@@ -2750,12 +3267,16 @@ if (typeof module !== 'undefined' && module.exports) {
     ARC_RESEARCH_3,
     ARC_COMPARE_5,
     ARC_COMPARE_3,
+    ARC_AI4S_5,
+    ARC_AI4S_3,
     DEMO_COMPARE_PAIR,
     rcsIsResearchGenre,
+    rcsIsAi4sGenre,
     rcsIsComparativeMode,
     rcsGetArc,
     rcsGetComparativeArc,
     rcsBuildResearchPromptRules,
     rcsBuildComparativePromptRules,
+    rcsBuildAi4sPromptRules,
   };
 }

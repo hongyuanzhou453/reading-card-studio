@@ -25,8 +25,18 @@ const SRC = {
   tts: read('tts.js'),
   vocab: read('vocab.js'),
   touch: read('touch.js'),
+  cloze: read('cloze.js'),
+  shadow: read('shadow.js'),
+  dashboard: read('dashboard.js'),
   train: read('train.js'),
   research_picker: read('research_picker.js'),
+  srs: read('srs.js'),
+  syntax: read('syntax.js'),
+  cleaner: read('cleaner.js'),
+  typeset: read('typeset.js'),
+  financial_glossary: read('financial_glossary.js'),
+  retention_calendar: read('retention_calendar.js'),
+  briefing: read('briefing.js'),
   style: fs.readFileSync(path.join(__dirname, 'public', 'css', 'style.css'), 'utf8'),
   manifest: fs.readFileSync(path.join(__dirname, 'public', 'manifest.webmanifest'), 'utf8'),
   sw: fs.readFileSync(path.join(__dirname, 'public', 'sw.js'), 'utf8'),
@@ -44,16 +54,27 @@ global.localStorage = {
 };
 
 // 把浏览器端的全局脚本装进一个沙箱里跑
-const API = new Function(`${SRC.validate}\n${SRC.glossary}\n${SRC.render}\n${SRC.sample}\n${SRC.export}\n${SRC.critic}\n${SRC.ledger}\n${SRC.slicer}\n${SRC.tts}\n${SRC.vocab}\n${SRC.touch}
+const API = new Function(`${SRC.validate}\n${SRC.glossary}\n${SRC.render}\n${SRC.sample}\n${SRC.export}\n${SRC.critic}\n${SRC.ledger}\n${SRC.slicer}\n${SRC.tts}\n${SRC.vocab}\n${SRC.touch}\n${SRC.cloze}\n${SRC.shadow}\n${SRC.dashboard}\n${SRC.srs}\n${SRC.syntax}\n${SRC.cleaner}\n${SRC.typeset}\n${SRC.financial_glossary}\n${SRC.retention_calendar}\n${SRC.briefing}
   return { rcsValidate, rcsBuildGlossary, rcsEstimatePublicCards, rcsRenderCards, rcsCleanPassage, rcsCreateZip, rcsCrc32, rcsSlug, rcsLocate,
            rcsGetByPath, rcsSetByPath, rcsBuildCriticMessages, rcsVerifyCriticFinding, rcsApplyCriticPatch, rcsBatchApplyCriticPatches,
-           rcsCategorizeQuestion, rcsExtractMistakes, rcsFilterMistakes, rcsFormatNotebookLMSource, rcsGetNotebookLMPrompts, RCS_CATEGORY_NAMES,
+           rcsCategorizeQuestion, rcsExtractMistakes, rcsFilterMistakes, rcsAddMistake, rcsExportSkillErrorLog, rcsFormatNotebookLMSource, rcsGetNotebookLMPrompts, RCS_CATEGORY_NAMES,
            rcsCleanRawArticle, rcsSplitParagraphs, rcsAnalyzeWindow, rcsFindGoldenSlices, rcsHighlightSliceHtml, HEDGING_TERMS, LOGIC_TERMS,
            rcsSplitSentencesForSpeech, rcsFindBestVoice, rcsCreateSpeechController,
            rcsNormalizeWord, rcsStemWord, RCS_BUILTIN_LEXICON, rcsLookupWord,
            rcsGetVocabLedger, rcsSaveVocabLedger, rcsAddVocabWord, rcsRemoveVocabWord,
            rcsToggleVocabStatus, rcsIsWordInVocab, rcsExportAnkiCsv, rcsFormatVocabNotebookLM,
            rcsCalculateTouchDelta, rcsShouldDismissDrawer, rcsCheckOverflow,
+           rcsExtractClozeCandidates, rcsGenerateClozeTest, rcsCheckClozeAnswer, rcsCreateClozeMistake,
+           rcsEvaluatePronunciation, rcsCreateShadowMistake,
+           rcsAggregateDashboardStats, rcsGenerateRadarSvg, rcsRenderDashboardContent,
+           rcsCalculateSM2, rcsGetDueSrsItems, rcsUpdateItemSrs, rcsRenderFlashcardHtml,
+           rcsShareOrSaveDeck,
+           rcsAnalyzeSyntaxDependencies, rcsRenderSyntaxArcsSvg, rcsRenderSyntaxVisualizerHtml,
+           rcsNormalizeLigatures, rcsRepairHyphenation, rcsStripDisclaimersAndHeaders, rcsDeepCleanPassage,
+           rcsDetectOrphans, rcsPreventOrphansHtml, rcsCalculateDynamicFit, rcsRenderGridOverlaySvg,
+           RCS_FINANCIAL_GLOSSARY, rcsDetectFinancialTerms, rcsExtractConsensusMetrics, rcsRenderFinancialGlossaryCard, rcsRenderFinancialDrawerHtml,
+           rcsCalculateStreaks, rcsGenerateStudyHeatmapSvg, rcsCalculateReviewForecast, rcsRenderRetentionForecastSvg, rcsRenderRetentionCalendarPanelHtml,
+           rcsGenerateExecutiveBriefing, rcsStitchCardBitmaps,
            RCS_SAMPLE_DATA, RCS_SAMPLE_ARTICLE, RCS_MAX_PUBLIC_CARDS };`)();
 
 let pass = 0; const fails = [];
@@ -1297,6 +1318,932 @@ ok('研报对比·伴读工具条与阅读器单段发音具备多角色音色�
   SRC.train.includes('pIdx < 100') &&
   SRC.train.includes('parasB[pIdx - 100]'));
 
+// ============ 16. 智能完形填空 (Cloze Retrieval & Active Recall) ============
+console.log('\n[16] 智能完形填空与主动回忆流 (Cloze Retrieval & Active Recall)');
+
+const sampleText = 'The Federal Reserve suggests that persistent inflation could trigger cautious policy moves. However, markets remain optimistic.';
+const clozeCandidates = API.rcsExtractClozeCandidates(sampleText, { vocab: ['inflation', 'optimistic'] });
+ok('完形填空·候选词提取包含对冲/逻辑/重点生词',
+  clozeCandidates.some((c) => c.normalized === 'suggests' && c.category === 'hedging') &&
+  clozeCandidates.some((c) => c.normalized === 'however' && c.category === 'logic') &&
+  clozeCandidates.some((c) => c.normalized === 'inflation' && c.category === 'vocab'));
+
+const clozeTest = API.rcsGenerateClozeTest(sampleText, { level: 1, maxBlanks: 3 });
+ok('完形填空·试卷构建包含挖空插槽与提示掩码',
+  clozeTest.totalBlanks >= 2 &&
+  clozeTest.blanks.length === clozeTest.totalBlanks &&
+  clozeTest.html.includes('class="cloze-slot"') &&
+  clozeTest.html.includes('class="cloze-mask"') &&
+  clozeTest.blanks.every((b) => b.hint && b.hint.includes('_')));
+
+const ansExact = API.rcsCheckClozeAnswer('suggests', 'suggests');
+const ansFuzzy = API.rcsCheckClozeAnswer('suggest', 'suggests');
+const ansWrong = API.rcsCheckClozeAnswer('guaranteed', 'suggests');
+ok('完形填空·答案校验精确匹配与微小容差判定',
+  ansExact.correct === true && ansExact.similarity === 1 &&
+  ansFuzzy.correct === true && ansFuzzy.similarity >= 0.85 &&
+  ansWrong.correct === false && ansWrong.similarity < 0.5);
+
+const clozeMistake = API.rcsCreateClozeMistake(
+  { word: 'suggests', category: 'hedging' },
+  'proves',
+  'The Fed suggests that...'
+);
+ok('完形填空·失误转换为弱点错题规范完整',
+  clozeMistake.category === 'epistemic_hedging' &&
+  clozeMistake.correctAnswer === 'suggests' &&
+  clozeMistake.userAnswer === 'proves' &&
+  clozeMistake.source === 'cloze_recall');
+
+ok('完形填空·页面 UI 与 CSS 样式定义完备',
+  SRC.trainHtml.includes('btnToggleCloze') &&
+  SRC.style.includes('.cloze-slot') &&
+  SRC.style.includes('.cloze-mask') &&
+  SRC.style.includes('.cloze-revealed') &&
+  SRC.style.includes('.btn-cloze-toggle'));
+
+// ============ 17. 创作者定制印章美学与荧光笔高亮 ============
+console.log('\n[17] 创作者印章美学与荧光笔高亮 (Creator Styling & Highlighting)');
+
+const cardWithStamp = API.rcsRenderCards(API.RCS_SAMPLE_DATA, {
+  watermark: '@AlphaAnalyst',
+  theme: 'ft',
+  creatorStamp: {
+    enabled: true,
+    style: 'wax_seal',
+    text: 'MACRO NOTE',
+    subtext: 'VOL. 09',
+  },
+})[0];
+ok('创作者印章·火漆印章元素正确挂载至卡片',
+  cardWithStamp.includes('card-stamp stamp-wax_seal') &&
+  cardWithStamp.includes('MACRO NOTE') &&
+  cardWithStamp.includes('VOL. 09'));
+
+ok('创作者印章·4 款印章质感 CSS 定义完整',
+  SRC.style.includes('.card-stamp.stamp-wax_seal') &&
+  SRC.style.includes('.card-stamp.stamp-red_stamp') &&
+  SRC.style.includes('.card-stamp.stamp-tape_tag') &&
+  SRC.style.includes('.card-stamp.stamp-gold_foil'));
+
+ok('荧光笔高亮·4 款笔触修饰样式定义完整',
+  SRC.style.includes('mark.hl-yellow') &&
+  SRC.style.includes('mark.hl-green') &&
+  SRC.style.includes('mark.hl-underline') &&
+  SRC.style.includes('mark.hl-wavy'));
+
+ok('创作者印章·工坊操作面板控件完整',
+  SRC.indexHtml.includes('chkCreatorStamp') &&
+  SRC.indexHtml.includes('stampStyle') &&
+  SRC.indexHtml.includes('stampText') &&
+  SRC.indexHtml.includes('stampSubtext'));
+
+// ============ 18. 原生口语跟读与发音评测 ============
+console.log('\n[18] 原生口语跟读与发音评测 (Shadowing & Pronunciation)');
+
+const targetSent = 'The Federal Reserve suggests persistent cautious steps.';
+const evalPerfect = API.rcsEvaluatePronunciation('The Federal Reserve suggests persistent cautious steps', targetSent);
+const evalPartial = API.rcsEvaluatePronunciation('The Federal Reserve suggest persistent cautious', targetSent);
+const evalEmpty = API.rcsEvaluatePronunciation('', targetSent);
+
+ok('跟读评测·完美发音得分与评级为优异',
+  evalPerfect.score === 100 &&
+  evalPerfect.rating === 'excellent' &&
+  evalPerfect.words.every((w) => w.status === 'perfect'));
+
+ok('跟读评测·部分发音细粒度对齐与词级状态标注',
+  evalPartial.score >= 70 && evalPartial.score < 100 &&
+  evalPartial.words.some((w) => w.word === 'steps' && w.status === 'omitted') &&
+  evalPartial.words.some((w) => w.word === 'Federal' && w.status === 'perfect'));
+
+ok('跟读评测·空输入安全评定为需强化',
+  evalEmpty.score === 0 &&
+  evalEmpty.rating === 'needs_practice' &&
+  evalEmpty.words.every((w) => w.status === 'omitted'));
+
+const shadowMistake = API.rcsCreateShadowMistake(evalPartial, targetSent, '宏观外刊口语');
+ok('跟读评测·低分转换弱点错题规范完整',
+  shadowMistake.category === 'output_synthesis' &&
+  shadowMistake.quote === targetSent &&
+  shadowMistake.source === 'shadow_eval' &&
+  shadowMistake.feedback.includes('跟读得分'));
+
+ok('跟读评测·弹窗 UI 与录音动效 CSS 完整',
+  SRC.trainHtml.includes('shadowDialog') &&
+  SRC.trainHtml.includes('btnShadowRecord') &&
+  SRC.trainHtml.includes('shadowWordsFlow') &&
+  SRC.style.includes('.shadow-dialog') &&
+  SRC.style.includes('.shadow-mic-btn') &&
+  SRC.style.includes('pulseRecording'));
+
+// ============ 19. 个人精读成长看板与资产复盘 ============
+console.log('\n[19] 个人精读成长画像与资产看板 (Mastery Dashboard & Progress Analytics)');
+
+// 注入模拟数据测试看板计算
+global.localStorage.setItem('rcs.train.v1', JSON.stringify({
+  passage: sampleText,
+  rounds: [
+    { excerpt: 'The Fed suggests cautious steps.', questions: [{ verdict: 'correct', category: 'epistemic_hedging' }] },
+  ],
+}));
+global.localStorage.setItem('rcs.train.ledger.v1', JSON.stringify([
+  { id: 'm1', category: 'epistemic_hedging', status: 'mastered' },
+  { id: 'm2', category: 'syntax_clause', status: 'pending' },
+]));
+global.localStorage.setItem('rcs.vocab.ledger.v1', JSON.stringify([
+  { word: 'inflation', status: 'mastered' },
+  { word: 'hedging', status: 'pending' },
+]));
+
+const stats = API.rcsAggregateDashboardStats();
+ok('成长看板·多源数据聚合与统计指标计算准确',
+  stats.totalWordsStudied > 0 &&
+  stats.vocabTotal === 2 &&
+  stats.vocabMastered === 1 &&
+  stats.mistakeTotal === 2 &&
+  stats.dimensions.length === 5 &&
+  typeof stats.radarScores.epistemic_hedging === 'number' &&
+  stats.rankLevel.includes('Lv.'));
+
+const radarSvg = API.rcsGenerateRadarSvg(stats.dimensions, stats.radarScores, { size: 240 });
+ok('成长看板·纯原生 SVG 五维雷达图生成规范',
+  radarSvg.includes('<svg') &&
+  radarSvg.includes('polygon points=') &&
+  radarSvg.includes('审慎对冲') &&
+  radarSvg.includes('句法结构') &&
+  radarSvg.includes('论证因果') &&
+  radarSvg.includes('易混词辨析') &&
+  radarSvg.includes('综合输出'));
+
+const dashHtml = API.rcsRenderDashboardContent(stats);
+ok('成长看板·完整能力画像 HTML 渲染结构完整',
+  dashHtml.includes('dash-container') &&
+  dashHtml.includes('dash-badge-rank') &&
+  dashHtml.includes('dash-stat-card') &&
+  dashHtml.includes('五维核心认知深度雷达') &&
+  dashHtml.includes('radar-chart-svg'));
+
+ok('成长看板·弹窗 UI 与雷达图 CSS 完整',
+  SRC.trainHtml.includes('btnDashboard') &&
+  SRC.trainHtml.includes('dashDialog') &&
+  SRC.trainHtml.includes('dashBody') &&
+  SRC.style.includes('.dash-dialog') &&
+  SRC.style.includes('.dash-stat-card') &&
+  SRC.style.includes('.dash-radar-section') &&
+  SRC.style.includes('.dash-dim-bar'));
+
+// ============ 20. 艾宾浩斯间隔重复与遗忘曲线复习流 (Spaced Repetition & SRS Flashcards) ============
+console.log('\n[20] 艾宾浩斯间隔重复与遗忘曲线复习流 (Spaced Repetition & SRS Flashcards)');
+
+// 1. SM-2 算法四档记忆反馈计算
+const srsInit = API.rcsCalculateSM2({}, 3); // 初始良好 (Good)
+ok('SRS·初始学习间隔为 1 天', srsInit.repetitions === 1 && srsInit.interval === 1 && srsInit.easeFactor === 2.5);
+
+const srsRep2 = API.rcsCalculateSM2(srsInit, 3); // 第二次良好
+ok('SRS·二次复习间隔递增为 6 天', srsRep2.repetitions === 2 && srsRep2.interval === 6);
+
+const srsRep3 = API.rcsCalculateSM2(srsRep2, 4); // 第三次轻松 (Easy)
+ok('SRS·三次复习轻松提升难度因子与间隔', srsRep3.repetitions === 3 && srsRep3.interval >= 15 && srsRep3.easeFactor > 2.5);
+
+const srsFail = API.rcsCalculateSM2(srsRep3, 1); // 遗忘重来 (Again)
+ok('SRS·遗忘反馈重置复习次数与间隔', srsFail.repetitions === 0 && srsFail.interval === 1 && srsFail.easeFactor >= 1.3);
+
+// 2. 今日到期复习队列计算
+global.localStorage.setItem('rcs.vocab.ledger.v1', JSON.stringify([
+  { word: 'inflation', cn: '通货膨胀', srs: { nextReviewDate: new Date(Date.now() - 100000).toISOString() } },
+  { word: 'hedging', cn: '审慎对冲', srs: { nextReviewDate: new Date(Date.now() + 86400000 * 5).toISOString() } },
+]));
+global.localStorage.setItem('rcs.train.ledger.v1', JSON.stringify([
+  { id: 'm_due', questionTitle: '对冲错题', feedback: '解析', srs: { nextReviewDate: null } }
+]));
+
+const dueResult = API.rcsGetDueSrsItems();
+ok('SRS·到期队列正确筛选过期与新卡',
+  dueResult.totalCount === 3 &&
+  dueResult.dueCount === 2 &&
+  dueResult.dueItems.some((i) => i.front === 'inflation') &&
+  dueResult.dueItems.some((i) => i.id === 'm_due') &&
+  !dueResult.dueItems.some((i) => i.front === 'hedging'));
+
+// 3. 状态更新与掌握判定
+const updatedSrs = API.rcsUpdateItemSrs('vocab', 'inflation', 4);
+ok('SRS·项目状态更新并写入本地持久化',
+  updatedSrs !== null && updatedSrs.repetitions >= 1);
+
+// 4. 3D 闪卡 HTML 与 UI 完整度
+const cardHtml = API.rcsRenderFlashcardHtml(dueResult.dueItems[0], 0, 2);
+ok('SRS·3D 翻转闪卡 HTML 包含正反两面与 4 档打分栏',
+  cardHtml.includes('class="srs-card-flip"') &&
+  cardHtml.includes('class="srs-face srs-front"') &&
+  cardHtml.includes('class="srs-face srs-back"') &&
+  cardHtml.includes('rate-again') &&
+  cardHtml.includes('rate-easy'));
+
+const emptyHtml = API.rcsRenderFlashcardHtml(null);
+ok('SRS·空队列渲染今日复习完成祝贺态', emptyHtml.includes('今日复习已全部完成'));
+
+ok('SRS·训练端 UI 与 3D 翻转 CSS 完整',
+  SRC.trainHtml.includes('btnSrsReview') &&
+  SRC.trainHtml.includes('srsBadge') &&
+  SRC.trainHtml.includes('srsDialog') &&
+  SRC.train.includes('openSrsReviewDialog') &&
+  SRC.style.includes('.srs-card-flip') &&
+  SRC.style.includes('preserve-3d') &&
+  SRC.style.includes('.srs-dialog'));
+
+// ============ 21. 小红书爆款封面模板与相册一键保存 ============
+console.log('\n[21] 小红书爆款封面模板与移动端相册一键保存 (Viral Cover Studio & Mobile Photo Saver)');
+
+// 1. 三款爆款封面模板渲染与 Red Line 3 强保真校验
+const coverHeadline = API.rcsRenderCards(API.RCS_SAMPLE_DATA, { coverTemplate: 'headline_impact' })[0];
+ok('封面模板·大字报冲击风排版包含大字号视觉焦点与论点速览',
+  coverHeadline.includes('cover-tmpl-headline') &&
+  coverHeadline.includes('cover-kicker-impact') &&
+  coverHeadline.includes('cover-title-impact') &&
+  coverHeadline.includes(API.RCS_SAMPLE_DATA.title));
+
+const coverEditorial = API.rcsRenderCards(API.RCS_SAMPLE_DATA, { coverTemplate: 'editorial_split' })[0];
+ok('封面模板·左右社论风排版包含分栏网格与英伦报刊品牌栏',
+  coverEditorial.includes('cover-tmpl-editorial') &&
+  coverEditorial.includes('editorial-topbar') &&
+  coverEditorial.includes('editorial-split-grid') &&
+  coverEditorial.includes(API.RCS_SAMPLE_DATA.title));
+
+const coverMinimal = API.rcsRenderCards(API.RCS_SAMPLE_DATA, { coverTemplate: 'minimal_clean' })[0];
+ok('封面模板·瑞士极简风排版包含冷淡图例编号与网格线条',
+  coverMinimal.includes('cover-tmpl-minimal') &&
+  coverMinimal.includes('minimal-mono') &&
+  coverMinimal.includes('FIG. 01') &&
+  coverMinimal.includes(API.RCS_SAMPLE_DATA.title));
+
+// 红线 3 强安全保障：封面各模板保持 title 与 title_cn 原样呈现
+ok('红线 3 强安全·封面模板不篡改中英文标题字段',
+  coverHeadline.includes(API.RCS_SAMPLE_DATA.title_cn) &&
+  coverEditorial.includes(API.RCS_SAMPLE_DATA.title_cn) &&
+  coverMinimal.includes(API.RCS_SAMPLE_DATA.title_cn));
+
+// 2. 相册批量分享函数支持
+ok('相册保存·Web Share API 批量打包函数完整',
+  typeof API.rcsShareOrSaveDeck === 'function' &&
+  SRC.export.includes('navigator.canShare'));
+
+// 3. UI 控件与 CSS 样式完整
+ok('封面模板·制卡端选择器与 CSS 模板类定义完整',
+  SRC.indexHtml.includes('coverTemplate') &&
+  SRC.indexHtml.includes('headline_impact') &&
+  SRC.indexHtml.includes('editorial_split') &&
+  SRC.indexHtml.includes('minimal_clean') &&
+  SRC.style.includes('.cover-tmpl-headline') &&
+  SRC.style.includes('.cover-tmpl-editorial') &&
+  SRC.style.includes('.cover-tmpl-minimal'));
+
+// ============ 22. 长难句句法树状图与挂靠修饰弧线可视化 ============
+console.log('\n[22] 长难句句法树状图与挂靠修饰弧线可视化 (Syntax Dependency Arcs & Chunk Visualizer)');
+
+const structuredSentence = {
+  text: 'While headline inflation receded, persistent wage pressures continue to complicate policy.',
+  main_clause: 'persistent wage pressures continue to complicate policy',
+  chunks: [
+    { role: '让步状语从句 (Adverbial Clause)', text: 'While headline inflation receded' }
+  ]
+};
+
+const depAnalysis = API.rcsAnalyzeSyntaxDependencies(structuredSentence);
+ok('句法分析·主干骨架与修饰从句识别准确',
+  depAnalysis.nodes.length === 2 &&
+  depAnalysis.nodes[0].isMain === true &&
+  depAnalysis.nodes[1].depType === 'adverbial' &&
+  depAnalysis.dependencies.length === 1 &&
+  depAnalysis.dependencies[0].from === 'node-chunk-1' &&
+  depAnalysis.dependencies[0].to === 'node-main');
+
+// 纯原生 SVG 贝塞尔挂靠弧线图渲染
+const arcsSvg = API.rcsRenderSyntaxArcsSvg(depAnalysis, { width: 560 });
+ok('句法挂靠图·纯原生 SVG 贝塞尔曲线与节点元素生成完整',
+  arcsSvg.includes('<svg') &&
+  arcsSvg.includes('class="syntax-diagram-svg"') &&
+  arcsSvg.includes('class="syntax-curve"') &&
+  arcsSvg.includes('<polygon') && // 箭头
+  arcsSvg.includes('class="syntax-node-group"'));
+
+// 自动分块识别无标注原句
+const rawSentAnalysis = API.rcsAnalyzeSyntaxDependencies({
+  text: 'Although growth remained solid, financial conditions tightened substantially across markets.'
+});
+ok('句法分析·无结构化数据时智能自动切分从句修饰成分',
+  rawSentAnalysis.nodes.length >= 2 &&
+  rawSentAnalysis.dependencies.length >= 1 &&
+  rawSentAnalysis.dependencies[0].label.includes('状语'));
+
+// 完整可视化 HTML 盒子
+const vizHtml = API.rcsRenderSyntaxVisualizerHtml(structuredSentence);
+ok('句法挂靠图·图解容器 HTML 包含图例与 SVG 视口',
+  vizHtml.includes('syntax-visualizer-box') &&
+  vizHtml.includes('syntax-viz-title') &&
+  vizHtml.includes('syntax-roles-legend') &&
+  vizHtml.includes('syntax-diagram-svg'));
+
+ok('句法挂靠图·训练端交互展开按钮与 CSS 样式定义完备',
+  SRC.trainHtml.includes('js/syntax.js') &&
+  SRC.train.includes('btn-syntax-tree') &&
+  SRC.train.includes('syntax-tree-container') &&
+  SRC.style.includes('.syntax-visualizer-box') &&
+  SRC.style.includes('.syntax-diagram-svg'));
+
+// ============ 23. 研报/外刊 PDF 复制断词与合规噪声智能深度清洗管道 ============
+console.log('\n[23] 研报/外刊 PDF 复制断词与合规噪声智能深度清洗管道 (Smart PDF Ingestion Pipeline)');
+
+// 1. 印刷合字与特殊符号规范化
+const rawLigatures = 'The ﬁrst ﬂow of capital was eﬀective, showing “prudence” and ‘caution’—at 100\u00A0bps.';
+const cleanedLig = API.rcsNormalizeLigatures(rawLigatures);
+ok('深度清洗·印刷合字与智能引号规范化为标准 ASCII',
+  cleanedLig.includes('first') &&
+  cleanedLig.includes('flow') &&
+  cleanedLig.includes('effective') &&
+  cleanedLig.includes('"prudence"') &&
+  cleanedLig.includes("'caution'") &&
+  !cleanedLig.includes('\uFB01'));
+
+// 2. 连字符断行修复与真复合词保护
+const hyphenRaw = 'Central banks face in- flation risks and sub-\nstantially com- plicate policy, despite short-lived pre-pandemic debt-to-GDP traps.';
+const hyphenRepaired = API.rcsRepairHyphenation(hyphenRaw);
+ok('深度清洗·连字符折行修复拼接断词且严格保护真实复合词',
+  hyphenRepaired.repairedCount >= 3 &&
+  hyphenRepaired.text.includes('inflation') &&
+  hyphenRepaired.text.includes('substantially') &&
+  hyphenRepaired.text.includes('complicate') &&
+  hyphenRepaired.text.includes('short-lived') &&
+  hyphenRepaired.text.includes('pre-pandemic') &&
+  hyphenRepaired.text.includes('debt-to-GDP'));
+
+// 3. 券商合规免责声明与页眉页脚剥离
+const disclaimerRaw = `
+CONFIDENTIAL - DO NOT DISTRIBUTE
+Central banks navigating post-inflation landscape.
+
+IMPORTANT DISCLOSURES AND ANALYST CERTIFICATIONS
+Please see important disclosures on the last page.
+Author: Macro Strategy Team
+Page 14 of 28
+
+Policymakers remain cautious.
+All rights reserved.
+`;
+const strippedResult = API.rcsStripDisclaimersAndHeaders(disclaimerRaw);
+ok('深度清洗·精准剥离券商合规声明/页眉页脚/页码/作者噪音',
+  strippedResult.removedLinesCount >= 5 &&
+  !strippedResult.text.includes('CONFIDENTIAL') &&
+  !strippedResult.text.includes('IMPORTANT DISCLOSURES') &&
+  !strippedResult.text.includes('Macro Strategy Team') &&
+  !strippedResult.text.includes('Page 14 of 28') &&
+  strippedResult.text.includes('Central banks navigating post-inflation landscape.') &&
+  strippedResult.text.includes('Policymakers remain cautious.'));
+
+// 4. 深度清洗总管道测试
+const fullDirtyPdf = `
+CONFIDENTIAL - DO NOT DISTRIBUTE
+Page 1 of 5
+
+Central banks navigating the post-inflation landscape face in-
+flation risks, which are sub- stantially com-
+plicated by wage growth.
+
+Table of Contents
+DISCLAIMER: This report is prepared solely for institutional clients.
+
+Policymakers cannot rule out higher neutral rates.
+`;
+
+const deepCleanResult = API.rcsDeepCleanPassage(fullDirtyPdf);
+ok('深度清洗·总管道报告准确生成前后词数与噪音剥离统计',
+  deepCleanResult.hyphensRepaired >= 2 &&
+  deepCleanResult.disclaimersRemoved >= 4 &&
+  deepCleanResult.cleanedWordCount < deepCleanResult.originalWordCount &&
+  deepCleanResult.reductionRatio > 0 &&
+  deepCleanResult.cleaned.includes('inflation') &&
+  deepCleanResult.cleaned.includes('substantially') &&
+  deepCleanResult.cleaned.includes('complicated') &&
+  !deepCleanResult.cleaned.includes('CONFIDENTIAL') &&
+  !deepCleanResult.cleaned.includes('DISCLAIMER'));
+
+// 5. 制卡端与训练端界面深度清洗按钮存在性
+ok('深度清洗·制卡端与训练端深度清洗按钮与脚本引用完备',
+  SRC.indexHtml.includes('btnDeepCleanArticle') &&
+  SRC.indexHtml.includes('js/cleaner.js') &&
+  SRC.trainHtml.includes('btnDeepCleanPassage') &&
+  SRC.trainHtml.includes('js/cleaner.js') &&
+  SRC.sw.includes('./js/cleaner.js') &&
+  (SRC.sw.includes('rcs-v5-cache') || SRC.sw.includes('rcs-v4-cache')));
+
+// ============ 24. 【出版级美学】排版自适应微调与孤字消除器 (Smart Typesetting & Orphan Eliminator) ============
+console.log('\n[24] 【出版级美学】排版自适应微调与孤字消除器 (Smart Typesetting & Orphan Eliminator)');
+
+// 1. 孤字探测与消除算法
+{
+  const test1 = API.rcsDetectOrphans('Central banks face persistent inflation risks.');
+  ok('孤字消除·末尾短词成功识别并插入不换行空格',
+    test1.hasOrphan === true && test1.text.includes('inflation\u00A0risks.'));
+
+  const testLong = API.rcsDetectOrphans('A very detailed macroeconomic countermeasure.');
+  ok('孤字消除·末尾长词不误触发孤字掉行替换',
+    testLong.hasOrphan === false && testLong.text === 'A very detailed macroeconomic countermeasure.');
+
+  const testEmpty = API.rcsDetectOrphans('');
+  ok('孤字消除·空输入安全兜底',
+    testEmpty.hasOrphan === false && testEmpty.text === '');
+}
+
+// 2. HTML 标签安全防孤字处理
+{
+  const rawHtml = '<p>The Federal Reserve intends to curb price pressures.</p>';
+  const safeHtml = API.rcsPreventOrphansHtml(rawHtml);
+  ok('HTML防孤字·标签完整且末尾词被不换行空格绑定',
+    safeHtml.startsWith('<p>') && safeHtml.endsWith('</p>') &&
+    safeHtml.includes('price\u00A0pressures.') &&
+    !safeHtml.includes('<p\u00A0'));
+
+  const complexHtml = '<div class="quote"><mark class="hl-y">Benchmark</mark> decisions remain split.</div>';
+  const safeComplex = API.rcsPreventOrphansHtml(complexHtml);
+  ok('HTML防孤字·嵌套mark标签与类名不受破坏',
+    safeComplex.includes('<mark class="hl-y">Benchmark</mark>') &&
+    safeComplex.includes('remain\u00A0split.</div>'));
+}
+
+// 3. 临界高度弹性回缩微调测算 (Dynamic Fitting)
+{
+  const fitNormal = API.rcsCalculateDynamicFit(780, 828);
+  ok('弹性微调·正常高度不缩放且保持原高',
+    fitNormal.scale === 1 && fitNormal.paddingCompact === false && fitNormal.isOverflowing === false);
+
+  const fitMild = API.rcsCalculateDynamicFit(860, 828);
+  ok('弹性微调·轻度溢出(1.00-1.08x)自动回缩吸收至828px',
+    fitMild.scale >= 0.93 && fitMild.scale <= 0.99 &&
+    fitMild.paddingCompact === true && fitMild.isOverflowing === false && fitMild.adjustedHeight === 828);
+
+  const fitHeavy = API.rcsCalculateDynamicFit(950, 828);
+  ok('弹性微调·严重溢出(>1.08x)触发警告态并封顶缩放至0.92',
+    fitHeavy.scale === 0.92 && fitHeavy.isOverflowing === true && fitHeavy.paddingCompact === true);
+}
+
+// 4. 8px 基准网格与安全区辅助线 SVG 生成
+{
+  const gridSvg = API.rcsRenderGridOverlaySvg(621, 828);
+  ok('基准网格·纯原生SVG矢量绘制8px基线与3:4安全区',
+    gridSvg.includes('<svg class="grid-overlay-svg"') &&
+    gridSvg.includes('viewBox="0 0 621 828"') &&
+    gridSvg.includes('SAFETY MARGIN · 安全区') &&
+    gridSvg.includes('<rect x="36" y="48" width="549" height="732"'));
+}
+
+// 5. 卡片渲染层 options 连接
+{
+  const sampleCardGrid = API.rcsRenderCards(API.RCS_SAMPLE_DATA, {
+    theme: 'cream',
+    showGrid: true,
+    preventOrphans: true
+  })[0];
+  ok('卡片排版·opts.showGrid 与 opts.preventOrphans 顺利注入卡片DOM',
+    sampleCardGrid.includes('class="grid-overlay-svg"') &&
+    sampleCardGrid.includes('\u00A0'));
+}
+
+// ============ 25. 【专业研报】华尔街财务估值术语库与核心指标抽取器 (Financial Glossary Hub & Consensus Extractor) ============
+console.log('\n[25] 【专业研报】华尔街财务估值术语库与核心指标抽取器 (Financial Glossary Hub & Consensus Extractor)');
+
+// 1. 术语库知识密度与规范
+{
+  const glossary = API.RCS_FINANCIAL_GLOSSARY;
+  ok('术语库·收录超过60条顶级外资投行专业财务行话',
+    Array.isArray(glossary) && glossary.length >= 60);
+
+  const sampleTerm = glossary.find(t => t.term === 'WACC');
+  ok('术语库·词条字段完备（含标准定义与业余直译避坑提示）',
+    sampleTerm && sampleTerm.cn === '加权平均资本成本' &&
+    sampleTerm.category === 'valuation' &&
+    sampleTerm.definition.includes('DCF') &&
+    sampleTerm.pitfall.includes('字面直译'));
+
+  const reratingTerm = glossary.find(t => t.term === 'Rerating');
+  ok('术语库·覆盖市场乘数扩张关键行话 Rerating 与避坑说明',
+    reratingTerm && reratingTerm.cn.includes('估值重估') && reratingTerm.pitfall.includes('重新评级'));
+}
+
+// 2. 研报文本术语自动探测
+{
+  const reportText = `Goldman Sachs analysts highlighted that NVDA is undergoing a rapid Rerating, with EV/EBITDA multiples expanding while Capex remains resilient despite gross margin compression. Discount Rate and WACC assumptions were adjusted downward.`;
+  const detected = API.rcsDetectFinancialTerms(reportText);
+  ok('术语抽取·准确检出长文中出现的专有财务词汇与对应分类',
+    detected.length >= 4 &&
+    detected.some(t => t.term === 'Rerating') &&
+    detected.some(t => t.term === 'EV/EBITDA') &&
+    detected.some(t => t.term === 'Capex') &&
+    detected.some(t => t.term === 'WACC'));
+}
+
+// 3. 共识指标 (Consensus Metrics) 智能抽取
+{
+  const excerpt = `We reiterate our Overweight rating on NVDA with a refreshed Price Target of $210 (up from $180), trading at 32x FY26 P/E with robust 45% revenue CAGR.`;
+  const metrics = API.rcsExtractConsensusMetrics(excerpt);
+  ok('指标抽取·成功识别目标价、机构评级与估值倍数/复合增速',
+    metrics.length >= 3 &&
+    metrics.some(m => m.label === '机构评级' && m.value === 'Overweight') &&
+    metrics.some(m => m.label === '目标价 (PT)' && m.value.includes('$210')) &&
+    metrics.some(m => m.label === '估值倍数' && m.value === '32x'));
+}
+
+// 4. 深度卡片与速查抽屉 HTML 组件生成
+{
+  const mockTerms = [
+    { term: 'WACC', cn: '加权平均资本成本', category: 'valuation', definition: '融资资本成本率', pitfall: '切忌字面直译' },
+    { term: 'EV/EBITDA', cn: '企业价值倍数', category: 'valuation', definition: '企业价值乘数', pitfall: 'EV是企业价值' }
+  ];
+  const cardHtml = API.rcsRenderFinancialGlossaryCard(mockTerms);
+  ok('术语卡渲染·规范生成符合 621×828 规格的投行研报术语卡结构',
+    cardHtml.includes('INSTITUTIONAL GLOSSARY') &&
+    cardHtml.includes('fin-term-item') &&
+    cardHtml.includes('WACC') &&
+    cardHtml.includes('加权平均资本成本') &&
+    cardHtml.includes('⚠ 避坑提示:'));
+
+  const drawerHtml = API.rcsRenderFinancialDrawerHtml(mockTerms, [{ label: '目标价', value: '$210' }]);
+  ok('速查抽屉·成功渲染共识指标网格与避坑提示胶囊',
+    drawerHtml.includes('fin-metrics-grid') &&
+    drawerHtml.includes('$210') &&
+    drawerHtml.includes('fin-drawer-term-row') &&
+    drawerHtml.includes('WACC'));
+}
+
+// 5. 制卡端条件式出卡 (includeFinancialCard)
+{
+  const sampleWithFin = clone(API.RCS_SAMPLE_DATA);
+  sampleWithFin.financial_terms = [
+    { term: 'Terminal Value', cn: '终值 / 终期价值', category: 'valuation', definition: '永续现金流折现', pitfall: '切忌直译为终止价值' }
+  ];
+  const cards = API.rcsRenderCards(sampleWithFin, { includeFinancialCard: true });
+  ok('整套排版·当传入 financial_terms 且启用时无缝附加投行术语卡',
+    cards.some(c => c.includes('data-kind="financial"') && c.includes('Terminal Value')));
+}
+
+// ============ 26. 【学习进阶】精读学习热力图与艾宾浩斯复习日历 (Study Heatmap & Retention Calendar) ============
+console.log('\n[26] 【学习进阶】精读学习热力图与艾宾浩斯复习日历 (Study Heatmap & Retention Calendar)');
+
+// 1. 连续打卡天数 (Streaks) 计算
+{
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const twoDaysAgo = new Date(Date.now() - 86400000 * 2).toISOString().slice(0, 10);
+  const threeDaysAgo = new Date(Date.now() - 86400000 * 3).toISOString().slice(0, 10);
+
+  const streakData = [threeDaysAgo, twoDaysAgo, yesterday, today];
+  const res = API.rcsCalculateStreaks(streakData);
+  ok('连击统计·连续4天打卡精准识别当前连击与最长连击为4',
+    res.currentStreak === 4 && res.longestStreak === 4 && res.totalDaysActive === 4);
+
+  const brokenStreak = ['2026-01-01', '2026-01-02', '2026-01-03', yesterday, today];
+  const brokenRes = API.rcsCalculateStreaks(brokenStreak);
+  ok('连击统计·历史断签时不影响最长记录并准确计算当前连击',
+    brokenRes.currentStreak === 2 && brokenRes.longestStreak === 3 && brokenRes.totalDaysActive === 5);
+
+  const emptyRes = API.rcsCalculateStreaks([]);
+  ok('连击统计·空打卡数组安全归零',
+    emptyRes.currentStreak === 0 && emptyRes.longestStreak === 0 && emptyRes.totalDaysActive === 0);
+}
+
+// 2. 365天 GitHub 风格年度热力图 SVG 绘制
+{
+  const dates = ['2026-03-01', '2026-03-02', '2026-04-15', '2026-05-20'];
+  const svg = API.rcsGenerateStudyHeatmapSvg(dates, 2026);
+  ok('热力图·生成完整53周SVG网格矩阵并对活跃日期上绿色高亮',
+    svg.includes('<svg class="heatmap-svg"') &&
+    svg.includes('data-date="2026-03-01"') &&
+    svg.includes('fill="#9be9a8"'));
+}
+
+// 3. 艾宾浩斯未来14天复习负荷预测与柱状图
+{
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const mockSrs = [
+    { id: 1, nextReview: todayStr },
+    { id: 2, nextReview: todayStr },
+    { id: 3, nextReview: new Date(Date.now() + 86400000).toISOString().slice(0, 10) },
+    { id: 4, nextReview: new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10) },
+  ];
+  const forecast = API.rcsCalculateReviewForecast(mockSrs, 14);
+  ok('复习预测·准确聚合未来14天每日到期卡片负荷',
+    forecast.length === 14 &&
+    forecast[0].isToday === true &&
+    forecast[0].count === 2 &&
+    forecast[1].count === 1 &&
+    forecast[3].count === 1);
+
+  const forecastSvg = API.rcsRenderRetentionForecastSvg(forecast);
+  ok('复习图表·今日积压标红(#ef4444)而未来排程标蓝(#3b82f6)',
+    forecastSvg.includes('<svg class="retention-forecast-svg"') &&
+    forecastSvg.includes('fill="#ef4444"') &&
+    forecastSvg.includes('fill="#3b82f6"'));
+}
+
+// 4. 成长看板集成热力图与日历面板
+{
+  const panelHtml = API.rcsRenderRetentionCalendarPanelHtml(['2026-05-01'], []);
+  ok('面板组装·成功集成连击徽章、热力图容器与14天排程预测',
+    panelHtml.includes('retention-streak-bar') &&
+    panelHtml.includes('heatmap-svg') &&
+    panelHtml.includes('retention-forecast-svg'));
+
+  const stats = API.rcsAggregateDashboardStats();
+  const dashHtml = API.rcsRenderDashboardContent(stats);
+  ok('看板贯通·个人精读能力画像整体嵌入打卡热力图与复习预测面板',
+    dashHtml.includes('retention-calendar-panel') &&
+    dashHtml.includes('当前连续打卡') &&
+    dashHtml.includes('艾宾浩斯未来 14 天复习负荷预测'));
+}
+
+// ============ 27. 【跨端沉淀】双语精读执行简报与社交竖向长图拼接器 (Executive Briefing & Social Strip Stitcher) ============
+console.log('\n[27] 【跨端沉淀】双语精读执行简报与社交竖向长图拼接器 (Executive Briefing & Social Strip Stitcher)');
+
+// 1. 双语精读执行简报 Markdown 生成
+{
+  const briefingMd = API.rcsGenerateExecutiveBriefing(API.RCS_SAMPLE_DATA, API.RCS_SAMPLE_ARTICLE);
+  ok('执行简报·生成标准化高密度双语Markdown执行简报',
+    briefingMd.includes('# 📑') &&
+    briefingMd.includes('核心论点速览 (Executive Summary)') &&
+    briefingMd.includes('## 📖 逐段中英精读与重点词汇') &&
+    briefingMd.includes('Passage 01') &&
+    briefingMd.includes('## 🌳 重点长难句结构拆解') &&
+    briefingMd.includes('## 🎯 认识论对冲与语气强弱') &&
+    briefingMd.includes('## ✍️ 思考输出实战任务'));
+}
+
+// 2. 长图拼接器 (Stitcher) 尺寸测算
+{
+  const mockBitmaps = [
+    { width: 1242, height: 1656 },
+    { width: 1242, height: 1656 },
+    { width: 1242, height: 1656 }
+  ];
+  const stitchRes = API.rcsStitchCardBitmaps(mockBitmaps, { width: 1242, height: 1656, gap: 32, padding: 36 });
+  const expectedH = 36 * 2 + 3 * 1656 + 2 * 32; // 72 + 4968 + 64 = 5104
+  const expectedW = 1242 + 36 * 2; // 1314
+  ok('长图拼接·纯原生几何测算长图总宽度与总高度',
+    stitchRes.totalCards === 3 &&
+    stitchRes.totalW === expectedW &&
+    stitchRes.totalH === expectedH);
+}
+
+// 3. UI 按钮与前端配置完整性校验
+{
+  ok('UI与PWA·制卡端长图导出、简报导出与安全辅助线控件齐备',
+    SRC.indexHtml.includes('id="btnExportLongStrip"') &&
+    SRC.indexHtml.includes('id="btnExportBriefing"') &&
+    SRC.indexHtml.includes('id="chkPreventOrphans"') &&
+    SRC.indexHtml.includes('id="chkShowGrid"') &&
+    SRC.indexHtml.includes('js/typeset.js') &&
+    SRC.indexHtml.includes('js/financial_glossary.js') &&
+    SRC.indexHtml.includes('js/retention_calendar.js') &&
+    SRC.indexHtml.includes('js/briefing.js'));
+
+  ok('UI与PWA·训练端投行术语库按钮、搜索弹窗与脚本加载齐备',
+    SRC.trainHtml.includes('id="btnFinGlossary"') &&
+    SRC.trainHtml.includes('id="finGlossaryDialog"') &&
+    SRC.trainHtml.includes('id="finSearchInput"') &&
+    SRC.trainHtml.includes('id="btnDetectPassageFin"') &&
+    SRC.trainHtml.includes('js/typeset.js') &&
+    SRC.trainHtml.includes('js/financial_glossary.js') &&
+    SRC.trainHtml.includes('js/retention_calendar.js') &&
+    SRC.trainHtml.includes('js/briefing.js'));
+
+  ok('UI与PWA·Service Worker 升级至 v5 离线缓存包含全部 4 个新模块',
+    SRC.sw.includes('rcs-v5-cache') &&
+    SRC.sw.includes('./js/typeset.js') &&
+    SRC.sw.includes('./js/financial_glossary.js') &&
+    SRC.sw.includes('./js/retention_calendar.js') &&
+    SRC.sw.includes('./js/briefing.js'));
+
+  ok('UI与PWA·CSS 包含金融深度卡、热力图、连击胶囊与网格辅助线样式',
+    SRC.style.includes('.financial-card-box') &&
+    SRC.style.includes('.fin-drawer-body') &&
+    SRC.style.includes('.retention-calendar-panel') &&
+    SRC.style.includes('.heatmap-svg') &&
+    SRC.style.includes('.grid-overlay-svg'));
+}
+
+// 4. 生态闭环与深度优化回归校验 (P0/P1)
+{
+  // 4.1 错题账本统一 Schema 与单行复制校验
+  const mockLedger = {
+    version: '1.0',
+    updatedAt: new Date().toISOString(),
+    mistakes: [
+      {
+        id: 'cloze-1',
+        createdAt: '2026-10-16T12:00:00.000Z',
+        type: 'cloze',
+        category: 'core_predicate',
+        genre: 'AI 顶会/生物计算论文',
+        textEn: 'Geometric graph neural networks capture equivariant molecular symmetries accurately.',
+        promptCn: '填空考核',
+        studentAnswer: 'equivalent',
+        modelAnswerCn: 'equivariant (等变性)',
+        feedbackCn: '注意区分 equivariant 与 invariant',
+        status: 'pending'
+      },
+      {
+        id: 'legacy-1',
+        createdAt: '2026-10-15T08:00:00.000Z',
+        type: 'comprehension',
+        category: 'variant_view',
+        genre: '外资宏观研报',
+        quote: 'The Fed held rates steady despite upside surprises in core inflation prints.',
+        questionTitle: '理解差异观点',
+        userAnswer: 'Divergence ignored',
+        feedback: '作者强调市场对核心通胀粘性的预期差异导致估值重构。'
+      }
+    ]
+  };
+
+  const filteredAll = API.rcsFilterMistakes(mockLedger, { category: 'all', search: '' });
+  const filteredVariant = API.rcsFilterMistakes(mockLedger, { category: 'variant_view' });
+  const filteredCloze = API.rcsFilterMistakes(mockLedger, { search: 'equivariant' });
+  ok('错题闭环·双Schema兼容过滤与新类别检索平稳',
+    filteredAll.length === 2 &&
+    filteredVariant.length === 1 &&
+    filteredCloze.length === 1 &&
+    filteredVariant[0].id === 'legacy-1');
+
+  // rcsAddMistake 新增入账
+  const added = API.rcsAddMistake(mockLedger, {
+    category: 'comparative_divergence',
+    genre: 'AI 顶会/生物计算论文',
+    textEn: 'Ablation experiments prove that the scaffold hop improves binding affinity.',
+    promptCn: '对比分歧识别',
+    studentAnswer: 'no hop',
+    modelAnswerCn: 'scaffold hop (骨架跃迁)',
+    feedbackCn: '分歧在于骨架跃迁是否破坏了原有药效团构象',
+    status: 'pending'
+  });
+  ok('错题闭环·rcsAddMistake 新增错题自动生成ID且入账成功',
+    added.id && mockLedger.mistakes.length === 3 && mockLedger.mistakes[0].id === added.id);
+
+  // rcsExportSkillErrorLog 单行复制格式
+  const exportedLog = API.rcsExportSkillErrorLog(mockLedger);
+  const logLines = exportedLog.trim().split('\n');
+  ok('错题闭环·rcsExportSkillErrorLog 导出格式符合 YYYY-MM-DD | Reading | Error Type | Original Clause | Micro Fix',
+    logLines.length === 3 &&
+    logLines[0].includes(' | Reading | ') &&
+    logLines[0].includes('scaffold hop') &&
+    logLines[1].includes('equivariant') &&
+    logLines[2].includes('upside surprises'));
+
+  // 4.2 卡片估算动态感知金融深度卡开关
+  const est18 = API.rcsEstimatePublicCards(API.RCS_SAMPLE_DATA);
+  const est19 = API.rcsEstimatePublicCards(API.RCS_SAMPLE_DATA, { includeFinancialCard: true });
+  ok('制卡核心·动态卡片估算支持 includeFinancialCard 开关 (18 vs 19)',
+    est18 === 18 && est19 === 19);
+
+  // 4.3 AI-for-Science / 生物计算与药物发现专有词库
+  const wAffinity = API.rcsLookupWord('affinity');
+  const wConform = API.rcsLookupWord('conformation');
+  const wEquiv = API.rcsLookupWord('equivariant');
+  const wScaffold = API.rcsLookupWord('scaffold');
+  const wPharm = API.rcsLookupWord('pharmacophore');
+  const wHomophily = API.rcsLookupWord('homophily');
+  const wAblation = API.rcsLookupWord('ablation');
+  ok('词库强化·AI for Science / 药物计算深度词库检索精准',
+    wAffinity && wAffinity.source.startsWith('lexicon') && wAffinity.cn.includes('亲和力') &&
+    wConform && wConform.source.startsWith('lexicon') && wConform.cn.includes('构象') &&
+    wEquiv && wEquiv.source.startsWith('lexicon') && wEquiv.cn.includes('等变') &&
+    wScaffold && wScaffold.source.startsWith('lexicon') && wScaffold.cn.includes('骨架') &&
+    wPharm && wPharm.source.startsWith('lexicon') && wPharm.cn.includes('药效团') &&
+    wHomophily && wHomophily.source.startsWith('lexicon') && wHomophily.cn.includes('同配') &&
+    wAblation && wAblation.source.startsWith('lexicon') && wAblation.cn.includes('消融'));
+
+  // 4.4 排版防孤字：严格保护英文句段中的原生 ASCII 空格
+  const htmlRawEn = '<div class="lang-en">The terminal rate may stay higher for longer.</div>';
+  const htmlProcessedEn = API.rcsPreventOrphansHtml(htmlRawEn);
+  const htmlHeading = '<h1>Federal Reserve Rate Hold</h1>';
+  const htmlProcessedHeading = API.rcsPreventOrphansHtml(htmlHeading);
+  ok('排版引擎·lang-en 英文研读句段不注入nbsp且标题依然防孤字',
+    !htmlProcessedEn.includes('\u00A0') &&
+    htmlProcessedHeading.includes('Rate\u00A0Hold'));
+
+  // 4.5 UI 交互控件完备性校验
+  ok('UI交互·对比切片双侧清洗与技能账本一键导出按钮齐备',
+    SRC.trainHtml.includes('id="btnDeepCleanA"') &&
+    SRC.trainHtml.includes('id="btnDeepCleanB"') &&
+    SRC.trainHtml.includes('id="btnCopySkillErrorLog"') &&
+    SRC.trainHtml.includes('AI4S 科研论文') &&
+    SRC.trainHtml.includes('data-cat="variant_view"') &&
+    SRC.trainHtml.includes('data-cat="valuation_logic"') &&
+    SRC.trainHtml.includes('data-cat="comparative_divergence"') &&
+    SRC.indexHtml.includes('id="chkFinancialCard"'));
+}
+
+// ============ 28. 【跨模块全链路闭环】AI4S 科研论文专精与错题-闪卡-成长画像契约集成 ============
+console.log('\n[28] 【跨模块全链路闭环】AI4S 科研论文专精与错题-闪卡-成长画像契约集成 (AI4S Track & Cross-Module Contract Integration)');
+
+// 1. AI4S 顶刊科研论文训练弧线与 Prompt 规则
+{
+  ok('AI4S专精·5 轮专精弧线包含 5 阶段完整科学论证闭环',
+    Array.isArray(TRAIN.ARC_AI4S_5) && TRAIN.ARC_AI4S_5.length === 5 &&
+    TRAIN.ARC_AI4S_5[0].focus.includes('研究范式') &&
+    TRAIN.ARC_AI4S_5[1].focus.includes('先验约束') &&
+    TRAIN.ARC_AI4S_5[2].focus.includes('消融因果链') &&
+    TRAIN.ARC_AI4S_5[3].focus.includes('局限性边界') &&
+    TRAIN.ARC_AI4S_5[4].focus.includes('审稿视角'));
+
+  ok('AI4S专精·3 轮快速弧线收尾包含顶刊审稿人输出',
+    Array.isArray(TRAIN.ARC_AI4S_3) && TRAIN.ARC_AI4S_3.length === 3 &&
+    TRAIN.ARC_AI4S_3[2].focus.includes('审稿视角'));
+
+  ok('AI4S专精·rcsIsAi4sGenre 准确识别 AI4S、顶会与生物计算论文体裁',
+    TRAIN.rcsIsAi4sGenre('AI4S 科研论文') === true &&
+    TRAIN.rcsIsAi4sGenre('AI 顶会/生物计算论文') === true &&
+    TRAIN.rcsIsAi4sGenre('Nature Machine Intelligence') === true &&
+    TRAIN.rcsIsAi4sGenre('投行研报') === false);
+
+  ok('AI4S专精·rcsGetArc 根据体裁动态自适应选择 AI4S 弧线',
+    TRAIN.rcsGetArc('AI4S 科研论文', 5) === TRAIN.ARC_AI4S_5 &&
+    TRAIN.rcsGetArc('AI4S 科研论文', 3) === TRAIN.ARC_AI4S_3 &&
+    TRAIN.rcsGetArc('投行研报', 5) === TRAIN.ARC_RESEARCH_5);
+
+  const ai4sRules = TRAIN.rcsBuildAi4sPromptRules(2, 5);
+  ok('AI4S专精·第 2 轮 Prompt 规则包含物理/生物先验与等变性要求',
+    ai4sRules.includes('物理/生物先验约束') && ai4sRules.includes('equivariance'));
+}
+
+// 2. 跨模块数据流无缝打通：shadow/cloze -> mistake -> SRS -> dashboard
+{
+  // 模拟从 shadow.js 和 cloze.js 生成错题
+  const shadowMistake = API.rcsCreateShadowMistake(
+    { score: 68, rating: 'needs_work', words: [{ word: 'equivariant', status: 'omitted' }] },
+    'We capture equivariant molecular symmetries accurately.',
+    'AI4S 科研论文'
+  );
+  ok('跨模块·口语跟读错题生成规范字段',
+    shadowMistake.source === 'shadow_eval' &&
+    shadowMistake.category === 'output_synthesis' &&
+    (shadowMistake.textEn || shadowMistake.quote).includes('equivariant'));
+
+  const clozeMistake = API.rcsCreateClozeMistake(
+    { word: 'equivariance', category: 'confusables' },
+    'invariance',
+    'The architecture enforces SE(3) equivariance across Euclidean space.',
+    'AI4S 科研论文'
+  );
+  ok('跨模块·主动完形填空错题生成规范字段',
+    clozeMistake.source === 'cloze_recall' &&
+    clozeMistake.userAnswer === 'invariance' &&
+    clozeMistake.correctAnswer === 'equivariance');
+
+  // 统一入账至 ledger 并持久化
+  const testLedger = { mistakes: [] };
+  const addedShadow = API.rcsAddMistake(testLedger, shadowMistake);
+  const addedCloze = API.rcsAddMistake(testLedger, clozeMistake);
+  ok('跨模块·不同源错题成功由 rcsAddMistake 统一注入账本',
+    testLedger.mistakes.length === 2 &&
+    testLedger.mistakes[0].id === addedCloze.id &&
+    testLedger.mistakes[1].id === addedShadow.id);
+
+  // 艾宾浩斯 SM-2 算法推进与保留
+  const sm2Next = API.rcsCalculateSM2({ repetitions: 0, interval: 1, easeFactor: 2.5 }, 4);
+  addedCloze.srs = sm2Next;
+  ok('跨模块·错题可挂载并推进 SM-2 记忆参数 (repetitions: 1, interval: 1)',
+    addedCloze.srs.repetitions === 1 && addedCloze.srs.interval === 1);
+
+  // 再次入账/更新时严格保住已积累的 srs 参数
+  const updatedCloze = API.rcsAddMistake(testLedger, { ...addedCloze, studentAnswer: 'invariance (2nd review)' });
+  ok('跨模块·更新错题时无缝保留已有的 srs 调度元数据',
+    testLedger.mistakes[0].srs && testLedger.mistakes[0].srs.repetitions === 1);
+
+  // SRS 调度器直接感知到带有 srs 的错题
+  global.localStorage.setItem('rcs.train.ledger.v1', JSON.stringify(testLedger.mistakes));
+  const dueResult = API.rcsGetDueSrsItems();
+  ok('跨模块·rcsGetDueSrsItems 能自动提取待复习的错题与全量归一化卡片',
+    dueResult && Array.isArray(dueResult.dueItems) && Array.isArray(dueResult.allItems));
+
+  // 成长画像能够处理包含研报与 AI4S 维度的聚合数据
+  const mockRounds = [
+    {
+      gen: { title: 'AI4S 模型先验', excerpt: 'Equivariant models maintain geometric symmetries under SE(3) transformations.' },
+      answers: { q1: 'equivariance preserves coordinate transformation' },
+      grade: {
+        overall_score: 88,
+        items: [
+          { id: 'q1', verdict: 'correct', score: 18, feedback_cn: '准确理解等变性' }
+        ]
+      }
+    }
+  ];
+  global.localStorage.setItem('rcs.train.v1', JSON.stringify({
+    passage: 'Equivariant models maintain geometric symmetries.',
+    rounds: mockRounds
+  }));
+  const dashStats = API.rcsAggregateDashboardStats();
+  ok('跨模块·成长画像引擎顺利聚合训练记录并生成能力维度雷达',
+    dashStats && dashStats.totalWordsStudied > 0 && Array.isArray(dashStats.dimensions) && dashStats.dimensions.length === 5);
+}
+
 // ============ 汇总 ============
 console.log(`\n${'='.repeat(46)}`);
 if (fails.length) {
@@ -1305,3 +2252,4 @@ if (fails.length) {
   process.exit(1);
 }
 console.log(`✓ 全部 ${pass} 项通过`);
+

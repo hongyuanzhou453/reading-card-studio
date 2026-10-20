@@ -29,6 +29,8 @@
     </select>
     <button class="btn btn-ghost btn-sm" id="btnExportPublic" disabled>⇣ 导出公开套图</button>
     <button class="btn btn-ghost btn-sm" id="btnExportFull" disabled>⇣ 导出完整版</button>
+    <button class="btn btn-ghost btn-sm" id="btnExportLongStrip" disabled title="纯前端将卡片无损拼接为小红书/知乎爆款竖向长图">📜 导出长图条</button>
+    <button class="btn btn-ghost btn-sm" id="btnExportBriefing" disabled title="导出适配 Notion / 微信公众号的双语精读执行简报">📝 导出执行简报</button>
     <button class="btn btn-ghost btn-sm" id="btnSettings">⚙ 设置</button>
   </header>
 
@@ -42,6 +44,7 @@
             <button type="button" class="btn-text-tool" id="btnOpenResearchLibrary" style="color:var(--accent,#8a5a1f);font-weight:600" title="从本地 2.8 万篇外资投行研报库直接选材与黄金切片">📚 研报智库选材</button>
             <button type="button" class="btn-text-tool" id="btnOpenSlicer" title="针对长文研报自动推荐最佳 150-380 词黄金选段">✂️ 智能切片</button>
             <button type="button" class="btn-text-tool" id="btnCleanArticle" title="自动合并折行连字、去除多余空行软回车、清理页码">✨ 整理排版</button>
+            <button type="button" class="btn-text-tool" id="btnDeepCleanArticle" title="深度剥离券商免责合规噪音、修复连字符断词与印刷合字">⚡ 深度清洗</button>
           </div>
         </div>
         <textarea id="article" rows="10" placeholder="Paste the English passage here…"></textarea>
@@ -128,6 +131,15 @@
       <h2>卡片外观与排版</h2>
       <div class="field-row">
         <div class="field">
+          <label for="coverTemplate">小红书封面模板</label>
+          <select id="coverTemplate">
+            <option value="classic">经典拆解风 (默认)</option>
+            <option value="headline_impact">大字报冲击风 (小红书爆款)</option>
+            <option value="editorial_split">左右社论风 (深度外刊感)</option>
+            <option value="minimal_clean">瑞士极简风 (冷淡国际感)</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="theme">主题风格</label>
           <select id="theme">
             <optgroup label="经典纸笺">
@@ -143,6 +155,8 @@
             </optgroup>
           </select>
         </div>
+      </div>
+      <div class="field-row">
         <div class="field">
           <label for="density">排版密度</label>
           <select id="density">
@@ -157,13 +171,54 @@
           <label for="watermark">水印 / 账号名</label>
           <input type="text" id="watermark" placeholder="@我的精读账号" />
         </div>
-        <div class="field" style="display:flex;align-items:center;padding-top:18px;">
+        <div class="field" style="display:flex;align-items:center;padding-top:18px;gap:14px;flex-wrap:wrap;">
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;user-select:none;">
             <input type="checkbox" id="chkAutoFit" checked />
-            <span>智能防溢出自适应 (Auto-fit)</span>
+            <span>智能防溢出</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;user-select:none;">
+            <input type="checkbox" id="chkPreventOrphans" checked />
+            <span>孤字防掉行</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;user-select:none;">
+            <input type="checkbox" id="chkShowGrid" />
+            <span>8px 网格与安全区辅助线</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;user-select:none;" title="开启后自动识别文中投行财务术语并附加第 19 张术语精讲卡">
+            <input type="checkbox" id="chkFinancialCard" />
+            <span>附加投行术语卡</span>
           </label>
         </div>
       </div>
+
+      <details class="json-editor" id="stampDetails" style="margin-top:6px">
+        <summary>✦ 创作者专属印章与期号徽章</summary>
+        <div style="padding:10px 0;display:flex;flex-direction:column;gap:8px;">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;user-select:none;">
+            <input type="checkbox" id="chkCreatorStamp" />
+            <span>启用右上角创作者印章 (Stamp)</span>
+          </label>
+          <div class="field-row" style="margin-top:4px">
+            <div class="field">
+              <label for="stampStyle">印章质感</label>
+              <select id="stampStyle">
+                <option value="wax_seal">火漆红蜡印 (Wax Seal)</option>
+                <option value="red_stamp">双圈仿红墨 (Red Ink)</option>
+                <option value="tape_tag">极简和纸胶带 (Tape)</option>
+                <option value="gold_foil">金箔流光浮雕 (Gold Foil)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stampText">印章大字</label>
+              <input type="text" id="stampText" placeholder="ALPHA NOTE" value="ALPHA NOTE" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="stampSubtext">期号 / 编号</label>
+            <input type="text" id="stampSubtext" placeholder="ISSUE #01" value="ISSUE #01" />
+          </div>
+        </div>
+      </details>
 
       <details class="json-editor" id="jsonDetails">
         <summary>数据 JSON（改英文原文类问题用这里）</summary>
@@ -271,11 +326,24 @@
   <script src="js/validate.js"></script>
   <script src="js/glossary.js"></script>
   <script src="js/sample.js"></script>
+  <script src="js/typeset.js"></script>
+  <script src="js/financial_glossary.js"></script>
+  <script src="js/retention_calendar.js"></script>
+  <script src="js/briefing.js"></script>
   <script src="js/render.js"></script>
   <script src="js/export.js"></script>
   <script src="js/critic.js"></script>
   <script src="js/slicer.js"></script>
+  <script src="js/syntax.js"></script>
+  <script src="js/cleaner.js"></script>
   <script src="js/app.js"></script>
   <script src="js/research_picker.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

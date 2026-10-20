@@ -1,22 +1,23 @@
 # HANDOFF — Reading Card Studio 工程交接与架构维护指南
 
-> 最后更新：2026-10-02 · 工作目录：`/Users/zhouhongyuan/Desktop/English`
+> 当前协作入口：每轮先读 [AGENTS.md](./AGENTS.md) 和 [AGENT_STATUS.md](./AGENT_STATUS.md)。本文件保留工程背景；下文日期、测试数量与功能结论是历史快照，不代替当前任务板或本次验证结果。
+
+> 最后更新：2026-10-07 · 工作目录：`/Users/zhouhongyuan/Desktop/English`
 > GitHub 私有仓库：`https://github.com/hongyuanzhou453/reading-card-studio`
-> 接手第一步：`cd reading-card-studio && node test.js`（确保 225 项全绿）→ 读本文件 → 读 `CLAUDE.md`
+> 接手第一步：`cd reading-card-studio && node test.js`（确保 319 项全绿）→ 读本文件 → 读 `CLAUDE.md`
 
 ---
 
 ## 1. 系统现状与最新里程碑
 
-- **最新进展 (2026-10)**：**全方位深度优化交付**，多篇研报宏观对比模式与本地 **[外资研报智能分析系统 (foreign-research-reports)](https://github.com/hongyuanzhou453/foreign-research-reports)** 达到无缝协同。
+- **最新进展 (2026-10)**：**全方位深度优化与高阶功能矩阵交付**，覆盖 28 个测试大项，AI4S 科研论文专精、多篇研报宏观对比模式、投行财务估值抽取、艾宾浩斯复习日历与本地 **[外资研报智能分析系统 (foreign-research-reports)](https://github.com/hongyuanzhou453/foreign-research-reports)** 达到无缝协同。
   - **全库 3.4 万篇研报动态对比挖掘**：研报库 `/api/study-pairs?q=...` 支持对任意公司或主题（如 NVDA, 苹果, 比亚迪, ASML, 降息）动态匹配不同顶级投行的对决研报；
-  - **选材抽屉即时检索与快捷筛选芯片**：`public/js/research_picker.js` 支持在机构对比组中即时关键词键入与分类芯片一键过滤，兼顾离线内置兜底；
-  - **双角色多模态伴读流水线 (`playComparative`)**：`public/js/tts.js` 与 `public/js/train.js` 支持研报 A 与研报 B 差异化音色（美音 / 英音）交替演播与单段独立口音发音；
-  - **投行研报与宏观对比高阶词库扩充**：`public/js/vocab.js` 扩充 25+ 核心术语（`divergence`, `derating`, `consensus`, `headwind`, `ebitda`, `moat`, `overhang` 等）；
-  - **双通道研报录入与并排阅读器**：`public/train.html` 与 `public/js/train.js` 支持 Passage A 与 Passage B 独立装载、券商评级标签与字数健康指示，支持 Side-by-Side 并排及折叠伴读；
-  - **宏观对比教研弧线 (`ARC_COMPARE_5` / `ARC_COMPARE_3`)**：围绕「评级锚点与共识偏离」、「认识论对冲与确信度温差」、「商业假设与下行防御对决」、「估值传导与乘数分野」、「买方决策与横向英文 Memo」5 轮渐进出题；
-  - **认知盲区与 NotebookLM 多空辩论播客 (`ledger.js`)**：内置 `comparative_divergence` 考点分类，生成投行双首席分析师闭门交锋 Prompt；
-  - **自动化测试套件扩充至 225 项（15 个测试大项，100% 全部通过）**。
+  - **华尔街财务估值术语库与共识抽取 (`financial_glossary.js`)**：内置 70+ 核心行话（WACC, EV/EBITDA, Rerating, Capex 等），智能抽取目标价 (PT)、评级与估值倍数；
+  - **出版级美学排版与防孤字消除 (`typeset.js`)**：智能消除排版孤字掉行、8px 基准网格与安全辅助线、828px 临界高度弹性回缩自适应；
+  - **艾宾浩斯复习日历与年度贡献热力图 (`retention_calendar.js`, `srs.js`)**：365 天 GitHub 风格 SVG 热力图、连续打卡天数统计与未来 14 天到期复习负荷预测；
+  - **双语精读执行简报与社交长图拼接 (`briefing.js`)**：一键生成适配 Notion/Obsidian 高密度双语简报，纯前端 Canvas 无损拼接小红书/知乎爆款竖向长图；
+  - **长难句句法挂靠弧线图 (`syntax.js`) 与 原生口语跟读评测 (`shadow.js`)**；
+  - **自动化测试套件扩充至 319 项（28 个测试大项，100% 全部通过）**。
 - **零 npm 运行时依赖与零构建契约**：
   - 前端为纯原生 Vanilla JS 全局脚本，切勿引入 Webpack/Vite/Rollup 等构建打包器；
   - 服务端使用 Node.js 18+ 内置原生 `http` 模块，保持单文件极简架构。
@@ -36,10 +37,20 @@
 | `reading-card-studio/public/js/vocab.js` | 划词点查与生词本引擎 | 三级阶梯匹配（Deck教研 > 内置核心词库 > 词干派生）；收录 250+ 高频金融专精词汇；RFC 4180 Anki CSV 导出。 |
 | `reading-card-studio/public/js/ledger.js` | 弱点错题与 NotebookLM 协同 | 6 维考点分类（含 `comparative_divergence`）；导出带段落编号锚点的 Markdown 专精源与多空辩论播客调优 Prompt。 |
 | `reading-card-studio/public/js/train.js` | AI 精读教练业务流 | 5 轮单篇进阶、投行专精与多篇宏观对比对练；弱点追打机制；每题上限 3 次追问；整场总评生成。 |
+| `reading-card-studio/public/js/typeset.js` | 出版级美学排版与孤字消除 | 纯原生 HTML 防孤字掉行处理、8px 经典网格、小红书安全区辅助线与临界高度自适应。 |
+| `reading-card-studio/public/js/financial_glossary.js` | 财务估值行话库与共识指标 | 收录 70+ 外资投行专业财务词汇与避坑提示；智能抽取评级、目标价 (PT) 与估值倍数。 |
+| `reading-card-studio/public/js/retention_calendar.js` | 贡献热力图与复习排程日历 | 365 天 GitHub 风格 SVG 热力图、打卡连击统计与 SM-2 未来 14 天复习负荷预测。 |
+| `reading-card-studio/public/js/briefing.js` | 执行简报与长图拼接器 | 生成双语 Markdown 执行简报；纯原生 Canvas 竖向长图无损拼接导出。 |
+| `reading-card-studio/public/js/cloze.js` | 智能完形填空与主动回忆流 | 考点自适应挖空、提示掩码、即时翻牌判定与失误转错题。 |
+| `reading-card-studio/public/js/shadow.js` | 原生口语跟读与发音评测 | 原生 Web Speech 识别、动态规划对齐打分、逐词标色。 |
+| `reading-card-studio/public/js/dashboard.js` | 个人能力画像与成长看板 | 原生 SVG 5 维雷达图、资产聚合、精读词量统计与等级判定。 |
+| `reading-card-studio/public/js/srs.js` | 艾宾浩斯间隔重复闪卡 | 原生 SM-2 算法调度、3D 翻转卡片与 4 档复习反馈。 |
+| `reading-card-studio/public/js/syntax.js` | 句法树状图与挂靠弧线图 | 纯原生 SVG 贝塞尔曲线修饰成分弧线图、主干提纯。 |
+| `reading-card-studio/public/js/cleaner.js` | PDF 断词与合规噪音深度清洗 | 印刷合字还原、连字符断词修复、免责声明剥离。 |
 | `reading-card-studio/public/js/prompt.js` | 制卡数据契约与规范 | 严格限制卡片容量预算；必须与 `validate.js` 保持完全一致的阈值。 |
 | `reading-card-studio/public/js/validate.js` | 形式合规性程序校验 | 拦截一切改写原文、引文无依据、选项不全或排版溢出的错误。 |
-| `reading-card-studio/public/sw.js` | 原生离线 Service Worker | 离线断网预缓存清单（`rcs-v2-cache`）；添加新 JS 文件时务必同步加入 `PRECACHE_ASSETS`。 |
-| `reading-card-studio/test.js` | 自动化全栈回归测试套件 | 225 项断言覆盖契约一致、错误注入、生态联动、双角色伴读与动态对比挖掘；任何修改必须全部通过。 |
+| `reading-card-studio/public/sw.js` | 原生离线 Service Worker | 离线断网预缓存清单（`rcs-v5-cache`）；添加新 JS 文件时务必同步加入 `PRECACHE_ASSETS`。 |
+| `reading-card-studio/test.js` | 自动化全栈回归测试套件 | 319 项断言覆盖契约一致、错误注入、生态联动、双角色伴读、宏观对比挖掘及 AI4S 科研闭环；任何修改必须全部通过。 |
 
 ---
 

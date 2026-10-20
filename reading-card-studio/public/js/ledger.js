@@ -95,23 +95,90 @@ function rcsExtractMistakes(rounds, passage, meta = {}) {
   return mistakes;
 }
 
+// 单条错题规范化并入库（供口语跟读 shadow.js、完形填空 cloze.js 与训练端统一调用）
+function rcsAddMistake(arg1, arg2, storageKey = 'rcs.train.ledger.v1') {
+  let ledger = null;
+  let mistake = null;
+  if (arg1 && Array.isArray(arg1.mistakes)) {
+    ledger = arg1;
+    mistake = arg2;
+  } else {
+    mistake = arg1;
+    if (typeof arg2 === 'string') storageKey = arg2;
+  }
+  if (!mistake || typeof mistake !== 'object') return null;
+  const nowIso = new Date().toISOString();
+  const normalized = {
+    ...mistake,
+    id: mistake.id || `mistake_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    sessionDate: mistake.sessionDate || mistake.createdAt || mistake.timestamp || nowIso,
+    roundTitle: mistake.roundTitle || (mistake.source === 'shadow_eval' ? '口语跟读评测' : mistake.source === 'cloze_recall' ? '主动挖空回忆' : '专项训练'),
+    promptCn: mistake.promptCn || mistake.questionTitle || '弱点错题复盘',
+    questionTitle: mistake.questionTitle || mistake.promptCn || '弱点错题复盘',
+    textEn: mistake.textEn || mistake.quote || '',
+    quote: mistake.quote || mistake.textEn || '',
+    studentAnswer: mistake.studentAnswer || mistake.userAnswer || '（未作答）',
+    userAnswer: mistake.userAnswer || mistake.studentAnswer || '（未作答）',
+    verdict: mistake.verdict || '需强化',
+    score: typeof mistake.score === 'number' ? mistake.score : 12,
+    feedbackCn: mistake.feedbackCn || mistake.feedback || '',
+    feedback: mistake.feedback || mistake.feedbackCn || '',
+    modelAnswerCn: mistake.modelAnswerCn || mistake.correctAnswer || '',
+    correctAnswer: mistake.correctAnswer || mistake.modelAnswerCn || '',
+    category: mistake.category || 'general',
+    status: mistake.status || 'pending',
+  };
+
+  if (ledger && Array.isArray(ledger.mistakes)) {
+    const existingIdx = ledger.mistakes.findIndex((x) => x && x.id === normalized.id);
+    if (existingIdx !== -1) {
+      ledger.mistakes.splice(existingIdx, 1);
+    }
+    ledger.mistakes.unshift(normalized);
+    ledger.updatedAt = nowIso;
+  }
+
+  if (typeof localStorage !== 'undefined' && typeof localStorage.getItem === 'function') {
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch (_) {}
+    if (!Array.isArray(list)) list = [];
+    const existingIdx = list.findIndex((x) => x && x.id === normalized.id);
+    if (existingIdx !== -1) {
+      const prev = list[existingIdx];
+      normalized.status = prev.status || normalized.status;
+      if (prev.srs) normalized.srs = prev.srs;
+      list.splice(existingIdx, 1);
+    }
+    list.unshift(normalized);
+    try { localStorage.setItem(storageKey, JSON.stringify(list)); } catch (_) {}
+  }
+  return normalized;
+}
+
 // ---------- 错题筛选 ----------
 
 function rcsFilterMistakes(mistakes, filters = {}) {
-  if (!Array.isArray(mistakes)) return [];
-  return mistakes.filter((m) => {
+  const list = Array.isArray(mistakes) ? mistakes : (mistakes && Array.isArray(mistakes.mistakes) ? mistakes.mistakes : []);
+  if (!list.length) return [];
+  const kw = String(filters.keyword || filters.search || '').trim().toLowerCase();
+  return list.filter((m) => {
+    if (!m || typeof m !== 'object') return false;
     if (filters.category && filters.category !== 'all' && m.category !== filters.category) {
       return false;
     }
-    if (filters.status && filters.status !== 'all' && m.status !== filters.status) {
+    const itemStatus = m.status || 'pending';
+    if (filters.status && filters.status !== 'all' && itemStatus !== filters.status) {
       return false;
     }
-    if (filters.keyword && filters.keyword.trim()) {
-      const kw = filters.keyword.trim().toLowerCase();
-      const match = m.promptCn.toLowerCase().includes(kw)
-        || m.textEn.toLowerCase().includes(kw)
-        || m.feedbackCn.toLowerCase().includes(kw)
-        || m.studentAnswer.toLowerCase().includes(kw)
+    if (kw) {
+      const pCn = String(m.promptCn || m.questionTitle || '').toLowerCase();
+      const tEn = String(m.textEn || m.quote || '').toLowerCase();
+      const fCn = String(m.feedbackCn || m.feedback || '').toLowerCase();
+      const sAns = String(m.studentAnswer || m.userAnswer || '').toLowerCase();
+      const match = pCn.includes(kw)
+        || tEn.includes(kw)
+        || fCn.includes(kw)
+        || sAns.includes(kw)
         || (RCS_CATEGORY_NAMES[m.category] || '').toLowerCase().includes(kw);
       if (!match) return false;
     }
@@ -270,11 +337,37 @@ Include detailed explanations for each option, explicitly identifying the distra
   ];
 }
 
+// 导出符合 SKILL.md (Section 7 Error Ledger) 规范的单行错误日志：
+// YYYY-MM-DD | Reading | Error Type | Original Clause | Micro Fix
+function rcsExportSkillErrorLog(input = []) {
+  const mistakes = Array.isArray(input) ? input : (input && Array.isArray(input.mistakes) ? input.mistakes : []);
+  if (!mistakes.length) return '';
+  return mistakes.map((m) => {
+    if (!m || typeof m !== 'object') return '';
+    const dateStr = String(m.sessionDate || m.createdAt || m.timestamp || new Date().toISOString()).slice(0, 10);
+    const mod = m.source === 'shadow_eval' ? 'Listening/Speaking' : 'Reading';
+    const errType = RCS_CATEGORY_NAMES[m.category] || m.category || '综合理解';
+    const clause = String(m.textEn || m.quote || m.evidence || m.promptCn || m.questionTitle || 'N/A')
+      .replace(/\s+/g, ' ')
+      .replace(/\|/g, '¦')
+      .trim()
+      .slice(0, 160);
+    const fix = String(m.feedbackCn || m.feedback || m.modelAnswerCn || m.correctAnswer || '需复盘强化')
+      .replace(/\s+/g, ' ')
+      .replace(/\|/g, '¦')
+      .trim()
+      .slice(0, 180);
+    return `${dateStr} | ${mod} | ${errType} | ${clause} | ${fix}`;
+  }).filter(Boolean).join('\n');
+}
+
 // 供浏览器环境与 Node.js 测试环境复用
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     rcsCategorizeQuestion,
     rcsExtractMistakes,
+    rcsAddMistake,
+    rcsExportSkillErrorLog,
     rcsFilterMistakes,
     rcsFormatNotebookLMSource,
     rcsGetNotebookLMPrompts,

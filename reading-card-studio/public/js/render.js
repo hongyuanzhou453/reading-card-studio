@@ -90,13 +90,31 @@ function rcsPad(n) {
 }
 
 // set: 'both'（公开套图与完整版都收）| 'full'（只进完整版）
-function rcsCard(kind, bodyHtml, opts, set = 'both') {
+function rcsCard(kind, bodyHtml, opts = {}, set = 'both') {
   const density = opts.density || 'normal';
+  const stamp = opts.creatorStamp;
+  const stampHtml = (stamp && stamp.enabled)
+    ? `<div class="card-stamp stamp-${rcsEscapeHtml(stamp.style || 'wax_seal')}">
+        <span class="stamp-text">${rcsEscapeHtml(stamp.text || 'ALPHA NOTE')}</span>
+        <span class="stamp-sub">${rcsEscapeHtml(stamp.subtext || 'ISSUE #01')}</span>
+      </div>`
+    : '';
+
+  const finalBodyHtml = (opts && opts.preventOrphans && typeof rcsPreventOrphansHtml === 'function')
+    ? rcsPreventOrphansHtml(bodyHtml)
+    : bodyHtml;
+
+  const gridOverlay = (opts && opts.showGrid && typeof rcsRenderGridOverlaySvg === 'function')
+    ? rcsRenderGridOverlaySvg(621, 828)
+    : '';
+
   return `<article class="card" data-kind="${kind}" data-set="${set}" data-theme="${opts.theme || 'cream'}" data-density="${density}">
     <div class="card-paper"></div>
+    ${stampHtml}
     <div class="tape tape-tl"></div>
     <div class="tape tape-tr"></div>
-    <div class="card-body">${bodyHtml}</div>
+    <div class="card-body">${finalBodyHtml}</div>
+    ${gridOverlay}
     <footer class="card-foot">
       <span class="wm">${rcsEscapeHtml(opts.watermark || '')}</span>
       <span class="pageno"></span>
@@ -107,11 +125,81 @@ function rcsCard(kind, bodyHtml, opts, set = 'both') {
 // ---------- 封面 ----------
 
 function rcsCoverCard(data, opts) {
+  const tmpl = opts.coverTemplate || 'classic';
   const chips = [
     ['source', '📄'], ['level', '🎯'], ['read_time', '⏱'],
   ].filter(([k]) => String(data[k] || '').trim())
     .map(([k, icon]) => `<span class="chip">${icon} ${rcsEdit(k, 'chip-text', data[k], 'span')}</span>`)
     .join('');
+
+  if (tmpl === 'headline_impact') {
+    return rcsCard('cover', `
+      <div class="cover-tmpl-headline">
+        <div class="cover-kicker-impact">🔥 DEEP DIVE · 深度研读</div>
+        ${rcsEdit('title', 'cover-title-impact', data.title, 'h1')}
+        <div class="cover-cn-impact-box">
+          ${rcsEdit('title_cn', 'cover-cn-impact', data.title_cn, 'div')}
+        </div>
+        <div class="chips chips-impact">${chips}</div>
+        <div class="box summary-box-impact">
+          <div class="box-label">核心论点速览</div>
+          ${rcsEdit('summary_cn', 'summary-text', data.summary_cn, 'p')}
+        </div>
+        <div class="cover-hint-impact">右滑开启精读拆解 ➔</div>
+      </div>
+    `, opts);
+  }
+
+  if (tmpl === 'editorial_split') {
+    return rcsCard('cover', `
+      <div class="cover-tmpl-editorial">
+        <div class="editorial-topbar">
+          <span class="editorial-brand">THE ANALYST DISPATCH</span>
+          <span class="editorial-date">ESSENTIAL READ</span>
+        </div>
+        ${rcsEdit('title', 'cover-title-editorial', data.title, 'h1')}
+        <div class="editorial-rule"></div>
+        <div class="editorial-split-grid">
+          <div class="editorial-col-quote">
+            <span class="editorial-quote-mark">“</span>
+            <div class="editorial-quote-text">${rcsEdit('title_cn', 'editorial-cn', data.title_cn, 'div')}</div>
+          </div>
+          <div class="editorial-col-meta">
+            <div class="chips-col">${chips}</div>
+          </div>
+        </div>
+        <div class="box summary-box-editorial">
+          <div class="box-label">EXECUTIVE SUMMARY</div>
+          ${rcsEdit('summary_cn', 'summary-text', data.summary_cn, 'p')}
+        </div>
+        <div class="cover-hint">PULL TO READ ⇢</div>
+      </div>
+    `, opts);
+  }
+
+  if (tmpl === 'minimal_clean') {
+    return rcsCard('cover', `
+      <div class="cover-tmpl-minimal">
+        <div class="minimal-header">
+          <span class="minimal-mono">FIG. 01 — INTENSIVE STUDY DECK</span>
+        </div>
+        ${rcsEdit('title', 'cover-title-minimal', data.title, 'h1')}
+        ${rcsEdit('title_cn', 'cover-cn-minimal', data.title_cn, 'div')}
+        <div class="minimal-table">
+          <div class="chips chips-minimal">${chips}</div>
+        </div>
+        <div class="box summary-box-minimal">
+          <div class="box-label">SYNOPSIS</div>
+          ${rcsEdit('summary_cn', 'summary-text', data.summary_cn, 'p')}
+        </div>
+        <div class="minimal-footer-line">
+          <span>READING CARD STUDIO</span>
+          <span>START READING ⇢</span>
+        </div>
+      </div>
+    `, opts);
+  }
+
   return rcsCard('cover', `
     <div class="cover-kicker">✦ INTENSIVE READING · 精读拆解 ✦</div>
     ${rcsEdit('title', 'cover-title', data.title, 'h1')}
@@ -414,6 +502,17 @@ function rcsRenderCards(data, opts) {
   cards.push(rcsRecallCard(data, opts));
   if (data.task && typeof data.task === 'object' && String(data.task.prompt_cn || '').trim()) {
     cards.push(rcsTaskCard(data.task, opts));
+  }
+  if (opts && opts.includeFinancialCard && typeof rcsRenderFinancialGlossaryCard === 'function') {
+    const rawTerms = Array.isArray(data.financial_terms) ? data.financial_terms : [];
+    let finTerms = rawTerms;
+    if (!finTerms.length && typeof rcsDetectFinancialTerms === 'function') {
+      const allText = [data.title, data.title_cn, (data.segments || []).map(s => (s.en || '') + ' ' + (s.cn || '')).join(' ')].join(' ');
+      finTerms = rcsDetectFinancialTerms(allText);
+    }
+    if (finTerms.length) {
+      cards.push(rcsCard('financial', rcsRenderFinancialGlossaryCard(finTerms), opts));
+    }
   }
   cards.push(...rcsQuestionsCards(data.questions, opts));
   cards.push(...rcsAnswerCards(data.questions, opts));

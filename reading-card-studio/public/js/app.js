@@ -36,8 +36,16 @@ function loadSettings() {
   $('#model').value = s.model || 'deepseek-v4-flash';
   $('#watermark').value = s.watermark || '@我的精读账号';
   $('#theme').value = s.theme || 'cream';
+  if ($('#coverTemplate')) $('#coverTemplate').value = s.coverTemplate || 'classic';
   if ($('#density')) $('#density').value = s.density || 'normal';
   if ($('#chkAutoFit')) $('#chkAutoFit').checked = s.autoFit !== false;
+  if ($('#chkPreventOrphans')) $('#chkPreventOrphans').checked = s.preventOrphans !== false;
+  if ($('#chkShowGrid')) $('#chkShowGrid').checked = !!s.showGrid;
+  if ($('#chkFinancialCard')) $('#chkFinancialCard').checked = !!s.includeFinancialCard;
+  if ($('#chkCreatorStamp')) $('#chkCreatorStamp').checked = !!s.creatorStampEnabled;
+  if ($('#stampStyle')) $('#stampStyle').value = s.stampStyle || 'wax_seal';
+  if ($('#stampText')) $('#stampText').value = s.stampText || 'ALPHA NOTE';
+  if ($('#stampSubtext')) $('#stampSubtext').value = s.stampSubtext || 'ISSUE #01';
 }
 
 function saveSettings() {
@@ -47,8 +55,16 @@ function saveSettings() {
     model: $('#model').value.trim(),
     watermark: $('#watermark').value.trim(),
     theme: $('#theme').value,
+    coverTemplate: $('#coverTemplate') ? $('#coverTemplate').value : 'classic',
     density: $('#density') ? $('#density').value : 'normal',
     autoFit: $('#chkAutoFit') ? $('#chkAutoFit').checked : true,
+    preventOrphans: $('#chkPreventOrphans') ? $('#chkPreventOrphans').checked : true,
+    showGrid: $('#chkShowGrid') ? $('#chkShowGrid').checked : false,
+    includeFinancialCard: $('#chkFinancialCard') ? $('#chkFinancialCard').checked : false,
+    creatorStampEnabled: $('#chkCreatorStamp') ? $('#chkCreatorStamp').checked : false,
+    stampStyle: $('#stampStyle') ? $('#stampStyle').value : 'wax_seal',
+    stampText: $('#stampText') ? $('#stampText').value.trim() : 'ALPHA NOTE',
+    stampSubtext: $('#stampSubtext') ? $('#stampSubtext').value.trim() : 'ISSUE #01',
   }));
 }
 
@@ -401,8 +417,8 @@ function handleFieldEdit(el) {
   const path = el.dataset.path;
   if (!path || !state.data) return;
   // innerText（不是 textContent）才能把 <br> 与块边界还原成换行；
-  // 契约里这些字段都是单段文本，统一压平，保证「所见 = 所存」
-  const raw = el.innerText.replace(/\s+/g, ' ').trim();
+  // 契约里这些字段都是单段文本，统一压平并还原防孤字不换行空格 (\u00A0)，保证「所见 = 所存」
+  const raw = el.innerText.replace(/[\s\u00A0]+/g, ' ').trim();
   const sep = el.dataset.list;
   setByPath(state.data, path, sep ? raw.split(sep).map((s) => s.trim()).filter(Boolean) : raw);
   $('#jsonArea').value = JSON.stringify(state.data, null, 2);
@@ -420,7 +436,8 @@ function runValidation() {
     state.glossary = rcsBuildGlossary(state.data);
     state.report.errors.push(...state.glossary.errors);
     state.report.warns.push(...state.glossary.notes.map((n) => ({ path: n.path, msg: n.msg })));
-    const est = rcsEstimatePublicCards(state.data);
+    const includeFinancialCard = $('#chkFinancialCard') ? $('#chkFinancialCard').checked : false;
+    const est = rcsEstimatePublicCards(state.data, { includeFinancialCard });
     if (est > RCS_MAX_PUBLIC_CARDS) {
       state.report.warns.push({ path: 'segments', msg: `公开套图约 ${est} 张，超过小红书单条 ${RCS_MAX_PUBLIC_CARDS} 张上限，建议减少片段` });
     }
@@ -788,6 +805,8 @@ function updateGate() {
   const ok = blockers.length === 0;
   $('#btnExportPublic').disabled = !ok || state.exporting;
   $('#btnExportFull').disabled = !ok || state.exporting;
+  if ($('#btnExportLongStrip')) $('#btnExportLongStrip').disabled = !ok || state.exporting;
+  if ($('#btnExportBriefing')) $('#btnExportBriefing').disabled = !state.data || state.exporting;
   $('#gateInfo').textContent = ok ? '✓ 可以导出' : '未达发布门槛：' + blockers.join('、');
   $('#gateInfo').dataset.kind = ok ? 'ok' : 'block';
 }
@@ -857,12 +876,23 @@ function mountCards() {
     watermark: $('#watermark').value.trim(),
     theme: $('#theme').value,
     density: $('#density') ? $('#density').value : 'normal',
+    coverTemplate: $('#coverTemplate') ? $('#coverTemplate').value : 'classic',
+    preventOrphans: $('#chkPreventOrphans') ? $('#chkPreventOrphans').checked : true,
+    showGrid: $('#chkShowGrid') ? $('#chkShowGrid').checked : false,
+    includeFinancialCard: $('#chkFinancialCard') ? $('#chkFinancialCard').checked : false,
+    creatorStamp: {
+      enabled: $('#chkCreatorStamp') ? $('#chkCreatorStamp').checked : false,
+      style: $('#stampStyle') ? $('#stampStyle').value : 'wax_seal',
+      text: $('#stampText') ? $('#stampText').value.trim() : 'ALPHA NOTE',
+      subtext: $('#stampSubtext') ? $('#stampSubtext').value.trim() : 'ISSUE #01',
+    },
   };
   const cards = rcsRenderCards(state.data, opts);
   const kindLabel = {
     cover: '封面', read: '英文首读', reveal: '译文·词汇', sentence: '长难句',
     confusables: '易混词辨析', hedging: '语气刻度', argument: '论证结构',
     recall: '主动回忆', task: '输出任务', questions: '练习题', answers: '答案详解',
+    financial: '投行术语',
   };
   const container = $('#cards');
   container.innerHTML = cards.map((html, i) => `
@@ -1018,6 +1048,38 @@ async function exportSet(mode) {
   }
 }
 
+async function exportLongStrip() {
+  if (state.exporting || gateBlockers().length) return;
+  state.exporting = true;
+  setExportBusy(true);
+  updateGate();
+  try {
+    setStatus('正在光栅化卡片并无损拼接长图条…', 'busy');
+    const { count } = await rcsExportLongStrip($('#cards'), rcsSlug(state.data?.title),
+      (i, total) => setStatus(`正在光栅化第 ${i}/${total} 张卡片…`, 'busy'));
+    setStatus(`长图条无损拼接完成 ✓ 共拼接 ${count} 张卡片，已保存至下载目录`, 'ok');
+  } catch (err) {
+    setStatus('长图拼接失败：' + err.message, 'err');
+  } finally {
+    state.exporting = false;
+    setExportBusy(false);
+    updateGate();
+  }
+}
+
+function exportBriefing() {
+  if (!state.data) return setStatus('暂无已排版精读数据', 'err');
+  try {
+    const md = rcsExportExecutiveBriefing(state.data, state.article, rcsSlug(state.data?.title));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).catch(() => {});
+    }
+    setStatus('双语执行简报导出成功 ✓ 已下载 .md 文件并同步复制到剪贴板，可直接粘贴至 Notion / Obsidian', 'ok');
+  } catch (err) {
+    setStatus('简报导出失败：' + err.message, 'err');
+  }
+}
+
 // ---------- 事件绑定 ----------
 
 function bind() {
@@ -1033,6 +1095,20 @@ function bind() {
     updateArticleWordCount();
     if (state.data) { runValidation(); saveDraft(); }
     setStatus(`排版已整理：修复 ${stats.fixedHyphens} 处折行断词，合并 ${stats.joinedLines} 处段内折行，整理后 ${stats.cleanedWords} 词。`, 'ok');
+  });
+
+  // 研报/外刊 PDF 深度清洗（剥离免责合规噪音、修复连字符断词与印刷合字）
+  $('#btnDeepCleanArticle')?.addEventListener('click', () => {
+    const raw = $('#article').value;
+    if (!raw.trim()) return setStatus('请先粘贴英文原文', 'err');
+    if (typeof rcsDeepCleanPassage === 'function') {
+      const res = rcsDeepCleanPassage(raw);
+      $('#article').value = res.cleaned;
+      state.article = res.cleaned;
+      updateArticleWordCount();
+      if (state.data) { runValidation(); saveDraft(); }
+      setStatus(`深度清洗完成：剥离 ${res.disclaimersRemoved} 行免责噪音，修复 ${res.hyphensRepaired} 处断词，规整为 ${res.paragraphsCount} 段（${res.cleanedWordCount} 词）。`, 'ok');
+    }
   });
 
   // 原文输入框是校验基准，必须与 state.article 保持同步并更新词数指示
@@ -1070,6 +1146,12 @@ function bind() {
     setStatus('设置已保存（仅存于本机浏览器 localStorage）', 'ok');
   });
 
+  // 封面模板切换：重渲染卡片
+  $('#coverTemplate')?.addEventListener('change', () => {
+    saveSettings();
+    mountCards();
+  });
+
   // 主题/密度/水印：直接改已挂载卡片，不重渲染（保住编辑焦点）
   $('#theme').addEventListener('change', () => {
     saveSettings();
@@ -1089,6 +1171,16 @@ function bind() {
     document.querySelectorAll('#cards .wm').forEach((w) => { w.textContent = $('#watermark').value.trim(); });
   });
   $('#watermark').addEventListener('change', saveSettings);
+
+  const updateStamp = () => {
+    saveSettings();
+    mountCards();
+    runValidation();
+  };
+  $('#chkCreatorStamp')?.addEventListener('change', updateStamp);
+  $('#stampStyle')?.addEventListener('change', updateStamp);
+  $('#stampText')?.addEventListener('input', updateStamp);
+  $('#stampSubtext')?.addEventListener('input', updateStamp);
 
   // 字段级审校回写
   let gateTimer = null;
@@ -1177,6 +1269,11 @@ function bind() {
 
   $('#btnExportPublic').addEventListener('click', () => exportSet('public'));
   $('#btnExportFull').addEventListener('click', () => exportSet('full'));
+  $('#btnExportLongStrip')?.addEventListener('click', exportLongStrip);
+  $('#btnExportBriefing')?.addEventListener('click', exportBriefing);
+  $('#chkPreventOrphans')?.addEventListener('change', () => { saveSettings(); mountCards(); saveDraft(); });
+  $('#chkShowGrid')?.addEventListener('change', () => { saveSettings(); mountCards(); });
+  $('#chkFinancialCard')?.addEventListener('change', () => { saveSettings(); mountCards(); });
 
   // JSON 编辑器
   $('#btnApplyJson').addEventListener('click', () => {

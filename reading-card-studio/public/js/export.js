@@ -254,3 +254,92 @@ async function rcsExportSet(container, titleSlug, mode, onProgress) {
   }
   return cards.length;
 }
+
+// Web Share API 批量存图至系统相册（手机端/移动端免去解压 ZIP）
+// eslint-disable-next-line no-unused-vars
+async function rcsShareOrSaveDeck(files, title = '精读卡片套图') {
+  if (typeof navigator !== 'undefined' && navigator.canShare) {
+    try {
+      const fileObjects = files.map((f) => new File([f.data], f.name, { type: 'image/png' }));
+      if (navigator.canShare({ files: fileObjects })) {
+        await navigator.share({
+          title,
+          text: `Reading Card Studio · ${title}`,
+          files: fileObjects,
+        });
+        return { shared: true };
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') console.warn('Web Share 失败，降级为 ZIP:', err);
+    }
+  }
+  return { shared: false };
+}
+
+// 竖向长图无损拼接导出：将卡片直接拼接为小红书/知乎信息流长图
+// eslint-disable-next-line no-unused-vars
+async function rcsExportLongStrip(container, titleSlug, onProgress) {
+  if (typeof rcsApplyNumbering === 'function') {
+    rcsApplyNumbering(container, 'public');
+  }
+  const cards = Array.from(container.querySelectorAll('.card'))
+    .filter((c) => c.dataset.set !== 'full'); // 默认拼接公开套图
+  if (!cards.length) throw new Error('没有可供拼接的卡片');
+
+  const isDarkTheme = cards[0]?.dataset.theme === 'bloomberg';
+  const stripBg = isDarkTheme ? '#11161b' : '#f7f4ed';
+
+  const cardImages = [];
+  for (let i = 0; i < cards.length; i++) {
+    onProgress && onProgress(i + 1, cards.length);
+    if (!container.contains(cards[i])) throw new Error('卡片已被重新渲染，导出中止');
+    const card = cards[i];
+    card.classList.add('is-exporting');
+    let dataUrl;
+    try {
+      dataUrl = await rcsCardToPng(card);
+    } finally {
+      card.classList.remove('is-exporting');
+    }
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('长图单张载入失败'));
+      img.src = dataUrl;
+    });
+    cardImages.push(img);
+  }
+
+  if (typeof rcsStitchCardBitmaps !== 'function') {
+    throw new Error('未加载长图拼接引擎 briefing.js');
+  }
+
+  const masterCanvas = await rcsStitchCardBitmaps(cardImages, {
+    width: RCS_CARD_W * 2,
+    height: RCS_CARD_H * 2,
+    gap: 32,
+    padding: 36,
+    bg: stripBg,
+  });
+
+  if (masterCanvas && typeof masterCanvas.toDataURL === 'function') {
+    const stripDataUrl = masterCanvas.toDataURL('image/png');
+    const filename = `长图条-${cards.length}张-${titleSlug || 'deck'}.png`;
+    rcsDownload(stripDataUrl, filename);
+  }
+
+  return { count: cards.length, canvas: masterCanvas };
+}
+
+// 双语精读执行简报 Markdown 导出
+// eslint-disable-next-line no-unused-vars
+function rcsExportExecutiveBriefing(data, article, titleSlug) {
+  if (typeof rcsGenerateExecutiveBriefing !== 'function') {
+    throw new Error('未加载执行简报引擎 briefing.js');
+  }
+  const md = rcsGenerateExecutiveBriefing(data, article);
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const filename = `双语执行简报-${titleSlug || 'briefing'}.md`;
+  rcsDownloadBlob(blob, filename);
+  return md;
+}

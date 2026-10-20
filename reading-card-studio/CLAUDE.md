@@ -1,5 +1,7 @@
 # Reading Card Studio · 精读卡片工坊
 
+> 多 Agent 开工入口：先读 [根目录规则](../AGENTS.md) 与 [共享进度](../AGENT_STATUS.md)，确认任务归属和文件范围；每轮结束更新共享进度。以下保留既有应用约定，涉及“自用/对外产品”的阶段差异按用户最新确认与具体任务卡处理，不能自行重构。Gemini 只做简单流程化任务。
+
 主理人自用工具，两个模式：
 
 1. **制卡工作台**（`/`）：粘贴英文原文 → DeepSeek 生成精读初稿 → **程序校验** → 卡片上人工审校（自动存草稿）→ 过发布门禁 → 导出小红书尺寸 PNG（1242×1656, 3:4）。
@@ -39,6 +41,16 @@ public/
   js/tts.js            # 原生 Web Speech 伴读引擎：单句切分与缩写防截断、英/美音色优选、单句流水线队列与视口跟随
   js/vocab.js          # 即时划词查词与个人生词本引擎：词形归一化与词干还原、三级释义检索（Deck>词典>词干）、RFC 4180 Anki CSV 导出、NotebookLM 专精词库导出
   js/touch.js          # 移动端触控手势引擎：弱点错题/生词抽屉下拉阻尼弹性收起 (Pull to dismiss)
+  js/cloze.js          # 智能完形填空与主动回忆引擎：考点提取、挖空生成、提示掩码、失误转弱点错题
+  js/shadow.js         # 原生口语跟读评测引擎：Web Speech 录音识别、动态规划对齐打分、单词级变色标定
+  js/dashboard.js      # 个人精读成长画像与看板：原生 SVG 5 维技能雷达图、资产聚合、能力画像渲染
+  js/srs.js            # 艾宾浩斯间隔重复记忆流：SM-2 算法调度器、今日到期队列检索、3D 翻转闪卡交互与四档记忆反馈
+  js/syntax.js         # 长难句句法挂靠弧线图：纯原生 SVG 贝塞尔曲线修饰图、主谓宾骨架提纯与智能自动分块
+  js/cleaner.js        # 研报/外刊 PDF 深度清洗管道：印刷合字规范化、跨页断词修复、免责声明/页眉页脚剥离、清洗统计
+  js/typeset.js        # 出版级美学排版自适应与孤字防掉行：动态孤字消除、828px临界高度弹性回缩测算、8px基准网格与3:4安全区
+  js/financial_glossary.js # 华尔街财务估值术语库与研报指标抽取：80+顶级投行行话与避坑指南、目标价/评级/倍数/增速抽取
+  js/retention_calendar.js # 学习热力图与艾宾浩斯复习日历：Streaks连续打卡计算、365天GitHub风热力图、未来14天SM-2复习负荷预测
+  js/briefing.js       # 双语精读执行简报与社交长图拼接：高密度Markdown简报生成、纯前端Canvas无损长图拼接
   manifest.webmanifest # PWA 独立安装清单：配置应用名、图标、主题色与 standalone 模式
   sw.js                # 原生离线 Service Worker：静态资产预缓存与断网可用策略
   vendor/html-to-image.js   # ⚠ 有本地补丁，见下
@@ -188,7 +200,7 @@ public/
 ## 验证
 
 ```bash
-node test.js      # 回归测试，225 项，改任何一处都要跑
+node test.js      # 回归测试，319 项（28 个大项），改任何一处都要跑
 node server.js    # 再手动过一遍：加载示例 → 0 错误 0 提示 → 无溢出 → 勾齐后导出 1242×1656
 ```
 
@@ -280,6 +292,17 @@ node server.js    # 再手动过一遍：加载示例 → 0 错误 0 提示 → 
   - 弱点档案新增 `comparative_divergence` (机构对比与分歧) 分类；
   - 导出专精多空对决 Prompt（`comparative_debate`），在 Google NotebookLM Audio Overview 中让两位主播分别扮演机构 A 与 B 首席分析师展开闭门辩论。
 
+## 智能完形填空、创作者印章、口语跟读与成长看板（2026-10 加）
+
+- **智能完形填空与主动回忆流 (Cloze Retrieval & Active Recall, `cloze.js`)**：
+  将通读升级为主动提取训练，自动针对审慎对冲词（`hedging`）、逻辑转折词（`logic`）与核心生词（`vocab`）挖空；提供首尾字母轻提示（`s____t`），点击交互翻牌揭晓，失误一键无缝转化并汇入弱点档案（`rcsCreateClozeMistake`）。
+- **创作者定制印章美学与荧光笔高亮 (Creator Styling & Highlighting, `render.js` / `style.css`)**：
+  支持 4 款高端质感印章（火漆红蜡印 `wax_seal`、双圈仿红墨 `red_stamp`、极简和纸胶带 `tape_tag`、金箔流光浮雕 `gold_foil`）与自定义期号水印（如 "ALPHA NOTE · ISSUE #01"）；提供 4 款荧光笔与富文本修饰标记（黄高亮、绿高亮、墨黑双下划线、橘红波浪线），增强小红书视觉张力且严格坚守红线 3。
+- **原生口语跟读与发音评测引擎 (Shadowing & Pronunciation, `shadow.js`)**：
+  利用现代浏览器原生 Web Speech Recognition (无需外部接口与零 API 成本) 实现单句录音跟读；采用 Levenshtein 动态规划对齐算法，提供细粒度单词级状态标定（绿色准确、橙色偏差、红色漏读），计算百分比吻合度打分，低分句一键归档弱点。
+- **个人精读成长画像与看板 (Mastery Dashboard & Progress Analytics, `dashboard.js`)**：
+  聚合训练进度、错题档案与生词库三大本地资产；采用**纯原生 SVG 矢量绘制 5 维技能雷达图**（审慎对冲、句法结构、论证因果、易混词辨析、综合输出），零第三方 Chart 依赖；计算精读总词量、评定能力等级（如 "Lv.4 资深外刊分析员"）。
+
 ## 明确不做（2026-08-13 定调）
 
 更多主题模板、答案合集 PDF、账号/数据库/云同步/积分/SRS、同时扩展多个应试人群、靠换模型解决内容质量。
@@ -327,3 +350,24 @@ argument_map 要求有标记词串起推理链，叙事/访谈一律省略。
 
 三类高频错误（内部自相矛盾 18 / 教学点错误 17 / 术语讲错 14）已写进 prompt 的**产出前自查**清单。
 下轮重点看这三个数字降没降——降了说明自查有效，没降说明得换机制（例如把自查拆成第二次 API 调用）。
+
+## 进阶功能系统矩阵（方向十二 ~ 方向十五）
+
+1. **方向十二：艾宾浩斯间隔重复与遗忘曲线复习流（Spaced Repetition & SRS Flashcards）**
+   - 算法：纯原生 SM-2 间隔算法（`rcsCalculateSM2`），追踪生词与弱点复习周期；
+   - 交互：3D 翻转闪卡（`rcsRenderFlashcardHtml`）+ 4 档反馈（重来 1d / 困难 2d / 良好 4d / 轻松 7d）；
+   - 调度：顶栏 `🔔 闪卡复习 (Due Today)` 即时徽章，支持到期项目智能排程。
+
+2. **方向十三：小红书爆款封面模板与相册一键保存（Viral Cover Studio & Mobile Photo Saver）**
+   - 模板：三款高点击率小红书封面模板（大字报冲击 `headline_impact`、左右社论 `editorial_split`、瑞士极简 `minimal_clean`）；
+   - 导出：集成 Web Share API（`rcsShareOrSaveDeck`），移动端与 PWA 支持一键将卡片批量写入手机系统相册，免除解压 ZIP 繁琐流程。
+
+3. **方向十四：长难句句法树状图与挂靠修饰弧线可视化（Syntax Dependency Arcs & Chunk Visualizer）**
+   - 核心：攻克长难句主干被长从句掩盖问题，纯原生 SVG 贝塞尔曲线（`M x1 y1 Q midX peakY x2 y2`）绘制修饰成分挂靠弧线；
+   - 拓扑：自动识别定语从句、分词短语、介词短语、状语从句与同位语修饰路径；
+   - 联动：在训练端做题时提供 `🌳 句法拓扑` 一键展开透视。
+
+4. **方向十五：研报/外刊 PDF 复制断词与合规噪声智能深度清洗管道（Smart PDF Ingestion Pipeline）**
+   - 管道：一键修复 PDF 常见排版污染（连字符折行断词 `in- flation` -> `inflation`、印刷合字 `ﬁ` -> `fi`）；
+   - 剥离：精准剥离券商免责声明（Disclaimer / Disclosure）、页眉页脚、页码与分析师签名；
+   - 统计：提供清洗前后词数对比与噪音削减比率报告。

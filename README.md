@@ -68,12 +68,12 @@
     ├── server.js                # 本地静态服务 + DeepSeek API 代理（零 npm 依赖）
     ├── package.json             # 项目元信息（Node >= 18）
     ├── CLAUDE.md                # 架构设计原则、契约阈值与三条红线约定
-    ├── test.js                  # 225 项全功能自动化回归测试套件
+    ├── test.js                  # 319 项全功能自动化回归测试套件 (28 个测试大项)
     ├── public/                  # 前端静态源码
     │   ├── index.html           # 制卡工坊主页
     │   ├── train.html           # 交互式精读训练主页（单篇精读 + 多篇宏观对比）
     │   ├── manifest.webmanifest # PWA 独立安装清单配置
-    │   ├── sw.js                # 原生离线 Service Worker 缓存脚本
+    │   ├── sw.js                # 原生离线 Service Worker 缓存脚本 (rcs-v5-cache)
     │   ├── css/style.css        # 全局设计规范、双栏排版、主题与自适应微调样式
     │   └── js/                  # 模块化纯原生 JavaScript 引擎库
     │       ├── research_picker.js # 研报智库选材抽屉、对比组装载与跨项目通信桥接
@@ -82,6 +82,16 @@
     │       ├── tts.js           # 原生 Web Speech 朗读伴读引擎
     │       ├── ledger.js        # 弱点错题沉淀与 NotebookLM 协同包（含多空辩论 Prompt）
     │       ├── train.js         # 5 轮技能递进、投行专精与多篇对比出题批改核心业务流
+    │       ├── typeset.js       # 出版级美学排版微调与孤字消除器
+    │       ├── financial_glossary.js # 华尔街财务估值行话库与核心指标抽取器
+    │       ├── retention_calendar.js # 学习热力图与艾宾浩斯复习日历
+    │       ├── briefing.js      # 双语精读执行简报与长图拼接器
+    │       ├── cloze.js         # 智能完形填空与主动回忆流
+    │       ├── shadow.js        # 原生口语跟读与发音评测
+    │       ├── dashboard.js     # 个人能力画像与成长看板 (5 维 SVG 雷达图)
+    │       ├── srs.js           # 艾宾浩斯间隔重复闪卡流 (SM-2)
+    │       ├── syntax.js        # 长难句句法挂靠弧线图 (SVG 贝塞尔拓扑)
+    │       ├── cleaner.js       # 研报/外刊 PDF 深度清洗管道
     │       ├── prompt.js        # 制卡数据契约与 System Prompt 定义
     │       ├── validate.js      # 形式合规性与排版预算程序校验器
     │       ├── critic.js        # AI Critic 深度审校与补丁合成引擎
@@ -116,7 +126,7 @@ node server.js
 
 ## 🧪 自动化测试套件
 
-本项目配备了完整的自动化回归测试（涵盖契约一致性、基准回归、注入错误有效性、边界鲁棒性、Slicer、TTS、Vocab、研报智库协同、投行研报专精模式及多篇宏观对比模式）：
+本项目配备了完整的自动化回归测试（涵盖契约一致性、基准回归、注入错误有效性、边界鲁棒性、Slicer、TTS、Vocab、研报智库协同、投行专精模式、宏观对比、完形填空、印章、口语评测、看板、SRS、封面、句法弧线、PDF 清洗、出版排版、财务术语、热力图日历、执行简报长图以及 AI4S 论文专精与跨模块全链路闭环）：
 
 ```bash
 cd reading-card-studio
@@ -140,9 +150,22 @@ node test.js
 [13] 研报智库选材与生态协同 (Research Library & Ecosystem Bridge)
 [14] 投行研报精读专精模式 (Institutional Research Track)
 [15] 多篇研报宏观对比模式 (Comparative Reading Track)
+[16] 智能完形填空与主动回忆流 (Cloze Retrieval & Active Recall)
+[17] 创作者印章美学与荧光笔高亮 (Creator Styling & Highlighting)
+[18] 原生口语跟读与发音评测 (Shadowing & Pronunciation)
+[19] 个人精读成长画像与资产看板 (Mastery Dashboard & Progress Analytics)
+[20] 艾宾浩斯间隔重复与遗忘曲线复习流 (Spaced Repetition & SRS Flashcards)
+[21] 小红书爆款封面模板与移动端相册一键保存 (Viral Cover Studio & Mobile Photo Saver)
+[22] 长难句句法树状图与挂靠修饰弧线可视化 (Syntax Dependency Arcs & Chunk Visualizer)
+[23] 研报/外刊 PDF 复制断词与合规噪声智能深度清洗管道 (Smart PDF Ingestion Pipeline)
+[24] 【出版级美学】排版自适应微调与孤字消除器 (Smart Typesetting & Orphan Eliminator)
+[25] 【专业研报】华尔街财务估值术语库与核心指标抽取器 (Financial Glossary Hub & Consensus Extractor)
+[26] 【学习进阶】精读学习热力图与艾宾浩斯复习日历 (Study Heatmap & Retention Calendar)
+[27] 【跨端沉淀】双语精读执行简报与社交竖向长图拼接器 (Executive Briefing & Social Strip Stitcher)
+[28] 【跨模块全链路闭环】AI4S 科研论文专精与错题-闪卡-成长画像契约集成 (AI4S Track & Cross-Module Contract Integration)
 
 ==============================================
-✓ 全部 225 项通过
+✓ 全部 319 项通过
 ```
 
 ---

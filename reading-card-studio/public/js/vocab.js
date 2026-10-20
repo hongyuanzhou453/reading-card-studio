@@ -237,6 +237,19 @@ const RCS_BUILTIN_LEXICON = {
   runway: { ipa: 'ˈrʌnweɪ', pos: 'n.', cn: '现金跑道；资金维持期', ctx: '企业在无需外部股权融资下仅靠存量现金可支撑正常运营的月数' },
   defensibility: { ipa: 'dɪˌfensəˈbɪləti', pos: 'n.', cn: '防御性；抗风险壁垒', ctx: '商业模式在宏观下行周期或价格战中维系利润率的韧性' },
   unwind: { ipa: 'ʌnˈwaɪnd', pos: 'v.', cn: '平仓；逻辑逆转拆解', ctx: '对冲基金平掉套利头寸或宏观拥挤交易逻辑的迅速逆转' },
+
+  // --- AI 顶会与生物计算/AI制药专精核心词库 (AI-for-Science & Computational Biology Corpus) ---
+  affinity: { ipa: 'əˈfɪnəti', pos: 'n.', cn: '结合亲和力；亲和度', ctx: '小分子配体与靶点蛋白结合强度指标（如 Kd, Ki, IC50），AI 虚拟筛选的核心打分目标' },
+  conformation: { ipa: 'ˌkɒnfɔːˈmeɪʃn', pos: 'n.', cn: '三维构象；空间构象', ctx: '蛋白质或生物大分子在特定自由能状态下的三维空间拓扑排布与柔性形变' },
+  conformational: { ipa: 'ˌkɒnfɔːˈmeɪʃənl', pos: 'adj.', cn: '构象变化的；空间构象的', ctx: '配体诱导契合引发的蛋白口袋剧烈构象跃迁' },
+  generalization: { ipa: 'ˌdʒenrəlaɪˈzeɪʃn', pos: 'n.', cn: '泛化能力；分布外稳健性', ctx: '机器学习模型在未见测试集或全新蛋白靶点家族上的预测迁移稳健性' },
+  spurious: { ipa: 'ˈspjʊəriəs', pos: 'adj.', cn: '伪相关的；虚假表面特征的', ctx: '模型在训练集中拟合的假象捷径特征（如实验批次效应或骨架偏差）' },
+  ablation: { ipa: 'æbˈleɪʃn', pos: 'n.', cn: '消融实验；模块剥离验证', ctx: '逐一剥离模型网络组件以证明特定注意力机制或物理先验的不可替代贡献' },
+  scaffold: { ipa: 'ˈskæfəʊld', pos: 'n.', cn: '分子骨架；母核母环', ctx: '小分子化合物的核心环系骨架，如 scaffold hopping 骨架跃迁' },
+  pharmacophore: { ipa: 'fɑːˈmækəfɔː(r)', pos: 'n.', cn: '药效团；关键相互作用特征群', ctx: '确保与生物大分子靶点产生最优结合活性的三维空间几何几何电荷特征组合' },
+  equivariant: { ipa: 'ˌiːkwɪˈveəriənt', pos: 'adj.', cn: '等变的；几何变换协变的', ctx: 'SE(3)/E(3) 几何深度学习中，输入点云旋转平移导致输出物理场产生对称对应变换' },
+  homophily: { ipa: 'həˈmɒfəli', pos: 'n.', cn: '同质性；同配偏好', ctx: '图神经网络中相邻节点倾向于拥有相似生物表型或化学属性的先验假设' },
+  'out-of-distribution': { ipa: 'ˌaʊt əv ˌdɪstrɪˈbjuːʃn', pos: 'adj.', cn: '分布外的 (OOD)', ctx: '测试样本偏离训练集化学空间，考验 AI4S 模型的物理底层外推能力' },
 };
 
 // ---------- 3. 智能查词 (三级阶梯匹配：Deck教研 > 内置核心词库 > 词干派生) ----------
@@ -262,6 +275,8 @@ function rcsLookupWord(rawWord, deckContext = null) {
       const found = vList.find((v) => rcsNormalizeWord(v.word).toLowerCase() === lower || rcsNormalizeWord(v.word).toLowerCase() === stem);
       if (found) {
         return {
+          found: true,
+          def: found.cn || '',
           word: norm,
           lemma: found.word,
           ipa: found.ipa ? `/${found.ipa.replace(/^\/|\/$/g, '')}/` : '',
@@ -283,6 +298,8 @@ function rcsLookupWord(rawWord, deckContext = null) {
 
         if (normA && (normA === lower || normA === stem)) {
           return {
+            found: true,
+            def: c.cn || c.cn_a || '',
             word: norm,
             lemma: wA,
             ipa: c.ipa || c.ipa_a || '',
@@ -294,6 +311,8 @@ function rcsLookupWord(rawWord, deckContext = null) {
         }
         if (normB && (normB === lower || normB === stem)) {
           return {
+            found: true,
+            def: c.confused_cn || c.cn_b || '',
             word: norm,
             lemma: wB,
             ipa: c.confused_ipa || c.ipa_b || '',
@@ -311,6 +330,8 @@ function rcsLookupWord(rawWord, deckContext = null) {
       const found = deckContext.review.find((r) => rcsNormalizeWord(r.word).toLowerCase() === lower || rcsNormalizeWord(r.word).toLowerCase() === stem);
       if (found) {
         return {
+          found: true,
+          def: found.cn || '',
           word: norm,
           lemma: found.word,
           ipa: found.ipa ? `/${found.ipa.replace(/^\/|\/$/g, '')}/` : '',
@@ -327,6 +348,8 @@ function rcsLookupWord(rawWord, deckContext = null) {
   if (RCS_BUILTIN_LEXICON[lower]) {
     const item = RCS_BUILTIN_LEXICON[lower];
     return {
+      found: true,
+      def: item.cn || '',
       word: norm,
       lemma: lower,
       ipa: item.ipa ? `/${item.ipa}/` : '',
@@ -341,6 +364,8 @@ function rcsLookupWord(rawWord, deckContext = null) {
   if (stem !== lower && RCS_BUILTIN_LEXICON[stem]) {
     const item = RCS_BUILTIN_LEXICON[stem];
     return {
+      found: true,
+      def: item.cn || '',
       word: norm,
       lemma: stem,
       ipa: item.ipa ? `/${item.ipa}/` : '',
@@ -353,12 +378,14 @@ function rcsLookupWord(rawWord, deckContext = null) {
 
   // 4. 未收录单词兜底：提供词形还原基础结构
   return {
+    found: false,
+    def: '',
     word: norm,
     lemma: stem !== lower ? stem : norm,
     ipa: '',
     pos: '',
-    cn: stem !== lower ? `原形词推测：${stem}` : '可存入生词本跟踪复习',
-    ctx: '点击发音可校准重音，或一键加入个人生词宝库',
+    cn: stem !== lower ? `原形词推测：${stem}` : '可加入生词本',
+    ctx: '未收录词条，支持随时添加释义与笔记',
     source: 'fallback',
   };
 }
@@ -412,12 +439,13 @@ function rcsAddVocabWord(entry, storageKey = RCS_VOCAB_STORAGE_KEY) {
     status: entry.status || 'pending', // 'pending' | 'mastered'
   };
 
-  // 排重并置顶：若已存在则移到最前并更新例句/释义
+  // 排重并置顶：若已存在则移到最前并更新例句/释义，同时保留 SRS 复习进度
   const existingIdx = list.findIndex((item) => item.word.toLowerCase() === lower);
   if (existingIdx !== -1) {
     const existing = list[existingIdx];
     record.id = existing.id;
     record.status = existing.status;
+    if (existing.srs) record.srs = existing.srs;
     list.splice(existingIdx, 1);
   }
   list.unshift(record);

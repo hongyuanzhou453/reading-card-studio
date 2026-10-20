@@ -536,7 +536,7 @@ function rcsValidate(data, article) {
 
 // 公开套图张数预估（与 render.js 的卡片序列保持一致）
 // eslint-disable-next-line no-unused-vars
-function rcsEstimatePublicCards(data) {
+function rcsEstimatePublicCards(data, opts) {
   const segs = (Array.isArray(data.segments) ? data.segments : []).filter((s) => s && typeof s === 'object');
   const sentences = segs.filter((s) => s.sentence && typeof s.sentence === 'object' && String(s.sentence.text || '').trim()).length;
   const qs = (Array.isArray(data.questions) ? data.questions : []).filter((q) => q && typeof q === 'object').length;
@@ -547,7 +547,18 @@ function rcsEstimatePublicCards(data) {
   const confusables = Math.ceil(cfList.length / cfPer);
   const hedging = data.hedging && Array.isArray(data.hedging.ladder) && data.hedging.ladder.length >= 3 ? 1 : 0;
   const amap = data.argument_map && Array.isArray(data.argument_map.steps) && data.argument_map.steps.length >= 3 ? 1 : 0;
+  let finCard = 0;
+  if (opts && opts.includeFinancialCard) {
+    const rawTerms = Array.isArray(data.financial_terms) ? data.financial_terms : [];
+    let finTerms = rawTerms;
+    if (!finTerms.length && typeof rcsDetectFinancialTerms === 'function') {
+      const allText = [data.title, data.title_cn, segs.map((s) => (s.en || '') + ' ' + (s.cn || '')).join(' ')].join(' ');
+      finTerms = rcsDetectFinancialTerms(allText);
+    }
+    if (finTerms.length) finCard = 1;
+  }
   return 1 /* cover */ + segs.length * 2 /* read + reveal */ + sentences
     + confusables + hedging + amap
-    + 1 /* recall */ + (data.task && String(data.task.prompt_cn || '').trim() ? 1 : 0) + Math.ceil(qs / 2);
+    + 1 /* recall */ + (data.task && String(data.task.prompt_cn || '').trim() ? 1 : 0)
+    + finCard + Math.ceil(qs / 2);
 }
