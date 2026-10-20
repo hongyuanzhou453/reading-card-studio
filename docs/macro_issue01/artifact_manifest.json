@@ -1,0 +1,44 @@
+{
+  "version": "0.1",
+  "build_date": "2026-10-20",
+  "edition": "official-report historical reading sample",
+  "source_url": "https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-summary.htm",
+  "files": [
+    {
+      "file": "00_先看这里.pdf",
+      "bytes": 143015,
+      "sha256": "34b8d9d3ddf2a47d7788fb72ec2ddae15d973a00f21581aec1228b0f96566275",
+      "pages": 1
+    },
+    {
+      "file": "01_宏观英语体验册.pdf",
+      "bytes": 335311,
+      "sha256": "996feea7d0d110badb2e095887a6f42d129537e3d0d8774369c7031be208a804",
+      "pages": 15
+    },
+    {
+      "file": "02_我的宏观简报模板.txt",
+      "bytes": 863,
+      "sha256": "879fd7da0283dccc0460945f97b3d2d7aabb7e32acea857da6d2b62dfaccb49c"
+    }
+  ],
+  "checks": [
+    "official excerpts matched verbatim",
+    "PDF excerpts matched verbatim",
+    "page counts 1 and 15",
+    "all pages rendered and contact-sheet reviewed",
+    "pages 1,5,13 reviewed at larger scale",
+    "page11 font issue fixed and re-rendered",
+    "question/answer page references checked",
+    "simulated price arithmetic checked"
+  ],
+  "unverified": [
+    "real student learning outcome",
+    "actual phone and cloud-drive workflow",
+    "independent Claude review blocked by 403"
+  ],
+  "external_agents": {
+    "claude": "single attempt failed:403",
+    "gemini": "single attempt failed:authentication; local TSV fallback checked"
+  }
+}

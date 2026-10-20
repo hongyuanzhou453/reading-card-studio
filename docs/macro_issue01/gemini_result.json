@@ -1,0 +1,14 @@
+{
+  "agent": "gemini",
+  "task": "G-002",
+  "quota_remaining": "unknown",
+  "reset_time": "unknown",
+  "budget_cap_usd": null,
+  "returncode": 145,
+  "response": "",
+  "reported_models": [],
+  "exact_match": false,
+  "status": "failed",
+  "error_summary": "CLI did not return an acceptable result; no retry. Authentication, routing, or quota requires separate verification.",
+  "error_marker": "GEMINI_API_KEY"
+}

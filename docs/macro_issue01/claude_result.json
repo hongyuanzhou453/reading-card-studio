@@ -1,0 +1,15 @@
+{
+  "agent": "claude",
+  "task": "C-002",
+  "quota_remaining": "unknown",
+  "reset_time": "unknown",
+  "budget_cap_usd": 0.25,
+  "returncode": 1,
+  "response": "Failed to authenticate. API Error: 403 API Key 所属分组已删除",
+  "reported_cost_usd": 0,
+  "is_error": true,
+  "reported_models": [],
+  "status": "failed",
+  "error_summary": "CLI did not return an acceptable result; no retry. Authentication, routing, or quota requires separate verification.",
+  "error_marker": "API Error: 403"
+}

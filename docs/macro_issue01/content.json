@@ -1,0 +1,114 @@
+{
+  "issue": "01",
+  "version": "0.1",
+  "build_date": "2026-10-20",
+  "title": "读懂通胀与融资",
+  "slogan": "读懂英文源头信息，讲出自己的宏观判断。",
+  "edition": "官方报告体验版 · 试读稿",
+  "source": {
+    "institution": "Board of Governors of the Federal Reserve System",
+    "title": "Monetary Policy Report – July 2026",
+    "publication_date": "2026-07-10",
+    "web_last_update": "2026-07-14",
+    "access_date": "2026-10-20",
+    "url": "https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-summary.htm",
+    "rights_url": "https://www.federalreserve.gov/disclaimer.htm",
+    "policy_education_url": "https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm",
+    "calendar_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "note": "官方报告的历史阅读案例，不代表2026年10月的最新数据或政策。不是券商研报，也不是美联储官方教学产品。"
+  },
+  "excerpts": [
+    {
+      "id": "A",
+      "locator": "Summary > Recent Economic and Financial Developments > Inflation，开头连续四句",
+      "text": "Measures of consumer price changes began trending up last year and then stepped up further this spring. Over the 12 months ending in May, the price index for total personal consumption expenditures (PCE) rose 4.1 percent. Core PCE prices—which exclude often-volatile food and energy prices and are generally considered a better guide to future inflation developments—rose 3.4 percent. Both measures were notably above their year-earlier readings."
+    },
+    {
+      "id": "B",
+      "locator": "Summary > Recent Economic and Financial Developments > Financial conditions，Broad equity起连续两句",
+      "text": "Broad equity price indexes moved up, while yields on corporate bonds rose moderately. Credit remained broadly available to most nonfinancial firms, households, and municipalities, although small businesses and households continued to face relatively tight credit conditions."
+    }
+  ],
+  "glossary": [
+    {"term": "over the 12 months ending in May", "meaning": "截至5月的12个月；本例是同比期间", "caution": "不是5月单月涨幅"},
+    {"term": "core PCE", "meaning": "剔除食品和能源的核心个人消费支出价格指标", "caution": "并非所有物价都不计食品能源"},
+    {"term": "year-earlier readings", "meaning": "上年同期的指标读数", "caution": "比较的是通胀读数，不是直接比较两年的价格水平"},
+    {"term": "yields on corporate bonds", "meaning": "公司债收益率", "caution": "不是公司利润率，也不是债券持有人已实现的收益"},
+    {"term": "credit remained broadly available", "meaning": "信贷总体上仍可获得", "caution": "不表示每家企业借钱都容易或便宜"},
+    {"term": "although", "meaning": "虽然；提示前述整体判断存在限制", "caution": "不能漏掉后面的企业类型和条件"}
+  ],
+  "quiz": [
+    {
+      "id": "Q1",
+      "question": "选段 A 中的4.1%指什么？",
+      "options": ["2026年5月单月价格上涨4.1%", "截至2026年5月的12个月，整体PCE价格指数上涨4.1%", "核心PCE为4.1%"],
+      "answer": "B",
+      "reason": "原文明确写出12个月的期间，以及total PCE的指标口径。"
+    },
+    {
+      "id": "Q2",
+      "question": "选段 A 能直接证明什么？",
+      "options": ["整体和核心PCE通胀读数都高于上年同期", "美联储下一次一定加息", "物价正在普遍下跌"],
+      "answer": "A",
+      "reason": "Both measures对应整体与核心PCE；政策预测和物价下跌均不在此段证据内。"
+    },
+    {
+      "id": "Q3",
+      "question": "选段 B 中，哪种改写保留了原意？",
+      "options": ["所有企业都能低成本融资", "总体信贷仍可获得，但小企业等借款人仍面临较紧条件", "公司债收益率上升说明企业利润率上升"],
+      "answer": "B",
+      "reason": "broadly与although共同限制结论；available不是cheap，yield也不是利润率。"
+    },
+    {
+      "id": "Q4",
+      "question": "从报告走到企业分析，哪句话最稳妥？",
+      "options": ["所有企业的融资成本会立刻同步上升", "融资环境变化可能影响部分企业，仍需检查债务期限与融资渠道", "只看通胀数据就能确定下一次利率决议"],
+      "answer": "B",
+      "reason": "这是一条带条件的分析；传导速度和影响程度取决于企业与融资结构。"
+    }
+  ],
+  "model_brief": "The July 2026 report noted elevated inflation and uneven credit conditions. Higher market borrowing costs could weigh on firms that need to refinance soon. However, the effect would depend on their debt structure and access to funding, so the report alone cannot establish the impact on a particular company.",
+  "transfer": {
+    "text": "In a hypothetical economy, annual inflation slowed from 4% to 2%, while the overall price index continued to rise. The central bank kept its policy rate unchanged. Smaller firms still reported difficulty obtaining new loans, although credit was available to many large companies.",
+    "questions": [
+      "通胀放缓是否表示物价已经下降？",
+      "为什么不能说所有企业的融资条件都宽松？",
+      "用一句英文提出一个企业融资方面仍需核实的问题。"
+    ],
+    "answers": [
+      "不是。本例通胀仍为正，只是价格上涨速度降低。",
+      "材料明确说小企业仍难获得新贷款；不能把大企业的情况推广到全部企业。",
+      "例如询问债务何时到期、利率是否浮动，或企业使用什么融资渠道；需表达为问题或有条件判断。"
+    ]
+  },
+  "template": [
+    "我的宏观简报｜第01期｜历史材料练习",
+    "",
+    "阅读日期：",
+    "报告名称与机构：",
+    "报告发布日期：",
+    "原文链接：",
+    "",
+    "1. 原文支持的一条事实（写明指标、期间、单位）：",
+    "",
+    "2. 我能解释的两个英文表达：",
+    "表达A：",
+    "表达B：",
+    "",
+    "3. 可能的企业影响（写出条件，不当作确定事实）：",
+    "",
+    "4. 仍需核实的信息或下一步观察：",
+    "",
+    "5. 我的三句话英文总结（先自己写，再看参考）：",
+    "Fact:",
+    "Possible implication:",
+    "Limitation / next question:",
+    "",
+    "自查：我有没有保留日期、期间与指标口径？",
+    "自查：我有没有把报告事实、自己的推断和预测分开？",
+    "自查：如果面试官追问来源和依据，我能否解释？",
+    "",
+    "资料基于美联储2026-07-10发布报告；不是当前宏观判断。",
+    "本模板用于学习练习，不将模拟分析包装成真实工作经历。"
+  ]
+}
