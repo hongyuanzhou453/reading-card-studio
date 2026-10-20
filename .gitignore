@@ -17,3 +17,15 @@ yarn-error.log*
 # Local runtime & AI state
 .claude/
 *.log
+
+# Personal learning materials (not part of the product repo, D-006)
+personal/
+
+# R0 private materials: broker-report excerpts, evidence snapshots, internal builds (D-008)
+content/private/
+docs/macro_interactive_v0_2/lessons.json
+docs/macro_interactive_v0_2/selected_evidence.json
+demos/macro_interactive_v0_2.html
+
+# Intermediate products (screenshots, prototype runs, scratch scripts)
+tmp/
