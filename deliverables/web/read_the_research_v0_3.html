@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Read the Research · Public pilot</title>
+  <style>
+    :root { --paper:#f4f2ec; --white:#fffefa; --ink:#192a36; --muted:#657078; --line:#d8dbd8; --accent:#a64e30; --soft:#efe4da; --green:#286249; --serif:"Iowan Old Style","Baskerville","Georgia",serif; --sans:"Avenir Next","PingFang SC","Microsoft YaHei",sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--sans); font-size:14px; line-height:1.65; }
+    button,input,textarea { font:inherit; }
+    button { cursor:pointer; color:inherit; }
+    button:disabled { cursor:default; }
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible { outline:3px solid #d28b60; outline-offset:4px; }
+    button { -webkit-tap-highlight-color:transparent; }
+    [hidden] { display:none !important; }
+    .skip { position:fixed; top:-80px; left:20px; z-index:20; padding:12px; background:var(--ink); color:white; }
+    .skip:focus { top:10px; }
+    .masthead { max-width:1512px; margin:auto; min-height:84px; padding:20px 36px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--ink); gap:20px; }
+    .brand { font-size:21px; letter-spacing:.08em; font-weight:600; }
+    .edition { margin-left:20px; padding-left:20px; border-left:1px solid var(--line); color:var(--muted); font-size:12px; letter-spacing:.04em; }
+    .mast-right { display:flex; align-items:center; gap:18px; color:var(--muted); font-size:12px; }
+    .plain { border:0; background:none; padding:5px 0; text-decoration:underline; text-underline-offset:4px; }
+    .layout { display:grid; grid-template-columns:208px minmax(0,1fr) 300px; max-width:1512px; margin:0 auto; min-height:calc(100vh - 84px); }
+    .shelf { padding:32px 22px 30px 30px; border-right:1px solid var(--line); }
+    .shelf-title { margin:0 0 24px; font-size:12px; font-weight:400; color:var(--muted); }
+    .report-list { display:flex; flex-direction:column; gap:2px; }
+    .report { display:block; text-align:left; width:100%; padding:15px 10px 15px 13px; border:0; border-left:2px solid transparent; background:transparent; }
+    .report:hover { background:#ecece6; }
+    .report[aria-current="true"] { border-left-color:var(--accent); background:#e9e9e2; }
+    .report-top { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:11px; margin-bottom:5px; }
+    .report-number { font-family:var(--serif); font-size:16px; }
+    .report-name { display:block; font-size:14px; line-height:1.6; }
+    .report-bottom { display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+    .shelf-note { margin-top:35px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; line-height:1.9; }
+    .shelf-note p { margin:0 0 8px; }
+    main { min-width:0; background:var(--white); }
+    .reading { max-width:860px; margin:auto; padding:32px 38px 48px; }
+    .byline { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; color:var(--muted); font-size:11px; letter-spacing:.03em; }
+    .source-link { flex:none; border:0; background:none; color:var(--muted); font-size:11px; padding:4px 0; text-decoration:underline; text-underline-offset:4px; }
+    h1 { white-space:pre-line; margin:0 0 16px; font-size:clamp(28px,2.65vw,41px); font-weight:500; line-height:1.4; letter-spacing:-.04em; }
+    .intro { margin:0 0 25px; color:var(--muted); font-size:13px; line-height:1.9; max-width:600px; }
+    fieldset { padding:0; margin:0; border:0; min-width:0; }
+    legend { padding:0; margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .choice { display:flex; align-items:flex-start; gap:11px; padding:12px 13px; margin-bottom:7px; border:1px solid var(--line); background:transparent; cursor:pointer; font-size:13px; line-height:1.8; transition:background .15s; }
+    .choice:has(input:checked) { background:#f2ede5; border-color:#ad927b; }
+    .choice:hover { background:#f7f5ef; }
+    .choice input { accent-color:var(--accent); margin:5px 0 0; flex:none; width:15px; height:15px; }
+    .question-actions { margin-top:15px; display:flex; align-items:center; gap:16px; }
+    .primary { background:var(--ink); border:1px solid var(--ink); color:white; padding:10px 21px; font-size:12px; }
+    .primary:hover { background:#30434f; }
+    .question-hint { color:var(--muted); font-size:11px; }
+    .feedback { margin-top:17px; padding:14px 16px; background:#f4eee5; border-left:2px solid var(--accent); font-size:13px; line-height:1.9; }
+    .feedback[data-correct="true"] { border-left-color:var(--green); background:#edf2ec; }
+    .section-rule { border:0; border-top:1px solid var(--line); margin:32px 0 24px; }
+    .section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:0 0 16px; }
+    h2 { margin:0; font-size:16px; font-weight:500; }
+    .caption { color:var(--muted); font-size:11px; }
+    .article-title { margin:0 0 16px; font-family:var(--serif); font-size:15px; line-height:1.5; font-style:italic; color:var(--muted); }
+    .article { position:relative; font-family:var(--serif); font-size:22px; line-height:1.85; color:#203746; }
+    .sentence { display:block; margin-bottom:14px; padding-left:14px; border-left:2px solid transparent; transition:background .2s; }
+    .sentence.is-evidence { background:#f4eddf; border-left-color:#b47441; }
+    .omission { display:block; margin:6px 0 10px 16px; color:var(--muted); font:11px var(--sans); }
+    .term { display:inline; padding:0; border:0; border-bottom:1px dotted var(--accent); background:none; font:inherit; line-height:inherit; color:inherit; text-decoration:none; }
+    .term:hover,.term[aria-expanded="true"] { background:#f1dfcd; }
+    .source-foot { margin:15px 0; color:var(--muted); font-size:10px; line-height:1.8; }
+    details { border-top:1px solid var(--line); }
+    summary { cursor:pointer; padding:12px 0; color:var(--muted); font-size:12px; }
+    .translation { margin:0 0 15px; color:#4f5d64; font-size:13px; line-height:2; }
+    .evidence { margin-top:25px; }
+    .evidence p { margin:0 0 12px; font-size:13px; }
+    .evidence-options { display:flex; gap:8px; flex-wrap:wrap; }
+    .secondary { border:1px solid #b9c0c0; background:none; padding:8px 13px; font-size:12px; }
+    .secondary:hover { background:#edede6; }
+    .secondary[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:white; }
+    .evidence-feedback { font-size:12px; line-height:1.9; margin-top:12px; color:var(--muted); }
+    .number-lab { margin-top:22px; border-top:1px solid var(--line); }
+    .lab-inner { padding:2px 0 15px; }
+    .lab-label { display:flex; align-items:baseline; justify-content:space-between; font-size:12px; }
+    output { font:31px var(--serif); color:var(--accent); }
+    input[type="range"] { width:100%; accent-color:var(--accent); margin:15px 0 4px; }
+    .scale { display:flex; justify-content:space-between; color:var(--muted); font-size:10px; }
+    .lab-explain { color:var(--muted); font-size:12px; margin:10px 0 0; }
+    .notebook { min-width:0; border-left:1px solid var(--line); padding:32px 24px 35px; background:#efefe9; }
+    .notebook-inner { position:sticky; top:24px; }
+    .note-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:14px; }
+    .note-heading h2 { font-size:16px; }
+    .note-count { font:italic 14px var(--serif); color:var(--muted); }
+    .note-prompt { margin:0 0 22px; font-size:12px; color:var(--muted); line-height:1.9; }
+    .note-field { display:block; margin:0 0 19px; }
+    .note-field span { display:block; margin-bottom:5px; color:#374c59; font-size:12px; }
+    .note-field small { font-size:10px; color:var(--muted); margin-left:6px; font-weight:400; }
+    textarea { display:block; width:100%; border:0; border-bottom:1px solid #b7c0bc; border-radius:0; padding:7px 0; color:var(--ink); background:transparent; min-height:93px; resize:vertical; font-size:12px; line-height:1.9; }
+    textarea::placeholder { color:#818985; font-size:11px; }
+    .save-status { margin:7px 0 15px; min-height:18px; color:var(--muted); font-size:10px; }
+    .download { display:block; width:100%; border:1px solid #a4afab; padding:10px 12px; background:transparent; font-size:12px; text-align:center; }
+    .download:hover { background:#e0e3dc; }
+    .checklist { padding:14px 0 3px; }
+    .checklist label { display:flex; gap:8px; align-items:flex-start; font-size:11px; color:#526058; line-height:1.8; margin-bottom:8px; cursor:pointer; }
+    .checklist input { margin:4px 0 0; accent-color:var(--green); }
+    .notebook .reference { font:15px/1.85 var(--serif); color:#405461; margin:0 0 12px; }
+    .reference-note { font-size:11px; line-height:1.9; color:var(--muted); margin:0 0 10px; }
+    .prototype-note { font-size:10px; line-height:1.8; color:var(--muted); margin:22px 0 0; }
+    .jump-note { display:none; }
+    .word-popover { position:fixed; z-index:12; width:285px; max-height:calc(100dvh - 24px); overflow:auto; padding:21px 22px 20px; color:var(--white); background:#213541; box-shadow:0 12px 32px #17293622; }
+    .word-popover .word { font:23px/1.3 var(--serif); margin:0 24px 10px 0; }
+    .word-popover .meaning { font-size:13px; margin:0 0 9px; color:#f0d3b8; }
+    .word-popover .context { font-size:12px; line-height:1.9; color:#d1dbdd; margin:0; }
+    .word-popover details { border-color:#ffffff33; margin-top:14px; }
+    .word-popover summary { color:#c4cecf; font-size:11px; }
+    .word-popover .chinese-definition { font-size:12px; line-height:1.8; color:#d1dbdd; margin:0; }
+    .chinese-help { margin-top:18px; }
+    .chinese-help p,.chinese-help ol { margin:0 0 12px; font-size:12px; line-height:1.9; color:var(--muted); }
+    .chinese-help ol { padding-left:22px; }
+    .report-name { overflow-wrap:anywhere; }
+    .close { position:absolute; right:9px; top:7px; border:0; background:none; color:inherit; font-size:23px; padding:0 6px; }
+    dialog { max-width:600px; width:calc(100% - 36px); border:1px solid var(--line); background:var(--white); padding:30px; color:var(--ink); }
+    dialog::backdrop { background:#17293666; }
+    dialog h2 { font-size:19px; margin:0 25px 15px 0; }
+    dialog p { font-size:13px; line-height:1.9; }
+    .source-path { display:block; margin:12px 0; padding:13px; background:#eeeee7; font-size:11px; line-height:1.8; overflow-wrap:anywhere; user-select:all; }
+    .dialog-meta { color:var(--muted); font-size:12px; }
+    .dialog-actions { display:flex; gap:16px; align-items:center; }
+    @media(min-width:1500px) { .layout { grid-template-columns:226px minmax(0,1fr) 320px; } .reading { padding:40px 50px 65px; } .notebook { padding:40px 27px; } }
+    @media(max-width:1140px) { .layout { grid-template-columns:180px minmax(0,1fr) 270px; } .reading { padding:28px 26px 45px; } .shelf { padding:28px 13px 25px 16px; } .notebook { padding:28px 19px; } .article { font-size:20px; } .edition { display:none; } }
+    @media(max-width:930px) { .layout { grid-template-columns:175px minmax(0,1fr); } .notebook { grid-column:2; border-left:0; border-top:1px solid var(--line); padding:28px; } .notebook-inner { position:static; } .shelf { grid-row:1 / 3; } .masthead { padding:18px 24px; min-height:74px; } h1 { font-size:34px; } .jump-note { display:inline-block; margin-top:20px; color:var(--accent); font-size:12px; text-underline-offset:4px; } textarea { min-height:78px; } }
+    @media(max-width:620px) { .masthead { padding:15px 20px; min-height:68px; } .brand { font-size:18px; } .mast-right { font-size:10px; gap:12px; } .layout { display:block; } .shelf { padding:18px 0 12px; border-right:0; border-bottom:1px solid var(--line); } .shelf-title { margin:0 20px 10px; font-size:10px; } .report-list { flex-direction:row; overflow-x:auto; padding:0 20px 8px; gap:8px; scrollbar-width:thin; } .report { flex:0 0 166px; padding:10px 12px; border-left:0; border-top:2px solid transparent; } .report[aria-current="true"] { border-top-color:var(--accent); } .report-top { margin-bottom:3px; } .report-name { font-size:12px; white-space:nowrap; } .report-bottom { font-size:10px; } .shelf-note { display:none; } .reading { padding:24px 22px 35px; } .byline { margin-bottom:17px; font-size:10px; } h1 { font-size:30px; line-height:1.45; margin-bottom:14px; } .intro { font-size:12px; margin-bottom:20px; } .question-hint { font-size:10px; } .choice { font-size:12px; padding:11px; } .article { font-size:21px; line-height:1.85; } .sentence { padding-left:10px; } .notebook { padding:27px 22px 35px; } .note-prompt { max-width:430px; } .note-field { margin-bottom:20px; } textarea { min-height:95px; font-size:13px; } .source-foot { font-size:10px; } .section-heading { gap:8px; } .caption { font-size:10px; } }
+    @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
+    @media print { .masthead,.shelf,.question-actions,.source-link,.word-popover,.download,.prototype-note { display:none !important; } .layout { display:block; } .notebook { border-top:1px solid var(--line); } .reading { max-width:none; } }
+      .trap-note { margin:10px 0 0; font-size:12px; color:var(--muted); line-height:1.8; }
+    .transfer { margin-top:30px; padding-top:22px; border-top:1px solid var(--line); }
+    .transfer-passage { font-family:var(--serif); font-size:19px; line-height:1.8; color:#203746; margin:0 0 16px; }
+    .transfer-passage p { margin:0 0 10px; }
+    .receipt { margin-top:12px; }
+    .receipt textarea { min-height:170px; font:11px/1.7 ui-monospace,Menlo,Consolas,monospace; background:#f7f7f2; padding:8px; border:1px solid #c9cfcb; margin-top:10px; }
+    .receipt-actions { display:flex; gap:10px; align-items:center; margin-top:8px; }
+    @media(max-width:620px) { .transfer-passage { font-size:18px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to reading</a>
+  <header class="masthead">
+    <div><span class="brand">Read the Research</span><span class="edition" id="edition"></span></div>
+    <div class="mast-right"><span id="build-label"></span><button class="plain" id="about-button">Guide</button></div>
+  </header>
+  <div class="layout">
+    <nav class="shelf" aria-label="Choose a report">
+      <h2 class="shelf-title">Start with a question</h2>
+      <div class="report-list" id="report-list"></div>
+      <div class="shelf-note"><p>One short passage.<br>Make a call. Find the evidence.</p><p id="shelf-scope"></p><p id="shelf-progress">No answers submitted yet</p></div>
+    </nav>
+    <main id="main" tabindex="-1">
+      <div class="reading">
+        <div class="byline"><span id="byline"></span><button class="source-link" id="source-button">Source ↗</button></div>
+        <h1 id="question"></h1>
+        <p class="intro" id="intro"></p>
+        <form id="quiz-form">
+          <fieldset><legend>Which statement would you make?</legend><div id="options"></div></fieldset>
+          <div class="question-actions"><button class="primary" type="submit" id="check-button">Check my reading</button><span class="question-hint">Then check it against the passage.</span></div>
+        </form>
+        <div id="quiz-feedback" class="feedback" role="status" hidden></div>
+        <p class="trap-note" id="trap-note" hidden></p>
+        <details class="chinese-help" id="chinese-help" lang="zh-CN"><summary>中文辅助</summary><p id="chinese-question"></p><ol id="chinese-options"></ol><p id="chinese-feedback"></p></details>
+        <hr class="section-rule">
+        <section aria-labelledby="reading-title">
+          <div class="section-heading"><h2 id="reading-title">Read the source</h2><span class="caption">Tap an underlined phrase</span></div>
+          <p class="article-title" id="article-title" lang="en"></p>
+          <div class="article" id="article" lang="en"></div>
+          <p class="source-foot" id="source-foot"></p>
+          <details id="translation-details" lang="zh-CN"><summary>中文参照</summary><p class="translation" id="translation"></p></details>
+          <div class="evidence">
+            <p id="evidence-question"></p>
+            <div class="evidence-options" id="evidence-options"></div>
+            <div class="evidence-feedback" id="evidence-feedback" role="status"></div>
+          </div>
+          <details class="number-lab" id="number-lab"><summary>Try another number: when is it a fall?</summary><div class="lab-inner">
+            <label class="lab-label" for="growth-slider">Suppose growth is <output id="growth-output" for="growth-slider">+0.4%</output></label>
+            <input type="range" id="growth-slider" min="-2" max="6" step="0.2" value="0.4" aria-describedby="lab-explain">
+            <div class="scale"><span>−2%</span><span>0%</span><span>+6%</span></div>
+            <p class="lab-explain" id="lab-explain"></p><p class="caption">A practice scenario. The original passage stays unchanged.</p>
+          </div></details>
+          <section class="transfer" id="transfer" aria-labelledby="transfer-title" hidden>
+            <div class="section-heading"><h2 id="transfer-title">Same trap, new passage</h2><span class="caption" id="transfer-label"></span></div>
+            <div class="transfer-passage" id="transfer-passage" lang="en"></div>
+            <form id="transfer-form">
+              <fieldset><legend id="transfer-prompt"></legend><div id="transfer-options"></div></fieldset>
+              <div class="question-actions"><button class="primary" type="submit">Check</button></div>
+            </form>
+            <div id="transfer-feedback" class="feedback" role="status" hidden></div>
+            <details class="chinese-help" id="transfer-chinese" lang="zh-CN"><summary>中文辅助</summary><p id="transfer-chinese-passage"></p><p id="transfer-chinese-prompt"></p><ol id="transfer-chinese-options"></ol><p id="transfer-chinese-feedback"></p></details>
+          </section>
+          <a class="jump-note" href="#notebook">Write my explanation ↓</a>
+        </section>
+      </div>
+    </main>
+    <aside class="notebook" id="notebook" aria-labelledby="notebook-title">
+      <div class="notebook-inner">
+        <div class="note-heading"><h2 id="notebook-title">My take</h2><span class="note-count" id="note-count">0 chars</span></div>
+        <p class="note-prompt" id="note-prompt"></p>
+        <label class="note-field"><span>What the report says <small>Fact</small></span><textarea id="note-fact" aria-label="What the report says"></textarea></label>
+        <label class="note-field"><span>What I think it means <small>Interpretation</small></span><textarea id="note-meaning" aria-label="What I think it means"></textarea></label>
+        <label class="note-field"><span>What I still need to check <small>Limit</small></span><textarea id="note-limit" aria-label="What I still need to check"></textarea></label>
+        <p class="save-status" id="save-status" role="status">Notes stay in this browser.</p>
+        <button class="download" id="download-button">Download my notes ↓</button>
+        <div class="receipt"><button class="download" id="receipt-button" type="button">Make my learning receipt</button><div id="receipt-box" hidden><textarea id="receipt-text" readonly aria-label="Learning receipt"></textarea><div class="receipt-actions"><button class="secondary" id="receipt-copy" type="button">Copy</button><span class="caption" id="receipt-status" role="status"></span></div><p class="caption" id="receipt-hint"></p></div></div>
+        <div class="checklist" id="checklist"></div>
+        <details id="reference-details"><summary>Stuck? See one way to say it</summary><p class="reference" id="reference" lang="en"></p><p class="reference-note" id="reference-note"></p></details>
+        <p class="prototype-note">Questions have prewritten feedback. Your notes are for self-review, with no automated English score.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="word-popover" id="word-popover" role="dialog" aria-label="Phrase meaning" hidden><button class="close" id="word-close" aria-label="Close phrase meaning">×</button><p class="word" id="word-term" lang="en"></p><p class="meaning" id="word-meaning"></p><p class="context" id="word-context"></p><details id="word-chinese" lang="zh-CN"><summary>中文释义</summary><p class="chinese-definition" id="word-chinese-meaning"></p><p class="chinese-definition" id="word-chinese-context"></p></details></div>
+  <dialog id="source-dialog" aria-labelledby="source-dialog-title"><button class="close" id="source-close" aria-label="Close source">×</button><h2 id="source-dialog-title">Where this passage comes from</h2><p id="source-title" lang="en"></p><p class="dialog-meta" id="source-meta"></p><span class="source-path" id="source-path"></span><p class="dialog-meta" id="source-note"></p><div class="dialog-actions"><button class="secondary" id="copy-source">Copy</button><span class="caption" id="copy-status" role="status"></span></div></dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title"><button class="close" id="about-close" aria-label="Close guide">×</button><h2 id="about-title">Read a little. Explain it yourself.</h2><div id="about-body"></div><button class="primary" id="about-done">Start reading</button></dialog>
+    <script id="lesson-data" type="application/json">{
+ "meta": {
+  "variant": "public",
+  "title": "Read the Research · Public pilot",
+  "edition": "Official public sources · Pilot",
+  "build_label": "Pilot 0.3",
+  "scope": "Texts from official U.S. sources,\nquoted word for word.\nEach lesson shows its date.",
+  "about": [
+   "Choose a statement. Check it against the original text. Tap underlined phrases. Then write what the source says, what you think it means and what you still need to check.",
+   "Each lesson trains one common misreading. After you answer, the page names it. A short new passage then tests the same trap.",
+   "Start in English. Open 中文辅助 for help with a question, 中文参照 for a translation or 中文释义 for a phrase. Chinese stays closed until you ask for it.",
+   "No login. Nothing is sent anywhere. Notes stay in this browser. Make a learning receipt or download your notes to keep a copy.",
+   "Source texts come from official U.S. public-domain publications. Practice cases marked fictional are written for teaching."
+  ],
+  "receipt_hint": "Nothing is sent automatically. Copy this text if you want to share your attempt or keep a record.",
+  "built": "2026-10-20",
+  "lesson_ids": [
+   "L-T01-us-retail",
+   "L-T08-fomc-sep"
+  ]
+ },
+ "traps": {
+  "T01": {
+   "name_en": "Slower growth is not a fall",
+   "name_zh": "增速放缓不等于下降"
+  },
+  "T02": {
+   "name_en": "Percentage points are not percent",
+   "name_zh": "百分点不等于百分比"
+  },
+  "T03": {
+   "name_en": "A ratio change is not an amount change",
+   "name_zh": "比率变化不等于数量变化"
+  },
+  "T04": {
+   "name_en": "Year on year, month on month, annualized",
+   "name_zh": "同比、环比、年化混用"
+  },
+  "T05": {
+   "name_en": "Nominal is not real",
+   "name_zh": "名义不等于实际"
+  },
+  "T06": {
+   "name_en": "Wrong period or cut-off date",
+   "name_zh": "看错期间和截止日"
+  },
+  "T07": {
+   "name_en": "Basis points are not percent",
+   "name_zh": "基点不等于百分比"
+  },
+  "T08": {
+   "name_en": "A forecast is not a decision",
+   "name_zh": "预测不等于已发生"
+  },
+  "T09": {
+   "name_en": "Whose view is it?",
+   "name_zh": "把作者的话当成官方的话"
+  },
+  "T10": {
+   "name_en": "A risk scenario is not the base case",
+   "name_zh": "风险情景不等于基准判断"
+  },
+  "T11": {
+   "name_en": "The headline is not the conclusion",
+   "name_zh": "只看标题下结论"
+  },
+  "T12": {
+   "name_en": "Hedging strength flattened",
+   "name_zh": "把语气强弱读平"
+  },
+  "T13": {
+   "name_en": "Beat whose expectations?",
+   "name_zh": "超预期不问是谁的预期"
+  },
+  "T14": {
+   "name_en": "Spending is not GDP contribution",
+   "name_zh": "支出不等于 GDP 贡献"
+  },
+  "T15": {
+   "name_en": "One indicator is not the whole picture",
+   "name_zh": "一个指标不代表整体"
+  },
+  "T16": {
+   "name_en": "Revenue growth is not profit growth",
+   "name_zh": "收入增长不等于利润增长"
+  },
+  "T17": {
+   "name_en": "Attributed to is not proven cause",
+   "name_zh": "归因于不等于已证实的因果"
+  },
+  "T18": {
+   "name_en": "A rate move is not an instant change in funding costs",
+   "name_zh": "加息不等于融资成本立即同步上升"
+  },
+  "T19": {
+   "name_en": "A multiple change is not an earnings change",
+   "name_zh": "估值倍数变化不等于盈利变化"
+  },
+  "T20": {
+   "name_en": "A rating is not a fact",
+   "name_zh": "评级、目标价不等于事实"
+  }
+ },
+ "lessons": [
+  {
+   "id": "L-T01-us-retail",
+   "version": "1.0.0",
+   "label": "Sales still rising?",
+   "topic": "US · Retail sales",
+   "trap": {
+    "primary": "T01",
+    "secondary": [
+     "T05",
+     "T04"
+    ]
+   },
+   "passage": {
+    "sentences": [
+     "Advance estimates of U.S. retail and food services sales for September 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price changes, were $745.0 billion, up 0.8 percent (±0.4 percent) from the previous month, and up 6.3 percent (±0.5 percent) from September 2025.",
+     "The July 2026 to August 2026 percent change was revised from up 1.1 percent (±0.4 percent) to up 1.3 percent (±0.1 percent)."
+    ],
+    "contiguous": false,
+    "omissions": [
+     {
+      "before_sentence": 1
+     }
+    ]
+   },
+   "hook": {
+    "prompt": "Sales growth slowed in September.\nDid sales fall?",
+    "context": "US retail sales grew 1.3% in August and 0.8% in September, each compared with the previous month. What would you tell an interviewer?",
+    "options": [
+     "Yes. Sales fell in September, because growth dropped from 1.3% to 0.8%.",
+     "No. Sales rose again in September, just by less than in August.",
+     "Shoppers bought 0.8% more goods in September than in August."
+    ],
+    "answer": 1,
+    "feedback": [
+     "1.3% and 0.8% are growth rates. Both are above zero, so sales rose in both months, more slowly in September.",
+     "Yes. Growth slowed, but the level of sales still went up. These are dollar values, not adjusted for price changes.",
+     "The figures are in dollars and not adjusted for price changes. If prices rose, the amount of goods grew by less than 0.8%."
+    ],
+    "option_traps": [
+     "T01",
+     null,
+     "T05"
+    ]
+   },
+   "evidence_task": {
+    "prompt": "Which sentence gives the August growth rate?",
+    "choices": [
+     "Sentence 1",
+     "Sentence 2"
+    ],
+    "answer": 1,
+    "feedback": [
+     "This sentence gives September: up 0.8% from the previous month and 6.3% from a year earlier.",
+     "Yes. August growth was revised from 1.1% to 1.3%. Compare it with 0.8% for September."
+    ]
+   },
+   "glossary": [
+    {
+     "term": "not for price changes",
+     "meaning": "Not adjusted for inflation",
+     "context": "The figures are dollar values. Part of any increase can come from higher prices."
+    },
+    {
+     "term": "from the previous month",
+     "meaning": "Compared with the month before",
+     "context": "This is month-on-month growth. The 6.3% figure compares with a year earlier."
+    },
+    {
+     "term": "±0.4 percent",
+     "meaning": "The margin of error around the estimate",
+     "context": "Advance estimates come from a survey, so each figure has a range around it."
+    },
+    {
+     "term": "revised",
+     "meaning": "Changed after more data came in",
+     "context": "August growth was first put at 1.1%, now 1.3%. Advance figures can change."
+    }
+   ],
+   "output_task": {
+    "prompt": "Explain to an interviewer what happened to US retail sales in September 2026.",
+    "frame": [
+     "fact",
+     "interpretation",
+     "limit"
+    ],
+    "placeholders": [
+     "The Census Bureau's advance estimate shows…",
+     "Growth slowed from August, but…",
+     "These figures are not adjusted for price changes. I would also check…"
+    ],
+    "reference": "According to the Census Bureau's advance estimate, US retail sales rose 0.8% in September 2026, after a revised 1.3% rise in August. Growth slowed, but sales still increased. Because the figures are not adjusted for price changes, I would check inflation before saying people bought more goods.",
+    "reference_note": "\"Growth slowed\" keeps the rate and the level apart. Say that the data are not adjusted for prices.",
+    "self_check": [
+     "I did not call slower growth a fall.",
+     "I said the figures are not adjusted for price changes.",
+     "I named the source, the month and that it is an advance estimate."
+    ]
+   },
+   "widgets": [
+    "growth_sign_slider"
+   ],
+   "scaffold_zh": {
+    "translation": "人口普查局的初步估计显示：经季节性、节假日和交易日差异调整、但未经价格变动调整，2026年9月美国零售和餐饮服务销售额为7450亿美元，比上月增长0.8%（±0.4%），比2025年9月增长6.3%（±0.5%）。［中间有省略］2026年7月至8月的变动幅度由增长1.1%（±0.4%）修正为增长1.3%（±0.1%）。",
+    "hook": {
+     "prompt": "9月销售增速放慢了。\n销售额下降了吗？",
+     "context": "美国零售销售额8月环比增长1.3%，9月环比增长0.8%。如果面试官问起，你会怎么说？",
+     "options": [
+      "是的。9月销售额下降了，因为增速从1.3%降到0.8%。",
+      "没有。9月销售额又增长了，只是比8月增得少。",
+      "9月消费者买的商品比8月多了0.8%。"
+     ],
+     "feedback": [
+      "1.3%和0.8%是增速。两个都大于零，所以两个月销售额都在增长，9月增得慢一些。",
+      "对。增速放慢，但销售额仍在上升。这些是美元金额，没有剔除价格变化。",
+      "这些数字是美元金额，没有经过价格调整。如果物价上涨，商品数量的增幅会小于0.8%。"
+     ]
+    },
+    "evidence_task": {
+     "prompt": "哪一句给出了8月的增速？",
+     "feedback": [
+      "这句讲的是9月：比上月增长0.8%，比一年前增长6.3%。",
+      "对。8月增速由1.1%修正为1.3%。拿它和9月的0.8%比较。"
+     ]
+    },
+    "glossary": [
+     {
+      "term": "not for price changes",
+      "meaning": "未经通胀调整",
+      "context": "这些数字是美元金额，增长中有一部分可能来自涨价。"
+     },
+     {
+      "term": "from the previous month",
+      "meaning": "与上个月相比",
+      "context": "这是环比增速；6.3%是与一年前相比。"
+     },
+     {
+      "term": "±0.4 percent",
+      "meaning": "估计值的误差范围",
+      "context": "初步估计来自抽样调查，每个数字都有一个误差范围。"
+     },
+     {
+      "term": "revised",
+      "meaning": "根据更多数据修正",
+      "context": "8月增速最初公布为1.1%，现在修正为1.3%。初步数字可能会变。"
+     }
+    ],
+    "output_task": {
+     "prompt": "向面试官说明2026年9月美国零售销售发生了什么。",
+     "placeholders": [
+      "人口普查局的初步估计显示……",
+      "增速比8月放慢，但……",
+      "这些数字没有剔除价格变化。我还会看……"
+     ],
+     "reference_note": "growth slowed把增速和总量分开。要说明数据没有经过价格调整。",
+     "self_check": [
+      "我没有把增速放缓说成下降。",
+      "我说明了数字没有剔除价格变化。",
+      "我写明了来源、月份，以及这是初步估计。"
+     ]
+    },
+    "transfer": {
+     "passage": [
+      "在一个虚构的国家，工厂产出5月环比增长2.0%，6月环比增长0.5%。"
+     ],
+     "prompt": "6月工厂产出下降了吗？",
+     "options": [
+      "是的，下降了1.5%。",
+      "没有。6月仍在增长，只是更慢。",
+      "是的。增速下降，所以产出下降。"
+     ],
+     "feedback": [
+      "1.5是增速的变化，单位是百分点。6月产出仍增长了0.5%。",
+      "对。0.5%大于零，产出又增长了，只是更慢。",
+      "增速变低不等于水平变低。两个月产出都在增长。"
+     ]
+    }
+   },
+   "source": {
+    "institution": "U.S. Census Bureau",
+    "title": "Advance Monthly Sales for Retail and Food Services, September 2026 (CB26-165)",
+    "published": "2026-10-15",
+    "display": "U.S. Census Bureau · Advance retail sales, September 2026 · released 15 Oct 2026",
+    "tier": "R2"
+   },
+   "transfer": {
+    "kind": "original",
+    "label": "Practice case (fictional)",
+    "passage": [
+     "In a fictional country, factory output grew 2.0% in May and 0.5% in June, each compared with the previous month."
+    ],
+    "prompt": "Did factory output fall in June?",
+    "options": [
+     "Yes. It fell by 1.5%.",
+     "No. It still grew in June, but more slowly.",
+     "Yes. Growth fell, so output fell."
+    ],
+    "answer": 1,
+    "feedback": [
+     "1.5 is the change in the growth rate, in percentage points. Output still grew 0.5% in June.",
+     "Yes. 0.5% is above zero, so output rose again, just more slowly.",
+     "A lower growth rate is not a lower level. Output rose in both months."
+    ],
+    "option_traps": [
+     "T02",
+     null,
+     "T01"
+    ]
+   },
+   "_source": {
+    "link": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+    "note": "Checked word for word against a copy saved on 2026-10-21 (sha256 ca6a46c73ae5…). Publication of a U.S. federal agency; works of the U.S. government are not protected by U.S. copyright (17 U.S.C. 105). Cite the U.S. Census Bureau as the source."
+   }
+  },
+  {
+   "id": "L-T08-fomc-sep",
+   "version": "1.0.0",
+   "label": "Decided, or expected?",
+   "topic": "US · Monetary policy",
+   "trap": {
+    "primary": "T08",
+    "secondary": [
+     "T07",
+     "T09"
+    ]
+   },
+   "passage": {
+    "sentences": [
+     "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+     "Inflation remains elevated.",
+     "Today's policy action will support a timelier return to the Committee's 2 percent goal."
+    ],
+    "contiguous": false,
+    "omissions": [
+     {
+      "before_sentence": 1
+     }
+    ]
+   },
+   "hook": {
+    "prompt": "The Fed raised rates.\nWill inflation now return to 2%?",
+    "context": "The statement contains one decision and one expectation. Which reading does the text support?",
+    "options": [
+     "Yes. The Fed has decided that inflation will be back at 2% soon.",
+     "The decision is the rate increase. A quicker return to 2% is what the Committee expects.",
+     "The Fed raised its policy rate by 25%."
+    ],
+    "answer": 1,
+    "feedback": [
+     "The Fed decided the rate move. \"Will support a timelier return\" is its expectation about the effect, not a decision about inflation or a result.",
+     "Yes. \"Decided to raise\" is the action. \"Will support\" describes the effect the Committee expects.",
+     "1/4 percentage point is 0.25 percentage point, or 25 basis points. It is not 25%."
+    ],
+    "option_traps": [
+     "T08",
+     null,
+     "T07"
+    ]
+   },
+   "evidence_task": {
+    "prompt": "Which sentence states the decision?",
+    "choices": [
+     "Sentence 1",
+     "Sentence 2",
+     "Sentence 3"
+    ],
+    "answer": 0,
+    "feedback": [
+     "Yes. \"Decided to raise\" reports the action and the new range.",
+     "This describes the situation now: inflation is still high.",
+     "This is the expected effect of the decision, not the decision itself."
+    ]
+   },
+   "glossary": [
+    {
+     "term": "target range",
+     "meaning": "The band the Fed sets for its main policy rate",
+     "context": "Here the band moved up to 3.75–4%. The decision is about this range."
+    },
+    {
+     "term": "1/4 percentage point",
+     "meaning": "0.25 percentage point, also called 25 basis points",
+     "context": "The range moved from 3.5–3.75% to 3.75–4%. It is not a 25% increase."
+    },
+    {
+     "term": "dual mandate",
+     "meaning": "The Fed's two goals: maximum employment and stable prices",
+     "context": "The statement links the decision to both goals."
+    },
+    {
+     "term": "timelier",
+     "meaning": "Sooner than it would otherwise happen",
+     "context": "The Committee expects the move to bring inflation back to 2% sooner. This is an expected effect, not a result."
+    }
+   ],
+   "output_task": {
+    "prompt": "Tell an interviewer what the Fed decided on 16 September 2026 and what it only expects.",
+    "frame": [
+     "fact",
+     "interpretation",
+     "limit"
+    ],
+    "placeholders": [
+     "On 16 September 2026, the FOMC raised…",
+     "The Committee expects this to…",
+     "This is an expectation, not a result. I would check…"
+    ],
+    "reference": "On 16 September 2026, the FOMC raised the target range for the federal funds rate by a quarter point, to 3.75–4%. It said the move will support a quicker return to its 2% inflation goal. That is an expectation, not an outcome, so I would watch the next inflation data.",
+    "reference_note": "Name the decision, the date and the new range first. Then mark the expected effect with words like \"expects\" or \"said\".",
+    "self_check": [
+     "I separated the decision from the expected effect.",
+     "I wrote a quarter point (0.25 percentage point), not 25%.",
+     "I gave the date of the decision."
+    ]
+   },
+   "widgets": [],
+   "scaffold_zh": {
+    "translation": "委员会决定将联邦基金利率目标区间上调1/4个百分点，至3.75%到4%，以支持美联储的双重使命。［中间有省略］通胀仍然偏高。今天的政策行动将有助于更及时地回到委员会2%的目标。",
+    "hook": {
+     "prompt": "美联储加息了。\n通胀现在会回到2%吗？",
+     "context": "声明里有一个决定和一个预期。原文支持哪种理解？",
+     "options": [
+      "会。美联储已经决定让通胀很快回到2%。",
+      "决定是加息；更快回到2%是委员会的预期。",
+      "美联储把政策利率上调了25%。"
+     ],
+     "feedback": [
+      "美联储决定的是利率调整。will support a timelier return是对效果的预期，不是关于通胀的决定，也不是已经发生的结果。",
+      "对。decided to raise是行动；will support描述的是委员会预期的效果。",
+      "1/4个百分点就是0.25个百分点，也就是25个基点，不是25%。"
+     ]
+    },
+    "evidence_task": {
+     "prompt": "哪一句说的是决定？",
+     "feedback": [
+      "对。decided to raise报告了行动和新的区间。",
+      "这句描述现状：通胀仍然偏高。",
+      "这句是决定预期带来的效果，不是决定本身。"
+     ]
+    },
+    "glossary": [
+     {
+      "term": "target range",
+      "meaning": "美联储为主要政策利率设定的区间",
+      "context": "这次上调到3.75%–4%。决定针对的就是这个区间。"
+     },
+     {
+      "term": "1/4 percentage point",
+      "meaning": "0.25个百分点，也叫25个基点",
+      "context": "区间从3.5%–3.75%升到3.75%–4%，不是上涨25%。"
+     },
+     {
+      "term": "dual mandate",
+      "meaning": "美联储的两项目标：充分就业和物价稳定",
+      "context": "声明把这次决定和两项目标联系起来。"
+     },
+     {
+      "term": "timelier",
+      "meaning": "比原本更早",
+      "context": "委员会预期这一举措让通胀更早回到2%。这是预期效果，不是结果。"
+     }
+    ],
+    "output_task": {
+     "prompt": "向面试官说明：2026年9月16日美联储决定了什么，又只是预期了什么。",
+     "placeholders": [
+      "2026年9月16日，FOMC把……上调了……",
+      "委员会预期这会……",
+      "这是预期，不是结果。我还会看……"
+     ],
+     "reference_note": "先说决定、日期和新区间，再用expects或said标出预期的效果。",
+     "self_check": [
+      "我分清了决定和预期效果。",
+      "我写的是0.25个百分点，不是25%。",
+      "我写明了决定的日期。"
+     ]
+    },
+    "transfer": {
+     "passage": [
+      "每位参与者的预测都基于其本人对适当货币政策的判断。"
+     ],
+     "prompt": "同一天发布的预测表显示，2026年底联邦基金利率的中位数为4.1%。委员会已经决定今年再次加息了吗？",
+     "options": [
+      "是的。中位数4.1%说明已经决定再加息。",
+      "没有。这是参与者个人预测的中间值，每个人都基于自己对适当政策的判断。",
+      "是的。每位参与者都预期正好是4.1%。"
+     ],
+     "feedback": [
+      "预测不是决定。每位参与者写下的是自己认为合适的政策；利率由委员会在每次会议上决定。",
+      "对。中位数是所有预测的中间值，利率数字是年底目标区间的中点。决定是逐次会议做出的。",
+      "4.1%是中位数。各人对2026年底的预测从3.9%到4.4%不等。"
+     ]
+    }
+   },
+   "source": {
+    "institution": "Federal Reserve",
+    "title": "Federal Reserve issues FOMC statement",
+    "published": "2026-09-16",
+    "display": "Federal Reserve · FOMC statement · 16 Sep 2026",
+    "tier": "R2"
+   },
+   "transfer": {
+    "kind": "official",
+    "label": "New source: Summary of Economic Projections, 16 Sep 2026",
+    "passage": [
+     "Each participant's projections are based on his or her assessment of appropriate monetary policy."
+    ],
+    "prompt": "Released the same day, the projections table shows a median federal funds rate of 4.1% for the end of 2026. Has the Committee decided to raise rates again this year?",
+    "options": [
+     "Yes. A median projection of 4.1% means another increase has been decided.",
+     "No. It is the middle of the participants' own projections, each based on their view of appropriate policy.",
+     "Yes. Every participant expects exactly 4.1%."
+    ],
+    "answer": 1,
+    "feedback": [
+     "Projections are not decisions. Each participant writes down the policy they think would be appropriate. The Committee decides at each meeting.",
+     "Yes. The median is the middle projection, and the rate figure is the midpoint of a target range at the end of the year. Decisions are made meeting by meeting.",
+     "4.1% is the median. Individual projections for the end of 2026 range from 3.9% to 4.4%."
+    ],
+    "option_traps": [
+     "T08",
+     null,
+     "T09"
+    ]
+   },
+   "_source": {
+    "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+    "note": "Checked word for word against a copy saved on 2026-10-21 (sha256 dc0ac99bf25f…). Federal Reserve Board website: unless otherwise indicated, information on the Board's website is in the public domain and may be copied and distributed without permission. Cite the Board as the source."
+   }
+  }
+ ]
+}</script>
+  <script>
+    'use strict';
+    // Read the Research · lesson page runtime v0.3 (lesson/v1 data). Built by scripts/build_web.cjs.
+    const DATA = JSON.parse(document.getElementById('lesson-data').textContent);
+    const META = DATA.meta;
+    const LESSONS = DATA.lessons;
+    const TRAPS = DATA.traps;
+    const KEY = 'read-the-research.v0.3.' + META.variant;
+    const $ = (id) => document.getElementById(id);
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let storageOK = true;
+    let saved = { version: 3, active: LESSONS.length ? LESSONS[0].id : null, lessons: {} };
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.version === 3 && parsed.lessons && typeof parsed.lessons === 'object') saved = parsed;
+      }
+    } catch { storageOK = false; }
+    let active = LESSONS.find((l) => l.id === saved.active) || LESSONS[0];
+    let activeTermButton = null;
+
+    const zh = (lesson) => lesson.scaffold_zh || {};
+    const trapLabel = (id) => (TRAPS[id] ? `${id} · ${TRAPS[id].name_en}` : id);
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmtDate = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+
+    function lessonState() {
+      const record = saved.lessons[active.id];
+      if (!record || typeof record !== 'object') saved.lessons[active.id] = {};
+      const s = saved.lessons[active.id];
+      if (!Array.isArray(s.notes)) s.notes = ['', '', ''];
+      if (!Array.isArray(s.checked)) s.checked = [];
+      if (!Array.isArray(s.words)) s.words = [];
+      if (!s.first || typeof s.first !== 'object') s.first = {};
+      if (!s.help || typeof s.help !== 'object') s.help = {};
+      return s;
+    }
+    function touch(s) { if (!s.started) s.started = Date.now(); }
+    function persist(message) {
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); storageOK = true; } catch { storageOK = false; }
+      if (message !== null) $('save-status').textContent = storageOK ? (message || 'Saved in this browser.') : 'Auto-save is unavailable. Download your notes to keep them.';
+    }
+
+    function renderShelf() {
+      const list = $('report-list'); list.replaceChildren();
+      LESSONS.forEach((lesson, index) => {
+        const button = document.createElement('button');
+        button.className = 'report'; button.dataset.lesson = lesson.id;
+        button.setAttribute('aria-current', String(lesson.id === active.id));
+        const top = document.createElement('span'); top.className = 'report-top';
+        const number = document.createElement('span'); number.className = 'report-number'; number.textContent = String(index + 1).padStart(2, '0');
+        const status = document.createElement('span');
+        const s = saved.lessons[lesson.id] || {};
+        status.textContent = Number.isInteger(s.answer) ? 'Answered' : lesson.topic.split(' · ')[0];
+        top.append(number, status);
+        const label = document.createElement('span'); label.className = 'report-name'; label.textContent = lesson.label;
+        const meta = document.createElement('span'); meta.className = 'report-bottom'; meta.textContent = `${lesson.source.institution} · ${fmtDate(lesson.source.published)}`;
+        button.append(top, label, meta);
+        button.addEventListener('click', () => selectLesson(lesson.id)); list.append(button);
+      });
+      const count = LESSONS.filter((l) => Number.isInteger((saved.lessons[l.id] || {}).answer)).length;
+      $('shelf-progress').textContent = count ? `Answers submitted: ${count} / ${LESSONS.length}` : 'No answers submitted yet';
+    }
+
+    function closeWord(restoreFocus = false) {
+      $('word-popover').hidden = true;
+      if (activeTermButton) {
+        activeTermButton.setAttribute('aria-expanded', 'false');
+        if (restoreFocus && activeTermButton.isConnected) activeTermButton.focus();
+      }
+      activeTermButton = null;
+    }
+    function showWord(entry, zhEntry, button) {
+      if (activeTermButton === button) { closeWord(true); return; }
+      closeWord(); activeTermButton = button; button.setAttribute('aria-expanded', 'true');
+      $('word-term').textContent = entry.term; $('word-meaning').textContent = entry.meaning; $('word-context').textContent = entry.context;
+      $('word-chinese-meaning').textContent = (zhEntry && zhEntry.meaning) || '';
+      $('word-chinese-context').textContent = (zhEntry && zhEntry.context) || '';
+      $('word-chinese').hidden = !zhEntry;
+      $('word-chinese').open = false;
+      $('word-popover').hidden = false;
+      positionWord();
+      const s = lessonState();
+      if (!s.words.includes(entry.term)) { s.words.push(entry.term); persist(null); }
+      $('word-close').focus({ preventScroll: true });
+    }
+    function positionWord() {
+      if (!activeTermButton || $('word-popover').hidden) return;
+      const popup = $('word-popover');
+      const rect = activeTermButton.getBoundingClientRect();
+      const width = Math.min(285, window.innerWidth - 24); popup.style.width = width + 'px';
+      popup.style.left = Math.max(12, Math.min(rect.left, window.innerWidth - width - 12)) + 'px';
+      const height = popup.offsetHeight;
+      popup.style.top = Math.max(12, rect.bottom + height + 14 < window.innerHeight ? rect.bottom + 9 : rect.top - height - 9) + 'px';
+    }
+    function appendSentenceText(node, text) {
+      const zhGloss = zh(active).glossary || [];
+      let position = 0;
+      while (position < text.length) {
+        let found = null;
+        active.glossary.forEach((entry, i) => {
+          const index = text.indexOf(entry.term, position);
+          if (index >= 0 && (!found || index < found.index || (index === found.index && entry.term.length > found.entry.term.length))) found = { index, entry, zhEntry: zhGloss[i] };
+        });
+        if (!found) { node.append(document.createTextNode(text.slice(position))); break; }
+        node.append(document.createTextNode(text.slice(position, found.index)));
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'term'; button.textContent = found.entry.term;
+        button.setAttribute('aria-haspopup', 'dialog'); button.setAttribute('aria-expanded', 'false');
+        const f = found;
+        button.addEventListener('click', () => showWord(f.entry, f.zhEntry, button)); node.append(button);
+        position = found.index + found.entry.term.length;
+      }
+    }
+    function renderArticle() {
+      $('article').replaceChildren();
+      const omitted = new Set((active.passage.omissions || []).map((o) => o.before_sentence));
+      active.passage.sentences.forEach((sentence, index) => {
+        if (omitted.has(index)) {
+          const omission = document.createElement('span'); omission.className = 'omission'; omission.textContent = '[Some original text omitted here]'; $('article').append(omission);
+        }
+        const p = document.createElement('p'); p.className = 'sentence'; p.dataset.sentence = index;
+        appendSentenceText(p, sentence); $('article').append(p);
+      });
+      $('article-title').textContent = active.source.title;
+      $('source-foot').textContent = `${active.source.display}. Figures and views as of that date.${active.passage.contiguous === false ? ' Omissions are marked.' : ''}`;
+      $('translation').textContent = zh(active).translation || '';
+      $('translation-details').hidden = !zh(active).translation;
+      $('translation-details').open = false;
+    }
+    function trapNoteFor(block, answer) {
+      const parts = [];
+      if (answer !== block.answer && block.option_traps && block.option_traps[answer]) parts.push(`This choice falls into ${trapLabel(block.option_traps[answer])}.`);
+      return parts;
+    }
+    function renderFeedback() {
+      const s = lessonState();
+      const hook = active.hook;
+      const has = Number.isInteger(s.answer) && s.answer >= 0 && s.answer < hook.options.length;
+      $('quiz-feedback').hidden = !has;
+      $('trap-note').hidden = !has;
+      if (has) {
+        $('quiz-feedback').textContent = hook.feedback[s.answer];
+        $('quiz-feedback').dataset.correct = String(s.answer === hook.answer);
+        $('trap-note').textContent = [...trapNoteFor(hook, s.answer), `This lesson trains ${trapLabel(active.trap.primary)}.`].join(' ');
+      }
+      $('chinese-feedback').textContent = has && zh(active).hook && zh(active).hook.feedback ? zh(active).hook.feedback[s.answer] : '';
+      const ev = s.evidence;
+      const task = active.evidence_task;
+      $('evidence-feedback').textContent = Number.isInteger(ev) ? (task.feedback[ev] || '') : '';
+      document.querySelectorAll('[data-evidence]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.evidence) === ev)));
+      document.querySelectorAll('.sentence').forEach((p) => p.classList.toggle('is-evidence', Number.isInteger(ev) && ev === task.answer && Number(p.dataset.sentence) === task.answer));
+      renderTransferFeedback();
+    }
+    function renderTransfer() {
+      const t = active.transfer;
+      $('transfer').hidden = !t;
+      if (!t) return;
+      const s = lessonState();
+      $('transfer-label').textContent = t.label;
+      $('transfer-passage').replaceChildren(...t.passage.map((text) => { const p = document.createElement('p'); p.textContent = text; return p; }));
+      $('transfer-prompt').textContent = t.prompt;
+      $('transfer-options').replaceChildren();
+      t.options.forEach((text, index) => {
+        const label = document.createElement('label'); label.className = 'choice';
+        const input = document.createElement('input'); input.type = 'radio'; input.name = 'transfer'; input.value = String(index); input.required = true; input.checked = s.transfer === index;
+        const span = document.createElement('span'); span.textContent = text; label.append(input, span); $('transfer-options').append(label);
+      });
+      const zt = zh(active).transfer;
+      $('transfer-chinese').hidden = !zt;
+      $('transfer-chinese').open = false;
+      if (zt) {
+        $('transfer-chinese-passage').textContent = (zt.passage || []).join(' ');
+        $('transfer-chinese-prompt').textContent = zt.prompt || '';
+        $('transfer-chinese-options').replaceChildren(...(zt.options || []).map((text) => { const li = document.createElement('li'); li.textContent = text; return li; }));
+      }
+      renderTransferFeedback();
+    }
+    function renderTransferFeedback() {
+      const t = active.transfer;
+      if (!t) return;
+      const s = lessonState();
+      const has = Number.isInteger(s.transfer) && s.transfer >= 0 && s.transfer < t.options.length;
+      $('transfer-feedback').hidden = !has;
+      if (has) {
+        $('transfer-feedback').textContent = [t.feedback[s.transfer], ...trapNoteFor(t, s.transfer)].join(' ');
+        $('transfer-feedback').dataset.correct = String(s.transfer === t.answer);
+      }
+      const zt = zh(active).transfer;
+      $('transfer-chinese-feedback').textContent = has && zt && zt.feedback ? zt.feedback[s.transfer] : '';
+    }
+    function updateCount() {
+      const value = lessonState().notes.join('');
+      $('note-count').textContent = `${Array.from(value.replace(/\s/g, '')).length} chars`;
+    }
+    function renderNotes() {
+      const s = lessonState();
+      const o = active.output_task;
+      $('note-prompt').textContent = o.prompt;
+      ['note-fact', 'note-meaning', 'note-limit'].forEach((id, i) => { $(id).value = typeof s.notes[i] === 'string' ? s.notes[i] : ''; $(id).placeholder = o.placeholders[i] || ''; });
+      $('reference').textContent = o.reference; $('reference-note').textContent = o.reference_note;
+      $('reference-details').open = false;
+      $('checklist').replaceChildren();
+      o.self_check.forEach((text, index) => {
+        const label = document.createElement('label'); const input = document.createElement('input'); input.type = 'checkbox'; input.checked = !!s.checked[index];
+        input.addEventListener('change', () => { lessonState().checked[index] = input.checked; persist(); });
+        const span = document.createElement('span'); span.textContent = text; label.append(input, span); $('checklist').append(label);
+      });
+      updateCount();
+      $('receipt-box').hidden = true;
+      $('save-status').textContent = storageOK ? (s.notes.some((n) => n) ? 'Restored notes from this browser.' : 'Notes stay in this browser.') : 'Auto-save is unavailable. Download your notes.';
+    }
+    function renderLesson() {
+      const s = lessonState();
+      const z = zh(active);
+      $('byline').textContent = `${active.topic} / ${active.source.published.replaceAll('-', '.')}`;
+      $('question').textContent = active.hook.prompt; $('intro').textContent = active.hook.context;
+      $('chinese-help').hidden = !z.hook;
+      $('chinese-help').open = false;
+      if (z.hook) {
+        $('chinese-question').textContent = `${(z.hook.prompt || '').replace('\n', '')} ${z.hook.context || ''}`;
+        $('chinese-options').replaceChildren(...(z.hook.options || []).map((text) => { const li = document.createElement('li'); li.textContent = text; return li; }));
+      }
+      $('options').replaceChildren();
+      active.hook.options.forEach((text, index) => {
+        const label = document.createElement('label'); label.className = 'choice';
+        const input = document.createElement('input'); input.type = 'radio'; input.name = 'interpretation'; input.value = String(index); input.required = true; input.checked = s.answer === index;
+        const span = document.createElement('span'); span.textContent = text; label.append(input, span); $('options').append(label);
+      });
+      renderArticle();
+      $('evidence-question').textContent = active.evidence_task.prompt; $('evidence-options').replaceChildren();
+      active.evidence_task.choices.forEach((label, index) => {
+        const button = document.createElement('button'); button.className = 'secondary'; button.textContent = label; button.dataset.evidence = index; button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => {
+          const st = lessonState(); touch(st); st.evidence = index;
+          if (!Number.isInteger(st.first.evidence)) st.first.evidence = index;
+          persist(); renderFeedback();
+        });
+        $('evidence-options').append(button);
+      });
+      const slider = (active.widgets || []).includes('growth_sign_slider');
+      $('number-lab').hidden = !slider; $('number-lab').open = false; $('growth-slider').value = '0.4'; updateSlider();
+      renderTransfer(); renderNotes(); renderFeedback(); renderShelf();
+    }
+    function selectLesson(id) {
+      const next = LESSONS.find((l) => l.id === id); if (!next) return;
+      closeWord(); active = next; saved.active = id; persist(null); renderLesson();
+      $('main').focus({ preventScroll: true });
+      if (window.innerWidth < 621) $('main').scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+    function updateSlider() {
+      const value = Number($('growth-slider').value);
+      $('growth-output').textContent = `${value > 0 ? '+' : ''}${value.toFixed(1)}%`;
+      $('lab-explain').textContent = value > 0 ? 'Still growing compared with the earlier period. To tell whether growth sped up or slowed, compare it with the previous growth rate.' : value < 0 ? 'A fall: lower than in the earlier period.' : 'Flat: unchanged from the earlier period.';
+    }
+
+    function choiceText(block, value) {
+      if (!Number.isInteger(value)) return 'not answered';
+      const ok = value === block.answer;
+      const trap = !ok && block.option_traps && block.option_traps[value] ? `, ${block.option_traps[value]}` : '';
+      return `${LETTERS[value]} (${ok ? 'correct' : 'not correct'}${trap})`;
+    }
+    function buildReceipt() {
+      const s = lessonState();
+      const o = active.output_task;
+      const help = [s.help.question ? 'question' : '', s.help.translation ? 'translation' : '', s.help.words ? `glossary x${s.help.words}` : '', s.help.transfer ? 'transfer' : ''].filter(Boolean);
+      const minutes = s.started ? Math.max(1, Math.round((Date.now() - s.started) / 60000)) : null;
+      const checked = o.self_check.filter((_, i) => s.checked[i]).length;
+      const ev = Number.isInteger(s.first.evidence) ? `S${s.first.evidence + 1} (${s.first.evidence === active.evidence_task.answer ? 'correct' : 'not correct'})` : 'not answered';
+      return [
+        `Receipt · ${active.id} · v${active.version}`,
+        `Trap: ${trapLabel(active.trap.primary)}`,
+        `First choice: ${choiceText(active.hook, s.first.hook)} · Evidence: ${ev} · Transfer: ${active.transfer ? choiceText(active.transfer, s.first.transfer) : 'none'}`,
+        `Chinese help opened: ${help.length ? help.join(', ') : 'none'}`,
+        `Fact: ${s.notes[0] || '(empty)'}`,
+        `Interpretation: ${s.notes[1] || '(empty)'}`,
+        `Limit: ${s.notes[2] || '(empty)'}`,
+        `Self-check: ${checked}/${o.self_check.length}${minutes ? ` · about ${minutes} min` : ''}`,
+        `Source: ${active.source.display}`,
+      ].join('\n');
+    }
+
+    $('quiz-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const choice = document.querySelector('input[name="interpretation"]:checked'); if (!choice) return;
+      const s = lessonState(); touch(s); s.answer = Number(choice.value);
+      if (!Number.isInteger(s.first.hook)) s.first.hook = s.answer;
+      persist(); renderFeedback(); renderShelf();
+    });
+    $('transfer-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const choice = document.querySelector('input[name="transfer"]:checked'); if (!choice) return;
+      const s = lessonState(); touch(s); s.transfer = Number(choice.value);
+      if (!Number.isInteger(s.first.transfer)) s.first.transfer = s.transfer;
+      persist(); renderTransferFeedback();
+    });
+    ['note-fact', 'note-meaning', 'note-limit'].forEach((id, index) => $(id).addEventListener('input', () => { const s = lessonState(); touch(s); s.notes[index] = $(id).value; persist('Just saved · this browser only'); updateCount(); }));
+    [['chinese-help', 'question'], ['translation-details', 'translation'], ['transfer-chinese', 'transfer']].forEach(([id, key]) => {
+      $(id).addEventListener('toggle', () => { if ($(id).open) { lessonState().help[key] = true; persist(null); } });
+    });
+    $('word-chinese').addEventListener('toggle', () => {
+      positionWord();
+      if ($('word-chinese').open) { const s = lessonState(); s.help.words = (s.help.words || 0) + 1; persist(null); }
+    });
+    $('growth-slider').addEventListener('input', updateSlider);
+    $('word-close').addEventListener('click', () => closeWord(true));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !$('word-popover').hidden) { event.preventDefault(); closeWord(true); } });
+    document.addEventListener('click', (event) => { if (!$('word-popover').hidden && !$('word-popover').contains(event.target) && !event.target.closest('.term')) closeWord(); });
+    window.addEventListener('resize', () => closeWord());
+    window.addEventListener('scroll', () => closeWord(), { passive: true });
+    $('source-button').addEventListener('click', () => {
+      closeWord();
+      const src = active._source || {};
+      $('source-title').textContent = active.source.title;
+      $('source-meta').textContent = active.source.display;
+      $('source-path').textContent = src.link || '';
+      $('source-note').textContent = src.note || '';
+      $('copy-status').textContent = '';
+      $('source-dialog').showModal();
+    });
+    $('copy-source').addEventListener('click', async () => {
+      const link = (active._source || {}).link || '';
+      try { await navigator.clipboard.writeText(link); $('copy-status').textContent = 'Copied'; }
+      catch { $('copy-status').textContent = 'Select the text above to copy it.'; }
+    });
+    $('source-close').addEventListener('click', () => $('source-dialog').close());
+    $('about-button').addEventListener('click', () => { closeWord(); $('about-dialog').showModal(); });
+    ['about-close', 'about-done'].forEach((id) => $(id).addEventListener('click', () => $('about-dialog').close()));
+    $('receipt-button').addEventListener('click', () => {
+      $('receipt-text').value = buildReceipt();
+      $('receipt-box').hidden = false;
+      $('receipt-status').textContent = '';
+      $('receipt-text').focus();
+      $('receipt-text').select();
+    });
+    $('receipt-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('receipt-text').value); $('receipt-status').textContent = 'Copied'; }
+      catch { $('receipt-text').select(); $('receipt-status').textContent = 'Selected. Copy it with your keyboard.'; }
+    });
+    $('download-button').addEventListener('click', () => {
+      const s = lessonState();
+      const o = active.output_task;
+      const text = ['My reading notes', active.source.title, active.source.display, '', 'Question: ' + active.hook.prompt.replace('\n', ' '), '',
+        ...['What the source says', 'What I think it means', 'What I still need to check'].flatMap((label, i) => [label, s.notes[i] || '(Not written yet)', '']),
+        'Self-check:', ...o.self_check.map((item, i) => `${s.checked[i] ? '[x]' : '[ ]'} ${item}`), '', 'Your own notes. The source text is not included.'].join('\n');
+      const url = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/plain;charset=utf-8' }));
+      const link = document.createElement('a'); link.href = url; link.download = `notes_${active.id}.txt`; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      $('save-status').textContent = storageOK ? 'Download requested. A copy also stays in this browser.' : 'Download requested. Please check that your browser saved the file.';
+    });
+
+    document.title = META.title;
+    $('edition').textContent = META.edition;
+    $('build-label').textContent = META.build_label;
+    $('shelf-scope').replaceChildren(...META.scope.split('\n').flatMap((line, i) => (i ? [document.createElement('br'), document.createTextNode(line)] : [document.createTextNode(line)])));
+    $('about-body').replaceChildren(...META.about.map((text) => { const p = document.createElement('p'); p.textContent = text; return p; }));
+    $('receipt-hint').textContent = META.receipt_hint;
+    if (active) renderLesson();
+  </script>
+</body>
+</html>
