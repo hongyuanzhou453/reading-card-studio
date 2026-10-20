@@ -1,0 +1,278 @@
+{
+  "schema": "lesson/v1",
+  "id": "L-T08-fomc-sep",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "label": "Decided, or expected?",
+  "topic": "US · Monetary policy",
+  "trap": {
+    "primary": "T08",
+    "secondary": [
+      "T07",
+      "T09"
+    ]
+  },
+  "source": {
+    "kind": "official",
+    "institution": "Federal Reserve",
+    "title": "Federal Reserve issues FOMC statement",
+    "published": "2026-09-16",
+    "display": "Federal Reserve · FOMC statement · 16 Sep 2026",
+    "evidence": {
+      "ref": "content/evidence/EV-fomc-20260916-statement.json",
+      "unit": "statement"
+    },
+    "rights": {
+      "tier": "R2",
+      "basis": "Federal Reserve Board website: unless otherwise indicated, information on the Board's website is in the public domain and may be copied and distributed without permission. Cite the Board as the source.",
+      "terms_url": "https://www.federalreserve.gov/disclaimer.htm",
+      "checked": "2026-10-21"
+    }
+  },
+  "passage": {
+    "sentences": [
+      "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+      "Inflation remains elevated.",
+      "Today's policy action will support a timelier return to the Committee's 2 percent goal."
+    ],
+    "contiguous": false,
+    "omissions": [
+      {
+        "before_sentence": 1
+      }
+    ]
+  },
+  "facts": [
+    {
+      "text": "1/4 percentage point",
+      "measure": "Change in the federal funds target range",
+      "unit": "percentage point",
+      "period": "FOMC meeting, 16 Sep 2026",
+      "kind": "reported",
+      "by": "FOMC"
+    },
+    {
+      "text": "3-3/4 to 4 percent",
+      "measure": "Federal funds target range after the decision",
+      "unit": "percent",
+      "period": "from 16 Sep 2026",
+      "kind": "reported",
+      "by": "FOMC"
+    },
+    {
+      "text": "2 percent",
+      "measure": "The Committee's inflation goal",
+      "unit": "percent",
+      "period": "standing goal",
+      "kind": "definition",
+      "by": "FOMC"
+    }
+  ],
+  "hook": {
+    "prompt": "The Fed raised rates.\nWill inflation now return to 2%?",
+    "context": "The statement contains one decision and one expectation. Which reading does the text support?",
+    "options": [
+      "Yes. The Fed has decided that inflation will be back at 2% soon.",
+      "The decision is the rate increase. A quicker return to 2% is what the Committee expects.",
+      "The Fed raised its policy rate by 25%."
+    ],
+    "answer": 1,
+    "feedback": [
+      "The Fed decided the rate move. \"Will support a timelier return\" is its expectation about the effect, not a decision about inflation or a result.",
+      "Yes. \"Decided to raise\" is the action. \"Will support\" describes the effect the Committee expects.",
+      "1/4 percentage point is 0.25 percentage point, or 25 basis points. It is not 25%."
+    ],
+    "option_traps": [
+      "T08",
+      null,
+      "T07"
+    ]
+  },
+  "evidence_task": {
+    "prompt": "Which sentence states the decision?",
+    "choices": [
+      "Sentence 1",
+      "Sentence 2",
+      "Sentence 3"
+    ],
+    "answer": 0,
+    "feedback": [
+      "Yes. \"Decided to raise\" reports the action and the new range.",
+      "This describes the situation now: inflation is still high.",
+      "This is the expected effect of the decision, not the decision itself."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "target range",
+      "meaning": "The band the Fed sets for its main policy rate",
+      "context": "Here the band moved up to 3.75–4%. The decision is about this range."
+    },
+    {
+      "term": "1/4 percentage point",
+      "meaning": "0.25 percentage point, also called 25 basis points",
+      "context": "The range moved from 3.5–3.75% to 3.75–4%. It is not a 25% increase."
+    },
+    {
+      "term": "dual mandate",
+      "meaning": "The Fed's two goals: maximum employment and stable prices",
+      "context": "The statement links the decision to both goals."
+    },
+    {
+      "term": "timelier",
+      "meaning": "Sooner than it would otherwise happen",
+      "context": "The Committee expects the move to bring inflation back to 2% sooner. This is an expected effect, not a result."
+    }
+  ],
+  "output_task": {
+    "prompt": "Tell an interviewer what the Fed decided on 16 September 2026 and what it only expects.",
+    "frame": [
+      "fact",
+      "interpretation",
+      "limit"
+    ],
+    "placeholders": [
+      "On 16 September 2026, the FOMC raised…",
+      "The Committee expects this to…",
+      "This is an expectation, not a result. I would check…"
+    ],
+    "reference": "On 16 September 2026, the FOMC raised the target range for the federal funds rate by a quarter point, to 3.75–4%. It said the move will support a quicker return to its 2% inflation goal. That is an expectation, not an outcome, so I would watch the next inflation data.",
+    "reference_note": "Name the decision, the date and the new range first. Then mark the expected effect with words like \"expects\" or \"said\".",
+    "self_check": [
+      "I separated the decision from the expected effect.",
+      "I wrote a quarter point (0.25 percentage point), not 25%.",
+      "I gave the date of the decision."
+    ]
+  },
+  "transfer": {
+    "kind": "official",
+    "label": "New source: Summary of Economic Projections, 16 Sep 2026",
+    "source": {
+      "institution": "Federal Reserve",
+      "title": "Summary of Economic Projections, Table 1, September 2026",
+      "published": "2026-09-16",
+      "display": "Federal Reserve · Summary of Economic Projections · 16 Sep 2026",
+      "evidence": {
+        "ref": "content/evidence/EV-fomc-20260916-sep.json",
+        "unit": "notes"
+      }
+    },
+    "passage": [
+      "Each participant's projections are based on his or her assessment of appropriate monetary policy."
+    ],
+    "prompt": "Released the same day, the projections table shows a median federal funds rate of 4.1% for the end of 2026. Has the Committee decided to raise rates again this year?",
+    "options": [
+      "Yes. A median projection of 4.1% means another increase has been decided.",
+      "No. It is the middle of the participants' own projections, each based on their view of appropriate policy.",
+      "Yes. Every participant expects exactly 4.1%."
+    ],
+    "answer": 1,
+    "feedback": [
+      "Projections are not decisions. Each participant writes down the policy they think would be appropriate. The Committee decides at each meeting.",
+      "Yes. The median is the middle projection, and the rate figure is the midpoint of a target range at the end of the year. Decisions are made meeting by meeting.",
+      "4.1% is the median. Individual projections for the end of 2026 range from 3.9% to 4.4%."
+    ],
+    "option_traps": [
+      "T08",
+      null,
+      "T09"
+    ]
+  },
+  "widgets": [],
+  "scaffold_zh": {
+    "translation": "委员会决定将联邦基金利率目标区间上调1/4个百分点，至3.75%到4%，以支持美联储的双重使命。［中间有省略］通胀仍然偏高。今天的政策行动将有助于更及时地回到委员会2%的目标。",
+    "hook": {
+      "prompt": "美联储加息了。\n通胀现在会回到2%吗？",
+      "context": "声明里有一个决定和一个预期。原文支持哪种理解？",
+      "options": [
+        "会。美联储已经决定让通胀很快回到2%。",
+        "决定是加息；更快回到2%是委员会的预期。",
+        "美联储把政策利率上调了25%。"
+      ],
+      "feedback": [
+        "美联储决定的是利率调整。will support a timelier return是对效果的预期，不是关于通胀的决定，也不是已经发生的结果。",
+        "对。decided to raise是行动；will support描述的是委员会预期的效果。",
+        "1/4个百分点就是0.25个百分点，也就是25个基点，不是25%。"
+      ]
+    },
+    "evidence_task": {
+      "prompt": "哪一句说的是决定？",
+      "feedback": [
+        "对。decided to raise报告了行动和新的区间。",
+        "这句描述现状：通胀仍然偏高。",
+        "这句是决定预期带来的效果，不是决定本身。"
+      ]
+    },
+    "glossary": [
+      {
+        "term": "target range",
+        "meaning": "美联储为主要政策利率设定的区间",
+        "context": "这次上调到3.75%–4%。决定针对的就是这个区间。"
+      },
+      {
+        "term": "1/4 percentage point",
+        "meaning": "0.25个百分点，也叫25个基点",
+        "context": "区间从3.5%–3.75%升到3.75%–4%，不是上涨25%。"
+      },
+      {
+        "term": "dual mandate",
+        "meaning": "美联储的两项目标：充分就业和物价稳定",
+        "context": "声明把这次决定和两项目标联系起来。"
+      },
+      {
+        "term": "timelier",
+        "meaning": "比原本更早",
+        "context": "委员会预期这一举措让通胀更早回到2%。这是预期效果，不是结果。"
+      }
+    ],
+    "output_task": {
+      "prompt": "向面试官说明：2026年9月16日美联储决定了什么，又只是预期了什么。",
+      "placeholders": [
+        "2026年9月16日，FOMC把……上调了……",
+        "委员会预期这会……",
+        "这是预期，不是结果。我还会看……"
+      ],
+      "reference_note": "先说决定、日期和新区间，再用expects或said标出预期的效果。",
+      "self_check": [
+        "我分清了决定和预期效果。",
+        "我写的是0.25个百分点，不是25%。",
+        "我写明了决定的日期。"
+      ]
+    },
+    "transfer": {
+      "passage": [
+        "每位参与者的预测都基于其本人对适当货币政策的判断。"
+      ],
+      "prompt": "同一天发布的预测表显示，2026年底联邦基金利率的中位数为4.1%。委员会已经决定今年再次加息了吗？",
+      "options": [
+        "是的。中位数4.1%说明已经决定再加息。",
+        "没有。这是参与者个人预测的中间值，每个人都基于自己对适当政策的判断。",
+        "是的。每位参与者都预期正好是4.1%。"
+      ],
+      "feedback": [
+        "预测不是决定。每位参与者写下的是自己认为合适的政策；利率由委员会在每次会议上决定。",
+        "对。中位数是所有预测的中间值，利率数字是年底目标区间的中点。决定是逐次会议做出的。",
+        "4.1%是中位数。各人对2026年底的预测从3.9%到4.4%不等。"
+      ]
+    }
+  },
+  "notes": [
+    "Transfer figures checked against Table 1 of the September 2026 Summary of Economic Projections (federal funds rate, end-2026: median 4.1, range 3.9–4.4; unit table1 of EV-fomc-20260916-sep).",
+    "Prior range 3.5–3.75% is implied by a 1/4 point increase to 3.75–4%."
+  ],
+  "review": {
+    "expert_review": [
+      {
+        "by": "Claude (claude-opus-5-5, Claude app session)",
+        "date": "2026-10-21",
+        "scope": "Written from the official FOMC statement and Summary of Economic Projections; passage and transfer checked verbatim against retrieved pages; figures checked against Table 1",
+        "result": "pass",
+        "findings": [
+          "Public-domain source (Federal Reserve Board disclaimer checked 2026-10-21).",
+          "Decision and expectation are both in the official text; no broker material used.",
+          "Transfer uses the official projections note; the 4.1% median and 3.9–4.4% range match Table 1."
+        ]
+      }
+    ]
+  }
+}

@@ -45,7 +45,8 @@ function locate(container, piece) {
 const CJK = /[㐀-鿿豈-﫿]/;
 const NUM = String.raw`\d+(?:\.\d+)?(?:-\d+\/\d+|\/\d+)?`;
 const UNIT = String.raw`(?:%|bps?|pp|percentage points?|percent|basis points?)`;
-const QUANTITY = new RegExp(String.raw`(?<![\w.])${NUM}(?:\s?(?:-|to)\s?${NUM})?\s?${UNIT}(?![\w])`, 'gi');
+// A number with a %, bp, pp or "percent" unit; four-digit years (e.g. "August 2026 percent change") are not quantities.
+const QUANTITY = new RegExp(String.raw`(?<![\w.])(?!(?:19|20)\d{2}\b)${NUM}(?:\s?(?:-|to)\s?${NUM})?\s?${UNIT}(?![\w])`, 'gi');
 const qkey = (s) => foldDash(normStrict(s)).toLowerCase().replace(/\s+/g, '');
 const typeOf = (v) => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

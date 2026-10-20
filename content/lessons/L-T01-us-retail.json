@@ -1,0 +1,297 @@
+{
+  "schema": "lesson/v1",
+  "id": "L-T01-us-retail",
+  "version": "1.0.0",
+  "status": "reviewed",
+  "label": "Sales still rising?",
+  "topic": "US · Retail sales",
+  "trap": {
+    "primary": "T01",
+    "secondary": [
+      "T05",
+      "T04"
+    ]
+  },
+  "source": {
+    "kind": "official",
+    "institution": "U.S. Census Bureau",
+    "title": "Advance Monthly Sales for Retail and Food Services, September 2026 (CB26-165)",
+    "published": "2026-10-15",
+    "display": "U.S. Census Bureau · Advance retail sales, September 2026 · released 15 Oct 2026",
+    "evidence": {
+      "ref": "content/evidence/EV-census-marts-202609.json",
+      "unit": "p1"
+    },
+    "rights": {
+      "tier": "R2",
+      "basis": "Publication of a U.S. federal agency; works of the U.S. government are not protected by U.S. copyright (17 U.S.C. 105). Cite the U.S. Census Bureau as the source.",
+      "terms_url": "https://www.census.gov/about/policies/citation.html",
+      "checked": "2026-10-21"
+    }
+  },
+  "passage": {
+    "sentences": [
+      "Advance estimates of U.S. retail and food services sales for September 2026, adjusted for seasonal variation and holiday and trading-day differences, but not for price changes, were $745.0 billion, up 0.8 percent (±0.4 percent) from the previous month, and up 6.3 percent (±0.5 percent) from September 2025.",
+      "The July 2026 to August 2026 percent change was revised from up 1.1 percent (±0.4 percent) to up 1.3 percent (±0.1 percent)."
+    ],
+    "contiguous": false,
+    "omissions": [
+      {
+        "before_sentence": 1
+      }
+    ]
+  },
+  "facts": [
+    {
+      "text": "0.8 percent",
+      "measure": "Retail and food services sales, change from the previous month",
+      "unit": "% m/m, not price-adjusted",
+      "period": "Sep 2026",
+      "kind": "reported",
+      "by": "U.S. Census Bureau (advance estimate)"
+    },
+    {
+      "text": "6.3 percent",
+      "measure": "Retail and food services sales, change from a year earlier",
+      "unit": "% y/y, not price-adjusted",
+      "period": "Sep 2026 vs Sep 2025",
+      "kind": "reported",
+      "by": "U.S. Census Bureau (advance estimate)"
+    },
+    {
+      "text": "1.1 percent",
+      "measure": "August change from July, earlier estimate",
+      "unit": "% m/m",
+      "period": "Aug 2026",
+      "kind": "reported",
+      "by": "U.S. Census Bureau"
+    },
+    {
+      "text": "1.3 percent",
+      "measure": "August change from July, revised",
+      "unit": "% m/m",
+      "period": "Aug 2026",
+      "kind": "reported",
+      "by": "U.S. Census Bureau"
+    },
+    {
+      "text": "0.4 percent",
+      "measure": "90% confidence interval around the estimate",
+      "unit": "± percentage points",
+      "period": "Sep 2026 m/m; Aug 2026 earlier estimate",
+      "kind": "reported",
+      "by": "U.S. Census Bureau"
+    },
+    {
+      "text": "0.5 percent",
+      "measure": "90% confidence interval around the year-on-year change",
+      "unit": "± percentage points",
+      "period": "Sep 2026 y/y",
+      "kind": "reported",
+      "by": "U.S. Census Bureau"
+    },
+    {
+      "text": "0.1 percent",
+      "measure": "90% confidence interval around the revised August change",
+      "unit": "± percentage points",
+      "period": "Aug 2026 revised",
+      "kind": "reported",
+      "by": "U.S. Census Bureau"
+    }
+  ],
+  "hook": {
+    "prompt": "Sales growth slowed in September.\nDid sales fall?",
+    "context": "US retail sales grew 1.3% in August and 0.8% in September, each compared with the previous month. What would you tell an interviewer?",
+    "options": [
+      "Yes. Sales fell in September, because growth dropped from 1.3% to 0.8%.",
+      "No. Sales rose again in September, just by less than in August.",
+      "Shoppers bought 0.8% more goods in September than in August."
+    ],
+    "answer": 1,
+    "feedback": [
+      "1.3% and 0.8% are growth rates. Both are above zero, so sales rose in both months, more slowly in September.",
+      "Yes. Growth slowed, but the level of sales still went up. These are dollar values, not adjusted for price changes.",
+      "The figures are in dollars and not adjusted for price changes. If prices rose, the amount of goods grew by less than 0.8%."
+    ],
+    "option_traps": [
+      "T01",
+      null,
+      "T05"
+    ]
+  },
+  "evidence_task": {
+    "prompt": "Which sentence gives the August growth rate?",
+    "choices": [
+      "Sentence 1",
+      "Sentence 2"
+    ],
+    "answer": 1,
+    "feedback": [
+      "This sentence gives September: up 0.8% from the previous month and 6.3% from a year earlier.",
+      "Yes. August growth was revised from 1.1% to 1.3%. Compare it with 0.8% for September."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "not for price changes",
+      "meaning": "Not adjusted for inflation",
+      "context": "The figures are dollar values. Part of any increase can come from higher prices."
+    },
+    {
+      "term": "from the previous month",
+      "meaning": "Compared with the month before",
+      "context": "This is month-on-month growth. The 6.3% figure compares with a year earlier."
+    },
+    {
+      "term": "±0.4 percent",
+      "meaning": "The margin of error around the estimate",
+      "context": "Advance estimates come from a survey, so each figure has a range around it."
+    },
+    {
+      "term": "revised",
+      "meaning": "Changed after more data came in",
+      "context": "August growth was first put at 1.1%, now 1.3%. Advance figures can change."
+    }
+  ],
+  "output_task": {
+    "prompt": "Explain to an interviewer what happened to US retail sales in September 2026.",
+    "frame": [
+      "fact",
+      "interpretation",
+      "limit"
+    ],
+    "placeholders": [
+      "The Census Bureau's advance estimate shows…",
+      "Growth slowed from August, but…",
+      "These figures are not adjusted for price changes. I would also check…"
+    ],
+    "reference": "According to the Census Bureau's advance estimate, US retail sales rose 0.8% in September 2026, after a revised 1.3% rise in August. Growth slowed, but sales still increased. Because the figures are not adjusted for price changes, I would check inflation before saying people bought more goods.",
+    "reference_note": "\"Growth slowed\" keeps the rate and the level apart. Say that the data are not adjusted for prices.",
+    "self_check": [
+      "I did not call slower growth a fall.",
+      "I said the figures are not adjusted for price changes.",
+      "I named the source, the month and that it is an advance estimate."
+    ]
+  },
+  "transfer": {
+    "kind": "original",
+    "label": "Practice case (fictional)",
+    "passage": [
+      "In a fictional country, factory output grew 2.0% in May and 0.5% in June, each compared with the previous month."
+    ],
+    "prompt": "Did factory output fall in June?",
+    "options": [
+      "Yes. It fell by 1.5%.",
+      "No. It still grew in June, but more slowly.",
+      "Yes. Growth fell, so output fell."
+    ],
+    "answer": 1,
+    "feedback": [
+      "1.5 is the change in the growth rate, in percentage points. Output still grew 0.5% in June.",
+      "Yes. 0.5% is above zero, so output rose again, just more slowly.",
+      "A lower growth rate is not a lower level. Output rose in both months."
+    ],
+    "option_traps": [
+      "T02",
+      null,
+      "T01"
+    ]
+  },
+  "widgets": [
+    "growth_sign_slider"
+  ],
+  "scaffold_zh": {
+    "translation": "人口普查局的初步估计显示：经季节性、节假日和交易日差异调整、但未经价格变动调整，2026年9月美国零售和餐饮服务销售额为7450亿美元，比上月增长0.8%（±0.4%），比2025年9月增长6.3%（±0.5%）。［中间有省略］2026年7月至8月的变动幅度由增长1.1%（±0.4%）修正为增长1.3%（±0.1%）。",
+    "hook": {
+      "prompt": "9月销售增速放慢了。\n销售额下降了吗？",
+      "context": "美国零售销售额8月环比增长1.3%，9月环比增长0.8%。如果面试官问起，你会怎么说？",
+      "options": [
+        "是的。9月销售额下降了，因为增速从1.3%降到0.8%。",
+        "没有。9月销售额又增长了，只是比8月增得少。",
+        "9月消费者买的商品比8月多了0.8%。"
+      ],
+      "feedback": [
+        "1.3%和0.8%是增速。两个都大于零，所以两个月销售额都在增长，9月增得慢一些。",
+        "对。增速放慢，但销售额仍在上升。这些是美元金额，没有剔除价格变化。",
+        "这些数字是美元金额，没有经过价格调整。如果物价上涨，商品数量的增幅会小于0.8%。"
+      ]
+    },
+    "evidence_task": {
+      "prompt": "哪一句给出了8月的增速？",
+      "feedback": [
+        "这句讲的是9月：比上月增长0.8%，比一年前增长6.3%。",
+        "对。8月增速由1.1%修正为1.3%。拿它和9月的0.8%比较。"
+      ]
+    },
+    "glossary": [
+      {
+        "term": "not for price changes",
+        "meaning": "未经通胀调整",
+        "context": "这些数字是美元金额，增长中有一部分可能来自涨价。"
+      },
+      {
+        "term": "from the previous month",
+        "meaning": "与上个月相比",
+        "context": "这是环比增速；6.3%是与一年前相比。"
+      },
+      {
+        "term": "±0.4 percent",
+        "meaning": "估计值的误差范围",
+        "context": "初步估计来自抽样调查，每个数字都有一个误差范围。"
+      },
+      {
+        "term": "revised",
+        "meaning": "根据更多数据修正",
+        "context": "8月增速最初公布为1.1%，现在修正为1.3%。初步数字可能会变。"
+      }
+    ],
+    "output_task": {
+      "prompt": "向面试官说明2026年9月美国零售销售发生了什么。",
+      "placeholders": [
+        "人口普查局的初步估计显示……",
+        "增速比8月放慢，但……",
+        "这些数字没有剔除价格变化。我还会看……"
+      ],
+      "reference_note": "growth slowed把增速和总量分开。要说明数据没有经过价格调整。",
+      "self_check": [
+        "我没有把增速放缓说成下降。",
+        "我说明了数字没有剔除价格变化。",
+        "我写明了来源、月份，以及这是初步估计。"
+      ]
+    },
+    "transfer": {
+      "passage": [
+        "在一个虚构的国家，工厂产出5月环比增长2.0%，6月环比增长0.5%。"
+      ],
+      "prompt": "6月工厂产出下降了吗？",
+      "options": [
+        "是的，下降了1.5%。",
+        "没有。6月仍在增长，只是更慢。",
+        "是的。增速下降，所以产出下降。"
+      ],
+      "feedback": [
+        "1.5是增速的变化，单位是百分点。6月产出仍增长了0.5%。",
+        "对。0.5%大于零，产出又增长了，只是更慢。",
+        "增速变低不等于水平变低。两个月产出都在增长。"
+      ]
+    }
+  },
+  "notes": [
+    "Sentence 2 of the release (July–September total vs a year ago) is omitted to keep one comparison per step."
+  ],
+  "review": {
+    "expert_review": [
+      {
+        "by": "Claude (claude-opus-5-5, Claude app session)",
+        "date": "2026-10-21",
+        "scope": "Written from the official Census Bureau release; passage checked verbatim against the retrieved PDF text; all percentages labelled",
+        "result": "pass",
+        "findings": [
+          "Federal agency publication; cited per census.gov citation guidance.",
+          "Values are nominal (not adjusted for price changes); T05 distractor added for this reason.",
+          "August revision (1.1% to 1.3%) used as the comparison for September (0.8%)."
+        ]
+      }
+    ]
+  }
+}
