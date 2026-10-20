@@ -1287,6 +1287,11 @@ ok('研报对比·虚构对比示例数据完备且标明虚构 (D-009)',
     !/value="[^"]*(?:高盛|摩根士丹利)/.test(SRC.trainHtml));
 }
 
+ok('对比模式·输入区由 hidden 属性控制显隐，切到对比模式后可见（R009 修复）',
+  SRC.trainHtml.includes('<div id="comparePassageBox" hidden>') &&
+  !/id="comparePassageBox"[^>]*style="display:none"/.test(SRC.trainHtml) &&
+  SRC.train.includes("const cBox = $('#comparePassageBox'); if (cBox) cBox.hidden = false;"));
+
 ok('研报对比·弱点档案支持机构对比与分歧分类',
   API.RCS_CATEGORY_NAMES.comparative_divergence === '机构对比与分歧' &&
   API.rcsCategorizeQuestion({ prompt_cn: '请对比高盛与大摩对英伟达的预期差分歧' }) === 'comparative_divergence' &&
