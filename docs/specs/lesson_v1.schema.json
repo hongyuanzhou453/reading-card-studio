@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/English/docs/specs/lesson_v1.schema.json",
+  "title": "lesson/v1",
+  "description": "One lesson = one trap. Human-readable spec: docs/specs/lesson_v1.md. Content checks beyond this schema: scripts/check_lessons.cjs.",
+  "type": "object",
+  "required": ["schema", "id", "version", "status", "label", "topic", "trap", "source", "passage", "facts", "hook", "evidence_task", "glossary", "output_task", "transfer", "scaffold_zh", "review"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "lesson/v1" },
+    "id": { "type": "string", "pattern": "^L-T[0-9]{2}-[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "status": { "enum": ["draft", "reviewed", "published"] },
+    "label": { "type": "string", "minLength": 1 },
+    "topic": { "type": "string", "minLength": 1 },
+    "trap": {
+      "type": "object",
+      "required": ["primary", "secondary"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "$ref": "#/$defs/trapId" },
+        "secondary": { "type": "array", "items": { "$ref": "#/$defs/trapId" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "institution", "title", "published", "display", "evidence", "rights"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["broker", "official", "original"] },
+        "institution": { "type": "string" },
+        "title": { "type": "string" },
+        "published": { "$ref": "#/$defs/date" },
+        "info_cutoff": { "$ref": "#/$defs/date" },
+        "display": { "type": "string", "description": "Citation line shown to learners." },
+        "evidence": {
+          "type": "object",
+          "required": ["ref", "unit"],
+          "additionalProperties": false,
+          "properties": {
+            "ref": { "type": "string", "description": "Repo-relative path to an evidence/v1 snapshot." },
+            "unit": { "type": "string", "description": "Unit id inside the snapshot, e.g. p1 or statement." }
+          }
+        },
+        "rights": {
+          "type": "object",
+          "required": ["tier", "basis"],
+          "additionalProperties": false,
+          "properties": {
+            "tier": { "enum": ["R0", "R1", "R2", "R3"] },
+            "basis": { "type": "string" },
+            "terms_url": { "type": "string" },
+            "checked": { "$ref": "#/$defs/date" }
+          }
+        }
+      }
+    },
+    "passage": {
+      "type": "object",
+      "required": ["sentences", "contiguous", "omissions"],
+      "additionalProperties": false,
+      "properties": {
+        "sentences": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string", "minLength": 1 } },
+        "contiguous": { "type": "boolean" },
+        "omissions": { "type": "array", "items": { "type": "object", "required": ["before_sentence"], "properties": { "before_sentence": { "type": "integer", "minimum": 1 } } } }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "measure", "unit", "period", "kind", "by"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string" },
+          "measure": { "type": "string" },
+          "unit": { "type": "string" },
+          "period": { "type": "string" },
+          "kind": { "enum": ["reported", "forecast", "forecast (baseline)", "assumption", "definition"] },
+          "by": { "type": "string" },
+          "official_check": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "required": ["prompt", "context", "options", "answer", "feedback", "option_traps"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": { "type": "string" },
+        "context": { "type": "string" },
+        "options": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
+        "answer": { "type": "integer", "minimum": 0 },
+        "feedback": { "type": "array", "items": { "type": "string" } },
+        "option_traps": { "type": "array", "items": { "anyOf": [{ "$ref": "#/$defs/trapId" }, { "type": "null" }] } }
+      }
+    },
+    "evidence_task": {
+      "type": "object",
+      "required": ["prompt", "choices", "answer", "feedback"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": { "type": "string" },
+        "choices": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "answer": { "type": "integer", "minimum": 0 },
+        "feedback": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["term", "meaning", "context"],
+        "additionalProperties": false,
+        "properties": { "term": { "type": "string" }, "meaning": { "type": "string" }, "context": { "type": "string" } }
+      }
+    },
+    "output_task": {
+      "type": "object",
+      "required": ["prompt", "frame", "placeholders", "reference", "reference_note", "self_check"],
+      "additionalProperties": false,
+      "properties": {
+        "prompt": { "type": "string" },
+        "frame": { "const": ["fact", "interpretation", "limit"] },
+        "placeholders": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string" } },
+        "reference": { "type": "string" },
+        "reference_note": { "type": "string" },
+        "self_check": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string" } }
+      }
+    },
+    "transfer": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["kind", "label", "passage", "prompt", "options", "answer", "feedback", "option_traps"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["original", "official"] },
+            "label": { "type": "string" },
+            "passage": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "source": { "type": "object" },
+            "prompt": { "type": "string" },
+            "options": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string" } },
+            "answer": { "type": "integer", "minimum": 0 },
+            "feedback": { "type": "array", "items": { "type": "string" } },
+            "option_traps": { "type": "array", "items": { "anyOf": [{ "$ref": "#/$defs/trapId" }, { "type": "null" }] } }
+          }
+        }
+      ]
+    },
+    "widgets": { "type": "array", "items": { "enum": ["growth_sign_slider"] } },
+    "scaffold_zh": { "type": "object" },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "review": {
+      "type": "object",
+      "required": ["expert_review"],
+      "additionalProperties": false,
+      "properties": {
+        "expert_review": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["by", "date", "scope", "result", "findings"],
+            "properties": {
+              "by": { "type": "string" },
+              "date": { "$ref": "#/$defs/date" },
+              "scope": { "type": "string" },
+              "result": { "enum": ["pass", "changes_applied", "changes_requested"] },
+              "findings": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "trapId": { "type": "string", "pattern": "^T[0-9]{2}$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  }
+}
