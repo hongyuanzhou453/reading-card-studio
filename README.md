@@ -20,7 +20,7 @@
     4. **第 4 轮 · 估值模型与传导逻辑分野 (Valuation Transmission & Multiple Divergence)**：对比两家机构由催化剂到财务报表再到估值倍数（P/E, EV/EBITDA, DCF WACC）的因果传导分歧，理清目标价差距的财务来源（EPS 预测差还是 Multiple 乘数扩张差）；
     5. **第 5 轮 · 买方视角决策与横向综合输出 (Buy-side Synthesis & Comparative Note)**：中文复述两家机构核心分歧与论证盲区 + 撰写 **40–60 词 Institutional Comparative Memo** 风格的英文比较备忘录；
   - **沉浸式双栏伴读与题文联动**：阅读器支持「研报 A / 研报 B / 双栏并排 (Side-by-Side)」无缝切换，打标 `¶ A-1`, `¶ B-1`，引文点击跨栏自动定位并高亮；
-  - **标杆离线对决案例**：内置英伟达（Goldman Sachs 买入 vs Morgan Stanley 平配）高密度标杆对比选段，离线即开即练；
+  - **离线虚构示例**：内置英伟达虚构教学示例（Analyst A 买入 vs Analyst B 平配，不代表任何机构观点），离线即开即练（D-009）；
   - **NotebookLM 多空双雄闭门辩论播客**：一键导出 `comparative_debate` Prompt，在 Google NotebookLM Audio Overview 中让两位主播分别扮演机构 A 与 B 首席分析师展开激烈逻辑交锋。
 - **🏢 投行研报单篇专精模式 (`ARC_RESEARCH_5` / `ARC_RESEARCH_3`)**：
   - 针对外资投行卖方研报（Sell-side Research）高信息密度、认识论对冲（Epistemic Hedging）与估值传导链特征，专精拆解预期差、情景边界、防御性让步与 30–50 词机构 Morning Note 执行摘要。

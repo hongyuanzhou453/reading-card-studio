@@ -74,7 +74,7 @@
               <label for="compareTarget">标的资产与对比主题 (Target & Theme)</label>
               <div style="display:flex;gap:6px">
                 <button type="button" class="btn-text-tool" id="btnOpenComparePairs" style="color:var(--accent,#8a5a1f);font-weight:600" title="从外资研报库挑选针对同一标的的两家顶级投行研报对">⚔️ 智库精选对决</button>
-                <button type="button" class="btn-text-tool" id="btnDemoComparePair" title="载入标杆示范：英伟达 Blackwell 产能与 Capex 预期差（高盛 vs 大摩）">💡 示例对比组</button>
+                <button type="button" class="btn-text-tool" id="btnDemoComparePair" title="载入虚构教学示例：英伟达 Blackwell 产能与 Capex 预期差（Analyst A vs Analyst B，不代表任何机构观点）">💡 示例对比组</button>
               </div>
             </div>
             <input type="text" id="compareTarget" class="compare-broker-input" placeholder="例如：英伟达 (NVDA) 算力基准与资本开支预期差" value="英伟达 (NVIDIA): AI 算力与终端生态预期差" />
@@ -92,7 +92,7 @@
                   <button type="button" class="btn-text-tool" id="btnDeepCleanA" title="深度清洗研报 A 免责噪音与断词">⚡ 深度清洗</button>
                 </div>
               </div>
-              <input type="text" id="brokerA" class="compare-broker-input" placeholder="机构 A 来源与评级（如：高盛 · 买入）" value="高盛 (Goldman Sachs) · 买入评级" />
+              <input type="text" id="brokerA" class="compare-broker-input" placeholder="机构 A 来源与评级（如：高盛 · 买入）" value="Analyst A（虚构示例）· 买入" />
               <textarea id="passageA" rows="9" placeholder="Paste Report A English excerpt here…"></textarea>
               <div class="word-count-bar" id="passageWordCountA">
                 <span class="wc-text">0 词</span> · <span class="wc-health wc-empty">未输入</span>
@@ -110,7 +110,7 @@
                   <button type="button" class="btn-text-tool" id="btnDeepCleanB" title="深度清洗研报 B 免责噪音与断词">⚡ 深度清洗</button>
                 </div>
               </div>
-              <input type="text" id="brokerB" class="compare-broker-input" placeholder="机构 B 来源与评级（如：大摩 · 平配）" value="摩根士丹利 (Morgan Stanley) · 平配评级" />
+              <input type="text" id="brokerB" class="compare-broker-input" placeholder="机构 B 来源与评级（如：大摩 · 平配）" value="Analyst B（虚构示例）· 平配" />
               <textarea id="passageB" rows="9" placeholder="Paste Report B English excerpt here…"></textarea>
               <div class="word-count-bar" id="passageWordCountB">
                 <span class="wc-text">0 词</span> · <span class="wc-health wc-empty">未输入</span>
@@ -222,8 +222,8 @@
         </div>
         <!-- 对比模式下的研报 A/B 切换导航条 -->
         <div class="reader-compare-tabs" id="readerCompareTabs" style="display:none">
-          <button type="button" class="rc-tab is-active" id="tabReaderA" data-target="A">研报 A: <span id="readerTabLabelA">高盛</span></button>
-          <button type="button" class="rc-tab" id="tabReaderB" data-target="B">研报 B: <span id="readerTabLabelB">大摩</span></button>
+          <button type="button" class="rc-tab is-active" id="tabReaderA" data-target="A">研报 A: <span id="readerTabLabelA">Analyst A</span></button>
+          <button type="button" class="rc-tab" id="tabReaderB" data-target="B">研报 B: <span id="readerTabLabelB">Analyst B</span></button>
           <button type="button" class="rc-tab" id="tabReaderBoth" data-target="both">双栏并排</button>
         </div>
         <div class="reader-tts-bar" id="readerTtsBar">

@@ -57,7 +57,7 @@
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Claude / R009 | C-004 | `AGENT_STATUS.md`、`AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`.gitignore`、`docs/decisions/**`、`docs/process/**`、`docs/curriculum/**`、`docs/specs/**`、`docs/reviews/**`、`logs/**`、`content/**`、`scripts/**`（新增）、`personal/**`、Studio 的 `train.js`、`research_picker.js`、`train.html`、`test.js`（仅虚构署名清理）、`deliverables/**`（新增）；研报库仅 `HANDOFF.md` 风险提示 | 各子项完成、验证并写入轮次记录后释放 |
+| Claude / R009 | C-004 | `AGENT_STATUS.md`、`AGENTS.md`、`CLAUDE.md`、`GEMINI.md`、`.gitignore`、`docs/decisions/**`、`docs/process/**`、`docs/curriculum/**`、`docs/specs/**`、`docs/reviews/**`、`logs/**`、`content/**`、`scripts/**`（新增）、`personal/**`、Studio 的 `train.js`、`research_picker.js`、`train.html`、`test.js`，以及 `README.md`、`reading-card-studio/CLAUDE.md` 中的示例描述（仅虚构署名清理）、`deliverables/**`（新增）；研报库仅 `HANDOFF.md` 风险提示 | 各子项完成、验证并写入轮次记录后释放 |
 
 ## 等你决定
 

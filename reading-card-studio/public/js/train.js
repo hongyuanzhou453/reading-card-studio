@@ -11,10 +11,10 @@ const READ_TIMER_SECONDS = 240;
 const DEMO_TRAIN_PASSAGE = `Central banks navigating the post-inflation landscape face a delicate calibration problem. While headline inflation has receded toward target ranges across major advanced economies, persistent wage pressures in the services sector continue to complicate the path forward. Policymakers cannot rule out the possibility that neutral policy rates are structurally higher than in the pre-pandemic decade. If sustained at current levels, financial conditions will inevitably exert downward pressure on capital expenditure. Management teams remain cautious, anticipating that any near-term rebound in consumer sentiment may prove short-lived amid lingering geopolitical uncertainty.`;
 
 const DEMO_COMPARE_PAIR = {
-  target: '英伟达 (NVIDIA: Blackwell Ramp & Data Center Capex)',
-  brokerA: '高盛 (Goldman Sachs) · 买入评级',
+  target: '英伟达 (NVIDIA: Blackwell Ramp & Data Center Capex) · 虚构教学示例',
+  brokerA: 'Analyst A（虚构示例）· 买入',
   passageA: `We reiterate our Buy rating on NVIDIA and raise our 12-month target price, predicated on accelerated enterprise adoption of Blackwell architecture and expanding gross margin visibility into 2H26. While consensus remains apprehensive regarding near-term packaging bottleneck constraints at key foundry partners, our proprietary supply chain channel checks indicate that CoWoS capacity allocations have structurally de-risked the production timeline. Crucially, hyperscaler capital expenditure shows zero evidence of digestion fatigue; instead, cloud providers are extending multi-year compute commitments. Although we acknowledge that customer concentration poses an optical headwind, we believe market skepticism around return-on-investment (ROI) timing is overblown, creating an attractive entry point ahead of the next sovereign AI monetization inflection.`,
-  brokerB: '摩根士丹利 (Morgan Stanley) · 平配评级',
+  brokerB: 'Analyst B（虚构示例）· 平配',
   passageB: `We maintain an Equal-weight stance on NVIDIA, arguing that the risk-reward profile is increasingly balanced following the recent multiple expansion. While we do not dispute NVIDIA's architectural supremacy in accelerated computing, we cannot rule out the possibility that consensus expectations for CY26 data center revenue are overly optimistic. Management commentary suggests robust pipeline visibility, but our channel feedback indicates that tier-2 cloud service providers and enterprise customers are exhibiting growing discipline around token unit economics and power availability. Barring an unforeseen step-function decline in power interconnect costs, datacenter deployment cycles may face lengthening lead times. That said, any valuation rerating from current levels is contingent upon broader software ecosystem monetization rather than pure hardware capex velocity.`,
 };
 
@@ -179,8 +179,8 @@ const state = {
   passage: '',
   passageA: '',
   passageB: '',
-  brokerA: '高盛 (Goldman Sachs) · 买入评级',
-  brokerB: '摩根士丹利 (Morgan Stanley) · 平配评级',
+  brokerA: 'Analyst A（虚构示例）· 买入',
+  brokerB: 'Analyst B（虚构示例）· 平配',
   compareTarget: '英伟达 (NVIDIA): AI 算力与终端生态预期差',
   readerCompareTab: 'A', // 'A' | 'B' | 'both'
   genre: '投行研报',
@@ -2141,7 +2141,7 @@ function bind() {
     if ($('#brokerB')) $('#brokerB').value = DEMO_COMPARE_PAIR.brokerB;
     if ($('#passageB')) $('#passageB').value = DEMO_COMPARE_PAIR.passageB;
     updateCompareWordCounts();
-    setStatus('已载入英伟达 (Goldman Sachs vs Morgan Stanley) 标杆对比示例，点击「开始对比训练」即可体验。', 'ok');
+    setStatus('已载入英伟达虚构教学示例（Analyst A vs Analyst B，不代表任何机构观点），点击「开始对比训练」即可体验。', 'ok');
   });
 
   // 研报库精选对比组

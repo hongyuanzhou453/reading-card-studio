@@ -274,7 +274,7 @@ node server.js    # 再手动过一遍：加载示例 → 0 错误 0 提示 → 
 - **双槽位录入与比对**：
   - 训练端支持切换「单篇精读」与「多篇宏观对比」两种模式；
   - 提供研报 A 与研报 B 独立输入槽位、券商评级标签与字数容量指示条；
-  - 配套英伟达（Goldman Sachs 买入 vs Morgan Stanley 平配）标杆对比案例，断网也可离线开练。
+  - 配套英伟达虚构教学示例（Analyst A 买入 vs Analyst B 平配，不代表任何机构观点，D-009），断网也可离线开练。
 - **专精对比训练弧线 (`ARC_COMPARE_5` / `ARC_COMPARE_3`)**：
   - 第 1 轮：核心评级与共识基准 (Rating & Consensus Anchor) —— 剖析相对市场普遍预期的偏离方向；
   - 第 2 轮：认识论对冲与确信度温差 (Hedging Nuance & Conviction Gap) —— 辨析审慎语气强弱与约束从句；

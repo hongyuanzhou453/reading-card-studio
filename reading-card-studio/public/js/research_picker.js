@@ -373,31 +373,16 @@
       updateServerStatus('online', '已连接本地研报智库 (8765)');
     } catch (err) {
       // 离线/服务未开时的内置标杆对比组兜底
+      // D-009：离线兜底只保留明确标注为虚构的教学示例，不把编写的观点署名给真实机构
       const basePairs = [
         {
           pair_id: 'demo_nvda',
-          target: '英伟达 (NVIDIA)',
-          theme: 'AI 算力与终端生态预期差',
+          target: '英伟达 (NVIDIA) · 虚构教学示例',
+          theme: 'AI 算力与终端生态预期差（虚构观点，不代表任何机构）',
           passageA: typeof DEMO_COMPARE_PAIR !== 'undefined' ? DEMO_COMPARE_PAIR.passageA : '',
           passageB: typeof DEMO_COMPARE_PAIR !== 'undefined' ? DEMO_COMPARE_PAIR.passageB : '',
-          report_a: { broker: '高盛 (Goldman Sachs)', rating: '买入 (Buy)', topic: 'Blackwell NVL72 资本开支持续性深度测算', date: '2025-01' },
-          report_b: { broker: '摩根士丹利 (Morgan Stanley)', rating: '平配 (Equal-weight)', topic: 'CSP 资本回报率放缓与定制 ASIC 分流预警', date: '2025-01' },
-        },
-        {
-          pair_id: 'demo_aapl',
-          target: '苹果 (Apple)',
-          theme: '端侧 AI 换机周期与生态变现',
-          passageA: '', passageB: '',
-          report_a: { broker: '摩根士丹利 (Morgan Stanley)', rating: '超配 (Overweight)', topic: 'Apple Intelligence 驱动 iPhone 换机超级周期', date: '2025-02' },
-          report_b: { broker: '瑞银 (UBS)', rating: '中性 (Neutral)', topic: '大中华区竞争加剧与端侧算力变现节奏递延', date: '2025-02' },
-        },
-        {
-          pair_id: 'demo_fomc',
-          target: '美联储与宏观降息',
-          theme: '中性利率与政策宽松路径分歧',
-          passageA: '', passageB: '',
-          report_a: { broker: '摩根大通 (J.P. Morgan)', rating: '宽松加速 (Dovish)', topic: '就业下行风险加剧与预防式连续降息路线图', date: '2025-01' },
-          report_b: { broker: '高盛 (Goldman Sachs)', rating: '循序渐进 (Hawkish Hold)', topic: '结构性生产率繁荣与中性利率抬升假说', date: '2025-01' },
+          report_a: { broker: 'Analyst A（虚构示例）', rating: '买入 (Buy)', topic: '虚构观点：Blackwell 资本开支持续性', date: '' },
+          report_b: { broker: 'Analyst B（虚构示例）', rating: '平配 (Equal-weight)', topic: '虚构观点：CSP 资本回报率放缓与 ASIC 分流', date: '' },
         }
       ];
 
@@ -545,15 +530,15 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
         <div style="border:1px solid var(--line); border-radius:var(--radius-xs); padding:10px 12px; background:#faf9f5;">
           <div style="font-size:11px; font-weight:700; color:#1e40af; margin-bottom:3px;">🏢 机构 A 视角</div>
-          <div style="font-size:13px; font-weight:700; color:var(--ink);">${rA.broker || '高盛'}</div>
-          <div style="font-size:11px; color:#15803d; font-weight:600; margin-top:2px;">${rA.rating || '买入评级'}</div>
+          <div style="font-size:13px; font-weight:700; color:var(--ink);">${rA.broker || '机构 A'}</div>
+          <div style="font-size:11px; color:#15803d; font-weight:600; margin-top:2px;">${rA.rating || '评级未标注'}</div>
           <div style="font-size:11.5px; color:var(--ink-soft); line-height:1.4; margin-top:5px;">${rA.topic || ''}</div>
         </div>
 
         <div style="border:1px solid var(--line); border-radius:var(--radius-xs); padding:10px 12px; background:#faf9f5;">
           <div style="font-size:11px; font-weight:700; color:#b45309; margin-bottom:3px;">🏢 机构 B 视角</div>
-          <div style="font-size:13px; font-weight:700; color:var(--ink);">${rB.broker || '大摩'}</div>
-          <div style="font-size:11px; color:#b45309; font-weight:600; margin-top:2px;">${rB.rating || '平配/审慎'}</div>
+          <div style="font-size:13px; font-weight:700; color:var(--ink);">${rB.broker || '机构 B'}</div>
+          <div style="font-size:11px; color:#b45309; font-weight:600; margin-top:2px;">${rB.rating || '评级未标注'}</div>
           <div style="font-size:11.5px; color:var(--ink-soft); line-height:1.4; margin-top:5px;">${rB.topic || ''}</div>
         </div>
       </div>
@@ -585,9 +570,9 @@
     const elTarget = document.querySelector('#compareTarget');
     if (elTarget) elTarget.value = `${pair.target}: ${pair.theme || '预期差分歧'}`;
     const elBrokerA = document.querySelector('#brokerA');
-    if (elBrokerA) elBrokerA.value = `${pair.report_a?.broker || '机构 A'} · ${pair.report_a?.rating || '买入评级'}`;
+    if (elBrokerA) elBrokerA.value = `${pair.report_a?.broker || '机构 A'} · ${pair.report_a?.rating || '评级未标注'}`;
     const elBrokerB = document.querySelector('#brokerB');
-    if (elBrokerB) elBrokerB.value = `${pair.report_b?.broker || '机构 B'} · ${pair.report_b?.rating || '平配评级'}`;
+    if (elBrokerB) elBrokerB.value = `${pair.report_b?.broker || '机构 B'} · ${pair.report_b?.rating || '评级未标注'}`;
 
     let textA = pair.passageA || '';
     let textB = pair.passageB || '';
@@ -893,12 +878,12 @@
         const pA = document.querySelector('#passageA');
         if (pA) pA.value = text;
         const bA = document.querySelector('#brokerA');
-        if (bA) bA.value = `${report.broker || '外资券商'} · ${report.rating || '买入评级'}`;
+        if (bA) bA.value = `${report.broker || '外资券商'} · ${report.rating || '评级未标注'}`;
       } else {
         const pB = document.querySelector('#passageB');
         if (pB) pB.value = text;
         const bB = document.querySelector('#brokerB');
-        if (bB) bB.value = `${report.broker || '外资券商'} · ${report.rating || '平配评级'}`;
+        if (bB) bB.value = `${report.broker || '外资券商'} · ${report.rating || '评级未标注'}`;
       }
 
       if (typeof updateCompareWordCounts === 'function') updateCompareWordCounts();

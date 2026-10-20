@@ -1267,13 +1267,25 @@ const comp3R2Prompt = TRAIN.rcsBuildComparativePromptRules(2, 3);
 ok('研报对比·3 轮快速版第 2 轮融合对冲与传导对决',
   comp3R2Prompt.includes('Hedging & Transmission Clash') && comp3R2Prompt.includes('温差'));
 
-ok('研报对比·标杆对比案例数据完备 (NVIDIA: GS vs MS)',
+ok('研报对比·虚构对比示例数据完备且标明虚构 (D-009)',
   TRAIN.DEMO_COMPARE_PAIR &&
   TRAIN.DEMO_COMPARE_PAIR.target.includes('英伟达') &&
-  TRAIN.DEMO_COMPARE_PAIR.brokerA.includes('Goldman Sachs') &&
+  TRAIN.DEMO_COMPARE_PAIR.target.includes('虚构') &&
+  TRAIN.DEMO_COMPARE_PAIR.brokerA.includes('Analyst A') &&
+  TRAIN.DEMO_COMPARE_PAIR.brokerA.includes('虚构') &&
   TRAIN.DEMO_COMPARE_PAIR.passageA.length > 300 &&
-  TRAIN.DEMO_COMPARE_PAIR.brokerB.includes('Morgan Stanley') &&
+  TRAIN.DEMO_COMPARE_PAIR.brokerB.includes('Analyst B') &&
   TRAIN.DEMO_COMPARE_PAIR.passageB.length > 300);
+
+{
+  // D-009：示例与兜底数据不得把编写的观点、评级署名给真实机构
+  const REAL = /Goldman|Morgan Stanley|J\.P\. Morgan|UBS|高盛|大摩|小摩|摩根|瑞银/;
+  ok('D-009·对比示例与离线兜底不署名真实机构，不伪造默认评级',
+    !REAL.test(TRAIN.DEMO_COMPARE_PAIR.brokerA + TRAIN.DEMO_COMPARE_PAIR.brokerB) &&
+    !/broker:\s*'[^']*(?:Goldman|Morgan|UBS|高盛|大摩|小摩|摩根|瑞银)/.test(SRC.research_picker) &&
+    !/\|\| '(?:高盛|大摩|买入评级|平配评级|平配\/审慎)'/.test(SRC.research_picker) &&
+    !/value="[^"]*(?:高盛|摩根士丹利)/.test(SRC.trainHtml));
+}
 
 ok('研报对比·弱点档案支持机构对比与分歧分类',
   API.RCS_CATEGORY_NAMES.comparative_divergence === '机构对比与分歧' &&
@@ -1830,7 +1842,7 @@ console.log('\n[25] 【专业研报】华尔街财务估值术语库与核心指
 
 // 2. 研报文本术语自动探测
 {
-  const reportText = `Goldman Sachs analysts highlighted that NVDA is undergoing a rapid Rerating, with EV/EBITDA multiples expanding while Capex remains resilient despite gross margin compression. Discount Rate and WACC assumptions were adjusted downward.`;
+  const reportText = `The analysts highlighted that NVDA is undergoing a rapid Rerating, with EV/EBITDA multiples expanding while Capex remains resilient despite gross margin compression. Discount Rate and WACC assumptions were adjusted downward.`;
   const detected = API.rcsDetectFinancialTerms(reportText);
   ok('术语抽取·准确检出长文中出现的专有财务词汇与对应分类',
     detected.length >= 4 &&
