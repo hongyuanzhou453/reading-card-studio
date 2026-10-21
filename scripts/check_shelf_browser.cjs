@@ -8,7 +8,7 @@ const DEFAULT_FILES=['deliverables/web/shelf_macro_v0_1.html','deliverables/web/
 function options(argv,folder='browser') {
   const args=[...argv];
   const take=(key,fallback)=>{const i=args.indexOf(key);return i<0?fallback:args.splice(i,2)[1];};
-  const out=path.resolve(take('--out',path.join(C.ROOT,'tmp/codex_runs/E-014',folder)));
+  const out=path.resolve(take('--out',path.join(C.ROOT,'tmp/codex_runs/E-023',folder)));
   const executablePath=take('--chromium','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
   return {out,executablePath,files:(args.length?args:DEFAULT_FILES).map(f=>path.resolve(C.ROOT,f))};
 }
@@ -43,7 +43,8 @@ async function main(argv=process.argv.slice(2)) {
     report.browser=browser.version();
     const preview=opt.files.find(f=>payload(f).meta.variant==='public'&&payload(f).shelf.id==='macro');
     if(!preview)throw Error('R010 scenarios require the public macro shelf');
-    const out=name=>path.join(opt.out,name),file=pathToFileURL(preview).href;
+    const screens=path.join(C.ROOT,'content/private/build/screens');fs.mkdirSync(screens,{recursive:true});
+    const out=name=>path.join(/^shelf_/.test(name)?opt.out:screens,name),file=pathToFileURL(preview).href;
   async function open(opts, init, hash = '') {
     const ctx = await browser.newContext(opts);
     await ctx.route(/^https?:\/\//, r => { external.push(r.request().url()); return r.abort(); });
@@ -176,6 +177,9 @@ async function main(argv=process.argv.slice(2)) {
     const isPublic = data.meta.variant === 'public';
     check(data.meta.variant + '/' + data.shelf.id + ': title follows shelf.page_title', data.meta.title === data.shelf.page_title);
     if (isPublic) {
+      check(data.shelf.id + ': no close readings in public payload or cards', !Object.hasOwn(data,'close_readings') && !html.includes('data-lesson="p-'));
+      const prefixes=require('./check_close_reading.cjs').passagePrefixes();
+      check(data.shelf.id + ': no original passage prefix in public HTML', !prefixes.some(t=>html.includes(t)||html.includes(JSON.stringify(t).slice(1,-1))));
       check(data.shelf.id + ': public contains no unapproved R1 or R0d', data.lessons.every(C.publicAllowed));
       check(data.shelf.id + ': public contains no IonQ company lesson', !data.lessons.some(l => l.id === 'ionq-qbi-stage-c-release' || l.source.evidence === 'EV-ionq-20261007-qbi-stage-c'));
       check(data.shelf.id + ': public contains no IonQ company excerpt or private path', !html.includes(privateExcerpt) && !/content\/private|\/Volumes\//.test(html));
@@ -221,6 +225,7 @@ async function main(argv=process.argv.slice(2)) {
     await p.click('[data-save="m01-fomc:little"]');
     check('storage '+mode+' blocked: usable and warns', (await p.textContent('#nav-book')) === 'My phrasebook (1)' && (await p.textContent('#save-status')).includes('unavailable'));
   }
+  await closeReadingChecks(browser, opt.files, check, errors, external);
   check('no external requests', external.length === 0, external.join(' | '));
 
   check('no JavaScript errors', errors.length === 0, errors.join(' | '));
@@ -232,5 +237,115 @@ async function main(argv=process.argv.slice(2)) {
   finally {if(browser)await browser.close();report.passed=checks.filter(x=>x.ok).length;report.failed=checks.filter(x=>!x.ok).length;fs.writeFileSync(path.join(opt.out,'browser_results.json'),JSON.stringify(report,null,2)+'\n');}
   return report;
 }
-module.exports={options,playwright,payload,preflight,DEFAULT_FILES};
+
+// Real originals remain in their private builds. Complete activity tests use original fixtures.
+async function closeReadingChecks(browser,files,check,errors,external){
+  async function context(blocked=false){
+    const ctx=await browser.newContext({viewport:{width:390,height:844}});
+    await ctx.route(/^https?:\/\//,r=>{external.push(r.request().url());return r.abort();});
+    if(blocked)await ctx.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));
+    const page=await ctx.newPage();
+    page.on('pageerror',e=>errors.push('close reading: '+e.message));
+    page.on('console',m=>{if(m.type()==='error')errors.push('close reading console: '+m.text());});
+    return {ctx,page};
+  }
+  async function questions(page,l,tag){
+    for(const q of l.questions){
+      const box=page.locator(`[data-q="${q.id}"]`);
+      await box.locator('button.primary').click();
+      check(tag+' '+q.id+' empty submit',(await box.locator('.hint').textContent())==='Pick an answer first.');
+      const wrong=q.options.findIndex((_,i)=>i!==q.answer&&q.traps[i])>=0?q.options.findIndex((_,i)=>i!==q.answer&&q.traps[i]):q.options.findIndex((_,i)=>i!==q.answer);
+      await box.locator('input').nth(wrong).check();await box.locator('button.primary').click();
+      check(tag+' '+q.id+' wrong feedback',(await box.locator('.feedback').getAttribute('data-correct'))==='false'&&(!q.traps[wrong]||(await box.locator('.feedback').textContent()).includes('This choice falls into '+q.traps[wrong])));
+      await box.locator('input').nth(q.answer).check();await box.locator('button.primary').click();
+      check(tag+' '+q.id+' correct and evidence',(await box.locator('.feedback').getAttribute('data-correct'))==='true'&&await page.locator('.close-passage.is-evidence').count()===q.evidence.length);
+    }
+  }
+  async function gaps(page,l,tag){
+    const cz=page.locator('.cloze');await cz.locator('button.primary').click();
+    check(tag+' empty blanks',(await cz.locator('.hint').textContent()).startsWith('Fill every blank first'));
+    for(let i=0;i<l.cloze.items.length;i++){
+      const c=l.cloze.items[i],wrong=c.options.find(o=>o!==c.answer);
+      if(wrong){await page.selectOption(`#${l.id}-cz-${i}`,wrong);await cz.locator('button.primary').click();
+        check(tag+' blank '+i+' wrong feedback',await page.locator(`#${l.id}-cz-${i}`).getAttribute('class')==='no'&&(await cz.locator('.why').nth(i).textContent()).includes(c.why));}
+    }
+    for(let i=0;i<l.cloze.items.length;i++)await page.selectOption(`#${l.id}-cz-${i}`,l.cloze.items[i].answer);
+    await cz.locator('button.primary').click();
+    check(tag+' all blanks correct',(await cz.locator('.hint').textContent()).startsWith('6 of 6')&&await cz.locator('.why[data-correct="true"]').count()===6);
+  }
+  for(const filename of files){
+    const data=payload(filename);
+    if(data.meta.variant==='public'){
+      const {ctx,page}=await context();await page.goto(pathToFileURL(filename).href);
+      check(data.shelf.id+' public has no close cards',await page.locator('.k-close').count()===0);
+      await ctx.close();continue;
+    }
+    for(const l of data.close_readings||[]){
+      const {ctx,page}=await context(),url=pathToFileURL(filename).href,tag=l.id;
+      await page.goto(url);
+      const total=data.lessons.length+data.close_readings.length;
+      check(tag+' shelf count and progress',await page.locator('.lcard').count()===total&&(await page.textContent('#shelf-progress')).startsWith(`0 of ${total} lessons done`));
+      const position=await page.locator(`[data-lesson="${l.id}"]`).evaluate((a,g)=>{
+        const pair=a.closest('.pair'),ids=[...pair.querySelectorAll('.lcard')].map(c=>c.dataset.lesson);
+        return {name:pair.querySelector('.pair-title').textContent,after:ids.indexOf(a.dataset.lesson)===ids.indexOf(g)+1};
+      },l.pair_guide);
+      check(tag+' grouped directly after guide',position.name===l.pair&&position.after);
+      await page.click(`[data-lesson="${l.id}"]`);await page.waitForSelector('.close-passage');
+      check(tag+' card opens',await page.textContent('#lesson-title')===l.title);
+      await page.goto(url+'#'+l.id);await page.waitForSelector('.close-passage');
+      check(tag+' direct link, passage text and pages',await page.locator('.close-passage').count()===l.passages.length&&await page.locator('.close-passage').evaluateAll((nodes,ps)=>nodes.every((n,i)=>n.querySelector('h3').textContent===ps[i].id+' · page '+ps[i].page&&n.querySelector('.original-text').textContent===ps[i].text),l.passages));
+      check(tag+' report metadata',await page.locator('.report-info').evaluate((n,r)=>n.textContent.includes(r.institution)&&n.textContent.includes(r.title)&&n.textContent.includes(r.published)&&n.textContent.includes(r.page_count+' PDF pages'),l.report));
+      if(!l.questions.length)check(tag+' questions pending',(await page.textContent('#app')).includes('Questions for this text are being written.'));
+      if(!l.phrases.length)check(tag+' phrases pending',(await page.textContent('#app')).includes('Phrases for this text are being written.'));
+      if(!l.cloze)check(tag+' blanks pending',(await page.textContent('#app')).includes('Blank practice for this text is being written.'));
+      if(l.questions.length!==3||l.phrases.length!==6||!l.cloze)check(tag+' draft cannot complete',!(await page.textContent('#close-progress')).startsWith('Done.'));
+      if(l.questions.length){await questions(page,l,tag);check(tag+' questions alone cannot finish',!(await page.textContent('#close-progress')).startsWith('Done.'));}
+      if(l.questions.length===3&&l.phrases.length===6&&l.cloze){await gaps(page,l,tag);check(tag+' complete 3/6/6 finishes',(await page.textContent('#close-progress')).startsWith('Done.'));}
+      check(tag+' 390px no overflow',await page.evaluate(()=>document.scrollingElement.scrollWidth<=innerWidth));
+      await ctx.close();
+      const blocked=await context(true);await blocked.page.goto(url+'#'+l.id);await blocked.page.waitForSelector('.close-passage');
+      check(tag+' storage disabled usable',await blocked.page.locator('.close-passage').count()===l.passages.length);
+      await blocked.ctx.close();
+    }
+  }
+  const fixtures=require('./test_check_close_reading.cjs');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'close-reading-browser-e023-')),filename=path.join(dir,'sample.html');
+  fs.writeFileSync(filename,fixtures.sampleHtml());console.log('original browser fixtures retained: '+dir);
+  const l=fixtures.samplePayload().close_readings[0],url=pathToFileURL(filename).href,{ctx,page}=await context();
+  await page.goto(url+'#'+l.id);await page.waitForSelector('.close-passage');
+  check('sample: 6 expression cards',await page.locator('.card').count()===6);
+  check('sample: Chinese only inside closed Need Chinese?',await page.locator('.card details.zh').count()===6&&await page.locator('.card details[open]').count()===0&&await page.locator('.card').evaluateAll(nodes=>nodes.every(n=>!/[\u3400-\u9fff]/.test([...n.childNodes].filter(c=>c.nodeType===3||c.nodeName!=='DETAILS').map(c=>c.textContent).join('')))));
+  for(const p of l.phrases)await page.click(`[data-save="${l.id}:${p.key}"]`);
+  check('sample: 6 expressions saved',await page.locator('[data-save][aria-pressed="true"]').count()===6);
+  await questions(page,l,'sample');
+  check('sample: only questions passed cannot finish',!(await page.textContent('#close-progress')).startsWith('Done.'));
+  await page.reload();await page.waitForSelector('.close-passage');
+  check('sample: question answers and saves restore',await page.locator('.q .feedback[data-correct="true"]').count()===3&&await page.locator('[data-save][aria-pressed="true"]').count()===6);
+  await gaps(page,l,'sample');
+  check('sample: complete after 3 questions and 6 gaps',(await page.textContent('#close-progress')).startsWith('Done.'));
+  await page.reload();await page.waitForSelector('.close-passage');
+  check('sample: completion and cloze answers restore',(await page.textContent('#close-progress')).startsWith('Done.')&&await page.locator('.cloze select.ok').count()===6);
+  check('sample: complete page 390px no overflow',await page.evaluate(()=>document.scrollingElement.scrollWidth<=innerWidth));
+  check('sample: paired guide link',await page.getAttribute('.lesson-nav a.primary','href')==='#'+l.pair_guide);
+  await page.goto(url+'#private-book');await page.waitForSelector('#private-book-title');
+  check('sample: private learning record has six cards and no export',await page.locator('.card').count()===6&&await page.locator('textarea').count()===0);
+  await page.goto(url+'#book');await page.waitForSelector('#book-title');
+  check('sample: shared phrasebook export excludes private expressions',await page.locator('#book-list li').count()===0&&await page.inputValue('.receipt')==='');
+  await page.goto(url+'#shelf');await page.waitForSelector('#shelf-title');
+  check('sample: shelf counts completed close reading',(await page.textContent('#shelf-progress')).startsWith('1 of 2 lessons done'));
+  await page.click('[data-filter="todo"]');check('sample: todo filter excludes done close reading',await page.locator('.k-close').count()===0);
+  await ctx.close();
+  const noSave=await context();await noSave.page.goto(url+'#'+l.id);await noSave.page.waitForSelector('.close-passage');
+  for(const q of l.questions){const box=noSave.page.locator(`[data-q="${q.id}"]`);await box.locator('input').nth(q.answer).check();await box.locator('button.primary').click();}
+  for(let i=0;i<l.cloze.items.length;i++)await noSave.page.selectOption(`#${l.id}-cz-${i}`,l.cloze.items[i].answer);
+  await noSave.page.locator('.cloze button.primary').click();
+  check('sample: saving expressions is optional',(await noSave.page.textContent('#close-progress')).startsWith('Done.')&&await noSave.page.locator('[data-save][aria-pressed="true"]').count()===0);
+  await noSave.ctx.close();
+  const blocked=await context(true);await blocked.page.goto(url+'#'+l.id);await blocked.page.waitForSelector('.close-passage');
+  await blocked.page.click(`[data-save="${l.id}:${l.phrases[0].key}"]`);
+  await questions(blocked.page,l,'sample storage disabled');await gaps(blocked.page,l,'sample storage disabled');
+  check('sample: storage disabled still finishes and saves for visit',(await blocked.page.textContent('#close-progress')).startsWith('Done.')&&await blocked.page.locator('[data-save][aria-pressed="true"]').count()===1);
+  await blocked.ctx.close();
+}
+module.exports={options,playwright,payload,preflight,DEFAULT_FILES,closeReadingChecks};
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=2;});

@@ -5,6 +5,7 @@ const fs=require('fs');
 const path=require('path');
 const crypto=require('crypto');
 const C=require('./check_shelf.cjs');
+const CR=require('./check_close_reading.cjs');
 const VARIANTS={
   public:{dir:'deliverables/web',dirs:['content/shelf']},
   internal:{dir:'content/private/build',dirs:['content/shelf','content/private/shelf']}
@@ -22,6 +23,13 @@ function prepare(name){
     if(!groups.has(c.shelf.id))groups.set(c.shelf.id,{shelf:{...c.shelf},lessons:[]});
     groups.get(c.shelf.id).lessons.push(...c.lessons);
   }
+  const closeReadings=name==='internal'?CR.loadValidated():[];
+  const sourcePrefixes=name==='public'?CR.passagePrefixes():[];
+  const lessonIds=new Set([...groups.values()].flatMap(c=>c.lessons.map(l=>l.id)));
+  for(const {data,guide} of closeReadings){
+    if(lessonIds.has(data.id))throw Error('close reading id collides with shelf lesson');
+    if(!guide||!groups.has(guide.shelf_id))throw Error('close reading guide shelf missing');
+  }
   return [...groups.values()].map(c=>{
     if(!/^[a-z0-9-]+$/.test(c.shelf.id))throw Error('unsafe shelf id');
     // E-012's technology container has no page_title; derive display metadata without mutating its lessons.
@@ -34,6 +42,16 @@ function prepare(name){
       return result;
     });
     const payload={schema:'shelf/v1.1-en',meta:{variant:name,title},shelf,trap_names:C.TRAP_NAMES,lessons};
+    if(name==='internal'){
+      const selected=closeReadings.filter(r=>r.guide.shelf_id===c.shelf.id);
+      if(selected.length)payload.close_readings=selected.map(({data:d,build:b,guide:g})=>({
+        id:d.id,pair_guide:d.pair_guide,pair:g.pair,
+        title:d.title||'Close reading: '+d.report.title,minutes:d.minutes||15,
+        report:Object.fromEntries(['institution','title','published','page_count'].map(k=>[k,d.report[k]])),
+        passages:d.passages.map((p,i)=>({id:p.id,page:p.page,focus:p.focus,text:b.passages[i].text})),
+        questions:d.questions||[],phrases:d.phrases||[],cloze:d.cloze||null
+      }));
+    }
     let html=fs.readFileSync(path.join(C.ROOT,'scripts/templates/shelf_page.html'),'utf8');
     for(const key of ['__LESSON_DATA__','__PAGE_TITLE__','__INTERNAL_WARNING__'])if(!html.includes(key))throw Error('template placeholder missing: '+key);
     html=html.replace('__PAGE_TITLE__',()=>escape(title))
@@ -42,9 +60,10 @@ function prepare(name){
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+html.replace('</style>','</style></head><body>')+'</body></html>\n';
     if(/<script[^>]+src=|<link[^>]+href=|@import|url\(\s*['"]?https?:/i.test(html))throw Error('external resources in template');
     if(name==='public'&&(/content\/private|\/Volumes\//.test(html)||lessons.some(l=>!C.publicAllowed(l))))throw Error('public rights boundary failed');
+    if(name==='public'&&(Object.hasOwn(payload,'close_readings')||sourcePrefixes.some(t=>html.includes(t)||html.includes(JSON.stringify(t).slice(1,-1).replace(/</g,'\\u003c')))))throw Error('public rights boundary failed: original passage text');
     const slug=shelf.id.replace(/-/g,'_');
     const out=`${v.dir}/shelf_${slug}${name==='internal'?'_internal':''}_v0_1.html`;
-    return {name,shelf:shelf.id,out,html,ids:lessons.map(l=>l.id),sha256:crypto.createHash('sha256').update(html).digest('hex')};
+    return {name,shelf:shelf.id,out,html,ids:lessons.map(l=>l.id).concat((payload.close_readings||[]).map(l=>l.id)),sha256:crypto.createHash('sha256').update(html).digest('hex')};
   });
 }
 function main(names=[]){

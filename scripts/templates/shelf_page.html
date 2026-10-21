@@ -180,6 +180,10 @@
   .foot { border-top: 1px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
   .foot p { margin: 0; }
 
+  .close-passage { margin: 18px 0; padding: 16px; border: 1px solid var(--line); background: var(--sheet); }
+  .close-passage.is-evidence { border-left: 4px solid var(--green); }
+  .original-text, .report-info, .focus, .card { overflow-wrap: anywhere; }
+  .cloze select { max-width: 100%; }
   @media (max-width: 720px) {
     .sheet-body { grid-template-columns: minmax(0, 1fr); }
     .cards, .lgrid { grid-template-columns: minmax(0, 1fr); }
@@ -207,6 +211,10 @@ __INTERNAL_WARNING__
   "use strict";
   var DATA = JSON.parse(document.getElementById("lesson-data").textContent);
   var LESSONS = DATA.lessons;
+  var CLOSE = DATA.close_readings || [];
+  var ALL = [];
+  LESSONS.forEach(function (l) { ALL.push(l); CLOSE.filter(function (c) { return c.pair_guide === l.id; }).forEach(function (c) { ALL.push(c); }); });
+  function isClose(l) { return CLOSE.indexOf(l) >= 0; }
   function lessonTraps(l) { return Array.isArray(l.traps) ? l.traps : [l.traps.primary].concat(l.traps.secondary || []); }
   function mainTrap(l, q) { return typeof q.main === "string" ? q.main : q.main === true ? lessonTraps(l)[0] : null; }
   function trapName(t) {
@@ -319,20 +327,25 @@ __INTERNAL_WARNING__
 
   /* ---------- shelf view ---------- */
   var filter = "all";
-  function statusOf(id) { return progress[id] || "new"; }
+  function statusOf(id) {
+    var c = CLOSE.filter(function (l) { return l.id === id; })[0];
+    if (c && progress[id] === "done" && !closeDone(c, closeState(id))) return "started";
+    return progress[id] || "new";
+  }
   function renderShelf() {
     var s = DATA.shelf;
-    var done = LESSONS.filter(function (l) { return statusOf(l.id) === "done"; }).length;
+    var done = ALL.filter(function (l) { return statusOf(l.id) === "done"; }).length;
     var head = el("section", { "aria-labelledby": "shelf-title" });
     add(head,
       el("p", { "class": "eyebrow" }, "Research English · shelf"),
       el("h1", { id: "shelf-title" }, s.title),
       el("p", { "class": "formula" }, s.intro),
       (s.zh || s.intro_zh) ? zh([s.zh, s.intro_zh].filter(Boolean).join(" · ")) : null,
-      el("p", { "class": "progress", id: "shelf-progress" }, done + " of " + LESSONS.length + " lessons done" + (s.planned ? " · " + LESSONS.length + " of " + s.planned + " planned lessons are ready" : "")));
+      el("p", { "class": "progress", id: "shelf-progress" }, done + " of " + ALL.length + " lessons done" + (s.planned ? " · " + ALL.length + " of " + s.planned + " planned lessons are ready" : "")));
     var f = el("div", { "class": "filters", role: "group", "aria-label": "Show" });
     var filters = [["all", "All lessons"]];
     Object.keys(KIND).forEach(function (k) { if (LESSONS.some(function (l) { return l.kind === k; })) filters.push([k, KIND_PLURAL[k]]); });
+    if (CLOSE.length) filters.push(["close", "Close readings"]);
     filters.push(["todo", "Not done yet"]);
     filters.forEach(function (x) {
       var b = el("button", { "class": "chip", type: "button", "data-filter": x[0], "aria-pressed": String(filter === x[0]) }, x[1]);
@@ -342,7 +355,8 @@ __INTERNAL_WARNING__
     head.appendChild(f);
     app.appendChild(head);
 
-    var shown = LESSONS.filter(function (l) {
+    var shown = ALL.filter(function (l) {
+      if (filter === "close") return isClose(l);
       if (KIND[filter]) return l.kind === filter;
       if (filter === "todo") return statusOf(l.id) !== "done";
       return true;
@@ -355,15 +369,15 @@ __INTERNAL_WARNING__
       sec.appendChild(el("span", { "class": "pair-title" }, p.name));
       var grid = el("div", { "class": "lgrid" });
       p.items.forEach(function (l) {
-        var n = LESSONS.indexOf(l) + 1;
-        var a = el("a", { "class": "lcard k-" + l.kind, href: "#" + l.id, "data-lesson": l.id });
+        var n = ALL.indexOf(l) + 1;
+        var a = el("a", { "class": "lcard k-" + (isClose(l) ? "close" : l.kind), href: "#" + l.id, "data-lesson": l.id });
         var st = statusOf(l.id);
         var row = el("span", { "class": "row" });
-        add(row, el("span", {}, "Lesson " + n + " · " + KIND[l.kind]), el("span", { "class": st === "done" ? "status-done" : "" }, st === "done" ? "Done" : st === "started" ? "Started" : l.minutes + " min"));
+        add(row, el("span", {}, isClose(l) ? "Close reading · private" : "Lesson " + n + " · " + KIND[l.kind]), el("span", { "class": st === "done" ? "status-done" : "" }, st === "done" ? "Done" : st === "started" ? "Started" : l.minutes + " min"));
         var chips = el("span", { "class": "phr" });
-        l.phrases.slice(0, 3).forEach(function (p2) { chips.appendChild(el("span", {}, p2.phrase)); });
-        chips.appendChild(el("span", {}, "+" + (l.phrases.length - 3) + " more"));
-        add(a, row, el("span", { "class": "ltitle" }, l.title), el("span", { "class": "lread" }, l.points.read), chips);
+        (l.phrases || []).slice(0, 3).forEach(function (p2) { chips.appendChild(el("span", {}, p2.phrase)); });
+        if ((l.phrases || []).length > 3) chips.appendChild(el("span", {}, "+" + (l.phrases.length - 3) + " more"));
+        add(a, row, el("span", { "class": "ltitle" }, l.title), el("span", { "class": "lread" }, isClose(l) ? l.passages.length + " passages · " + (l.questions.length ? l.questions.length + " questions" : "questions coming") + " · " + l.minutes + " min" : l.points.read), chips);
         grid.appendChild(a);
       });
       sec.appendChild(grid);
@@ -430,6 +444,156 @@ __INTERNAL_WARNING__
 
   function stepHead(n, title, id) { var h = el("h2", { id: id }); add(h, el("span", { "class": "step" }, String(n)), document.createTextNode(title)); return h; }
 
+  // Original expressions and answers never enter the shared phrasebook/receipt export.
+  var CBKEY = namespace + "close.phrasebook.v1", CMKEY = namespace + DATA.shelf.id + ".close.answers.v1";
+  var closeBook = store.get(CBKEY, []); if (!Array.isArray(closeBook)) closeBook = [];
+  var closeMem = store.get(CMKEY, {}); if (!closeMem || typeof closeMem !== "object" || Array.isArray(closeMem)) closeMem = {};
+  function closeState(id) {
+    if (!Object.prototype.hasOwnProperty.call(closeMem, id)) closeMem[id] = { clozeAnswers: [], cloze: null };
+    var st = closeMem[id];
+    ["first", "answers", "passed", "gaps"].forEach(function (k) { st[k] = Object.assign(Object.create(null), st[k] || {}); });
+    if (!Array.isArray(st.clozeAnswers)) st.clozeAnswers = [];
+    return st;
+  }
+  function saveClose() { store.set(CMKEY, closeMem); }
+  function closeDone(l, st) {
+    return l.questions.length === 3 && l.phrases.length === 6 && l.cloze && l.cloze.items.length === 6 &&
+      l.questions.every(function (q) { return st.passed[q.id] === true; }) && l.cloze.items.every(function (c) { return st.gaps[c.phrase_key] === true; });
+  }
+  function updateCloseProgress(l, st) {
+    progress[l.id] = closeDone(l, st) ? "done" : "started"; store.set(PKEY, progress);
+    var node = document.getElementById("close-progress");
+    if (node) node.textContent = closeDone(l, st) ? "Done. All reading questions and blanks passed." : "Answer all 3 reading questions and all 6 blanks correctly to finish.";
+  }
+  function renderQuestions(target, l, st, privateReading) {
+    l.questions.forEach(function (q, qi) {
+      var box = el("div", { "class": "q" + (qi === 0 ? " first" : ""), "data-q": q.id });
+      var list = el("div", { "class": "choices", role: "radiogroup", "aria-label": q.label + " choices" });
+      q.options.forEach(function (opt, i) {
+        var lab = el("label", { "class": "choice" });
+        add(lab, el("input", { type: "radio", name: l.id + "-" + q.id, value: String(i) }), el("span", {}, "ABC".charAt(i) + ". " + opt));
+        list.appendChild(lab);
+      });
+      var hint = el("span", { "class": "hint" }), fb = el("div", { "class": "feedback", hidden: "", "aria-live": "polite" });
+      var btn = el("button", { "class": "primary", type: "button" }, "Check");
+      btn.addEventListener("click", function () {
+        var picked = list.querySelector("input:checked");
+        if (!picked) { hint.textContent = "Pick an answer first."; return; }
+        hint.textContent = "";
+        var i = Number(picked.value);
+        if (st.first[q.id] === undefined) st.first[q.id] = i;
+        if (!privateReading) saveMem();
+        setProgress(l.id, "started");
+        var ok = i === q.answer;
+        if (privateReading) { st.answers[q.id] = i; if (ok) st.passed[q.id] = true; saveClose(); updateCloseProgress(l, st); }
+        fb.hidden = false; fb.setAttribute("data-correct", String(ok)); fb.textContent = q.feedback[i];
+        var trap = q.traps[i];
+        var main = mainTrap(l, q);
+        if (trap || main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + trapName(trap) + ". " : "") + (main ? "This question trains " + main + " · " + trapName(main) + "." : "")));
+        app.querySelectorAll(".s").forEach(function (s) { s.classList.remove("is-evidence"); });
+        if (ok) (q.evidence || []).forEach(function (sid) { var n = document.getElementById(l.id + "-" + sid); if (n) n.classList.add("is-evidence"); });
+      });
+      var act = el("div", { "class": "actions" }); add(act, btn, hint);
+      add(box, el("span", { "class": "q-label" }, q.label + (privateReading ? " · " + q.passage : "")), el("p", { "class": "q-prompt" }, q.prompt), list, act, fb);
+      if (privateReading && q.zh) box.appendChild(zh(q.zh));
+      target.appendChild(box);
+      if (privateReading && st.answers[q.id] !== undefined) { var input = list.querySelectorAll("input")[st.answers[q.id]]; if (input) { input.checked = true; btn.click(); } }
+    });
+  }
+  function phraseCard(l, p, i, privateReading) {
+    var savedBook = privateReading ? closeBook : book;
+    var key = l.id + ":" + p.key;
+    var li = el("li", { "class": "card" });
+    var w = el("span", { "class": "watch" }); add(w, el("b", {}, "Watch out: "), document.createTextNode(p.watch));
+    var saved = savedBook.indexOf(key) >= 0;
+    var b = el("button", { "class": "ghost", type: "button", "data-save": key, "aria-pressed": String(saved) }, saved ? "Saved" : "Save to my phrasebook");
+    b.addEventListener("click", function () {
+      var at = savedBook.indexOf(key);
+      if (at >= 0) savedBook.splice(at, 1); else savedBook.push(key);
+      store.set(privateReading ? CBKEY : BKEY, savedBook);
+      b.setAttribute("aria-pressed", String(at < 0)); b.textContent = at < 0 ? "Saved" : "Save to my phrasebook";
+      updateBookLink();
+    });
+    var row = el("div", { "class": "actions" }); row.appendChild(b);
+    add(li, el("span", { "class": "num" }, "Phrase " + (i + 1) + " of " + l.phrases.length), el("span", { "class": "phrase" }, p.phrase), el("span", { "class": "mean" }, p.mean), privateReading ? (p.zh ? zh(p.zh) : null) : el("span", { "class": "zh" }, p.zh), el("span", { "class": "from" }, "In the text · " + p.from), el("span", { "class": "use" }, p.use), w, row);
+    return li;
+  }
+  function renderCloze(l, st, privateReading) {
+    var cz = el("div", { "class": "cloze" });
+    cz.appendChild(el("h3", {}, l.cloze.title));
+    var col = el("ol");
+    l.cloze.items.forEach(function (c, i) {
+      var li = el("li");
+      li.appendChild(document.createTextNode(c.before + " "));
+      var sel = el("select", { id: l.id + "-cz-" + i, "aria-label": "Blank " + (i + 1) });
+      sel.appendChild(el("option", { value: "" }, "choose…"));
+      c.options.forEach(function (o) { sel.appendChild(el("option", { value: o }, o)); });
+      li.appendChild(sel);
+      li.appendChild(document.createTextNode(/^[.,:;]/.test(c.after) ? c.after : " " + c.after));
+      li.appendChild(el("span", { "class": "why", hidden: "", "aria-live": "polite" }));
+      if (privateReading && c.zh) li.appendChild(zh(c.zh));
+      if (privateReading && st.clozeAnswers[i]) sel.value = st.clozeAnswers[i];
+      col.appendChild(li);
+    });
+    var res = el("span", { "class": "hint", "aria-live": "polite" });
+    var cb = el("button", { "class": "primary", type: "button" }, "Check");
+    cb.addEventListener("click", function () {
+      var right = 0, blank = 0;
+      l.cloze.items.forEach(function (c, i) {
+        var sel = document.getElementById(l.id + "-cz-" + i), why = sel.parentNode.querySelector(".why");
+        sel.classList.remove("ok", "no"); why.hidden = true;
+        if (privateReading) st.clozeAnswers[i] = sel.value;
+        if (!sel.value) { blank++; return; }
+        if (sel.value === c.answer) { right++; sel.classList.add("ok"); if (privateReading) st.gaps[c.phrase_key] = true; } else { sel.classList.add("no"); }
+        if (privateReading) { why.textContent = (sel.value === c.answer ? "Correct. " : "Try again. ") + c.why; why.hidden = false; why.setAttribute("data-correct", String(sel.value === c.answer)); }
+        else if (sel.value !== c.answer) { why.textContent = c.why; why.hidden = false; }
+      });
+      if (privateReading) { saveClose(); updateCloseProgress(l, st); }
+      if (blank) { res.textContent = "Fill every blank first (" + blank + " left)."; return; }
+      if (st.cloze === null) st.cloze = right;
+      if (privateReading) saveClose(); else saveMem();
+      setProgress(l.id, "started");
+      res.textContent = right + " of " + l.cloze.items.length + " right" + (right === l.cloze.items.length ? ". Well done." : ". Fix the red ones and check again.");
+    });
+    var ca = el("div", { "class": "actions" }); add(ca, cb, res);
+    add(cz, col, ca);
+    if (privateReading && l.cloze.zh) cz.appendChild(zh(l.cloze.zh));
+    return cz;
+  }
+  function renderClose(l) {
+    var st = closeState(l.id); currentTerms = {};
+    var hero = el("section");
+    add(hero, el("p", { "class": "eyebrow" }, "Close reading · private · " + l.pair + " · about " + l.minutes + " minutes"),
+      el("h1", { id: "lesson-title" }, l.title), el("p", { "class": "lead" }, "Original text from your own copy of the report. Private: do not share."),
+      el("p", { "class": "report-info" }, l.report.institution + " · " + l.report.title + " · " + l.report.published + " · " + l.report.page_count + " PDF pages"),
+      el("p", { id: "close-progress", "class": "hint", "aria-live": "polite" }));
+    app.appendChild(hero); updateCloseProgress(l, st);
+    var read = el("section"); read.appendChild(stepHead(1, "Read the original text", "h-read"));
+    l.passages.forEach(function (p) {
+      var passage = el("article", { "class": "s close-passage", id: l.id + "-" + p.id, "data-passage": p.id });
+      add(passage, el("h3", {}, p.id + " · page " + p.page), el("p", { "class": "focus" }, p.focus), el("p", { "class": "original-text" }, p.text)); read.appendChild(passage);
+    }); app.appendChild(read);
+    var questions = el("section"); questions.appendChild(stepHead(2, "Check your reading", "h-check"));
+    if (!l.questions.length) questions.appendChild(el("p", { "class": "pending" }, "Questions for this text are being written."));
+    else renderQuestions(questions, l, st, true);
+    app.appendChild(questions);
+    var phrases = el("section"); phrases.appendChild(stepHead(3, "Six phrases", "h-phrases"));
+    if (!l.phrases.length) phrases.appendChild(el("p", { "class": "pending" }, "Phrases for this text are being written."));
+    else { var cards = el("ul", { "class": "cards" }); l.phrases.forEach(function (p, i) { cards.appendChild(phraseCard(l, p, i, true)); }); phrases.appendChild(cards); }
+    if (l.cloze) phrases.appendChild(renderCloze(l, st, true));
+    else phrases.appendChild(el("p", { "class": "pending" }, "Blank practice for this text is being written."));
+    app.appendChild(phrases);
+    if (l.cloze && st.clozeAnswers.some(Boolean)) phrases.querySelector(".cloze button.primary").click();
+    var nav = el("nav", { "class": "lesson-nav" });
+    add(nav, el("a", { "class": "ghost", href: "#shelf" }, "← All lessons"), el("a", { "class": "primary", href: "#" + l.pair_guide }, "Read the paired guide"), el("a", { "class": "ghost", href: "#private-book" }, "Saved private phrases")); app.appendChild(nav);
+  }
+  function renderPrivateBook() {
+    var sec = el("section"); add(sec, el("h1", { id: "private-book-title" }, "Saved private phrases"), el("p", { "class": "lead" }, "Private: do not share. Saved in this browser."));
+    var cards = el("ul", { "class": "cards" });
+    CLOSE.forEach(function (l) { l.phrases.forEach(function (p, i) { if (closeBook.indexOf(l.id + ":" + p.key) >= 0) cards.appendChild(phraseCard(l, p, i, true)); }); });
+    add(sec, cards, el("a", { "class": "ghost", href: "#shelf" }, "← All lessons")); app.appendChild(sec);
+  }
+
   function renderLesson(l) {
     var st = lessonState(l.id);
     currentTerms = l.terms || {};
@@ -458,92 +622,16 @@ __INTERNAL_WARNING__
     /* 2 check */
     var s2 = el("section", { "aria-labelledby": "h-check" });
     add(s2, stepHead(2, "Check your reading", "h-check"), el("p", { "class": "lead" }, "Answer first, then look back at the text. Your first answer is the one the receipt keeps."));
-    l.questions.forEach(function (q, qi) {
-      var box = el("div", { "class": "q" + (qi === 0 ? " first" : ""), "data-q": q.id });
-      var list = el("div", { "class": "choices", role: "radiogroup", "aria-label": q.label + " choices" });
-      q.options.forEach(function (opt, i) {
-        var lab = el("label", { "class": "choice" });
-        add(lab, el("input", { type: "radio", name: l.id + "-" + q.id, value: String(i) }), el("span", {}, "ABC".charAt(i) + ". " + opt));
-        list.appendChild(lab);
-      });
-      var hint = el("span", { "class": "hint" }), fb = el("div", { "class": "feedback", hidden: "", "aria-live": "polite" });
-      var btn = el("button", { "class": "primary", type: "button" }, "Check");
-      btn.addEventListener("click", function () {
-        var picked = list.querySelector("input:checked");
-        if (!picked) { hint.textContent = "Pick an answer first."; return; }
-        hint.textContent = "";
-        var i = Number(picked.value);
-        if (st.first[q.id] === undefined) st.first[q.id] = i;
-        saveMem();
-        setProgress(l.id, "started");
-        var ok = i === q.answer;
-        fb.hidden = false; fb.setAttribute("data-correct", String(ok)); fb.textContent = q.feedback[i];
-        var trap = q.traps[i];
-        var main = mainTrap(l, q);
-        if (trap || main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + trapName(trap) + ". " : "") + (main ? "This question trains " + main + " · " + trapName(main) + "." : "")));
-        app.querySelectorAll(".s").forEach(function (s) { s.classList.remove("is-evidence"); });
-        if (ok) (q.evidence || []).forEach(function (sid) { var n = document.getElementById(l.id + "-" + sid); if (n) n.classList.add("is-evidence"); });
-      });
-      var act = el("div", { "class": "actions" }); add(act, btn, hint);
-      add(box, el("span", { "class": "q-label" }, q.label), el("p", { "class": "q-prompt" }, q.prompt), list, act, fb);
-      s2.appendChild(box);
-    });
+    renderQuestions(s2, l, st, false);
     app.appendChild(s2);
 
     /* 3 phrases */
     var s3 = el("section", { "aria-labelledby": "h-phrases" });
     add(s3, stepHead(3, "Six phrases", "h-phrases"), el("p", { "class": "lead" }, "Each card shows the phrase in the text, how to use it, and a mistake to avoid. Save the ones you want to keep."));
     var cards = el("ul", { "class": "cards" });
-    l.phrases.forEach(function (p, i) {
-      var key = l.id + ":" + p.key;
-      var li = el("li", { "class": "card" });
-      var w = el("span", { "class": "watch" }); add(w, el("b", {}, "Watch out: "), document.createTextNode(p.watch));
-      var saved = book.indexOf(key) >= 0;
-      var b = el("button", { "class": "ghost", type: "button", "data-save": key, "aria-pressed": String(saved) }, saved ? "Saved" : "Save to my phrasebook");
-      b.addEventListener("click", function () {
-        var at = book.indexOf(key);
-        if (at >= 0) book.splice(at, 1); else book.push(key);
-        store.set(BKEY, book);
-        b.setAttribute("aria-pressed", String(at < 0)); b.textContent = at < 0 ? "Saved" : "Save to my phrasebook";
-        updateBookLink();
-      });
-      var row = el("div", { "class": "actions" }); row.appendChild(b);
-      add(li, el("span", { "class": "num" }, "Phrase " + (i + 1) + " of " + l.phrases.length), el("span", { "class": "phrase" }, p.phrase), el("span", { "class": "mean" }, p.mean), el("span", { "class": "zh" }, p.zh), el("span", { "class": "from" }, "In the text · " + p.from), el("span", { "class": "use" }, p.use), w, row);
-      cards.appendChild(li);
-    });
+    l.phrases.forEach(function (p, i) { cards.appendChild(phraseCard(l, p, i, false)); });
     s3.appendChild(cards);
-    var cz = el("div", { "class": "cloze" });
-    cz.appendChild(el("h3", {}, l.cloze.title));
-    var col = el("ol");
-    l.cloze.items.forEach(function (c, i) {
-      var li = el("li");
-      li.appendChild(document.createTextNode(c.before + " "));
-      var sel = el("select", { id: l.id + "-cz-" + i, "aria-label": "Blank " + (i + 1) });
-      sel.appendChild(el("option", { value: "" }, "choose…"));
-      c.options.forEach(function (o) { sel.appendChild(el("option", { value: o }, o)); });
-      li.appendChild(sel);
-      li.appendChild(document.createTextNode(/^[.,:;]/.test(c.after) ? c.after : " " + c.after));
-      li.appendChild(el("span", { "class": "why", hidden: "" }));
-      col.appendChild(li);
-    });
-    var res = el("span", { "class": "hint", "aria-live": "polite" });
-    var cb = el("button", { "class": "primary", type: "button" }, "Check");
-    cb.addEventListener("click", function () {
-      var right = 0, blank = 0;
-      l.cloze.items.forEach(function (c, i) {
-        var sel = document.getElementById(l.id + "-cz-" + i), why = sel.parentNode.querySelector(".why");
-        sel.classList.remove("ok", "no"); why.hidden = true;
-        if (!sel.value) { blank++; return; }
-        if (sel.value === c.answer) { right++; sel.classList.add("ok"); } else { sel.classList.add("no"); why.textContent = c.why; why.hidden = false; }
-      });
-      if (blank) { res.textContent = "Fill every blank first (" + blank + " left)."; return; }
-      if (st.cloze === null) st.cloze = right;
-      saveMem();
-      setProgress(l.id, "started");
-      res.textContent = right + " of " + l.cloze.items.length + " right" + (right === l.cloze.items.length ? ". Well done." : ". Fix the red ones and check again.");
-    });
-    var ca = el("div", { "class": "actions" }); add(ca, cb, res);
-    add(cz, col, ca);
+    var cz = renderCloze(l, st, false);
     add(s3, cz, zh(l.phrases.map(function (p) { return p.phrase + "：" + p.zh; }).join("；") + "。"));
     app.appendChild(s3);
 
@@ -700,12 +788,13 @@ __INTERNAL_WARNING__
     stopSpeaking(); closePop();
     var h = (location.hash || "").replace(/^#/, "");
     app.innerHTML = "";
-    var lesson = LESSONS.filter(function (l) { return l.id === h; })[0];
+    var lesson = ALL.filter(function (l) { return l.id === h; })[0];
     document.getElementById("nav-shelf").setAttribute("aria-current", !lesson && h !== "book" ? "page" : "false");
     document.getElementById("nav-book").setAttribute("aria-current", h === "book" ? "page" : "false");
-    if (lesson) renderLesson(lesson); else if (h === "book") renderBook(); else renderShelf();
+    if (lesson) { if (isClose(lesson)) renderClose(lesson); else renderLesson(lesson); } else if (h === "private-book" && CLOSE.length) renderPrivateBook(); else if (h === "book") renderBook(); else renderShelf();
     updateBookLink();
   }
+  if (CLOSE.length) document.querySelector(".nav").appendChild(el("a", { href: "#private-book" }, "Private phrases"));
   var lastHash = null;
   window.addEventListener("hashchange", function () { if (location.hash !== lastHash) { lastHash = location.hash; render(); window.scrollTo(0, 0); } });
   lastHash = location.hash;

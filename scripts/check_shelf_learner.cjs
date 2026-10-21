@@ -15,7 +15,8 @@ async function walk(browser,filename,check,errors,external) {
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   await page.goto(file);
   const data = await page.evaluate(() => JSON.parse(document.getElementById('lesson-data').textContent));
-  check(`shelf lists ${data.lessons.length} lessons`, (await page.locator('.lcard').count()) === data.lessons.length);
+  const total = data.lessons.length + (data.close_readings || []).length;
+  check(`shelf lists ${total} lessons`, (await page.locator('.lcard').count()) === total);
 
   for (const l of data.lessons) {
     await page.goto(file + '#' + l.id);
