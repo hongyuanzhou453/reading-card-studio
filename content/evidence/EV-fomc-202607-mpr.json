@@ -1,0 +1,25 @@
+{
+  "schema": "evidence/v1",
+  "id": "EV-fomc-202607-mpr",
+  "kind": "web",
+  "institution": "Federal Reserve",
+  "title": "Monetary Policy Report, July 2026: Summary",
+  "published": "2026-07-10",
+  "url": "https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-summary.htm",
+  "accessed": "2026-10-21",
+  "retrieved_sha256": "4096a1682e7d20cc3de36bcfa9bcde9c5741e7273cada312de978d50a6a0ad6e",
+  "rights_tier": "R2",
+  "rights_basis": "Federal Reserve Board website disclaimer: unless otherwise indicated, information on the Board's website is in the public domain and may be copied and distributed without permission; cite the Board as the source. These two Summary paragraphs have no separate third-party rights notice. Teaching text is independently written.",
+  "terms_url": "https://www.federalreserve.gov/disclaimer.htm",
+  "normalization": "Selected complete Inflation and Financial conditions paragraphs in page order; HTML tags removed, character references decoded, whitespace collapsed; words, case and punctuation unchanged.",
+  "units": [
+    {
+      "id": "inflation",
+      "text": "Inflation. Measures of consumer price changes began trending up last year and then stepped up further this spring. Over the 12 months ending in May, the price index for total personal consumption expenditures (PCE) rose 4.1 percent. Core PCE prices—which exclude often-volatile food and energy prices and are generally considered a better guide to future inflation developments—rose 3.4 percent. Both measures were notably above their year-earlier readings. Among the factors contributing to higher measured prices are earlier tariff hikes that pushed up domestic prices of some imported goods, a surge in energy prices associated with constraints on oil supplies following the start of the Middle East conflict in late February, and increased demand for some high-tech products that support artificial intelligence (AI) applications. Some measures of shorter-term inflation expectations moved higher following the jump in energy prices earlier this year. By contrast, most measures of longer-term inflation expectations have remained within the range of values observed over the decade before the pandemic and continue to be broadly consistent with the FOMC's longer-run objective of 2 percent inflation."
+    },
+    {
+      "id": "financial-conditions",
+      "text": "Financial conditions. Since the start of the year, Treasury yields have risen and the market-implied expected path of the federal funds rate has moved up. The largest increases in Treasury yields occurred at shorter maturities, as market expectations of a higher federal funds rate path pushed up real interest rates. This revised assessment by market participants of expected monetary policy appeared to reflect both the effects of the Middle East conflict on inflation and increased confidence in the stability of the labor market. Broad equity price indexes moved up, while yields on corporate bonds rose moderately. Credit remained broadly available to most nonfinancial firms, households, and municipalities, although small businesses and households continued to face relatively tight credit conditions. Bank lending grew in the first half of 2026, likely reflecting easier lending standards and stronger demand."
+    }
+  ]
+}

@@ -1265,6 +1265,777 @@
         "T04",
         "T05"
       ]
+    },
+    {
+      "id": "m05-mpr-inflation",
+      "pair": "Monetary Policy Report, July 2026",
+      "kind": "official",
+      "title": "Which twelve months?",
+      "minutes": 15,
+      "points": {
+        "read": "Read the inflation figures with their measure and twelve-month period.",
+        "learn": "Use six expressions for price changes, dates and comparisons.",
+        "say": "Explain the figures to a classmate in three sentences."
+      },
+      "zh_intro": "先找出 4.1% 和 3.4% 各是什么指标，再圈出共同期间。本课沿用第 01 期选段 A；这是 2026 年 7 月报告的历史材料，不是当前数据。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "Federal Reserve · Monetary Policy Report"
+        ],
+        "title": "Inflation: the measure and the period",
+        "meta": "10 Jul 2026 · Summary, Inflation · historical reading",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "Measures of consumer price changes began {{trending up}} last year and then stepped up further this spring."
+          },
+          {
+            "id": "S2",
+            "text": "Over the 12 months {{ending in}} May, the price index for total [[pce|personal consumption expenditures (PCE)]] rose 4.1 percent."
+          },
+          {
+            "id": "S3",
+            "text": "[[core|Core PCE]] prices—which exclude [[volatile|often-volatile]] food and energy prices and are {{generally considered}} {{a better guide to}} future inflation developments—rose 3.4 percent."
+          },
+          {
+            "id": "S4",
+            "text": "Both measures were notably above their {{year-earlier readings}}."
+          }
+        ],
+        "side": [
+          [
+            "Total PCE prices, 12 months ending May 2026",
+            "+4.1%"
+          ],
+          [
+            "Core PCE prices, 12 months ending May 2026",
+            "+3.4%"
+          ]
+        ],
+        "foot": "Source: Federal Reserve Board, Monetary Policy Report, 10 July 2026, Summary, Inflation, first four sentences; federalreserve.gov. Public domain. The rest of the paragraph is left out. Teaching notes and practice sentences are independently written."
+      },
+      "terms": {
+        "pce": [
+          "personal consumption expenditures (PCE)",
+          "Spending on goods and services for people. The PCE price index measures changes in the prices of that spending.",
+          "个人消费支出；本句用其价格指数衡量价格变化"
+        ],
+        "core": [
+          "Core PCE",
+          "The PCE price measure that leaves out food and energy prices.",
+          "核心 PCE，剔除食品和能源价格"
+        ],
+        "volatile": [
+          "often-volatile",
+          "Often changing sharply, up or down.",
+          "经常大幅波动的"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T06",
+          "prompt": "In the July 2026 report, what does the 4.1% figure in S2 measure?",
+          "options": [
+            "Total PCE price growth in May 2026 alone.",
+            "Total PCE price growth over the 12 months ending in May 2026.",
+            "Core PCE price growth over the 12 months ending in May 2026."
+          ],
+          "answer": 1,
+          "traps": [
+            "T06",
+            null,
+            "lang:total-pce=core-pce"
+          ],
+          "evidence": [
+            "S2",
+            "S3"
+          ],
+          "feedback": [
+            "You read a twelve-month change as a one-month change. S2 says “Over the 12 months ending in May”.",
+            "Yes. S2 gives total PCE, a rise of 4.1 percent, and a twelve-month period ending in May 2026.",
+            "You switched the measure. S2 gives total PCE at 4.1 percent; S3 gives core PCE at 3.4 percent."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "T08",
+          "prompt": "Which statement do S3 and S4 support?",
+          "options": [
+            "The next Fed rate increase is already certain.",
+            "Core PCE includes the same items as total PCE.",
+            "Both inflation readings were above their year-earlier readings."
+          ],
+          "answer": 2,
+          "traps": [
+            "T08",
+            "lang:core-pce=total-pce",
+            null
+          ],
+          "evidence": [
+            "S3",
+            "S4"
+          ],
+          "feedback": [
+            "You turned inflation data into a certain policy decision. S3 and S4 give price information, with no next-meeting decision.",
+            "You removed the difference between the measures. S3 says core PCE leaves out food and energy prices.",
+            "Yes. S4 says both readings were above their year-earlier readings; S3 explains what core PCE leaves out."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3 · a small word",
+          "main": null,
+          "prompt": "What does “Both” in S4 refer to?",
+          "options": [
+            "The total PCE and core PCE price measures.",
+            "Food prices and energy prices within core PCE.",
+            "The two periods: last year and this spring."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "lang:both=food-and-energy",
+            "lang:both=time-periods"
+          ],
+          "evidence": [
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "feedback": [
+            "Yes. “Both measures” points back to total PCE in S2 and core PCE in S3.",
+            "You read the excluded items as the two measures. S3 leaves food and energy out; S4 refers to total and core PCE.",
+            "You read two time periods as two measures. S4 says “Both measures”, referring to the indicators in S2 and S3."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "trendup",
+          "phrase": "trending up",
+          "cat": "Numbers and change",
+          "mean": "Moving higher over time.",
+          "zh": "呈上升趋势",
+          "from": "S1: “began trending up last year”",
+          "use": "Costs are trending up as demand grows.",
+          "watch": "A trend describes a direction over time, not one single rise."
+        },
+        {
+          "key": "ending",
+          "phrase": "ending in",
+          "cat": "Numbers and change",
+          "mean": "Names the last month or year of a period.",
+          "zh": "截至；以某月或某年为终点",
+          "from": "S2: “Over the 12 months ending in May”",
+          "use": "The survey covers the six months ending in June.",
+          "watch": "The named month is the end of the whole period, not the only month measured."
+        },
+        {
+          "key": "corepce",
+          "phrase": "Core PCE",
+          "cat": "Domain terms",
+          "mean": "A price measure that leaves out food and energy.",
+          "zh": "核心个人消费支出价格指标",
+          "from": "S3: “Core PCE prices”",
+          "use": "Core PCE leaves out food and energy prices.",
+          "watch": "Do not replace a total PCE figure with a core PCE figure."
+        },
+        {
+          "key": "considered",
+          "phrase": "generally considered",
+          "cat": "Judgment and certainty",
+          "mean": "Usually seen or judged in this way.",
+          "zh": "通常被认为",
+          "from": "S3: “are generally considered a better guide”",
+          "use": "A longer sample is generally considered more useful.",
+          "watch": "This reports a common judgment; it does not mean everyone agrees."
+        },
+        {
+          "key": "guide",
+          "phrase": "a better guide to",
+          "cat": "Comparisons and expectations",
+          "mean": "More useful for understanding or judging something.",
+          "zh": "对判断某事更有参考作用",
+          "from": "S3: “a better guide to future inflation developments”",
+          "use": "Several months of data may be a better guide to the trend.",
+          "watch": "A guide helps a judgment; it does not promise a future result."
+        },
+        {
+          "key": "earlier",
+          "phrase": "year-earlier readings",
+          "cat": "Comparisons and expectations",
+          "mean": "The values of the same measure one year before.",
+          "zh": "上年同期的指标读数",
+          "from": "S4: “above their year-earlier readings”",
+          "use": "Compare this month's readings with their year-earlier readings.",
+          "watch": "Compare the same measure and period; an inflation reading is not a price level."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same expressions in new sentences",
+        "items": [
+          {
+            "before": "Sales are rising steadily; they are",
+            "after": ".",
+            "answer": "trending up",
+            "options": [
+              "trending down",
+              "trending up",
+              "flat"
+            ],
+            "why": "“Trending up” describes a rise. “Trending down” describes a fall. “Flat” means no change."
+          },
+          {
+            "before": "For a period whose last month is June, write: the six months",
+            "after": "June.",
+            "answer": "ending in",
+            "options": [
+              "starting in",
+              "during",
+              "ending in"
+            ],
+            "why": "“Ending in” names the last month. “Starting in” names the first month. “During June” describes June alone and does not complete “the six months”."
+          },
+          {
+            "before": "The PCE measure that leaves out food and energy is called",
+            "after": ".",
+            "answer": "Core PCE",
+            "options": [
+              "Total PCE",
+              "Core PCE",
+              "the policy rate"
+            ],
+            "why": "“Core PCE” leaves out food and energy. “Total PCE” includes those items. “The policy rate” is an interest rate, not a price measure."
+          },
+          {
+            "before": "To report a common view, write: this measure is",
+            "after": "useful.",
+            "answer": "generally considered",
+            "options": [
+              "never considered",
+              "not considered",
+              "generally considered"
+            ],
+            "why": "“Generally considered” reports a usual judgment. “Never considered” denies that judgment entirely. “Not considered” also denies it."
+          },
+          {
+            "before": "To say that several months of data help more than one month, write: they are",
+            "after": "the trend.",
+            "answer": "a better guide to",
+            "options": [
+              "the cause of",
+              "a better guide to",
+              "a result of"
+            ],
+            "why": "“A better guide to” means more useful for judging. “The cause of” claims the data create the trend. “A result of” describes an effect, not a useful guide."
+          },
+          {
+            "before": "To compare today’s rates with the same period last year, use their",
+            "after": ".",
+            "answer": "year-earlier readings",
+            "options": [
+              "next-year forecasts",
+              "monthly changes",
+              "year-earlier readings"
+            ],
+            "why": "“Year-earlier readings” are the earlier values. “Next-year forecasts” are future estimates. “Monthly changes” describe a different comparison period."
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S3 puts an explanation between two dashes. Find the main statement first.",
+        "chunks": [
+          {
+            "t": "Core PCE",
+            "l": "measure"
+          },
+          {
+            "t": "prices—which exclude",
+            "l": "start of added explanation",
+            "n": true
+          },
+          {
+            "t": "often-volatile food and energy prices",
+            "l": "what is left out",
+            "n": true
+          },
+          {
+            "t": "and are generally considered",
+            "l": "common judgment",
+            "n": true
+          },
+          {
+            "t": "a better guide to future inflation developments—rose",
+            "l": "end of explanation + main verb"
+          },
+          {
+            "t": "3.4 percent.",
+            "l": "size of the rise"
+          }
+        ],
+        "notes": [
+          "The main statement is “Core PCE prices … rose 3.4 percent”.",
+          "The words between the dashes explain the measure and why it is used.",
+          "The twelve-month period comes from S2; 3.4 percent is not a one-month change."
+        ],
+        "zh": "先越过两条破折号，读出主干：核心 PCE 价格上涨 3.4%。中间补充剔除哪些项目，以及它为何常被用于判断后续通胀。期间沿用 S2 的截至 2026 年 5 月的 12 个月；不要拆成 5 月单月数据。"
+      },
+      "build": {
+        "prompt": "Say this in English: 在截至六月的六个月里，成本一直呈上升趋势。",
+        "pieces": [
+          "Over the six months",
+          "ending in June,",
+          "costs",
+          "have been",
+          "trending up."
+        ],
+        "order": [
+          3,
+          0,
+          4,
+          2,
+          1
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "right": "Yes. “Ending in June” closes the period; “trending up” gives the direction.",
+        "wrong": "Keep “Over the six months ending in June” together, then add “costs have been trending up”."
+      },
+      "say": {
+        "lead": "Explain the July 2026 report’s inflation figures to a classmate in three sentences. Use at least two expressions from this lesson.",
+        "frames": [
+          "The July 2026 report said total PCE prices…",
+          "Core PCE prices…",
+          "These figures cover…"
+        ],
+        "answer": [
+          "The July 2026 report said total PCE prices rose 4.1 percent over the 12 months ending in May 2026.",
+          "Core PCE prices, which leave out food and energy, rose 3.4 percent over the same period.",
+          "These figures cover twelve months, so they do not show a rise of 4.1 percent in May alone."
+        ],
+        "checks": [
+          "I named the measure beside each figure.",
+          "I used “ending in” to name the last month of the full period.",
+          "I used at least two expressions from this lesson."
+        ],
+        "zh": "对同学说三句：第一句交代报告时间、整体指标和期间；第二句解释核心指标；第三句划出边界，说明这不是 5 月单月涨幅。先自己写，再看参考。"
+      },
+      "background": {
+        "title": "Optional · background: rates and price levels",
+        "paras": [
+          "A price index tracks a price level. Its percentage change measures how fast that level changes over a stated period.",
+          "Total PCE and core PCE use different sets of prices. The report’s core measure leaves out food and energy, so keep the two labels beside their figures.",
+          "This is a historical reading from the July 2026 report. Its May figures are not October 2026 data."
+        ],
+        "zh": "价格水平和价格变化率不是一回事。第 01 期的迁移题也在练这个区别：只要通胀仍为正，即使上涨速度减慢，价格水平仍可继续上升。"
+      },
+      "source": {
+        "institution": "Federal Reserve",
+        "title": "Monetary Policy Report, July 2026: Summary",
+        "published": "2026-07-10",
+        "url": "https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-summary.htm",
+        "tier": "R2",
+        "evidence": "EV-fomc-202607-mpr"
+      },
+      "traps": [
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "id": "m06-mpr-financial",
+      "pair": "Monetary Policy Report, July 2026",
+      "kind": "official",
+      "title": "Available to whom?",
+      "minutes": 15,
+      "points": {
+        "read": "Read the overall credit statement and keep its limits.",
+        "learn": "Use six expressions for market moves and credit conditions.",
+        "say": "Explain the limits of the statement to a classmate in three sentences."
+      },
+      "zh_intro": "找出“总体仍可获得”后面的限制：谁仍面临较紧信贷条件？本课沿用第 01 期选段 B，不把市场收益率和信贷条件写成所有企业同步受到的影响。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "Federal Reserve · Monetary Policy Report"
+        ],
+        "title": "Financial conditions: the overall picture and its limits",
+        "meta": "10 Jul 2026 · Summary, Financial conditions · historical reading",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "Broad [[equity|equity price indexes]] {{moved up}}, while [[yields|yields on corporate bonds]] rose moderately."
+          },
+          {
+            "id": "S2",
+            "text": "[[credit|Credit]] remained {{broadly available}} to most [[nonfinancial|nonfinancial firms]], households, and [[municipalities|municipalities]], {{although}} small businesses and households {{continued to face}} {{relatively tight}} credit conditions."
+          }
+        ],
+        "side": [
+          [
+            "Equity indexes and corporate bond yields",
+            "Both rose in the July 2026 report’s account."
+          ],
+          [
+            "Credit availability",
+            "Broadly available; small businesses and households still faced tight conditions."
+          ]
+        ],
+        "foot": "Source: Federal Reserve Board, Monetary Policy Report, 10 July 2026, Summary, Financial conditions, the two sentences starting “Broad equity”; federalreserve.gov. Public domain. The earlier and later sentences of the paragraph are left out. Teaching notes and practice sentences are independently written."
+      },
+      "terms": {
+        "equity": [
+          "equity price indexes",
+          "Measures of share prices across groups of companies.",
+          "股票价格指数"
+        ],
+        "yields": [
+          "yields on corporate bonds",
+          "Market rates of return linked to corporate bond prices and payments; not company profit margins.",
+          "公司债收益率，不是企业利润率"
+        ],
+        "credit": [
+          "Credit",
+          "Money lent to borrowers. Credit conditions include how easy it is to borrow and on what terms.",
+          "信贷；信贷条件涉及可得性与借款条款"
+        ],
+        "nonfinancial": [
+          "nonfinancial firms",
+          "Businesses outside banking and other financial services.",
+          "非金融企业"
+        ],
+        "municipalities": [
+          "municipalities",
+          "Local governments, such as cities and towns.",
+          "市镇等地方政府"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T15",
+          "prompt": "Which summary keeps the meaning of S2?",
+          "options": [
+            "All borrowers could get credit on easy terms.",
+            "Credit was broadly available, but small businesses and households still faced tight conditions.",
+            "Only small businesses and households could get credit."
+          ],
+          "answer": 1,
+          "traps": [
+            "T15",
+            null,
+            "lang:although=only"
+          ],
+          "evidence": [
+            "S2"
+          ],
+          "feedback": [
+            "You turned an overall statement into easy terms for everyone. S2 says small businesses and households still faced tight conditions.",
+            "Yes. S2 keeps both parts: overall availability and tighter conditions for small businesses and households.",
+            "You turned a limit into an exclusive group. S2 says credit was available to most firms, households and municipalities."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "lang:bond-yield=profit-margin",
+          "prompt": "What rose moderately in S1?",
+          "options": [
+            "The profit margins of nonfinancial firms.",
+            "The cost of every household’s existing loan.",
+            "The market yields on corporate bonds."
+          ],
+          "answer": 2,
+          "traps": [
+            "lang:bond-yield=profit-margin",
+            "T15",
+            null
+          ],
+          "evidence": [
+            "S1"
+          ],
+          "feedback": [
+            "You read bond yields as company profit margins. S1 names “yields on corporate bonds”.",
+            "You applied a bond-market move to every household loan. S1 gives no household loan rate.",
+            "Yes. S1 says corporate bond yields rose moderately; it does not give company margins or individual loan rates."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3 · a small word",
+          "main": null,
+          "prompt": "What does “although” do in S2?",
+          "options": [
+            "Adds a limit to the overall credit statement.",
+            "Gives the reason credit was widely available.",
+            "Says credit became available after conditions eased."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "lang:although=because",
+            "lang:although=after"
+          ],
+          "evidence": [
+            "S2"
+          ],
+          "feedback": [
+            "Yes. In S2, “although” keeps the overall statement but adds a limit: some borrowers still faced tight conditions.",
+            "You read a contrast as a cause. S2 does not say tight conditions caused wider access to credit.",
+            "You read a contrast as a time sequence. S2 says those borrowers continued to face tight conditions."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "moveup",
+          "phrase": "moved up",
+          "cat": "Numbers and change",
+          "mean": "Went higher.",
+          "zh": "上升",
+          "from": "S1: “Broad equity price indexes moved up”",
+          "use": "Market prices moved up during the week.",
+          "watch": "Name what moved; a rise in an index does not describe every price."
+        },
+        {
+          "key": "bondyield",
+          "phrase": "yields on corporate bonds",
+          "cat": "Domain terms",
+          "mean": "Market rates of return linked to companies’ bonds.",
+          "zh": "公司债收益率",
+          "from": "S1: “yields on corporate bonds rose moderately”",
+          "use": "Compare yields on corporate bonds with other market rates.",
+          "watch": "These are bond yields, not company profit margins or every borrower’s interest cost."
+        },
+        {
+          "key": "available",
+          "phrase": "broadly available",
+          "cat": "Judgment and certainty",
+          "mean": "Available to many, without saying everyone has easy access.",
+          "zh": "总体可获得",
+          "from": "S2: “Credit remained broadly available”",
+          "use": "Loans may be broadly available even when some borrowers face limits.",
+          "watch": "“Available” says something can be obtained; it does not mean cheap."
+        },
+        {
+          "key": "although",
+          "phrase": "although",
+          "cat": "Cause and contrast",
+          "mean": "Adds a fact that limits or contrasts with the main point.",
+          "zh": "虽然；引出限制或转折",
+          "from": "S2: “although small businesses and households continued to face relatively tight credit conditions”",
+          "use": "Credit was available, although the terms were strict.",
+          "watch": "It introduces a contrast, not a cause or a later event."
+        },
+        {
+          "key": "continued",
+          "phrase": "continued to face",
+          "cat": "Numbers and change",
+          "mean": "Still had to deal with a condition or problem.",
+          "zh": "仍面临",
+          "from": "S2: “continued to face relatively tight credit conditions”",
+          "use": "Borrowers continued to face strict lending terms.",
+          "watch": "“Continued” means the problem was already present, not that it just began."
+        },
+        {
+          "key": "tight",
+          "phrase": "relatively tight",
+          "cat": "Comparisons and expectations",
+          "mean": "Rather strict or difficult in the comparison being made.",
+          "zh": "相对较紧的",
+          "from": "S2: “relatively tight credit conditions”",
+          "use": "Access improved, but lending terms remained relatively tight.",
+          "watch": "“Relatively” is a comparison; it does not mean credit is completely unavailable."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same expressions in new sentences",
+        "items": [
+          {
+            "before": "To report a rise in market prices, write: prices",
+            "after": ".",
+            "answer": "moved up",
+            "options": [
+              "moved down",
+              "moved up",
+              "did not change"
+            ],
+            "why": "“Moved up” means rose. “Moved down” means fell. “Did not change” means stayed at the same level."
+          },
+          {
+            "before": "For the market rates of return on debt issued by businesses, use",
+            "after": ".",
+            "answer": "yields on corporate bonds",
+            "options": [
+              "company profit margins",
+              "household loan balances",
+              "yields on corporate bonds"
+            ],
+            "why": "“Yields on corporate bonds” names those market rates. “Company profit margins” measures profit relative to sales. “Household loan balances” are amounts owed, not rates."
+          },
+          {
+            "before": "To say that many borrowers can get loans, write: loans are",
+            "after": ".",
+            "answer": "broadly available",
+            "options": [
+              "broadly available",
+              "unavailable to most",
+              "free of charge"
+            ],
+            "why": "“Broadly available” means many can obtain them. “Unavailable to most” says the opposite. “Free of charge” removes cost, which availability does not establish."
+          },
+          {
+            "before": "To contrast access with strict terms, write: credit was available,",
+            "after": "the terms were strict.",
+            "answer": "although",
+            "options": [
+              "because",
+              "after",
+              "although"
+            ],
+            "why": "“Although” keeps both contrasting facts. “Because” gives a cause. “After” gives a time sequence."
+          },
+          {
+            "before": "The same lending problem persisted; borrowers",
+            "after": "strict lending terms.",
+            "answer": "continued to face",
+            "options": [
+              "stopped facing",
+              "continued to face",
+              "had never faced"
+            ],
+            "why": "“Continued to face” says the problem persisted. “Stopped facing” says it ended. “Had never faced” denies any earlier problem."
+          },
+          {
+            "before": "To describe terms as rather strict, but not a complete ban, write: terms remained",
+            "after": ".",
+            "answer": "relatively tight",
+            "options": [
+              "completely unavailable",
+              "relatively tight",
+              "fully relaxed"
+            ],
+            "why": "“Relatively tight” describes strict conditions. “Completely unavailable” rules out access. “Fully relaxed” describes easy conditions, the opposite of tight ones."
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S2 has an overall statement followed by a limit. Keep both parts.",
+        "chunks": [
+          {
+            "t": "Credit remained broadly available",
+            "l": "overall statement"
+          },
+          {
+            "t": "to most nonfinancial firms, households, and municipalities,",
+            "l": "who could get credit"
+          },
+          {
+            "t": "although",
+            "l": "contrast"
+          },
+          {
+            "t": "small businesses and households",
+            "l": "borrowers facing limits"
+          },
+          {
+            "t": "continued to face",
+            "l": "ongoing situation"
+          },
+          {
+            "t": "relatively tight credit conditions.",
+            "l": "the limit"
+          }
+        ],
+        "notes": [
+          "“Broadly” and “most” limit the overall statement; neither means every borrower.",
+          "“Although” adds the tighter conditions that small businesses and households still faced.",
+          "“Available” describes access to credit; it does not say the credit was cheap."
+        ],
+        "zh": "主句说多数借款人总体上仍能获得信贷；although 后保留小企业和家庭面临较紧条件的限制。家庭同时出现在两部分并不矛盾：能借到钱与借款条款宽松是两回事。"
+      },
+      "build": {
+        "prompt": "Say this in English: 信贷总体可获得，虽然小借款人仍面临相对较紧的条件。",
+        "pieces": [
+          "Credit was broadly available,",
+          "although",
+          "small borrowers",
+          "continued to face",
+          "relatively tight conditions."
+        ],
+        "order": [
+          2,
+          4,
+          0,
+          3,
+          1
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "right": "Yes. The overall statement comes first, and “although” adds its limit.",
+        "wrong": "Start with “Credit was broadly available”, then “although”, the borrowers and the conditions they still faced."
+      },
+      "say": {
+        "lead": "A classmate says the report means borrowing was easy for everyone. Explain S2 in three sentences, using at least two expressions from this lesson.",
+        "frames": [
+          "In its July 2026 report, the Fed said…",
+          "Here, “available” means…",
+          "The passage does not show…"
+        ],
+        "answer": [
+          "In its July 2026 report, the Fed said credit remained broadly available, although small businesses and households faced relatively tight credit conditions.",
+          "Here, available means borrowers could get credit; it does not mean credit was cheap.",
+          "The passage does not show the funding cost of any one firm."
+        ],
+        "checks": [
+          "I kept “although” and the group it introduces.",
+          "I used “available” for access, without changing it to “cheap”.",
+          "I used at least two expressions from this lesson."
+        ],
+        "zh": "沿用原体验册的“事实—解释—边界”：先复述信贷总体可得和借款人差异，再解释可得不等于便宜，最后说明个别企业的融资成本仍需另外核实。"
+      },
+      "background": {
+        "title": "Optional · background: access and borrowing terms",
+        "paras": [
+          "A borrower can obtain credit and still face strict terms. Credit availability and easy borrowing conditions are different questions.",
+          "S1 describes share indexes and corporate bond yields. S2 describes credit access and conditions. Keep these measures separate when you summarize the passage.",
+          "For your own follow-up, ask when a firm’s debt is due and how it borrows before judging its funding costs. That is a question to investigate, not a result shown by these two sentences."
+        ],
+        "zh": "第 01 期 Q4 和迁移题要求继续核实债务期限与融资渠道。本课把它们保留为后续问题，不把企业推断署名给美联储，也不把原文硬套成一次政策利率调整的即时传导。"
+      },
+      "source": {
+        "institution": "Federal Reserve",
+        "title": "Monetary Policy Report, July 2026: Summary",
+        "published": "2026-07-10",
+        "url": "https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-summary.htm",
+        "tier": "R2",
+        "evidence": "EV-fomc-202607-mpr"
+      },
+      "traps": [
+        "T15",
+        "lang:bond-yield=profit-margin"
+      ]
     }
   ]
 }
