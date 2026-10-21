@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 00:23（Asia/Seoul）
+更新时间：2026-10-22 02:16（Asia/Seoul）
 
-当前轮次：R015（E-025 完成；Codex 两任务改为 03:00 启动）
+当前轮次：R016（夜间批次：C-009、C-005 起草；E-022/E-023 待 03:00 启动后由 Claude 验收）
 
-本轮维护者：Codex 桌面会话（模型版本 unknown），E-025 执行兼协调
+本轮维护者：Claude 定时会话（配置 claude-opus-5-5，实际服务模型未核实），R016 夜间执行兼协调
 
 当前状态：E-022/E-023 已按用户要求从 02:03 延后至 10-22 03:00；旧 timer 已停，新 PID 44267 存活，launcher 拒绝提前启动。D-016 完整 3/6/6 范围保留。两任务尚未启动；Claude 02:05 设置由用户自行处理，是否保存与回读未核实。
 
-状态文件写入者：无；Codex E-025 已释放
+状态文件写入者：Claude R016 夜间会话
 
 当前分支：`codex/r011-shelf-landing`（R011 工程成果，R012–R015 整理/决定/排期；未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
@@ -51,11 +51,11 @@
 | E-022 | 下一批投行研报备料（CPI / 一家科技公司） | Codex CLI | READY | 10-22 03:00 本地计时器；尚未启动，03:00 前 launcher 拒绝执行 |
 | E-023 | 原文精读接入内部页，支持完整 3/6/6 | Codex CLI | READY | 同批排期，Claude 验收；不代写 C-009 内容 |
 | C-007 | 两篇导读：m04-ms-fomc-guide、c02-ms-walmart-guide（R0d，私有）；精读锚点 p-m04、p-c02 | Claude claude-39 | REVIEW | 等用户逐篇批准（D-014）；精读题待写 |
-| C-009 | 两篇原文精读各 3 题、6 表达、6 填空 | Claude 夜间会话 | READY | E-023 验收后落课；严格完整检查及真实页闭环（D-016） |
+| C-009 | 两篇原文精读各 3 题、6 表达、6 填空 | Claude R016 夜间会话 | IN_PROGRESS（起草） | E-023 验收后落课；严格完整检查及真实页闭环（D-016） |
 | E-009 | 3 位目标学生试学公开版书架，收回学习回执 | 用户 | READY | 每人约 15 分钟加 5 分钟访谈 |
 | E-010 | 从课程数据生成小红书卡片和网盘 PDF | Codex | BACKLOG | 等 P-003、P-014–P-017 |
 | E-011 | 真机核查：iPhone Safari、微信内置浏览器 | Codex 或用户 | BACKLOG | 用公开版书架页走一遍 |
-| C-005 | 夜间并行写 2–3 课 R2（T02、T07、T14） | Claude 夜间会话 | READY | 草稿可并行，E-023 验收后写共享书架数据；逐来源核条款 |
+| C-005 | 夜间并行写 2–3 课 R2（T02、T07、T14） | Claude R016 夜间会话 | IN_PROGRESS（取来源/起草） | 草稿可并行，E-023 验收后写共享书架数据；逐来源核条款 |
 | C-002 | 第 01 期官方材料专业核查 | Claude | READY | — |
 | E-004 | 学生端实现范围 | Codex + Claude | BACKLOG | 等 E-009 结果 |
 
@@ -65,7 +65,9 @@ E-012–E-016、E-019、C-008、E-020、E-021、E-024、E-025 已完成，见 [l
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| 无 | — | E-025 范围已释放；夜间开工先登记实际认领 | 取下一未用轮次，不能复用 R013–R015 |
+| Codex CLI | E-022 | content/private/reports/（只新增）、content/private/library/guide_candidates_e022.json、tmp/codex_runs/E-022/ | 03:00 启动后交付并经 Claude 验收 |
+| Codex CLI | E-023 | 其任务卡“允许修改”所列脚本、模板、规格、重建页面、tmp/codex_runs/E-023/ | 同上 |
+| Claude R016 | C-009、C-005、收尾 | content/private/close_reading/p-*.json（E-023 验收后）、content/evidence/EV-*.json（新增）、content/shelf/macro_lessons.json（E-023 验收后）、AGENT_STATUS.md、logs/rounds.md、docs/reviews/、tmp/codex_runs/R013-claude/ | 06:45 收尾 |
 
 ## 等你决定
 
