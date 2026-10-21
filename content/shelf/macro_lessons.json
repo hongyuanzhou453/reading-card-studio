@@ -7,7 +7,7 @@
     "planned": 20,
     "intro": "Each pair puts two original texts on the same event side by side, so you can see who says what.",
     "intro_zh": "每两篇一组：同一件事的两份原文放在一起读，看清是谁在说什么。",
-    "next": "Coming next on this shelf: a second text on September retail sales, then the October Fed decision, GDP, jobs and inflation releases.",
+    "next": "Coming next on this shelf: second texts on August inflation, second-quarter GDP and September retail sales, then the October Fed decision and the jobs report.",
     "page_title": "Macro & Markets Shelf"
   },
   "lessons": [
@@ -2035,6 +2035,1188 @@
       "traps": [
         "T15",
         "lang:bond-yield=profit-margin"
+      ]
+    },
+    {
+      "id": "m07-cpi",
+      "pair": "US inflation, August 2026",
+      "kind": "official",
+      "title": "Points, not percent",
+      "minutes": 15,
+      "points": {
+        "read": "Read the BLS inflation release and tell a monthly change from a 12-month change.",
+        "learn": "Six phrases: on a seasonally adjusted basis, after rising, over the last 12 months, before seasonal adjustment, accounting for… of, following a X-percent increase.",
+        "say": "Explain the August inflation numbers to an interviewer, in three sentences."
+      },
+      "zh_intro": "这一课读美国劳工统计局 8 月 CPI 新闻稿原文：分清月度变化和 12 个月变化，学会把两个百分比之差说成“百分点”；最后用三句英文向面试官解释这组数据。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "U.S. Bureau of Labor Statistics · USDL-26-1496"
+        ],
+        "title": "Consumer Price Index, August 2026",
+        "meta": "Released 11 Sep 2026, 8:30 a.m. ET",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "The [[cpiu|Consumer Price Index for All Urban Consumers (CPI-U)]] increased 0.4 percent {{on a seasonally adjusted basis}} in August {{after rising 0.1 percent in July}}, the U.S. Bureau of Labor Statistics reported today."
+          },
+          {
+            "id": "S2",
+            "text": "{{Over the last 12 months}}, the [[allitems|all items index]] increased 3.4 percent {{before seasonal adjustment}}."
+          },
+          {
+            "id": "S3",
+            "text": "The index for gasoline rose 3.9 percent in August, {{accounting for over one third of}} the monthly all items increase."
+          },
+          {
+            "id": "S4",
+            "omit_before": true,
+            "text": "The all items index rose 3.4 percent for the 12 months ending August as it did for the 12 months ending July."
+          },
+          {
+            "id": "S5",
+            "text": "The [[core|all items less food and energy index]] rose 2.4 percent over the year, {{following a 2.5-percent increase}} over the 12 months ending July."
+          }
+        ],
+        "foot": "Source: U.S. Bureau of Labor Statistics, Consumer Price Index - August 2026 (USDL-26-1496), released 11 September 2026. BLS publications are in the public domain; BLS is cited as the source. The paragraphs on energy, shelter, food and other component indexes are left out between S3 and S4."
+      },
+      "terms": {
+        "cpiu": [
+          "CPI-U",
+          "The main US consumer price index: the price of a fixed basket of goods and services bought by urban households.",
+          "城市居民消费价格指数"
+        ],
+        "allitems": [
+          "all items index",
+          "The headline CPI, covering every item in the basket.",
+          "CPI 总指数（整体通胀）"
+        ],
+        "core": [
+          "all items less food and energy",
+          "Often called core CPI: the index without food and energy, whose prices swing a lot.",
+          "核心 CPI（剔除食品和能源）"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T02",
+          "prompt": "In S5, core inflation over 12 months moved from 2.5% (July) to 2.4% (August). How should you describe the change?",
+          "options": [
+            "It eased by 0.1 percentage point.",
+            "It eased by 0.1 percent.",
+            "Core prices fell in August."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T02",
+            "T01"
+          ],
+          "evidence": [
+            "S5"
+          ],
+          "feedback": [
+            "Yes. 2.5 minus 2.4 is a gap between two rates, so it is 0.1 percentage point.",
+            "0.1 percent would be a relative change: the rate shrinking by a thousandth of itself. A gap between two rates is measured in percentage points.",
+            "Core prices still rose 2.4% over the year. Only the rate of increase eased a little."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "T04",
+          "prompt": "S1 says 0.4 percent and S2 says 3.4 percent. What does each number compare?",
+          "options": [
+            "0.4% compares August with July, seasonally adjusted; 3.4% compares August 2026 with August 2025, before seasonal adjustment.",
+            "Both compare August with July; 3.4% is simply the unadjusted version of 0.4%.",
+            "0.4% is the change over 12 months; 3.4% is the change in August alone."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T04",
+            "T06"
+          ],
+          "evidence": [
+            "S1",
+            "S2"
+          ],
+          "feedback": [
+            "Yes. “After rising 0.1 percent in July” marks a month-on-month series; “over the last 12 months” marks the year-on-year one.",
+            "Seasonal adjustment does not turn a monthly change into a yearly one. S2 names its own period: over the last 12 months.",
+            "It is the other way round. The 12-month figure is 3.4%; the change in August alone is 0.4%."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3 · a small phrase",
+          "main": null,
+          "prompt": "S3: gasoline rose 3.9 percent, “accounting for over one third of the monthly all items increase”. What does “accounting for” tell you?",
+          "options": [
+            "More than a third of the 0.4 percent rise in the all items index came from gasoline.",
+            "Gasoline prices rose by over one third in August.",
+            "Gasoline added 3.9 percentage points to the all items index."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "lang:account-for=size-of-rise",
+            "lang:item-change=contribution"
+          ],
+          "evidence": [
+            "S3",
+            "S1"
+          ],
+          "feedback": [
+            "Yes. “Accounting for” gives gasoline's share of the overall increase, not how much gasoline itself rose.",
+            "Gasoline rose 3.9 percent. “Over one third” describes its share of the all items increase.",
+            "A 3.9% rise in one item is not its contribution. Gasoline is only part of the basket, so it added far less: over a third of 0.4 percent."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "sabasis",
+          "phrase": "on a seasonally adjusted basis",
+          "mean": "Regular seasonal patterns have been removed, so months can be compared.",
+          "zh": "经季节调整后",
+          "from": "S1: “on a seasonally adjusted basis”",
+          "use": "Exports rose 1.2 percent on a seasonally adjusted basis.",
+          "watch": "The 12-month figure in S2 is before seasonal adjustment. Check which basis each number uses."
+        },
+        {
+          "key": "afterrising",
+          "phrase": "after rising X percent in [month]",
+          "mean": "Gives the previous period's change for comparison.",
+          "zh": "此前一个月上涨 X%",
+          "from": "S1: “after rising 0.1 percent in July”",
+          "use": "Output grew 0.5 percent in March after rising 0.2 percent in February.",
+          "watch": "“After” here means “following”, not “because of”."
+        },
+        {
+          "key": "last12",
+          "phrase": "over the last 12 months",
+          "mean": "Compared with the same month a year earlier.",
+          "zh": "过去 12 个月（同比）",
+          "from": "S2: “Over the last 12 months”",
+          "use": "Rents increased 4 percent over the last 12 months.",
+          "watch": "This is not the change in one month. Do not set it against a monthly figure."
+        },
+        {
+          "key": "beforesa",
+          "phrase": "before seasonal adjustment",
+          "mean": "The raw figure, with seasonal patterns still in it.",
+          "zh": "未经季节调整",
+          "from": "S2: “before seasonal adjustment”",
+          "use": "The 12-month change is measured before seasonal adjustment.",
+          "watch": "Over a full year, seasonal effects mostly cancel out, so the 12-month rate is usually reported unadjusted."
+        },
+        {
+          "key": "accountingfor",
+          "phrase": "accounting for [share] of",
+          "mean": "Says what part of a total change came from one item.",
+          "zh": "占……的份额",
+          "from": "S3: “accounting for over one third of the monthly all items increase”",
+          "use": "Energy accounted for about half of the rise in prices.",
+          "watch": "The share is of the total increase, not the size of the item's own rise."
+        },
+        {
+          "key": "following",
+          "phrase": "following a X-percent increase",
+          "mean": "Gives the earlier figure that the new one follows.",
+          "zh": "继此前上涨 X% 之后",
+          "from": "S5: “following a 2.5-percent increase”",
+          "use": "Sales rose 3 percent this year, following a 4-percent increase last year.",
+          "watch": "Here the rate went from 2.5% to 2.4%. Say it eased by 0.1 percentage point, not 0.1 percent."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same phrases in new sentences",
+        "items": [
+          {
+            "before": "Core inflation slowed from 2.5% to 2.4%, a drop of 0.1",
+            "after": ".",
+            "answer": "percentage point",
+            "options": [
+              "percentage point",
+              "percent",
+              "seasonally adjusted",
+              "12 months",
+              "accounting for",
+              "after rising"
+            ],
+            "why": "The gap between two rates is measured in percentage points."
+          },
+          {
+            "before": "The price of the item rose 3",
+            "after": "in August.",
+            "answer": "percent",
+            "options": [
+              "percentage point",
+              "percent",
+              "seasonally adjusted",
+              "12 months",
+              "accounting for",
+              "after rising"
+            ],
+            "why": "A change in one price level is a percent change."
+          },
+          {
+            "before": "The monthly figures are reported on a",
+            "after": "basis.",
+            "answer": "seasonally adjusted",
+            "options": [
+              "percentage point",
+              "percent",
+              "seasonally adjusted",
+              "12 months",
+              "accounting for",
+              "after rising"
+            ],
+            "why": "Monthly changes are compared after seasonal patterns are removed."
+          },
+          {
+            "before": "Over the last",
+            "after": ", prices rose 3.4%.",
+            "answer": "12 months",
+            "options": [
+              "percentage point",
+              "percent",
+              "seasonally adjusted",
+              "12 months",
+              "accounting for",
+              "after rising"
+            ],
+            "why": "“Over the last 12 months” marks a year-on-year change."
+          },
+          {
+            "before": "Energy rose sharply,",
+            "after": "half of the overall increase.",
+            "answer": "accounting for",
+            "options": [
+              "percentage point",
+              "percent",
+              "seasonally adjusted",
+              "12 months",
+              "accounting for",
+              "after rising"
+            ],
+            "why": "“Accounting for” gives a share of the total change."
+          },
+          {
+            "before": "Prices increased 0.4% in August",
+            "after": "0.1% in July.",
+            "answer": "after rising",
+            "options": [
+              "percentage point",
+              "percent",
+              "seasonally adjusted",
+              "12 months",
+              "accounting for",
+              "after rising"
+            ],
+            "why": "“After rising” introduces the previous month's change."
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S1 packs two monthly changes and a source into one sentence. Here it is in pieces.",
+        "chunks": [
+          {
+            "t": "The Consumer Price Index for All Urban Consumers (CPI-U)",
+            "l": "subject"
+          },
+          {
+            "t": "increased 0.4 percent",
+            "l": "verb + change"
+          },
+          {
+            "t": "on a seasonally adjusted basis",
+            "l": "basis"
+          },
+          {
+            "t": "in August",
+            "l": "period"
+          },
+          {
+            "t": "after rising 0.1 percent in July,",
+            "l": "previous month",
+            "n": true
+          },
+          {
+            "t": "the U.S. Bureau of Labor Statistics reported today.",
+            "l": "who says so"
+          }
+        ],
+        "notes": [
+          "Find the verb first: “increased 0.4 percent”.",
+          "“After rising 0.1 percent in July” gives the comparison month. Both numbers are month-on-month.",
+          "The reporting clause at the end tells you whose figures these are."
+        ],
+        "zh": "先找动词 increased 0.4 percent；after rising 0.1 percent in July 给出上个月的数字，两个都是环比；句末说明这是劳工统计局公布的数据。"
+      },
+      "build": {
+        "prompt": "Say this in English: 核心通胀从 2.5% 降到 2.4%，下降了 0.1 个百分点。",
+        "pieces": [
+          "Core inflation",
+          "eased",
+          "from 2.5%",
+          "to 2.4%,",
+          "a fall of 0.1 percentage point."
+        ],
+        "order": [
+          2,
+          4,
+          0,
+          3,
+          1
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "right": "Yes. The change between two rates is 0.1 percentage point.",
+        "wrong": "Not yet. Start with the subject and verb (Core inflation eased), then from… to…, then the size in percentage points."
+      },
+      "say": {
+        "lead": "An interviewer asks what the August 2026 CPI report showed. Answer in three sentences.",
+        "frames": [
+          "On a seasonally adjusted basis, consumer prices…",
+          "Over the last 12 months, …",
+          "Core inflation eased…, following…"
+        ],
+        "answer": [
+          "On a seasonally adjusted basis, consumer prices rose 0.4 percent in August after rising 0.1 percent in July.",
+          "Over the last 12 months, the all items index increased 3.4 percent, the same as in July.",
+          "Core inflation eased to 2.4 percent, following a 2.5-percent increase over the 12 months ending July: a drop of 0.1 percentage point."
+        ],
+        "checks": [
+          "I kept the monthly change and the 12-month change apart.",
+          "I described the change in core inflation in percentage points.",
+          "I said which figures were seasonally adjusted."
+        ],
+        "zh": "面试官问：2026 年 8 月 CPI 报告说了什么？用三句英文回答。"
+      },
+      "background": {
+        "title": "Optional · background: headline and core",
+        "paras": [
+          "The all items index is the headline inflation figure. The index without food and energy is often called core inflation, because food and energy prices move a lot from month to month.",
+          "The next report, for September 2026, was released on 14 October 2026."
+        ]
+      },
+      "source": {
+        "institution": "U.S. Bureau of Labor Statistics",
+        "title": "Consumer Price Index - August 2026 (USDL-26-1496)",
+        "published": "2026-09-11",
+        "url": "https://www.bls.gov/news.release/archives/cpi_09112026.htm",
+        "tier": "R2",
+        "evidence": "EV-bls-cpi-202608"
+      },
+      "traps": [
+        "T02",
+        "T04",
+        "T06",
+        "T01"
+      ]
+    },
+    {
+      "id": "m08-gdp",
+      "pair": "US GDP, 2nd quarter 2026",
+      "kind": "official",
+      "title": "Spending is not output",
+      "minutes": 15,
+      "points": {
+        "read": "Read the BEA's GDP release and see why spending growth and GDP growth differ.",
+        "learn": "Six phrases: at an annual rate of, according to, revised up X percentage point from, primarily reflecting, contributors to the increase in, a subtraction in the calculation.",
+        "say": "Explain to an interviewer why spending grew faster than GDP, in three sentences."
+      },
+      "zh_intro": "这一课读美国经济分析局二季度 GDP 第三次估计原文：看懂年化增速、以百分点计的修正幅度，以及为什么美国家庭和企业的购买增长 4.6% 而 GDP 只增长 2.2%；最后用三句英文解释。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "U.S. Bureau of Economic Analysis · BEA 26-42"
+        ],
+        "title": "GDP (Third Estimate), 2nd Quarter 2026",
+        "meta": "Released 30 Sep 2026, 8:30 a.m. EDT",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "[[realgdp|Real gross domestic product (GDP)]] increased {{at an annual rate of}} 2.2 percent in the second quarter of 2026 (April, May, and June), {{according to}} the [[third|third estimate]] released today by the U.S. Bureau of Economic Analysis (BEA)."
+          },
+          {
+            "id": "S2",
+            "text": "In the first quarter, real GDP increased 2.5 percent (revised)."
+          },
+          {
+            "id": "S3",
+            "text": "Real GDP was {{revised up 0.7 percentage point from}} the second estimate, {{primarily reflecting}} upward revisions to investment, consumer spending, and government spending."
+          },
+          {
+            "id": "S4",
+            "omit_before": true,
+            "text": "The {{contributors to the increase in}} real GDP in the second quarter were consumer spending, investment, and exports."
+          },
+          {
+            "id": "S5",
+            "text": "Imports, which are {{a subtraction in the calculation}} of GDP, increased."
+          },
+          {
+            "id": "S6",
+            "omit_before": true,
+            "text": "[[finalsales|Real final sales to private domestic purchasers]], the sum of consumer spending and [[fixedinv|gross private fixed investment]], increased 4.6 percent in the second quarter, revised up 0.4 percentage point from the previous estimate."
+          }
+        ],
+        "foot": "Source: U.S. Bureau of Economic Analysis, GDP (Third Estimate), 2nd Quarter 2026 (BEA 26-42), released 30 September 2026. A work of the U.S. government, not protected by U.S. copyright; BEA is cited as the source. A pointer to the technical notes and the paragraphs on GDP by industry are left out."
+      },
+      "terms": {
+        "realgdp": [
+          "real GDP",
+          "The value of everything produced in the country, adjusted for price changes.",
+          "实际国内生产总值"
+        ],
+        "third": [
+          "third estimate",
+          "The third published estimate of the same quarter, based on more complete data.",
+          "第三次估计"
+        ],
+        "finalsales": [
+          "real final sales to private domestic purchasers",
+          "Consumer spending plus business and housing fixed investment: what US households and firms bought, including imported goods.",
+          "对私人国内购买者的实际最终销售"
+        ],
+        "fixedinv": [
+          "gross private fixed investment",
+          "Business and housing investment in buildings, equipment and software.",
+          "私人固定资产投资总额"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T14",
+          "prompt": "S6: what households and firms bought grew 4.6%. S1: GDP grew 2.2%. Which reading fits the release?",
+          "options": [
+            "Part of what was bought was produced abroad. Imports rose, and imports are subtracted when GDP is calculated.",
+            "Spending grew 4.6%, so it added 4.6 percentage points to GDP growth.",
+            "The 4.6% compares with a year earlier, while 2.2% compares with the previous quarter."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T14",
+            "T04"
+          ],
+          "evidence": [
+            "S5",
+            "S6"
+          ],
+          "feedback": [
+            "Yes. GDP counts what is produced in the US. Spending on imported goods is taken back out, so spending can grow faster than GDP. Other parts, such as inventories, also play a role.",
+            "Spending growth is not a contribution to GDP. Some of the spending went on imports, and a part of GDP adds to growth only in proportion to its size.",
+            "Both are second-quarter changes at an annual rate. S6 says “in the second quarter”, the same period as S1."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "T02",
+          "prompt": "S3 says real GDP was “revised up 0.7 percentage point from the second estimate”. What was the second estimate?",
+          "options": [
+            "1.5 percent at an annual rate: 2.2 minus 0.7.",
+            "Just under 2.2 percent: the new figure is 0.7 percent higher than the old one.",
+            "1.8 percent: the first quarter's 2.5 percent minus 0.7."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T02",
+            "T04"
+          ],
+          "evidence": [
+            "S3",
+            "S1"
+          ],
+          "feedback": [
+            "Yes. A revision in percentage points is a simple difference between two rates. The table in the release confirms 1.5 for the second estimate.",
+            "That reads percentage points as percent. 0.7 percentage point is a gap between two growth rates, not 0.7 percent of the old rate.",
+            "“From the second estimate” names an earlier estimate of the same quarter, not the previous quarter."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3 · a small phrase",
+          "main": "T14",
+          "prompt": "In S5, “Imports, which are a subtraction in the calculation of GDP, increased.” What does the which-clause tell you?",
+          "options": [
+            "How imports enter the GDP sum: they are taken away, because they are already inside spending.",
+            "That imports fell in the second quarter.",
+            "That higher imports made the US economy shrink."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "lang:subtraction=decrease",
+            "lang:accounting=outcome"
+          ],
+          "evidence": [
+            "S5"
+          ],
+          "feedback": [
+            "Yes. The clause explains the accounting. Imports are counted inside consumer spending and investment, so they are subtracted to leave only what was produced at home.",
+            "The main verb is “increased”. The which-clause only explains how imports are treated in the sum.",
+            "GDP still grew 2.2 percent (S1). The clause describes the calculation, not whether the economy grew."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "annualrate",
+          "phrase": "at an annual rate of",
+          "mean": "A quarterly change scaled up to a yearly pace.",
+          "zh": "按年率计算",
+          "from": "S1: “at an annual rate of 2.2 percent”",
+          "use": "Output grew at an annual rate of 3 percent in the third quarter.",
+          "watch": "A 2.2% annual rate means growth of roughly 0.5% within the quarter itself."
+        },
+        {
+          "key": "accordingto",
+          "phrase": "according to",
+          "mean": "Names the source of a figure or claim.",
+          "zh": "根据",
+          "from": "S1: “according to the third estimate”",
+          "use": "According to the latest estimate, exports rose 2 percent.",
+          "watch": "Note which estimate it is: advance, second or third. Each can differ."
+        },
+        {
+          "key": "revisedup",
+          "phrase": "revised up X percentage point from",
+          "mean": "An earlier estimate has been raised by this many points.",
+          "zh": "较……上修 X 个百分点",
+          "from": "S3: “revised up 0.7 percentage point from the second estimate”",
+          "use": "Growth was revised up 0.3 percentage point from the earlier estimate.",
+          "watch": "Percentage point: subtract one rate from the other. It is not a percent of the old rate."
+        },
+        {
+          "key": "primarily",
+          "phrase": "primarily reflecting",
+          "mean": "Gives the main reason for a change.",
+          "zh": "主要反映了",
+          "from": "S3: “primarily reflecting upward revisions”",
+          "use": "Costs rose, primarily reflecting higher wages.",
+          "watch": "“Primarily” means mainly, not only. Other factors may also play a part."
+        },
+        {
+          "key": "contributors",
+          "phrase": "contributors to the increase in",
+          "mean": "The parts that pushed a total up.",
+          "zh": "推动……增长的因素",
+          "from": "S4: “The contributors to the increase in real GDP”",
+          "use": "Services were the main contributors to the increase in output.",
+          "watch": "A contributor adds to total growth. Its own growth rate is a different number."
+        },
+        {
+          "key": "subtraction",
+          "phrase": "a subtraction in the calculation",
+          "mean": "Something taken away when a total is worked out.",
+          "zh": "计算时要减去的项",
+          "from": "S5: “a subtraction in the calculation of GDP”",
+          "use": "Refunds are a subtraction in the calculation of net sales.",
+          "watch": "It describes the accounting, not whether something is good or bad for the economy."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same phrases in new sentences",
+        "items": [
+          {
+            "before": "Output grew at an",
+            "after": "of 3 percent in the quarter.",
+            "answer": "annual rate",
+            "options": [
+              "annual rate",
+              "percentage point",
+              "according to",
+              "primarily",
+              "contributors",
+              "subtraction"
+            ],
+            "why": "“At an annual rate of” scales a quarterly change to a yearly pace."
+          },
+          {
+            "before": "Growth was revised down 0.2",
+            "after": "from the earlier estimate.",
+            "answer": "percentage point",
+            "options": [
+              "annual rate",
+              "percentage point",
+              "according to",
+              "primarily",
+              "contributors",
+              "subtraction"
+            ],
+            "why": "A revision to a growth rate is a difference between two rates: percentage points."
+          },
+          {
+            "before": "Exports rose 2 percent,",
+            "after": "the latest estimate.",
+            "answer": "according to",
+            "options": [
+              "annual rate",
+              "percentage point",
+              "according to",
+              "primarily",
+              "contributors",
+              "subtraction"
+            ],
+            "why": "“According to” names the source of the figure."
+          },
+          {
+            "before": "Costs rose,",
+            "after": "reflecting higher wages.",
+            "answer": "primarily",
+            "options": [
+              "annual rate",
+              "percentage point",
+              "according to",
+              "primarily",
+              "contributors",
+              "subtraction"
+            ],
+            "why": "“Primarily reflecting” gives the main reason."
+          },
+          {
+            "before": "Services and exports were the main",
+            "after": "to the increase in output.",
+            "answer": "contributors",
+            "options": [
+              "annual rate",
+              "percentage point",
+              "according to",
+              "primarily",
+              "contributors",
+              "subtraction"
+            ],
+            "why": "Contributors are the parts that pushed the total up."
+          },
+          {
+            "before": "Imports are a",
+            "after": "in the calculation of GDP.",
+            "answer": "subtraction",
+            "options": [
+              "annual rate",
+              "percentage point",
+              "according to",
+              "primarily",
+              "contributors",
+              "subtraction"
+            ],
+            "why": "Imports are taken away because they are already counted in spending."
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S6 defines a measure inside the sentence. Here it is in pieces.",
+        "chunks": [
+          {
+            "t": "Real final sales to private domestic purchasers,",
+            "l": "subject"
+          },
+          {
+            "t": "the sum of consumer spending and gross private fixed investment,",
+            "l": "definition"
+          },
+          {
+            "t": "increased 4.6 percent in the second quarter,",
+            "l": "verb + change"
+          },
+          {
+            "t": "revised up 0.4 percentage point from the previous estimate.",
+            "l": "revision",
+            "n": true
+          }
+        ],
+        "notes": [
+          "The part between the commas defines the subject. Skip it on a first read.",
+          "This measure is spending by US households and businesses. It includes spending on imported goods.",
+          "The revision is in percentage points: 4.2 became 4.6."
+        ],
+        "zh": "两个逗号之间是对主语的定义；这个指标是美国家庭和企业的购买，包含进口商品；修正幅度用百分点表示：4.2 修正为 4.6。"
+      },
+      "build": {
+        "prompt": "Say this in English: 国内购买增长 4.6%，但其中一部分由进口满足，所以 GDP 只增长 2.2%。",
+        "pieces": [
+          "Domestic demand grew 4.6%,",
+          "but part of it",
+          "was met by imports,",
+          "so GDP grew",
+          "only 2.2%."
+        ],
+        "order": [
+          2,
+          0,
+          4,
+          1,
+          3
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "right": "Yes. Spending and output are different numbers; imports sit between them.",
+        "wrong": "Not yet. Start with demand, then the imports, then GDP."
+      },
+      "say": {
+        "lead": "An interviewer asks why GDP grew less than spending in the second quarter of 2026. Answer in three sentences.",
+        "frames": [
+          "According to the BEA's third estimate, real GDP grew…",
+          "Spending by households and businesses…",
+          "Imports are a subtraction in the calculation of GDP, so…"
+        ],
+        "answer": [
+          "According to the BEA's third estimate, real GDP grew at an annual rate of 2.2 percent in the second quarter, revised up 0.7 percentage point from the second estimate.",
+          "Spending by households and businesses grew faster, by 4.6 percent.",
+          "Imports also increased, and they are a subtraction in the calculation of GDP, so not all of that spending became US output."
+        ],
+        "checks": [
+          "I named the estimate and said the rate is annual.",
+          "I gave the revision in percentage points.",
+          "I explained why spending is not the same as GDP."
+        ],
+        "zh": "面试官问：为什么二季度 GDP 增速低于支出增速？用三句英文回答。"
+      },
+      "background": {
+        "title": "Optional · background: three estimates of one quarter",
+        "paras": [
+          "The BEA publishes an advance, a second and a third estimate for each quarter. In this release, second-quarter growth was 1.5% in the first two estimates and 2.2% in the third.",
+          "Imports are not subtracted because they are bad for the economy. They are subtracted because they were already counted inside consumer spending and investment."
+        ]
+      },
+      "source": {
+        "institution": "U.S. Bureau of Economic Analysis",
+        "title": "GDP (Third Estimate), 2nd Quarter 2026 (BEA 26-42)",
+        "published": "2026-09-30",
+        "url": "https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-2nd",
+        "tier": "R2",
+        "evidence": "EV-bea-gdp-2026q2-third"
+      },
+      "traps": [
+        "T14",
+        "T02",
+        "T04"
+      ]
+    },
+    {
+      "id": "m09-minutes",
+      "pair": "Fed decision, 16 Sep 2026",
+      "kind": "official",
+      "title": "25 basis points, not 25 percent",
+      "minutes": 15,
+      "points": {
+        "read": "Read the Fed's minutes and turn basis points into percentage points.",
+        "learn": "Six phrases: placed high odds on, a 25 basis point increase, around 35 basis points, 1/4 percentage point to, with regard to, would likely be appropriate.",
+        "say": "Tell a classmate what the minutes say about rates, in three sentences."
+      },
+      "zh_intro": "这一课读美联储 9 月议息会议纪要原文：把基点换算成百分点，分清市场预期、会议决定和与会者对年底的判断；最后用三句英文复述。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "Federal Reserve · FOMC minutes"
+        ],
+        "title": "Minutes of the Federal Open Market Committee, September 15–16, 2026",
+        "meta": "Released 7 Oct 2026",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "Regarding expectations for U.S. monetary policy, the manager noted that the market-implied path for monetary policy had risen notably over the intermeeting period and that both market prices and market outreach indicated that investors {{placed high odds on}} {{a 25 basis point increase}} in the [[range|target range]] for the [[ffr|federal funds rate]] at the September meeting."
+          },
+          {
+            "id": "S2",
+            "text": "Responses to the Open Market Desk Survey of Market Expectations (Desk survey) also indicated that a considerable probability was placed on at least 25 basis points of [[firming|policy firming]] by the end of the year."
+          },
+          {
+            "id": "S3",
+            "omit_before": true,
+            "text": "[[nominal|Nominal yields]] increased {{around 35 basis points}} across the 2- to 10-year segment of the yield curve."
+          },
+          {
+            "id": "S4",
+            "omit_before": true,
+            "text": "In their consideration of monetary policy at this meeting, all participants supported raising the target range for the federal funds rate {{1/4 percentage point to}} 3-3/4 to 4 percent."
+          },
+          {
+            "id": "S5",
+            "omit_before": true,
+            "text": "{{With regard to}} the outlook for monetary policy beyond the current meeting, most participants assessed that another increase in the target range for the federal funds rate {{would likely be appropriate}} by year end."
+          },
+          {
+            "id": "S6",
+            "text": "Participants emphasized, however, that they approached each meeting with an open mind and decisions at future meetings would depend on incoming information and its implications for the outlook and the balance of risks."
+          }
+        ],
+        "foot": "Source: Federal Reserve, Minutes of the Federal Open Market Committee, September 15–16, 2026, released 7 October 2026, federalreserve.gov. Public domain; the Federal Reserve Board is cited as the source. Other sentences before S3, S4 and S5 are left out."
+      },
+      "terms": {
+        "range": [
+          "target range",
+          "The band the Fed sets for the federal funds rate.",
+          "目标区间"
+        ],
+        "ffr": [
+          "federal funds rate",
+          "The overnight rate at which banks lend reserves to each other.",
+          "联邦基金利率"
+        ],
+        "firming": [
+          "policy firming",
+          "Tighter monetary policy, usually higher interest rates.",
+          "货币政策收紧"
+        ],
+        "nominal": [
+          "nominal yields",
+          "Bond yields as quoted, before adjusting for inflation.",
+          "名义收益率"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T07",
+          "prompt": "S1: investors expected “a 25 basis point increase”. S4: participants supported raising the range “1/4 percentage point”. Are these the same size of move?",
+          "options": [
+            "Yes. 25 basis points is 0.25 percentage point, the same as 1/4 percentage point.",
+            "No. 25 basis points means the rate rises by 25 percent.",
+            "No. 1/4 percentage point means the rate rises by a quarter of its old level."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T07",
+            "T02"
+          ],
+          "evidence": [
+            "S1",
+            "S4"
+          ],
+          "feedback": [
+            "Yes. One basis point is 0.01 percentage point, so 25 basis points is 0.25 point: the range moved from 3.5–3.75% to 3.75–4%.",
+            "A basis point is one hundredth of a percentage point, not one percent. A 25 percent rise in a 3.5% rate would be close to 0.9 point.",
+            "A quarter of the old level would also be close to 0.9 point. “1/4 percentage point” adds 0.25 to the rate itself."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "T07",
+          "prompt": "S3: nominal yields rose “around 35 basis points”. A 2-year yield that started at 3.50 percent would end near…",
+          "options": [
+            "3.85 percent.",
+            "4.73 percent.",
+            "3.535 percent."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T07",
+            "T07"
+          ],
+          "evidence": [
+            "S3"
+          ],
+          "feedback": [
+            "Yes. 35 basis points is 0.35 percentage point: 3.50 + 0.35 = 3.85.",
+            "That adds 35 percent of 3.50. Basis points are added to the rate, in hundredths of a point.",
+            "That treats 35 basis points as 0.035 point. One basis point is 0.01 point, so 35 of them make 0.35."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3 · a small phrase",
+          "main": "T12",
+          "prompt": "S5: most participants assessed that another increase “would likely be appropriate by year end”. What does this tell you?",
+          "options": [
+            "Most participants thought another increase was probably right by year end; nothing was decided, and S6 says it depends on new data.",
+            "The Committee decided to raise rates again before the end of the year.",
+            "All participants were sure another increase would come."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T08",
+            "T12"
+          ],
+          "evidence": [
+            "S5",
+            "S6"
+          ],
+          "feedback": [
+            "Yes. “Most”, “assessed” and “would likely” all soften the claim. S6 adds that future decisions depend on incoming information.",
+            "The only decision at this meeting is in S4. S5 is a view about the future, not a decision.",
+            "“Most participants”, not all, and “would likely”, not will. Keep the hedge when you retell it."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "highodds",
+          "phrase": "placed high odds on",
+          "mean": "Thought something was very likely.",
+          "zh": "认为……的可能性很高",
+          "from": "S1: “placed high odds on a 25 basis point increase”",
+          "use": "Traders placed high odds on a rate cut in December.",
+          "watch": "It reports what investors expected, not what the Fed decided."
+        },
+        {
+          "key": "bpincrease",
+          "phrase": "a [size] basis point increase",
+          "mean": "A rise measured in hundredths of a percentage point.",
+          "zh": "上调 X 个基点",
+          "from": "S1: “a 25 basis point increase”",
+          "use": "The central bank announced a 50 basis point increase in its policy rate.",
+          "watch": "25 basis points means 0.25 percentage point, not 25 percent."
+        },
+        {
+          "key": "around",
+          "phrase": "around [size] basis points",
+          "mean": "Approximately this many hundredths of a point.",
+          "zh": "约 X 个基点",
+          "from": "S3: “around 35 basis points”",
+          "use": "Mortgage rates rose around 20 basis points this week.",
+          "watch": "Add it to the rate: 35 basis points on 3.50% gives 3.85%."
+        },
+        {
+          "key": "ppto",
+          "phrase": "[size] percentage point to [level]",
+          "mean": "The size of a change, then the new level.",
+          "zh": "上调 X 个百分点至……",
+          "from": "S4: “1/4 percentage point to 3-3/4 to 4 percent”",
+          "use": "The bank raised its rate 1/2 percentage point to 5 percent.",
+          "watch": "“To” gives the new level, not the size of the change."
+        },
+        {
+          "key": "withregard",
+          "phrase": "with regard to",
+          "mean": "About; on the subject of.",
+          "zh": "关于",
+          "from": "S5: “With regard to the outlook”",
+          "use": "With regard to costs, the company expects little change.",
+          "watch": "It only sets the topic. The main claim comes after it."
+        },
+        {
+          "key": "likely",
+          "phrase": "would likely be appropriate",
+          "mean": "A careful judgment that something is probably the right step.",
+          "zh": "很可能是合适的",
+          "from": "S5: “would likely be appropriate by year end”",
+          "use": "A further cut would likely be appropriate if inflation keeps falling.",
+          "watch": "“Likely” is not certain, and “would” keeps it conditional. Do not read it as a decision."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same phrases in new sentences",
+        "items": [
+          {
+            "before": "A move of 25",
+            "after": "equals 0.25 percentage point.",
+            "answer": "basis points",
+            "options": [
+              "basis points",
+              "percentage point",
+              "high odds",
+              "regard",
+              "likely",
+              "to"
+            ],
+            "why": "One basis point is 0.01 percentage point."
+          },
+          {
+            "before": "The bank raised its rate by half a",
+            "after": "to 5 percent.",
+            "answer": "percentage point",
+            "options": [
+              "basis points",
+              "percentage point",
+              "high odds",
+              "regard",
+              "likely",
+              "to"
+            ],
+            "why": "The size of a rate move is given in percentage points."
+          },
+          {
+            "before": "Investors placed",
+            "after": "on a rate increase.",
+            "answer": "high odds",
+            "options": [
+              "basis points",
+              "percentage point",
+              "high odds",
+              "regard",
+              "likely",
+              "to"
+            ],
+            "why": "“Placed high odds on” means thought it very likely."
+          },
+          {
+            "before": "With",
+            "after": "to the outlook, most members expected another increase.",
+            "answer": "regard",
+            "options": [
+              "basis points",
+              "percentage point",
+              "high odds",
+              "regard",
+              "likely",
+              "to"
+            ],
+            "why": "“With regard to” sets the topic of the sentence."
+          },
+          {
+            "before": "Another increase would",
+            "after": "be appropriate by year end.",
+            "answer": "likely",
+            "options": [
+              "basis points",
+              "percentage point",
+              "high odds",
+              "regard",
+              "likely",
+              "to"
+            ],
+            "why": "“Would likely” is a hedged judgment, not a decision."
+          },
+          {
+            "before": "The range was raised by a quarter point",
+            "after": "3.75–4 percent.",
+            "answer": "to",
+            "options": [
+              "basis points",
+              "percentage point",
+              "high odds",
+              "regard",
+              "likely",
+              "to"
+            ],
+            "why": "“To” introduces the new level after the size of the move."
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S4 gives the decision: who, what, by how much, and to what level.",
+        "chunks": [
+          {
+            "t": "In their consideration of monetary policy at this meeting,",
+            "l": "setting"
+          },
+          {
+            "t": "all participants",
+            "l": "who"
+          },
+          {
+            "t": "supported raising",
+            "l": "verb"
+          },
+          {
+            "t": "the target range for the federal funds rate",
+            "l": "what"
+          },
+          {
+            "t": "1/4 percentage point",
+            "l": "size of move",
+            "n": true
+          },
+          {
+            "t": "to 3-3/4 to 4 percent.",
+            "l": "new level",
+            "n": true
+          }
+        ],
+        "notes": [
+          "“1/4 percentage point” is the size of the move: 0.25 point, or 25 basis points.",
+          "“To 3-3/4 to 4 percent” is the new range: 3.75% to 4%.",
+          "Minutes report what participants said. The formal decision is the Committee's vote."
+        ],
+        "zh": "1/4 percentage point 是调整幅度（0.25 个百分点，即 25 个基点）；to 3-3/4 to 4 percent 是新的区间（3.75%–4%）。"
+      },
+      "build": {
+        "prompt": "Say this in English: 美联储把目标区间上调 25 个基点，至 3.75%–4%。",
+        "pieces": [
+          "The Fed raised",
+          "its target range",
+          "by 25 basis points",
+          "to 3.75–4 percent."
+        ],
+        "order": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "right": "Yes. The size of the move first, then the new level.",
+        "wrong": "Not yet. Start with who acted (The Fed raised its target range), then by how much, then to what level."
+      },
+      "say": {
+        "lead": "A classmate asks what the September minutes say about interest rates. Answer in three sentences.",
+        "frames": [
+          "Before the meeting, investors placed high odds on…",
+          "All participants supported raising the target range…",
+          "With regard to the rest of the year, most participants…"
+        ],
+        "answer": [
+          "Before the meeting, investors placed high odds on a 25 basis point increase.",
+          "All participants supported raising the target range 1/4 percentage point to 3-3/4 to 4 percent, the same 0.25-point move.",
+          "With regard to the rest of the year, most participants thought another increase would likely be appropriate, but nothing has been decided."
+        ],
+        "checks": [
+          "I turned basis points into percentage points correctly.",
+          "I kept market expectations, the decision and participants' views apart.",
+          "I kept the hedge in “would likely”."
+        ],
+        "zh": "同学问：9 月会议纪要对利率说了什么？用三句英文回答。"
+      },
+      "background": {
+        "title": "Optional · background: what the minutes add",
+        "paras": [
+          "The FOMC statement on 16 September gave the decision. The minutes, released three weeks later on 7 October 2026, describe the discussion behind it.",
+          "Minutes say “all”, “most”, “many” or “a couple of” participants. These words tell you how widely a view was held."
+        ]
+      },
+      "source": {
+        "institution": "Federal Reserve",
+        "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+        "published": "2026-10-07",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
+        "tier": "R2",
+        "evidence": "EV-fomc-20260916-minutes"
+      },
+      "traps": [
+        "T07",
+        "T12",
+        "T08"
       ]
     }
   ]
