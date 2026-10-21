@@ -291,3 +291,10 @@
 - 验证（Mac 本机，沙箱外）：check_shelf 13 课 0 error；test_check_shelf 95/95；check_lessons 7 课 0 error；test_check_lessons 28/28；test_check_close_reading 91/91；build_shelf 5 页；check_shelf_browser 318/318；check_shelf_learner 408 项 ok。公开页 lesson-data 在合并 C-005 前与 HEAD 一致，公开 payload 无精读内容。
 - 提交（本地）：主仓库 da1a57e、44ab794、d7fbe73、0da56f5 及收尾；私有仓库 1c68fe9、c2595e4。未 push、未合并 master、未部署、未删除用户文件；测试临时目录保留。
 - 详细记录：[夜间批次 R016 记录](../docs/reviews/夜间批次R016记录_2026-10-22.md)。文件占用与看板写入权已释放：yes。
+
+## R017 · 半导体组：博通 AVGO（E-026 + C-010，2026-10-22 08:43–09:05，Asia/Seoul）
+
+- 用户要求：“下一组导读做半导体内容，你安排codex同步执行任务”；选定博通 2026 财年三季度业绩。Claude 会话（配置 claude-opus-5-5）协调兼写课；Codex CLI 08:48 启动 E-026（只读联网）。
+- 结果：E-026 DONE（研报 3 份全文与来源卡；Codex 沙箱访问 SEC/IR 为 403，公司快照由 Claude 在 Mac 上取得并制作 EV-sec-avgo-ex991-20260902）；C-010 REVIEW（c03 公司原文课 R1、c04 大摩导读 R0d、p-c04 精读 3/6/6，均私有，待用户批准）。发现大摩点评营收同比 64.3% 与新闻稿 +86% 冲突，课程按公司数字。
+- 验证：check_shelf 15 课 0 error；test_check_shelf 100/100；check_close_reading --require-complete 3 课 0 error；test_check_close_reading 91/91；浏览器 359/359；学习流程 444 项 ok；公开页无变化。
+- 提交（本地）：私有仓库 2d6f193（E-026）、473d3e5（C-010）；主仓库看板与记录。未 push、未部署。详见[半导体组 R017 记录](../docs/reviews/半导体组R017记录_2026-10-22.md)。文件占用已释放：yes。
