@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-21 21:40（Asia/Seoul）
+更新时间：2026-10-21 21:45（Asia/Seoul）
 
-当前轮次：R011（书架合并已验收并提交；导读课待用户指定会话）
+当前轮次：R011（书架合并已验收并提交；C-007 导读课、C-008 研报数据库由本机 claude-39 会话执行）
 
 本轮维护者：Claude（Claude 应用会话，经 Desktop Commander 在本机执行）
 
 当前状态：E-012、E-014、E-015 已验收。书架 6 课 0 error；检查器测试 91/91；页面检查 132/132；学习流程检查 192/192；已分来源本地提交。Codex 额度用完（E-014 末尾报 workspace out of credits），续费前不派 Codex。
 
-状态文件写入者：无；Claude / R011 已释放
+状态文件写入者：Claude 应用会话 claude-39（C-007、C-008），收尾时释放
 
 当前分支：`codex/r011-shelf-landing`（R011 本地提交，未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
@@ -44,7 +44,8 @@
 
 | ID | 任务 | 负责 | 状态 | 下一步 |
 |---|---|---|---|---|
-| C-007 | 两组导读课：大摩 9-16 FOMC 点评（配 m01、m02）、大摩 8-21 沃尔玛点评（配 c01）；原文精读课只记位置 | Claude（会话待定） | READY | 备料见 `content/private/library/guide_candidates.json` 和 `content/private/reports/`。“项目优化设计”会话 21:23 起在用 `scripts/library/db_readonly.py` 查研报库，可能在做同一件事；由用户指定一个会话做，避免重复 |
+| C-007 | 两组导读课：大摩 9-16 FOMC 点评（配 m01、m02）、大摩 8-21 沃尔玛点评（配 c01）；原文精读课只记位置 | Claude 应用会话 claude-39（“项目优化设计”） | IN_PROGRESS | 用户 21:2x 在该会话回复“使用电脑，利用好研报数据库”，即接手其上一条提出的真实研报课；成课放 `content/private/shelf/`，approval pending，交用户审。另一会话请勿并行写同一课 |
+| C-008 | 研报数据库只读接入与全库表达统计 | Claude 应用会话 claude-39 | IN_PROGRESS | `scripts/library/db_readonly.py`：sandbox-exec 禁写外接盘 + mode=ro，前后核对三文件大小与 mtime；只出汇总 |
 | E-013 | 第 01 期两段（T06、T18）按书架格式成课 | Codex | BLOCKED | Codex 额度用完；P-020 已改课型 |
 | E-016 | 原文精读课：按位置在本机从 PDF 取原文，只进私有构建 | Codex | BACKLOG | 等 Codex 续费；字段由 C-007 先定 |
 | E-009 | 3 位目标学生试学公开版书架，收回学习回执 | 用户 | READY | 每人约 15 分钟加 5 分钟访谈 |
@@ -60,7 +61,7 @@ E-012、E-014、E-015 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| 无 | — | R011 范围已释放；`scripts/library/db_readonly.py` 属另一会话，未提交，未改动 | 下一位认领者先在此登记 |
+| Claude 应用会话 claude-39 | C-007、C-008 | `content/private/shelf/guides_*.json`、`content/private/library/db_*`、`scripts/library/db_readonly.py`、`scripts/library/db_phrase_stats.py`、`docs/library/研报数据库只读接入_2026-10-21.md`、`docs/reviews/研报导读C-007记录_2026-10-21.md`、`content/private/build/`、`tmp/claude_runs/claude-39/`、本看板与 `logs/rounds.md` 追加 | 收尾回报后释放 |
 
 ## 等你决定
 
