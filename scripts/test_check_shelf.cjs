@@ -22,6 +22,9 @@ function inject(name,code,mutate,opts={},file=publicFile){test(name,()=>{const l
 inject('changed source number','passage.verbatim',l=>l.doc.sentences[0].text=l.doc.sentences[0].text.replace('2033','2034'));
 inject('unmarked omission','passage.omission',l=>l.doc.sentences[1].omit_before=false);
 inject('false omission between adjacent sentences','passage.omission',l=>l.doc.sentences[3].omit_before=true);
+const gapCase=(between)=>{const l=clone(fixture);l.doc.sentences=[{id:'S1',text:'Alpha one.'},{id:'S2',text:'Beta two.'}];const ev={id:'EV-test',schema:'evidence/v1',rights_tier:l.source.tier,units:[{id:'p1',text:'Alpha one. '+between+' Beta two.'}]};return run(l,{evidence:ev}).filter(i=>i.code==='passage.omission');};
+test('footnote label between sentences is not an omission',()=>assert.equal(gapCase('1.').length,0));
+test('text between sentences still needs an omission mark',()=>assert(gapCase('Gamma three.').length>0));
 inject('English field contains Chinese','lang.cjk_in_en',l=>l.title+=' 中文');
 inject('correct option carries trap','questions.traps',l=>l.questions[0].traps[l.questions[0].answer]='T08');
 inject('wrong option has no trap','questions.traps',l=>l.questions[0].traps[(l.questions[0].answer+1)%3]=null);

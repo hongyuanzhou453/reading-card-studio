@@ -118,7 +118,8 @@ function checkLesson(file,l,opts={}) {
     for(let i=0;i<sentences.length;i++){
       const s=sentences[i],text=norm(s.text);const at=body.indexOf(text,end);
       if(!text||at<0){err('passage.verbatim',s.id+' not found in source order');continue;}
-      const gap=body.slice(end,at).trim();
+      // A gap made only of footnote labels (e.g. "1.") is layout, not omitted content (R011, F-11).
+      const rawGap=body.slice(end,at).trim();const gap=/^(?:\d{1,2}[.)]?\s*)+$/.test(rawGap)?"":rawGap;
       if(s.omit_before===true&&!gap)err('passage.omission',s.id+' marks an omission but no text was omitted');
       // Leading/trailing omissions need not be tagged; between excerpt sentences every gap must be marked.
       if(i>0&&s.omit_before!==true&&gap)err('passage.omission',s.id+' has unmarked intervening source text: '+gap.slice(0,100));

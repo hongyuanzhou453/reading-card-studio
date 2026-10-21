@@ -158,3 +158,14 @@
 - 失败/停止边界：m02 S2/S3/S7/S8、c01 S5/S9 缺逐句省略标记；按“其他内容不改”保留为 F-08–F-13。公开构建 4 error、内部 6 error，均拒绝出包；浏览器和学习流程检查在内容预检 BLOCKED，未启动 Chrome，未生成正式书架页。TMHC HTML 仅私有参考，不算出包。
 - 完整改动、旧/新值、文件清单、沙箱外命令：[书架合并验证记录](../docs/reviews/书架合并验证记录_2026-10-21.md)。下一步 Claude 裁定新增 Findings、另行授权课程字段修订后复验并审 diff，分来源本地提交。
 - 登记：E-012 DONE；E-013 BLOCKED（按 D-014 改为书架格式，E-014 之后由 Claude 重派）；E-014 REVIEW；E-015 IN_PROGRESS（另一会话，只登记）。本轮文件占用及看板写入权已释放；未写 Git、未删文件、未访问外接盘/研报、未动 E-015 路径/decisions/scripts/library。
+
+## R011 · Claude 验收、裁定与提交（2026-10-21 21:40，Asia/Seoul）
+
+- 实际执行者：Claude 应用会话（配置模型 claude-opus-5-5），经 Desktop Commander 在本机执行。Codex 用 ChatGPT 应用自带的 CLI 0.163.0-alpha；独立安装的 0.134.0 被服务器拒绝（gpt-6.1-sol 不支持 ChatGPT 账号），E-012、E-013 首次启动失败，没有改动文件。
+- 用户决定：D-014（P-018、P-020 采纳，P-021 否决，D-013b 随之确认）。
+- 裁定 F-08–F-13：m02 S2、S3、S7 和私有 c01 S5、S9 补 `omit_before`；F-11（m02 S8 前只隔脚注编号 “1.”）不算省略，检查器改为忽略只由脚注编号组成的间隙，新增 2 项测试。同意 E-014 补的 `lang:in-the-absence-of=even-with`、`lang:headwind=tailwind`。
+- 沙箱外实测：check_shelf 6 课 0 error；test_check_shelf 91/91；check_lessons 7 课 0 error；test_check_lessons 28/28；build_shelf 出 2 个公开页、3 个内部页；check_shelf_browser 132/132；check_shelf_learner 192/192；git diff --check 通过。
+- E-015 验收：A 组推荐摩根士丹利 2026-09-16《美联储观察：9月FOMC会议要点：移除一部分宽松》（10 页），B 组推荐摩根士丹利 2026-08-21 沃尔玛点评（15 页）；全文只在 `content/private/reports/`。
+- 协调问题：R010 另一会话的暂存包 `tmp/r010/` 在 E-012 开工前已存在，Claude 没先检查，E-012 因此重写了检查器和页面；E-014 已合并，页面用 R010 模板，检查器用 E-012 版。
+- Codex 额度：E-014 末尾报 workspace out of credits；续费前不派 Codex。
+- 提交：主仓库按来源分 4 个提交（R010 claude 原件、R011 claude 决定、R011 codex、R011 claude 验收），私有仓库 3 个；未合并 master，未 push。

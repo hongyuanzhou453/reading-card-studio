@@ -1,0 +1,715 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Technology &amp; industry Shelf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: one reading column on the product's paper ground. Shelf view = lesson cards in pairs; lesson view = six numbered steps; phrasebook view = saved phrases. */
+  /* Single light theme on purpose: it matches the Read the Research lesson pages. */
+  :root {
+    --paper: #f4f2ec;
+    --sheet: #fffefa;
+    --ink: #192a36;
+    --muted: #5f6a72;
+    --line: #d8dbd8;
+    --accent: #a64e30;
+    --accent-soft: #f3e6dc;
+    --green: #286249;
+    --green-soft: #e8f0ea;
+    --band: #1f3442;
+    --band-ink: #f5f3ee;
+    --hover: #ecebe4;
+    --focus: #d28b60;
+    --mark: #f1dccb;
+    --serif: "Iowan Old Style", "Source Serif 4", "Baskerville", Georgia, serif;
+    --sans: "Avenir Next", "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --doc: "Libre Franklin", "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-underline-offset: 3px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  .bar { border-bottom: 1px solid var(--ink); background: var(--paper); }
+  .bar-inner { max-width: 880px; margin: 0 auto; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+  .brand { font-size: 18px; font-weight: 600; letter-spacing: .08em; text-decoration: none; }
+  .nav { display: flex; gap: 16px; font-size: 13px; }
+  .nav a { color: var(--muted); }
+  .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+  .eyebrow { margin: 0 0 10px; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { margin: 0 0 6px; font-size: 20px; font-weight: 500; letter-spacing: -.01em; display: flex; gap: 10px; align-items: baseline; }
+  h2 .step { font-family: var(--serif); color: var(--accent); font-size: 22px; }
+  h3 { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
+  .formula { margin: 0; font-family: var(--serif); font-size: clamp(18px, 2.6vw, 22px); line-height: 1.5; }
+  .formula-zh { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .lead { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 64ch; }
+  .points { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .points li { border-top: 2px solid var(--ink); padding-top: 10px; min-width: 0; }
+  .points b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .points span { font-size: 14px; line-height: 1.6; }
+  details.zh, details.more { margin-top: 14px; border-top: 1px solid var(--line); }
+  details summary { padding: 10px 0; color: var(--muted); font-size: 13px; cursor: pointer; }
+  .zh-body { padding: 0 0 6px; font-size: 14px; line-height: 1.8; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  .primary { background: var(--ink); color: var(--sheet); border: 1px solid var(--ink); padding: 9px 18px; font-size: 13px; text-decoration: none; display: inline-block; }
+  .primary:hover { background: #2c4352; }
+  .ghost { background: transparent; border: 1px solid var(--ink); padding: 8px 14px; font-size: 13px; text-decoration: none; display: inline-block; }
+  .ghost:hover { background: var(--hover); }
+  .ghost[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+  .hint { color: var(--muted); font-size: 12px; }
+
+  /* ---------- shelf ---------- */
+  .progress { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .chip { border: 1px solid var(--line); background: var(--sheet); padding: 6px 12px; font-size: 13px; }
+  .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--sheet); }
+  .pair { display: flex; flex-direction: column; gap: 10px; }
+  .pair-title { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .lgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .lcard { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--sheet); border: 1px solid var(--line); border-top: 3px solid var(--ink); text-decoration: none; min-width: 0; }
+  .lcard:hover { background: #fffdf6; border-color: var(--muted); border-top-color: var(--ink); }
+  .lcard.k-guide { border-top-color: var(--accent); }
+  .lcard .row { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lcard .ltitle { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .lcard .lread { font-size: 14px; color: var(--ink); }
+  .lcard .phr { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lcard .phr span { font-size: 12px; padding: 2px 8px; background: var(--paper); border: 1px solid var(--line); }
+  .status-done { color: var(--green); font-weight: 600; }
+  .empty { padding: 16px; border: 1px dashed var(--muted); color: var(--muted); font-size: 14px; }
+  .planned { font-size: 13px; color: var(--muted); }
+
+  /* ---------- lesson: document ---------- */
+  .sheet { background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(25, 42, 54, .04), 0 12px 30px -18px rgba(25, 42, 54, .35); font-family: var(--doc); font-size: 14px; }
+  .sheet-band { background: var(--band); color: var(--band-ink); padding: 10px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .sheet-body { padding: 18px 18px 8px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px 24px; }
+  .sheet-body.single { grid-template-columns: minmax(0, 1fr); }
+  .sheet-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .company { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .company small { font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .sector { font-size: 12px; color: var(--muted); }
+  .doc-title { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .note-title { margin: 0 0 10px; font-size: 19px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .note-text { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .s { display: block; padding: 6px 8px 6px 10px; border-left: 3px solid transparent; line-height: 1.7; font-size: 15px; }
+  .statement .s { font-family: var(--serif); font-size: 17px; }
+  .s .sid { font-family: var(--doc); font-size: 10px; color: var(--muted); font-weight: 600; margin-right: 6px; letter-spacing: .04em; }
+  .s.is-evidence { background: var(--accent-soft); border-left-color: var(--accent); }
+  .ph { background: linear-gradient(transparent 62%, var(--mark) 62%); }
+  .term { border: 0; padding: 0; background: none; font: inherit; color: inherit; border-bottom: 1px dotted var(--accent); cursor: help; text-align: left; }
+  .term:hover, .term[aria-expanded="true"] { background: var(--accent-soft); }
+  .after { margin: 12px 0 0; padding: 10px 12px; background: var(--paper); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+  .after b { font-weight: 600; }
+  .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .rating { border: 2px solid var(--ink); padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-variant-numeric: tabular-nums; }
+  .rating .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; align-self: center; line-height: 1.35; }
+  .rating .v { font-weight: 700; text-align: right; }
+  .tbl-wrap { overflow-x: auto; }
+  table.changes { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  table.changes caption { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-bottom: 6px; }
+  table.changes th, table.changes td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  table.changes th:first-child, table.changes td:first-child { text-align: left; }
+  table.changes thead th { font-weight: 600; border-bottom: 1px solid var(--ink); }
+  .sheet-foot { border-top: 1px solid var(--line); padding: 10px 18px 14px; font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .popover { position: absolute; z-index: 5; max-width: min(320px, calc(100vw - 32px)); background: var(--ink); color: var(--band-ink); padding: 10px 12px; font-size: 13px; line-height: 1.55; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .5); }
+  .popover b { display: block; margin-bottom: 2px; }
+  .popover .zh { display: block; margin-top: 4px; opacity: .85; }
+
+  /* ---------- lesson: questions, phrases, sentence, say ---------- */
+  .q { display: flex; flex-direction: column; gap: 10px; padding-block: 18px; border-top: 1px solid var(--line); }
+  .q.first { border-top: 0; padding-top: 4px; }
+  .q-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .q-prompt { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.45; }
+  .choices { display: flex; flex-direction: column; gap: 7px; }
+  .choice { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border: 1px solid var(--line); background: var(--sheet); font-size: 14px; line-height: 1.6; cursor: pointer; }
+  .choice:hover { background: var(--hover); }
+  .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .choice input { margin: 4px 0 0; accent-color: var(--accent); flex: none; width: 15px; height: 15px; }
+  .feedback { padding: 12px 14px; background: var(--accent-soft); border-left: 3px solid var(--accent); font-size: 14px; line-height: 1.7; }
+  .feedback[data-correct="true"] { background: var(--green-soft); border-left-color: var(--green); }
+  .feedback .trap { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card { background: var(--sheet); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .card .num { font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .card .phrase { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .card .mean { font-size: 14px; }
+  .card .zh { color: var(--muted); font-size: 13px; }
+  .card .from { font-size: 12.5px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 8px; }
+  .card .use { font-family: var(--serif); font-size: 16px; font-style: italic; }
+  .card .watch { font-size: 12.5px; }
+  .card .watch b { color: var(--accent); font-weight: 600; }
+  .card .actions { margin-top: auto; padding-top: 6px; }
+  .cloze { background: var(--sheet); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .cloze ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.9; }
+  .cloze select { padding: 2px 6px; border: 1px solid var(--muted); background: var(--paper); font-size: 14px; max-width: 100%; }
+  .cloze select.ok { border-color: var(--green); background: var(--green-soft); }
+  .cloze select.no { border-color: var(--accent); background: var(--accent-soft); }
+  .cloze .why { display: block; font-size: 12.5px; color: var(--accent); line-height: 1.5; }
+  .chunks { display: flex; flex-wrap: wrap; gap: 8px 6px; padding: 16px; background: var(--sheet); border: 1px solid var(--line); }
+  .chunk { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-bottom: 2px solid var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.3; }
+  .chunk small { font-family: var(--sans); font-size: 10.5px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .chunk.num { border-bottom-color: var(--accent); }
+  .notes { margin: 12px 0 0; padding-left: 20px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .build { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .answer-line { min-height: 48px; padding: 10px 12px; border: 1px dashed var(--muted); background: var(--sheet); font-family: var(--serif); font-size: 17px; }
+  .answer-line:empty::before { content: "Tap the pieces in order."; color: var(--muted); font-family: var(--sans); font-size: 13px; }
+  .pieces { display: flex; flex-wrap: wrap; gap: 8px; }
+  .piece { padding: 7px 12px; border: 1px solid var(--ink); background: var(--sheet); font-family: var(--serif); font-size: 16px; }
+  .piece:disabled { opacity: .3; cursor: default; }
+  .meeting { display: flex; flex-direction: column; gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .field textarea { width: 100%; min-height: 62px; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); background: var(--sheet); font-size: 14px; line-height: 1.6; }
+  .model-answer { padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); font-family: var(--serif); font-size: 16px; line-height: 1.7; }
+  .model-answer p { margin: 0 0 8px; }
+  .model-answer p:last-child { margin: 0; }
+  .model-answer b { font-family: var(--sans); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 8px; }
+  .checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .checks label { display: flex; gap: 8px; align-items: flex-start; }
+  .checks input { margin-top: 5px; accent-color: var(--green); }
+  .book { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .book li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; background: var(--sheet); border: 1px solid var(--line); font-size: 14px; }
+  .book li b { font-family: var(--serif); font-size: 16px; }
+  .book li span { color: var(--muted); }
+  .book li .src { font-size: 12px; }
+  .receipt { width: 100%; min-height: 190px; padding: 12px; border: 1px solid var(--line); background: var(--sheet); font: 12.5px/1.7 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
+  .bg p { margin: 0 0 8px; font-size: 14px; max-width: 64ch; }
+  .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--ink); padding-top: 16px; }
+  .foot { border-top: 1px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
+  .foot p { margin: 0; }
+
+  @media (max-width: 720px) {
+    .sheet-body { grid-template-columns: minmax(0, 1fr); }
+    .cards, .lgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style></head><body>
+
+
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#shelf">Read the Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shelf" id="nav-shelf">All lessons</a>
+      <a href="#book" id="nav-book">My phrasebook</a>
+    </nav>
+  </div>
+</header>
+
+<p class="wrap hint" id="save-status" role="status" hidden></p>
+<main class="wrap" id="app"></main>
+<div class="popover" id="popover" role="tooltip" hidden></div>
+
+<script type="application/json" id="lesson-data">{"schema":"shelf/v1.1-en","meta":{"variant":"public","title":"Technology & industry Shelf"},"shelf":{"id":"tech-industry","title":"Technology & industry","intro":"Read a source release about quantum computing.","page_title":"Technology & industry Shelf"},"trap_names":{"T01":"Slower growth is not a fall","T02":"Percentage points are not percent","T03":"A ratio change is not an amount change","T04":"Year on year, month on month, annualized","T05":"Nominal is not real","T06":"Wrong period or cut-off date","T07":"Basis points are not percent","T08":"A forecast is not a decision","T09":"Whose view is it?","T10":"A risk scenario is not the base case","T11":"The headline is not the conclusion","T12":"Hedging strength flattened","T13":"Beat whose expectations?","T14":"Spending is not GDP contribution","T15":"One indicator is not the whole picture","T16":"Revenue growth is not profit growth","T17":"Attributed to is not proven cause","T18":"A rate move is not an instant change in funding costs","T19":"A multiple change is not an earnings change","T20":"A rating is not a fact"},"lessons":[{"id":"darpa-qbi-stage-c","pair":"quantum-stage-c-2026-10","kind":"official","title":"Did DARPA pick IonQ as a winner?","minutes":15,"shelf":"tech-industry","points":{"read":"Selected for testing is not the same as proven.","learn":"seeks to determine whether · as designed · pick winners and losers · rather","say":"Say what a new stage means without saying more than the text does."},"zh_intro":"10 月 7 日，美国国防高级研究计划局（DARPA）宣布 IonQ 等四家公司进入量子基准测试计划的 C 阶段。这篇读的是 DARPA 自己的原文：它说的是“接下来要检验”，不是“已经证明”。","doc":{"style":"statement","band":"Official release","title":"Four more teams enter Quantum Benchmarking Initiative’s final stage","meta":"DARPA news release · 7 Oct 2026","sentences":[{"id":"S1","text":"Four more organizations have advanced to the final stage of DARPA’s Quantum Benchmarking Initiative (QBI), which {{seeks to determine whether}} any quantum computing approach can achieve [[utility|utility-scale]] operation – meaning its computational value exceeds its cost – by the year 2033."},{"id":"S2","text":"In Stage C, QBI’s government evaluation team will work alongside the organizations to test whether their proposed utility-scale systems can ultimately be constructed {{as designed}} and operated as intended.","omit_before":true},{"id":"S3","omit_before":true,"text":"“Stage C is where we begin {{moving from plans to proof}}."},{"id":"S4","text":"Our team will be closely [[scrutinize|scrutinizing]] the hardware and systems as they develop to determine whether the technology performs the way the models and roadmaps say it should.”"},{"id":"S5","omit_before":true,"text":"IonQ: College Park, Maryland (trapped-ion quantum computing)"},{"id":"S6","omit_before":true,"text":"QBI is not a competition between companies; it is not intended to {{pick winners and losers}}."},{"id":"S7","text":"{{Rather}}, it is designed to understand the current state of commercial quantum computing and assess whether different approaches offer [[credible|credible]] paths to utility-scale operation {{in the near term}}."},{"id":"S8","omit_before":true,"text":"Further, as the [[performers|performers]] currently in Stages A and B progress, [[promotions|promotions]] into subsequent Stages are also expected, including additional companies advancing to Stage C in the near future."}],"side":"S3–S4 are words of Micah Stoutimore, QBI managing director. S5 is one line from DARPA’s list of four companies.","foot":"Source: DARPA, news release, 7 Oct 2026. “…” marks text left out."},"terms":{"utility":["utility-scale","big and good enough that the value it creates is more than what it costs to run","实用规模（产生的价值超过成本）"],"scrutinize":["scrutinize","to look at something very closely to find problems","仔细审查"],"credible":["credible","believable enough to be taken seriously","可信的、站得住的"],"performers":["performers","in a government program: the companies or teams doing the funded work","（项目里的）承担方、执行团队"],"promotions":["promotions","moves up to the next stage","晋级"]},"questions":[{"id":"Q1","label":"Main idea","main":true,"prompt":"A classmate says: “DARPA has confirmed that IonQ can build a useful quantum computer.” What does the release actually say?","options":["DARPA will now test whether the planned systems can be built and work as intended.","DARPA has confirmed the systems work, because IonQ reached the final stage.","DARPA expects IonQ to be the first team to reach utility scale by 2033."],"answer":0,"traps":[null,"T08","T09"],"evidence":["S2","S3"],"feedback":["Right. S2 says the team “will work … to test whether” the systems can be built as designed. The test is ahead, not behind. S3 calls it “moving from plans to proof”.","This reads a plan as a result (T08). Reaching Stage C means the test starts now. S2 uses “will … test whether”, which is an open question.","This puts a forecast in DARPA’s mouth (T09). DARPA never names a likely winner. S6 says it does not want to pick winners and losers."]},{"id":"Q2","label":"Detail","main":false,"prompt":"Which statement about 2033 matches S1?","options":["QBI asks whether any approach can reach utility scale by 2033.","DARPA says useful quantum computers will exist by 2033.","Stage C ends in 2033, when DARPA chooses the best company."],"answer":0,"traps":[null,"T08","T06"],"evidence":["S1"],"feedback":["Right. “seeks to determine whether” sets up a question. 2033 is the date in the question, not a forecast.","This turns a question into a forecast (T08). S1 says QBI “seeks to determine whether”, which leaves the answer open.","This mixes up the date in the question with the end of a stage (T06). S1 gives 2033 as the target date. It says nothing about when Stage C ends, and S6 says DARPA is not picking a winner."]},{"id":"Q3","label":"Small word","main":false,"prompt":"In S7, what does “Rather” do?","options":["It introduces what QBI is, after S6 said what it is not.","It means “quite” or “very”, so DARPA is very sure.","It means “sooner”, so DARPA will finish the review earlier."],"answer":0,"traps":[null,"lang:rather=quite","lang:rather=sooner"],"evidence":["S6","S7"],"feedback":["Right. S6: “not a competition … not intended to pick winners”. S7: “Rather, it is designed to understand …”. The pattern is not X; rather, Y.","“Rather” can mean “quite” before an adjective (rather good). At the start of a sentence after a “not”, it means “instead”.","“Would rather” is about preference, and “sooner” is a different idea. Here “Rather” corrects the idea in S6."]}],"phrases":[{"key":"seeks-to-determine","cat":"判断与确定程度","phrase":"seeks to determine whether","mean":"tries to find out if something is true; the answer is not known yet","zh":"旨在确定是否……（答案未定）","from":"S1","use":"The review seeks to determine whether the new design can work at scale.","watch":"Do not report it as a result. “seeks to determine whether X” ≠ “has shown X”."},{"key":"as-designed","cat":"比较与预期","phrase":"as designed","mean":"in the way the plan said it would","zh":"按设计的那样","from":"S2","use":"The first prototype worked as designed, but the second one did not.","watch":"Not “as design”. Here “designed” is a past participle."},{"key":"plans-to-proof","cat":"结构信号词","phrase":"moving from plans to proof","mean":"going from talking about a plan to testing whether it really works","zh":"从计划走向验证","from":"S3","use":"With the first factory open, the project is moving from plans to proof.","watch":"It marks the start of the test, not its result."},{"key":"winners-losers","cat":"领域术语","phrase":"pick winners and losers","mean":"choose which companies should succeed and which should fail","zh":"挑选赢家和输家（常用于政府或监管）","from":"S6","use":"The agency said it does not want to pick winners and losers in the market.","watch":"Usually used in the negative: “not … pick winners and losers”."},{"key":"rather","cat":"原因与转折","phrase":"Rather","mean":"instead; used after a “not” to give the correct idea","zh":"而是（纠正前面的说法）","from":"S7","use":"The fund is not a short-term bet. Rather, it is a ten-year research program.","watch":"At the start of a sentence it corrects; before an adjective (rather good) it means “quite”."},{"key":"near-term","cat":"数字与变化","phrase":"in the near term","mean":"in the next short period of time","zh":"近期、短期内","from":"S7","use":"Analysts do not expect profits in the near term.","watch":"“in the near term”, not “at near term” or “in near terms”."}],"cloze":{"title":"Fill the gap","items":[{"before":"The review","after":"the plan can work at scale.","answer":"seeks to determine whether","options":["seeks to determine whether","has determined that","determines that"],"why":"The answer is not known yet, so the sentence needs a question, not a result."},{"before":"The new chip performed","after":", so testing moved to the next step.","answer":"as designed","options":["as designed","as design","by designed"],"why":"Use the past participle: as designed = in the way it was designed."},{"before":"The first prototype is being built, so the project is now","after":".","answer":"moving from plans to proof","options":["moving from plans to proof","moving from proof to plans","moved plans to proof"],"why":"The order is plans first, then proof; the verb needs “from … to”."},{"before":"The agency said it will not","after":"; it will judge each approach on its own merits.","answer":"pick winners and losers","options":["pick winners and losers","pick up winners","choose win and lose"],"why":"The fixed phrase is “pick winners and losers”."},{"before":"The fund is not a short-term bet.","after":", it is a ten-year research program.","answer":"Rather","options":["Rather","Rather than","Quite"],"why":"After a “not” sentence, “Rather,” starts the correct idea. “Rather than” needs a noun or verb after it."},{"before":"Analysts do not expect profits","after":", but sales are rising.","answer":"in the near term","options":["in the near term","at near term","in near terms"],"why":"The fixed form is “in the near term”."}]},"sentence":{"intro":"S2 carries the main message. Break it into parts.","chunks":[{"t":"In Stage C,","l":"when"},{"t":"QBI’s government evaluation team","l":"who"},{"t":"will work alongside the organizations","l":"does what (future)"},{"t":"to test","l":"purpose"},{"t":"whether their proposed utility-scale systems","l":"what is tested"},{"t":"can ultimately be constructed as designed","l":"check 1","n":"as designed"},{"t":"and operated as intended.","l":"check 2"}],"notes":["“will work … to test” is future: the testing has not happened yet.","“whether” opens a yes-or-no question. The answer is not in this sentence.","“ultimately” points to the end goal. Stage C checks the path, not a finished machine."],"zh":"这句话的骨架是“团队将……以检验……能否……”。重点在 will 和 whether：检验还没开始，结果也还没有。"},"build":{"prompt":"DARPA 将检验这些系统能否按设计运行。","pieces":["as designed.","whether","DARPA","can work","will test","the systems"],"order":[0,1,2,3,4,5],"accept":[["DARPA","will test","whether","the systems","can work","as designed."]],"right":"Right: DARPA will test whether the systems can work as designed.","wrong":"Start with who (DARPA), then the verb (will test), then the question (whether …)."},"say":{"lead":"Morning meeting. Your manager asks: “What does the DARPA news mean for IonQ?” Answer in three sentences.","frames":["Fact: On 7 October, DARPA said …","Interpretation: This means …","Limit: However, …"],"answer":["Fact: On 7 October 2026, DARPA said IonQ was one of four more companies moving to Stage C of its Quantum Benchmarking Initiative.","Interpretation: In Stage C, DARPA will test whether the planned systems can be built as designed, so the work is moving from plans to proof.","Limit: DARPA says it does not want to pick winners and losers, so this is a test, not a verdict on which company will succeed."],"checks":["I used “will test whether”, not “has proved”.","I said who said it: DARPA.","I kept “not … pick winners and losers” as DARPA’s words, not my own forecast."],"zh":"事实句说清“谁、哪天、说了什么”；解释句用 will test whether 保留“还没检验”；边界句说明这不是 DARPA 选出了赢家。"},"background":{"title":"Background (optional)","paras":["DARPA is a US defense research agency. Its Quantum Benchmarking Initiative (QBI) checks whether quantum computers could become useful enough to be worth their cost.","QBI has three stages. Stage A: a company describes its concept. Stage B: DARPA reviews the detailed plan and risks. Stage C: DARPA’s team tests the hardware as it is built.","“Utility scale” is DARPA’s test: the computer must create more value than it costs. A company can reach Stage C and still not pass this test later."]},"source":{"institution":"Defense Advanced Research Projects Agency (DARPA)","title":"Four more teams enter Quantum Benchmarking Initiative’s final stage","published":"2026-10-07","url":"https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage","tier":"R2","license":"DARPA Usage Policy: works may be used for educational or informational purposes; acknowledge DARPA; no logos; no implied endorsement","license_url":"https://www.darpa.mil/policies/usage-policy","checked":"2026-10-21","attribution":"Source: DARPA, news release, 7 Oct 2026","evidence":"EV-darpa-20261007-qbi-stage-c","public_reports":[]},"traps":{"primary":"T08","secondary":["T09","T06"]}}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("lesson-data").textContent);
+  var LESSONS = DATA.lessons;
+  function lessonTraps(l) { return Array.isArray(l.traps) ? l.traps : [l.traps.primary].concat(l.traps.secondary || []); }
+  function mainTrap(l, q) { return typeof q.main === "string" ? q.main : q.main === true ? lessonTraps(l)[0] : null; }
+  function trapName(t) {
+    if (TRAPS[t]) return TRAPS[t];
+    if (t === "lang:by-to") return "Mixing up by and to";
+    if (String(t).indexOf("lang:") === 0) return "Reading " + t.slice(5).replace(/=/g, " as ").replace(/-/g, " ");
+    return t;
+  }
+  var TRAPS = DATA.trap_names || {
+    T01: "Slower growth is not a fall", T04: "Year on year, month on month, annualized", T05: "Nominal is not real",
+    T07: "Basis points are not percent", T08: "A forecast is not a decision", T09: "Whose view is it?",
+    T12: "Hedging strength flattened", T13: "Beat whose expectations?", T16: "Revenue growth is not profit growth",
+    T19: "A multiple change is not an earnings change", T20: "A rating is not a fact"
+  };
+  /* Rules v1.1: official texts (R2), company texts (R1) and research guides (R0d, our paraphrase of a real bank note). No fictional companies or desks. */
+  var KIND = { official: "Official text", company: "Company text", guide: "Research guide" };
+  var KIND_PLURAL = { official: "Official texts", company: "Company texts", guide: "Research guides" };
+  var app = document.getElementById("app");
+
+  /* ---------- helpers ---------- */
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] !== null && attrs[k] !== undefined) node.setAttribute(k, attrs[k]); });
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  var storageUnavailable = false;
+  function warnStorage() {
+    storageUnavailable = true;
+    var node = document.getElementById("save-status");
+    if (node) { node.hidden = false; node.textContent = "Saving is unavailable in this browser. Keep this page open and copy your receipt."; }
+  }
+  var store = {
+    get: function (k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { warnStorage(); return d; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { warnStorage(); return false; } }
+  };
+  var namespace = "read-the-research.shelf." + DATA.meta.variant + ".", PKEY = namespace + "progress.v1", BKEY = namespace + "phrasebook.v1", MKEY = namespace + DATA.shelf.id + ".notes.v1";
+  var progress = store.get(PKEY, {}); if (!progress || typeof progress !== "object") progress = {};
+  var book = store.get(BKEY, []); if (!Array.isArray(book)) book = [];
+  function setProgress(id, status) { if (progress[id] === "done" && status === "started") return; progress[id] = status; store.set(PKEY, progress); }
+  var MARK = /\[\[([a-z0-9]+)\|([^\]]+)\]\]|\{\{([^}]+)\}\}/g;
+  function plain(s) { return s.replace(MARK, function (m, k, t, p) { return t || p; }); }
+  function rich(parent, s) {
+    var last = 0, m;
+    MARK.lastIndex = 0;
+    while ((m = MARK.exec(s))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(s.slice(last, m.index)));
+      if (m[1]) parent.appendChild(el("button", { "class": "term", type: "button", "data-term": m[1], "aria-expanded": "false" }, m[2]));
+      else parent.appendChild(el("span", { "class": "ph" }, m[3]));
+      last = MARK.lastIndex;
+    }
+    if (last < s.length) parent.appendChild(document.createTextNode(s.slice(last)));
+    return parent;
+  }
+  function details(summary, body) { var d = el("details", { "class": "zh" }); add(d, el("summary", {}, summary), body); return d; }
+  function zh(text) { return details("Need Chinese?", el("div", { "class": "zh-body" }, text)); }
+  function copyText(text, statusNode, fallbackBox) {
+    function fallback() {
+      if (fallbackBox) { fallbackBox.value = text; fallbackBox.focus(); fallbackBox.select(); }
+      statusNode.textContent = "Copy is blocked here. The text is selected in the box below: press Ctrl+C or Cmd+C.";
+    }
+    try { navigator.clipboard.writeText(text).then(function () { statusNode.textContent = "Copied."; }, fallback); } catch (e) { fallback(); }
+  }
+
+  /* ---------- glossary popover ---------- */
+  var pop = document.getElementById("popover"), openTerm = null, currentTerms = {};
+  function closePop() { pop.hidden = true; if (openTerm) openTerm.setAttribute("aria-expanded", "false"); openTerm = null; }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".term") : null;
+    if (!btn) { if (!pop.contains(e.target)) closePop(); return; }
+    e.stopPropagation();
+    if (openTerm === btn) { closePop(); return; }
+    var t = currentTerms[btn.getAttribute("data-term")];
+    if (!t) return;
+    pop.innerHTML = "";
+    add(pop, el("b", {}, t[0]), document.createTextNode(t[1]), zh(t[2]));
+    pop.hidden = false;
+    var r = btn.getBoundingClientRect();
+    var left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 16);
+    pop.style.left = Math.max(16, left) + "px";
+    pop.style.top = (r.bottom + window.scrollY + 6) + "px";
+    if (openTerm) openTerm.setAttribute("aria-expanded", "false");
+    openTerm = btn; btn.setAttribute("aria-expanded", "true");
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+  window.addEventListener("resize", closePop);
+
+  /* ---------- listening (built into the browser, no AI) ---------- */
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  var speakingBtn = null;
+  function stopSpeaking() { if (synth) synth.cancel(); if (speakingBtn) speakingBtn.textContent = speakingBtn.getAttribute("data-label"); speakingBtn = null; }
+  function listenButton(label, getText, statusNode) {
+    var btn = el("button", { "class": "ghost", type: "button", "data-label": label }, label);
+    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") { btn.disabled = true; statusNode.textContent = "Listening is not available in this browser."; return btn; }
+    btn.addEventListener("click", function () {
+      if (speakingBtn === btn) { stopSpeaking(); return; }
+      stopSpeaking();
+      var u = new window.SpeechSynthesisUtterance(getText());
+      u.lang = "en-US"; u.rate = 0.92;
+      var v = (synth.getVoices ? synth.getVoices() : []).filter(function (x) { return /^en(-|_)/i.test(x.lang); })[0];
+      if (v) u.voice = v;
+      u.onend = function () { if (speakingBtn === btn) stopSpeaking(); };
+      u.onerror = function () { if (speakingBtn === btn) stopSpeaking(); statusNode.textContent = "This browser could not play the audio."; };
+      speakingBtn = btn; btn.textContent = "Stop";
+      try { synth.speak(u); } catch (e) { stopSpeaking(); statusNode.textContent = "This browser could not play the audio."; }
+    });
+    return btn;
+  }
+
+  /* ---------- shelf view ---------- */
+  var filter = "all";
+  function statusOf(id) { return progress[id] || "new"; }
+  function renderShelf() {
+    var s = DATA.shelf;
+    var done = LESSONS.filter(function (l) { return statusOf(l.id) === "done"; }).length;
+    var head = el("section", { "aria-labelledby": "shelf-title" });
+    add(head,
+      el("p", { "class": "eyebrow" }, "Research English · shelf"),
+      el("h1", { id: "shelf-title" }, s.title),
+      el("p", { "class": "formula" }, s.intro),
+      (s.zh || s.intro_zh) ? zh([s.zh, s.intro_zh].filter(Boolean).join(" · ")) : null,
+      el("p", { "class": "progress", id: "shelf-progress" }, done + " of " + LESSONS.length + " lessons done" + (s.planned ? " · " + LESSONS.length + " of " + s.planned + " planned lessons are ready" : "")));
+    var f = el("div", { "class": "filters", role: "group", "aria-label": "Show" });
+    var filters = [["all", "All lessons"]];
+    Object.keys(KIND).forEach(function (k) { if (LESSONS.some(function (l) { return l.kind === k; })) filters.push([k, KIND_PLURAL[k]]); });
+    filters.push(["todo", "Not done yet"]);
+    filters.forEach(function (x) {
+      var b = el("button", { "class": "chip", type: "button", "data-filter": x[0], "aria-pressed": String(filter === x[0]) }, x[1]);
+      b.addEventListener("click", function () { filter = x[0]; render(); });
+      f.appendChild(b);
+    });
+    head.appendChild(f);
+    app.appendChild(head);
+
+    var shown = LESSONS.filter(function (l) {
+      if (KIND[filter]) return l.kind === filter;
+      if (filter === "todo") return statusOf(l.id) !== "done";
+      return true;
+    });
+    if (!shown.length) { app.appendChild(el("p", { "class": "empty" }, "Every lesson here is done. Switch to All lessons to review one.")); }
+    var pairs = [];
+    shown.forEach(function (l) { var p = pairs.filter(function (x) { return x.name === l.pair; })[0]; if (!p) { p = { name: l.pair, items: [] }; pairs.push(p); } p.items.push(l); });
+    pairs.forEach(function (p) {
+      var sec = el("section", { "class": "pair" });
+      sec.appendChild(el("span", { "class": "pair-title" }, p.name));
+      var grid = el("div", { "class": "lgrid" });
+      p.items.forEach(function (l) {
+        var n = LESSONS.indexOf(l) + 1;
+        var a = el("a", { "class": "lcard k-" + l.kind, href: "#" + l.id, "data-lesson": l.id });
+        var st = statusOf(l.id);
+        var row = el("span", { "class": "row" });
+        add(row, el("span", {}, "Lesson " + n + " · " + KIND[l.kind]), el("span", { "class": st === "done" ? "status-done" : "" }, st === "done" ? "Done" : st === "started" ? "Started" : l.minutes + " min"));
+        var chips = el("span", { "class": "phr" });
+        l.phrases.slice(0, 3).forEach(function (p2) { chips.appendChild(el("span", {}, p2.phrase)); });
+        chips.appendChild(el("span", {}, "+" + (l.phrases.length - 3) + " more"));
+        add(a, row, el("span", { "class": "ltitle" }, l.title), el("span", { "class": "lread" }, l.points.read), chips);
+        grid.appendChild(a);
+      });
+      sec.appendChild(grid);
+      app.appendChild(sec);
+    });
+    app.appendChild(el("p", { "class": "planned" }, s.next || "More lessons are on the way."));
+  }
+
+  /* ---------- lesson view ---------- */
+  var mem = store.get(MKEY, {}); if (!mem || typeof mem !== "object" || Array.isArray(mem)) mem = {};
+  function saveMem() { store.set(MKEY, mem); }
+  function lessonState(id) { if (!mem[id]) mem[id] = { first: {}, cloze: null, build: null, notes: ["", "", ""], checks: [false, false, false] }; return mem[id]; }
+
+  function renderDoc(l) {
+    var d = l.doc;
+    var art = el("article", { "class": "sheet" + (d.style === "statement" ? " statement" : ""), "aria-label": l.kind === "guide" ? "Research guide, in our own words" : KIND[l.kind] });
+    var band = el("div", { "class": "sheet-band" }); (Array.isArray(d.band) ? d.band : [d.band]).forEach(function (b) { band.appendChild(el("span", {}, b)); });
+    art.appendChild(band);
+    var body = el("div", { "class": "sheet-body" + (d.side ? "" : " single") });
+    var head = el("div", { "class": "sheet-head" });
+    if (d.style === "statement") {
+      add(head, el("h3", { "class": "doc-title" }, d.title), el("span", { "class": "sector" }, d.meta));
+    } else {
+      var c = el("span", { "class": "company" }, d.company); c.appendChild(el("small", {}, d.company_small));
+      add(head, c, el("span", { "class": "sector" }, d.dateline));
+    }
+    body.appendChild(head);
+    var main = el("div");
+    if (d.headline) main.appendChild(rich(el("h3", { "class": "note-title" }), d.headline));
+    var ol = el("ol", { "class": "note-text" });
+    d.sentences.forEach(function (s) {
+      var li = el("li", { "class": "s", id: l.id + "-" + s.id, "data-sid": s.id });
+      if (s.omit_before) li.appendChild(el("span", { "class": "omission", "aria-label": "Text omitted" }, "… "));
+      li.appendChild(el("span", { "class": "sid" }, s.id));
+      rich(li, s.text);
+      ol.appendChild(li);
+    });
+    main.appendChild(ol);
+    if (d.after) {
+      var af = el("div", { "class": "after" });
+      d.after.forEach(function (x) { var p = el("span"); add(p, el("b", {}, x[0] + " "), document.createTextNode(x[1])); af.appendChild(p); });
+      main.appendChild(af);
+    }
+    body.appendChild(main);
+    if (typeof d.side === "string") body.appendChild(el("aside", { "class": "side" }, d.side));
+    if (Array.isArray(d.side)) {
+      var side = el("aside", { "class": "side", "aria-label": "Key figures" });
+      var r = el("div", { "class": "rating" });
+      d.side.forEach(function (x) { add(r, el("span", { "class": "k" }, x[0]), el("span", { "class": "v" }, x[1])); });
+      side.appendChild(r);
+      if (d.table) {
+        var w = el("div", { "class": "tbl-wrap" }), t = el("table", { "class": "changes" });
+        t.appendChild(el("caption", {}, d.table.caption));
+        var th = el("thead"), tr = el("tr"); d.table.head.forEach(function (h) { tr.appendChild(el("th", { scope: "col" }, h)); }); th.appendChild(tr); t.appendChild(th);
+        var tb = el("tbody"); d.table.rows.forEach(function (row) { var r2 = el("tr"); row.forEach(function (cell) { r2.appendChild(el("td", {}, cell)); }); tb.appendChild(r2); });
+        t.appendChild(tb); w.appendChild(t); side.appendChild(w);
+      }
+      body.appendChild(side);
+    }
+    art.appendChild(body);
+    art.appendChild(el("div", { "class": "sheet-foot" }, d.foot));
+    return art;
+  }
+
+  function stepHead(n, title, id) { var h = el("h2", { id: id }); add(h, el("span", { "class": "step" }, String(n)), document.createTextNode(title)); return h; }
+
+  function renderLesson(l) {
+    var st = lessonState(l.id);
+    currentTerms = l.terms || {};
+    var idx = LESSONS.indexOf(l);
+
+    var hero = el("section", { "aria-labelledby": "lesson-title" });
+    add(hero,
+      el("p", { "class": "eyebrow" }, "Lesson " + (idx + 1) + " · " + KIND[l.kind] + " · " + (l.pair || DATA.shelf.title) + " · about " + l.minutes + " minutes"),
+      el("h1", { id: "lesson-title" }, l.title),
+      el("p", { "class": "formula" }, ({ official: "One official text.", company: "One company text.", guide: "One research note, in our words." })[l.kind] + " Six phrases. Three sentences."),
+      el("p", { "class": "formula-zh" }, ({ official: "一篇官方原文", company: "一篇公司原文", guide: "一份研报导读" })[l.kind] + " · 六个表达 · 三句英文"));
+    var pts = el("ul", { "class": "points", "aria-label": "What this lesson practises" });
+    [["Read", l.points.read], ["Learn", l.points.learn], ["Say", l.points.say]].forEach(function (p) { var li = el("li"); add(li, el("b", {}, p[0]), el("span", {}, p[1])); pts.appendChild(li); });
+    add(hero, pts, zh(l.zh_intro));
+    app.appendChild(hero);
+
+    /* 1 read */
+    var s1 = el("section", { "aria-labelledby": "h-read" });
+    var listenStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var docText = function () { return [l.doc.headline ? plain(l.doc.headline) : l.doc.title].concat(l.doc.sentences.map(function (s) { return plain(s.text); })).join(" "); };
+    var lr = el("div", { "class": "actions", style: "margin-top: 12px" });
+    add(lr, listenButton(l.kind === "guide" ? "Listen to the guide" : "Listen to the text", docText, listenStatus), listenStatus);
+    add(s1, stepHead(1, "Read", "h-read"), el("p", { "class": "lead" }, "Read it once at your own pace. Tap a dotted word for its meaning. Today’s six phrases are highlighted."), renderDoc(l), lr);
+    app.appendChild(s1);
+
+    /* 2 check */
+    var s2 = el("section", { "aria-labelledby": "h-check" });
+    add(s2, stepHead(2, "Check your reading", "h-check"), el("p", { "class": "lead" }, "Answer first, then look back at the text. Your first answer is the one the receipt keeps."));
+    l.questions.forEach(function (q, qi) {
+      var box = el("div", { "class": "q" + (qi === 0 ? " first" : ""), "data-q": q.id });
+      var list = el("div", { "class": "choices", role: "radiogroup", "aria-label": q.label + " choices" });
+      q.options.forEach(function (opt, i) {
+        var lab = el("label", { "class": "choice" });
+        add(lab, el("input", { type: "radio", name: l.id + "-" + q.id, value: String(i) }), el("span", {}, "ABC".charAt(i) + ". " + opt));
+        list.appendChild(lab);
+      });
+      var hint = el("span", { "class": "hint" }), fb = el("div", { "class": "feedback", hidden: "", "aria-live": "polite" });
+      var btn = el("button", { "class": "primary", type: "button" }, "Check");
+      btn.addEventListener("click", function () {
+        var picked = list.querySelector("input:checked");
+        if (!picked) { hint.textContent = "Pick an answer first."; return; }
+        hint.textContent = "";
+        var i = Number(picked.value);
+        if (st.first[q.id] === undefined) st.first[q.id] = i;
+        saveMem();
+        setProgress(l.id, "started");
+        var ok = i === q.answer;
+        fb.hidden = false; fb.setAttribute("data-correct", String(ok)); fb.textContent = q.feedback[i];
+        var trap = q.traps[i];
+        var main = mainTrap(l, q);
+        if (trap || main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + trapName(trap) + ". " : "") + (main ? "This question trains " + main + " · " + trapName(main) + "." : "")));
+        app.querySelectorAll(".s").forEach(function (s) { s.classList.remove("is-evidence"); });
+        if (ok) (q.evidence || []).forEach(function (sid) { var n = document.getElementById(l.id + "-" + sid); if (n) n.classList.add("is-evidence"); });
+      });
+      var act = el("div", { "class": "actions" }); add(act, btn, hint);
+      add(box, el("span", { "class": "q-label" }, q.label), el("p", { "class": "q-prompt" }, q.prompt), list, act, fb);
+      s2.appendChild(box);
+    });
+    app.appendChild(s2);
+
+    /* 3 phrases */
+    var s3 = el("section", { "aria-labelledby": "h-phrases" });
+    add(s3, stepHead(3, "Six phrases", "h-phrases"), el("p", { "class": "lead" }, "Each card shows the phrase in the text, how to use it, and a mistake to avoid. Save the ones you want to keep."));
+    var cards = el("ul", { "class": "cards" });
+    l.phrases.forEach(function (p, i) {
+      var key = l.id + ":" + p.key;
+      var li = el("li", { "class": "card" });
+      var w = el("span", { "class": "watch" }); add(w, el("b", {}, "Watch out: "), document.createTextNode(p.watch));
+      var saved = book.indexOf(key) >= 0;
+      var b = el("button", { "class": "ghost", type: "button", "data-save": key, "aria-pressed": String(saved) }, saved ? "Saved" : "Save to my phrasebook");
+      b.addEventListener("click", function () {
+        var at = book.indexOf(key);
+        if (at >= 0) book.splice(at, 1); else book.push(key);
+        store.set(BKEY, book);
+        b.setAttribute("aria-pressed", String(at < 0)); b.textContent = at < 0 ? "Saved" : "Save to my phrasebook";
+        updateBookLink();
+      });
+      var row = el("div", { "class": "actions" }); row.appendChild(b);
+      add(li, el("span", { "class": "num" }, "Phrase " + (i + 1) + " of " + l.phrases.length), el("span", { "class": "phrase" }, p.phrase), el("span", { "class": "mean" }, p.mean), el("span", { "class": "zh" }, p.zh), el("span", { "class": "from" }, "In the text · " + p.from), el("span", { "class": "use" }, p.use), w, row);
+      cards.appendChild(li);
+    });
+    s3.appendChild(cards);
+    var cz = el("div", { "class": "cloze" });
+    cz.appendChild(el("h3", {}, l.cloze.title));
+    var col = el("ol");
+    l.cloze.items.forEach(function (c, i) {
+      var li = el("li");
+      li.appendChild(document.createTextNode(c.before + " "));
+      var sel = el("select", { id: l.id + "-cz-" + i, "aria-label": "Blank " + (i + 1) });
+      sel.appendChild(el("option", { value: "" }, "choose…"));
+      c.options.forEach(function (o) { sel.appendChild(el("option", { value: o }, o)); });
+      li.appendChild(sel);
+      li.appendChild(document.createTextNode(/^[.,:;]/.test(c.after) ? c.after : " " + c.after));
+      li.appendChild(el("span", { "class": "why", hidden: "" }));
+      col.appendChild(li);
+    });
+    var res = el("span", { "class": "hint", "aria-live": "polite" });
+    var cb = el("button", { "class": "primary", type: "button" }, "Check");
+    cb.addEventListener("click", function () {
+      var right = 0, blank = 0;
+      l.cloze.items.forEach(function (c, i) {
+        var sel = document.getElementById(l.id + "-cz-" + i), why = sel.parentNode.querySelector(".why");
+        sel.classList.remove("ok", "no"); why.hidden = true;
+        if (!sel.value) { blank++; return; }
+        if (sel.value === c.answer) { right++; sel.classList.add("ok"); } else { sel.classList.add("no"); why.textContent = c.why; why.hidden = false; }
+      });
+      if (blank) { res.textContent = "Fill every blank first (" + blank + " left)."; return; }
+      if (st.cloze === null) st.cloze = right;
+      saveMem();
+      setProgress(l.id, "started");
+      res.textContent = right + " of " + l.cloze.items.length + " right" + (right === l.cloze.items.length ? ". Well done." : ". Fix the red ones and check again.");
+    });
+    var ca = el("div", { "class": "actions" }); add(ca, cb, res);
+    add(cz, col, ca);
+    add(s3, cz, zh(l.phrases.map(function (p) { return p.phrase + "：" + p.zh; }).join("；") + "。"));
+    app.appendChild(s3);
+
+    /* 4 sentence */
+    var s4 = el("section", { "aria-labelledby": "h-sentence" });
+    add(s4, stepHead(4, "One long sentence", "h-sentence"), el("p", { "class": "lead" }, l.sentence.intro));
+    var ch = el("div", { "class": "chunks", "aria-label": "The sentence in pieces" });
+    l.sentence.chunks.forEach(function (c) { var s = el("span", { "class": "chunk" + (c.n ? " num" : "") }, c.t); s.appendChild(el("small", {}, c.l)); ch.appendChild(s); });
+    var notes = el("ul", { "class": "notes" }); l.sentence.notes.forEach(function (n) { notes.appendChild(el("li", {}, n)); });
+    add(s4, ch, notes);
+    var bd = el("div", { "class": "build" });
+    var built = el("div", { "class": "answer-line", "aria-live": "polite" });
+    var pieces = el("div", { "class": "pieces" });
+    var picked = [];
+    function renderBuilt() { var t = ""; picked.forEach(function (i) { var s = l.build.pieces[i]; t += (t && !/^[,.;:]/.test(s) ? " " : "") + s; }); built.textContent = t; }
+    l.build.order.forEach(function (i) {
+      var b = el("button", { "class": "piece", type: "button", "data-piece": String(i) }, l.build.pieces[i]);
+      b.addEventListener("click", function () { picked.push(i); b.disabled = true; renderBuilt(); });
+      pieces.appendChild(b);
+    });
+    var bh = el("span", { "class": "hint" }), bf = el("div", { "class": "feedback", hidden: "", "aria-live": "polite" });
+    var bcheck = el("button", { "class": "primary", type: "button" }, "Check");
+    bcheck.addEventListener("click", function () {
+      if (picked.length < l.build.pieces.length) { bh.textContent = "Use all the pieces first."; return; }
+      bh.textContent = "";
+      var ok = l.build.accept.some(function (a) { return a.map(function (x) { return typeof x === "number" ? l.build.pieces[x] : x; }).join("\u0000") === picked.map(function (i) { return l.build.pieces[i]; }).join("\u0000"); });
+      if (st.build === null) st.build = ok;
+      saveMem();
+      setProgress(l.id, "started");
+      bf.hidden = false; bf.setAttribute("data-correct", String(ok)); bf.textContent = ok ? l.build.right : l.build.wrong;
+    });
+    var bundo = el("button", { "class": "ghost", type: "button" }, "Undo");
+    bundo.addEventListener("click", function () { var i = picked.pop(); if (i != null) pieces.querySelector('[data-piece="' + i + '"]').disabled = false; renderBuilt(); });
+    var bclear = el("button", { "class": "ghost", type: "button" }, "Start again");
+    bclear.addEventListener("click", function () { picked = []; pieces.querySelectorAll(".piece").forEach(function (b) { b.disabled = false; }); renderBuilt(); });
+    var ba = el("div", { "class": "actions" }); add(ba, bcheck, bundo, bclear, bh);
+    add(bd, el("h3", {}, "Build the sentence"), el("p", { "class": "q-prompt", style: "font-size: 15px" }, l.build.prompt), built, pieces, ba, bf);
+    add(s4, bd, zh(l.sentence.zh));
+    app.appendChild(s4);
+
+    /* 5 say */
+    var s5 = el("section", { "aria-labelledby": "h-say" });
+    add(s5, stepHead(5, "Say it in three sentences", "h-say"), el("p", { "class": "lead" }, l.say.lead));
+    var mt = el("div", { "class": "meeting" });
+    var names = ["Fact", "Interpretation", "Limit"], fields = [];
+    names.forEach(function (n, i) {
+      var f = el("div", { "class": "field" }), id = l.id + "-say-" + i;
+      var ta = el("textarea", { id: id, placeholder: l.say.frames[i] });
+      ta.value = (st.notes || [])[i] || "";
+      ta.addEventListener("input", function () { if (!st.notes) st.notes = ["", "", ""]; st.notes[i] = ta.value; saveMem(); });
+      add(f, el("label", { "for": id }, n), ta); fields.push(ta); mt.appendChild(f);
+    });
+    var ans = el("div", { "class": "model-answer", hidden: "" });
+    l.say.answer.forEach(function (a, i) { var p = el("p"); add(p, el("b", {}, names[i]), document.createTextNode(a)); ans.appendChild(p); });
+    var sStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var show = el("button", { "class": "primary", type: "button", "aria-expanded": "false" }, "Show a model answer");
+    show.addEventListener("click", function () { ans.hidden = !ans.hidden; show.setAttribute("aria-expanded", String(!ans.hidden)); show.textContent = ans.hidden ? "Show a model answer" : "Hide the model answer"; });
+    var receiptBox = el("textarea", { "class": "receipt", readonly: "", "aria-label": "Learning receipt" });
+    receiptBox.value = "Answer the questions above, then make your receipt.";
+    var copyMine = el("button", { "class": "ghost", type: "button" }, "Copy my three sentences");
+    copyMine.addEventListener("click", function () { copyText(names.map(function (n, i) { return n + ": " + fields[i].value.trim(); }).join("\n"), sStatus, receiptBox); });
+    var sa = el("div", { "class": "actions" });
+    add(sa, show, listenButton("Listen to the model answer", function () { return l.say.answer.join(" "); }, sStatus), copyMine, sStatus);
+    var checks = el("ul", { "class": "checks", "aria-label": "Self-check" }), boxes = [];
+    l.say.checks.forEach(function (c, i) { var li = el("li"), lab = el("label"), cbx = el("input", { type: "checkbox" }); cbx.checked = !!(st.checks || [])[i]; cbx.addEventListener("change", function () { if (!st.checks) st.checks = [false, false, false]; st.checks[i] = cbx.checked; saveMem(); }); boxes.push(cbx); add(lab, cbx, document.createTextNode(" " + c)); li.appendChild(lab); checks.appendChild(li); });
+    add(mt, sa, ans, checks);
+    add(s5, mt, zh(l.say.zh));
+    app.appendChild(s5);
+
+    /* 6 keep */
+    var s6 = el("section", { "aria-labelledby": "h-keep" });
+    add(s6, stepHead(6, "Keep what you learned", "h-keep"), el("p", { "class": "lead" }, "Saved phrases go to My phrasebook, across all lessons. Make a receipt if you want feedback on this lesson."));
+    var rStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var mk = el("button", { "class": "primary", type: "button" }, "Make my receipt");
+    mk.addEventListener("click", function () {
+      var lines = ["Receipt · " + l.id + " · " + l.title];
+      l.questions.forEach(function (q, i) {
+        var f = st.first[q.id];
+        if (f === undefined) { lines.push("Q" + (i + 1) + ": not answered"); return; }
+        var ok = f === q.answer, trap = q.traps[f];
+        lines.push("Q" + (i + 1) + ": first choice " + "ABC".charAt(f) + " (" + (ok ? "correct" : "not correct" + (trap ? ", " + trap : "")) + ")");
+      });
+      lines.push("Phrase practice: " + (st.cloze === null ? "not checked" : st.cloze + "/" + l.cloze.items.length + " on the first check"));
+      lines.push("Build the sentence: " + (st.build === null ? "not checked" : st.build ? "right first time" : "needed a second try"));
+      lines.push("Phrases saved from this lesson: " + l.phrases.filter(function (p) { return book.indexOf(l.id + ":" + p.key) >= 0; }).length + "/" + l.phrases.length);
+      var written = fields.filter(function (f) { return f.value.trim(); }).length, ticked = boxes.filter(function (b) { return b.checked; }).length;
+      lines.push("Three sentences: " + written + "/3 written · self-check " + ticked + "/3");
+      fields.forEach(function (f, i) { if (f.value.trim()) lines.push(names[i] + ": " + f.value.trim()); });
+      receiptBox.value = lines.join("\n");
+      setProgress(l.id, "done");
+      rStatus.textContent = "Receipt ready. This lesson is marked as done.";
+    });
+    var cr = el("button", { "class": "ghost", type: "button" }, "Copy receipt");
+    cr.addEventListener("click", function () { copyText(receiptBox.value, rStatus, receiptBox); });
+    var ra = el("div", { "class": "actions", style: "margin-bottom: 10px" }); add(ra, mk, cr, el("a", { "class": "ghost", href: "#book" }, "Open my phrasebook"), rStatus);
+    add(s6, ra, receiptBox);
+    app.appendChild(s6);
+
+    /* optional background */
+    if (l.background) {
+      var bg = el("details", { "class": "more bg" });
+      bg.appendChild(el("summary", {}, l.background.title));
+      l.background.paras.forEach(function (p) { bg.appendChild(el("p", {}, p)); });
+      app.appendChild(bg);
+    }
+
+    var nav = el("nav", { "class": "lesson-nav", "aria-label": "Lessons" });
+    nav.appendChild(el("a", { "class": "ghost", href: "#shelf" }, "← All lessons"));
+    if (LESSONS[idx + 1]) nav.appendChild(el("a", { "class": "primary", href: "#" + LESSONS[idx + 1].id }, "Next: " + LESSONS[idx + 1].title + " →"));
+    app.appendChild(nav);
+
+    var foot = el("footer", { "class": "foot" });
+    var src = l.source;
+    add(foot,
+      el("p", {}, l.kind === "guide"
+        ? "Our paraphrase of " + src.institution + "’s research note “" + src.title + "”, " + src.published + ". The views are the bank’s; the note itself is not reproduced here."
+        : "Text: " + src.institution + ", " + src.title + ", " + src.published + ". Quoted word for word; the dotted words and highlights are ours."),
+      (src.public_reports && src.public_reports.length) ? el("p", {}, "Publicly reported: " + src.public_reports.map(function (r) { return r.outlet + ", " + r.date; }).join(" · ") + ".") : null,
+      el("p", {}, "Reading traps: " + lessonTraps(l).map(function (t) { return t + " " + trapName(t); }).join(" · ") + "."),
+      el("p", {}, "English reading practice, not investment advice. Prepared with AI assistance; quotations and figures were checked."));
+    app.appendChild(foot);
+  }
+
+  /* ---------- phrasebook view ---------- */
+  function renderBook() {
+    var sec = el("section", { "aria-labelledby": "book-title" });
+    add(sec, el("p", { "class": "eyebrow" }, "Saved in this browser"), el("h1", { id: "book-title" }, "My phrasebook"));
+    var list = el("ul", { "class": "book", id: "book-list" }), count = 0, lines = [];
+    LESSONS.forEach(function (l) {
+      l.phrases.forEach(function (p) {
+        if (book.indexOf(l.id + ":" + p.key) < 0) return;
+        count++;
+        var li = el("li");
+        add(li, el("b", {}, p.phrase), el("span", {}, p.zh), el("span", {}, p.use), el("span", { "class": "src" }, "from “" + l.title + "”"));
+        list.appendChild(li);
+        lines.push(p.phrase + " — " + p.zh + " — " + p.use);
+      });
+    });
+    sec.appendChild(el("p", { "class": "lead", id: "book-count" }, count ? count + " phrases saved. Copy them into your own notes." : "Nothing saved yet. Open a lesson and use “Save to my phrasebook” on the phrase cards."));
+    if (count) sec.appendChild(list);
+    var st = el("span", { "class": "hint", "aria-live": "polite" });
+    var box = el("textarea", { "class": "receipt", readonly: "", "aria-label": "Phrasebook text", style: "min-height: 120px" });
+    box.value = lines.join("\n");
+    var b = el("button", { "class": "ghost", type: "button" }, "Copy my phrasebook");
+    b.addEventListener("click", function () { copyText(box.value || "No phrases saved yet.", st, box); });
+    var a = el("div", { "class": "actions", style: "margin: 14px 0 10px" }); add(a, b, el("a", { "class": "ghost", href: "#shelf" }, "← All lessons"), st);
+    add(sec, a, box);
+    app.appendChild(sec);
+  }
+  function updateBookLink() { document.getElementById("nav-book").textContent = "My phrasebook (" + book.length + ")"; }
+
+  /* ---------- router ---------- */
+  function render() {
+    stopSpeaking(); closePop();
+    var h = (location.hash || "").replace(/^#/, "");
+    app.innerHTML = "";
+    var lesson = LESSONS.filter(function (l) { return l.id === h; })[0];
+    document.getElementById("nav-shelf").setAttribute("aria-current", !lesson && h !== "book" ? "page" : "false");
+    document.getElementById("nav-book").setAttribute("aria-current", h === "book" ? "page" : "false");
+    if (lesson) renderLesson(lesson); else if (h === "book") renderBook(); else renderShelf();
+    updateBookLink();
+  }
+  var lastHash = null;
+  window.addEventListener("hashchange", function () { if (location.hash !== lastHash) { lastHash = location.hash; render(); window.scrollTo(0, 0); } });
+  lastHash = location.hash;
+  render();
+})();
+</script>
+</body></html>

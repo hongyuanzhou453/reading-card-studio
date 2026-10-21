@@ -458,11 +458,13 @@
           },
           {
             "id": "S2",
-            "text": "Projections of change in real gross domestic product (GDP) and projections for both measures of inflation are {{percent changes from}} the [[q4|fourth quarter]] of the previous year {{to}} the fourth quarter of the year indicated."
+            "text": "Projections of change in real gross domestic product (GDP) and projections for both measures of inflation are {{percent changes from}} the [[q4|fourth quarter]] of the previous year {{to}} the fourth quarter of the year indicated.",
+            "omit_before": true
           },
           {
             "id": "S3",
-            "text": "Projections for the unemployment rate are for the average civilian unemployment rate in the fourth quarter of the year indicated."
+            "text": "Projections for the unemployment rate are for the average civilian unemployment rate in the fourth quarter of the year indicated.",
+            "omit_before": true
           },
           {
             "id": "S4",
@@ -478,7 +480,8 @@
           },
           {
             "id": "S7",
-            "text": "Eighteen participants submitted information in conjunction with the September 15–16, 2026, meeting; one of these 18 participants did not submit projections for 2028 and 2029."
+            "text": "Eighteen participants submitted information in conjunction with the September 15–16, 2026, meeting; one of these 18 participants did not submit projections for 2028 and 2029.",
+            "omit_before": true
           },
           {
             "id": "S8",
