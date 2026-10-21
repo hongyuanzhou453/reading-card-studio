@@ -1491,7 +1491,7 @@
             "why": "“Trending up” describes a rise. “Trending down” describes a fall. “Flat” means no change."
           },
           {
-            "before": "For a period whose last month is June, write: the six months",
+            "before": "Exports rose 5% over the six months",
             "after": "June.",
             "answer": "ending in",
             "options": [
@@ -1502,8 +1502,8 @@
             "why": "“Ending in” names the last month. “Starting in” names the first month. “During June” describes June alone and does not complete “the six months”."
           },
           {
-            "before": "The PCE measure that leaves out food and energy is called",
-            "after": ".",
+            "before": "Because it leaves out food and energy,",
+            "after": "moves less from month to month.",
             "answer": "Core PCE",
             "options": [
               "Total PCE",
@@ -1513,8 +1513,8 @@
             "why": "“Core PCE” leaves out food and energy. “Total PCE” includes those items. “The policy rate” is an interest rate, not a price measure."
           },
           {
-            "before": "To report a common view, write: this measure is",
-            "after": "useful.",
+            "before": "A three-month average is",
+            "after": "more useful than a single month.",
             "answer": "generally considered",
             "options": [
               "never considered",
@@ -1524,8 +1524,8 @@
             "why": "“Generally considered” reports a usual judgment. “Never considered” denies that judgment entirely. “Not considered” also denies it."
           },
           {
-            "before": "To say that several months of data help more than one month, write: they are",
-            "after": "the trend.",
+            "before": "Several months of data are",
+            "after": "the trend than one month.",
             "answer": "a better guide to",
             "options": [
               "the cause of",
@@ -1535,7 +1535,7 @@
             "why": "“A better guide to” means more useful for judging. “The cause of” claims the data create the trend. “A result of” describes an effect, not a useful guide."
           },
           {
-            "before": "To compare today’s rates with the same period last year, use their",
+            "before": "This year's inflation rates were above their",
             "after": ".",
             "answer": "year-earlier readings",
             "options": [
@@ -1866,8 +1866,8 @@
         "title": "Practice: the same expressions in new sentences",
         "items": [
           {
-            "before": "To report a rise in market prices, write: prices",
-            "after": ".",
+            "before": "Share prices",
+            "after": "after the strong earnings reports.",
             "answer": "moved up",
             "options": [
               "moved down",
@@ -1877,8 +1877,8 @@
             "why": "“Moved up” means rose. “Moved down” means fell. “Did not change” means stayed at the same level."
           },
           {
-            "before": "For the market rates of return on debt issued by businesses, use",
-            "after": ".",
+            "before": "As investors asked for more to lend to companies,",
+            "after": "rose.",
             "answer": "yields on corporate bonds",
             "options": [
               "company profit margins",
@@ -1888,8 +1888,8 @@
             "why": "“Yields on corporate bonds” names those market rates. “Company profit margins” measures profit relative to sales. “Household loan balances” are amounts owed, not rates."
           },
           {
-            "before": "To say that many borrowers can get loans, write: loans are",
-            "after": ".",
+            "before": "Mortgages remained",
+            "after": ", even though rates were high.",
             "answer": "broadly available",
             "options": [
               "broadly available",
@@ -1899,7 +1899,7 @@
             "why": "“Broadly available” means many can obtain them. “Unavailable to most” says the opposite. “Free of charge” removes cost, which availability does not establish."
           },
           {
-            "before": "To contrast access with strict terms, write: credit was available,",
+            "before": "Credit was available,",
             "after": "the terms were strict.",
             "answer": "although",
             "options": [
@@ -1910,8 +1910,8 @@
             "why": "“Although” keeps both contrasting facts. “Because” gives a cause. “After” gives a time sequence."
           },
           {
-            "before": "The same lending problem persisted; borrowers",
-            "after": "strict lending terms.",
+            "before": "Small firms",
+            "after": "strict lending terms all year.",
             "answer": "continued to face",
             "options": [
               "stopped facing",
@@ -1921,8 +1921,8 @@
             "why": "“Continued to face” says the problem persisted. “Stopped facing” says it ended. “Had never faced” denies any earlier problem."
           },
           {
-            "before": "To describe terms as rather strict, but not a complete ban, write: terms remained",
-            "after": ".",
+            "before": "Lending standards remained",
+            "after": "for first-time buyers.",
             "answer": "relatively tight",
             "options": [
               "completely unavailable",
