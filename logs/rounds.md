@@ -283,3 +283,11 @@
 - 改动：主仓库 AGENT_STATUS.md、CLAUDE.md、D-016 决定、Claude 对齐记录、logs/rounds.md（5 文件）；本地忽略目录 timer.sh、timer.pid、timer.log、plan.md、launch_batch.sh、E-022/task_card.md、E-023/task_card.md（7 文件）。不创建重复的 Codex 应用自动化；只维护现有本地计时器。
 - 验证：两个 Shell 脚本 `sh -n` 通过；03:00 前真实调用 launcher（普通及 --retry）两任务均返回 DEFERRED，未生成任务 pid/events；旧 timer 已退出、新 timer 存活、仅一份。59 份 Markdown、298 个本地链接通过，看板 78 行、git diff --check 通过；目标时间戳 1792605600，经 Asia/Seoul 双重解析一致，比重置时间晚 153 秒；三份任务文档无旧 02:03 启动约定，私有仓库 main 无改动。没有运行课程/应用/浏览器回归。
 - 下一步：03:00 后由既有计时器启动任务；Claude 原 02:05 排程仍由用户自行设置，本轮未改。文件占用与看板写入权已释放：yes；仅本地提交本轮主仓库文件，不 push、不合并 master。
+
+## R016 · 夜间批次 E-022、E-023、C-009、C-005（2026-10-22 02:13–03:30，Asia/Seoul）
+
+- 实际执行者：Claude 定时会话（配置 claude-opus-5-5，实际服务模型未核实），执行 C-009、C-005 兼协调验收；Codex CLI（模型版本 unknown）由既有计时器 03:00:01 启动 E-022（pid 49290）、E-023（pid 49295），无额度报错。用户授权见 `tmp/codex_runs/R013-claude/plan.md` 与 D-016。
+- 结果：**四项 DONE**。E-023 内部精读页与 3/6/6 支持验收通过；E-022 备料验收通过（推荐德银 8 月 CPI、花旗杰克逊霍尔、摩根士丹利 Salesforce，选材待用户）；C-009 两课各 3 题、6 表达、6 填空，`check_close_reading --require-complete` 0 error；C-005 新增 m07 CPI、m08 GDP、m09 FOMC 纪要三篇 R2 课与三份证据快照。
+- 验证（Mac 本机，沙箱外）：check_shelf 13 课 0 error；test_check_shelf 95/95；check_lessons 7 课 0 error；test_check_lessons 28/28；test_check_close_reading 91/91；build_shelf 5 页；check_shelf_browser 318/318；check_shelf_learner 408 项 ok。公开页 lesson-data 在合并 C-005 前与 HEAD 一致，公开 payload 无精读内容。
+- 提交（本地）：主仓库 da1a57e、44ab794、d7fbe73、0da56f5 及收尾；私有仓库 1c68fe9、c2595e4。未 push、未合并 master、未部署、未删除用户文件；测试临时目录保留。
+- 详细记录：[夜间批次 R016 记录](../docs/reviews/夜间批次R016记录_2026-10-22.md)。文件占用与看板写入权已释放：yes。
