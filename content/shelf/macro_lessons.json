@@ -144,7 +144,7 @@
           "traps": [
             null,
             "T07",
-            null
+            "lang:by-to"
           ],
           "evidence": [
             "S1"
@@ -168,8 +168,8 @@
           "answer": 0,
           "traps": [
             null,
-            null,
-            null
+            "lang:while=during",
+            "lang:while=because"
           ],
           "evidence": [
             "S4"
@@ -612,7 +612,7 @@
           "traps": [
             null,
             "T08",
-            null
+            "lang:in-the-absence-of=even-with"
           ],
           "evidence": [
             "S5"
@@ -1000,7 +1000,7 @@
           "answer": 0,
           "traps": [
             null,
-            null,
+            "lang:not-for=no-change",
             "T05"
           ],
           "evidence": [
@@ -1231,7 +1231,7 @@
           "These figures are not adjusted for price changes, so…"
         ],
         "answer": [
-          "According to the Census Bureau's advance estimate, US retail sales rose 0.8% in September 2026, after a revised 1.3% rise in August.",
+          "According to the Census Bureau's advance estimate, US retail sales in September 2026 were up 0.8 percent from the previous month, after a revised 1.3% rise in August.",
           "Growth slowed, but sales still increased.",
           "Because the figures are not adjusted for price changes, I would check inflation before saying people bought more goods."
         ],

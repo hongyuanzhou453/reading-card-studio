@@ -1,8 +1,5 @@
 <title>__PAGE_TITLE__</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
   /* Layout: one reading column on the product's paper ground. Shelf view = lesson cards in pairs; lesson view = six numbered steps; phrasebook view = saved phrases. */
   /* Single light theme on purpose: it matches the Read the Research lesson pages. */
@@ -189,6 +186,7 @@
   }
 </style>
 
+__INTERNAL_WARNING__
 <header class="bar">
   <div class="bar-inner">
     <a class="brand" href="#shelf">Read the Research</a>
@@ -199,6 +197,7 @@
   </div>
 </header>
 
+<p class="wrap hint" id="save-status" role="status" hidden></p>
 <main class="wrap" id="app"></main>
 <div class="popover" id="popover" role="tooltip" hidden></div>
 
@@ -208,6 +207,14 @@
   "use strict";
   var DATA = JSON.parse(document.getElementById("lesson-data").textContent);
   var LESSONS = DATA.lessons;
+  function lessonTraps(l) { return Array.isArray(l.traps) ? l.traps : [l.traps.primary].concat(l.traps.secondary || []); }
+  function mainTrap(l, q) { return typeof q.main === "string" ? q.main : q.main === true ? lessonTraps(l)[0] : null; }
+  function trapName(t) {
+    if (TRAPS[t]) return TRAPS[t];
+    if (t === "lang:by-to") return "Mixing up by and to";
+    if (String(t).indexOf("lang:") === 0) return "Reading " + t.slice(5).replace(/=/g, " as ").replace(/-/g, " ");
+    return t;
+  }
   var TRAPS = DATA.trap_names || {
     T01: "Slower growth is not a fall", T04: "Year on year, month on month, annualized", T05: "Nominal is not real",
     T07: "Basis points are not percent", T08: "A forecast is not a decision", T09: "Whose view is it?",
@@ -227,11 +234,17 @@
     return node;
   }
   function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  var storageUnavailable = false;
+  function warnStorage() {
+    storageUnavailable = true;
+    var node = document.getElementById("save-status");
+    if (node) { node.hidden = false; node.textContent = "Saving is unavailable in this browser. Keep this page open and copy your receipt."; }
+  }
   var store = {
-    get: function (k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+    get: function (k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { warnStorage(); return d; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { warnStorage(); return false; } }
   };
-  var PKEY = "read-the-research.shelf.progress.v1", BKEY = "read-the-research.shelf.phrasebook.v1";
+  var namespace = "read-the-research.shelf." + DATA.meta.variant + ".", PKEY = namespace + "progress.v1", BKEY = namespace + "phrasebook.v1", MKEY = namespace + DATA.shelf.id + ".notes.v1";
   var progress = store.get(PKEY, {}); if (!progress || typeof progress !== "object") progress = {};
   var book = store.get(BKEY, []); if (!Array.isArray(book)) book = [];
   function setProgress(id, status) { if (progress[id] === "done" && status === "started") return; progress[id] = status; store.set(PKEY, progress); }
@@ -270,7 +283,7 @@
     var t = currentTerms[btn.getAttribute("data-term")];
     if (!t) return;
     pop.innerHTML = "";
-    add(pop, el("b", {}, t[0]), document.createTextNode(t[1]), el("span", { "class": "zh" }, t[2]));
+    add(pop, el("b", {}, t[0]), document.createTextNode(t[1]), zh(t[2]));
     pop.hidden = false;
     var r = btn.getBoundingClientRect();
     var left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 16);
@@ -315,8 +328,8 @@
       el("p", { "class": "eyebrow" }, "Research English · shelf"),
       el("h1", { id: "shelf-title" }, s.title),
       el("p", { "class": "formula" }, s.intro),
-      el("p", { "class": "formula-zh" }, s.zh + " · " + s.intro_zh),
-      el("p", { "class": "progress", id: "shelf-progress" }, done + " of " + LESSONS.length + " lessons done · " + LESSONS.length + " of " + s.planned + " planned lessons are ready"));
+      (s.zh || s.intro_zh) ? zh([s.zh, s.intro_zh].filter(Boolean).join(" · ")) : null,
+      el("p", { "class": "progress", id: "shelf-progress" }, done + " of " + LESSONS.length + " lessons done" + (s.planned ? " · " + LESSONS.length + " of " + s.planned + " planned lessons are ready" : "")));
     var f = el("div", { "class": "filters", role: "group", "aria-label": "Show" });
     var filters = [["all", "All lessons"]];
     Object.keys(KIND).forEach(function (k) { if (LESSONS.some(function (l) { return l.kind === k; })) filters.push([k, KIND_PLURAL[k]]); });
@@ -360,13 +373,14 @@
   }
 
   /* ---------- lesson view ---------- */
-  var mem = {};
-  function lessonState(id) { if (!mem[id]) mem[id] = { first: {}, cloze: null, build: null }; return mem[id]; }
+  var mem = store.get(MKEY, {}); if (!mem || typeof mem !== "object" || Array.isArray(mem)) mem = {};
+  function saveMem() { store.set(MKEY, mem); }
+  function lessonState(id) { if (!mem[id]) mem[id] = { first: {}, cloze: null, build: null, notes: ["", "", ""], checks: [false, false, false] }; return mem[id]; }
 
   function renderDoc(l) {
     var d = l.doc;
     var art = el("article", { "class": "sheet" + (d.style === "statement" ? " statement" : ""), "aria-label": l.kind === "guide" ? "Research guide, in our own words" : KIND[l.kind] });
-    var band = el("div", { "class": "sheet-band" }); d.band.forEach(function (b) { band.appendChild(el("span", {}, b)); });
+    var band = el("div", { "class": "sheet-band" }); (Array.isArray(d.band) ? d.band : [d.band]).forEach(function (b) { band.appendChild(el("span", {}, b)); });
     art.appendChild(band);
     var body = el("div", { "class": "sheet-body" + (d.side ? "" : " single") });
     var head = el("div", { "class": "sheet-head" });
@@ -382,6 +396,7 @@
     var ol = el("ol", { "class": "note-text" });
     d.sentences.forEach(function (s) {
       var li = el("li", { "class": "s", id: l.id + "-" + s.id, "data-sid": s.id });
+      if (s.omit_before) li.appendChild(el("span", { "class": "omission", "aria-label": "Text omitted" }, "… "));
       li.appendChild(el("span", { "class": "sid" }, s.id));
       rich(li, s.text);
       ol.appendChild(li);
@@ -393,7 +408,8 @@
       main.appendChild(af);
     }
     body.appendChild(main);
-    if (d.side) {
+    if (typeof d.side === "string") body.appendChild(el("aside", { "class": "side" }, d.side));
+    if (Array.isArray(d.side)) {
       var side = el("aside", { "class": "side", "aria-label": "Key figures" });
       var r = el("div", { "class": "rating" });
       d.side.forEach(function (x) { add(r, el("span", { "class": "k" }, x[0]), el("span", { "class": "v" }, x[1])); });
@@ -421,7 +437,7 @@
 
     var hero = el("section", { "aria-labelledby": "lesson-title" });
     add(hero,
-      el("p", { "class": "eyebrow" }, "Lesson " + (idx + 1) + " · " + KIND[l.kind] + " · " + l.pair + " · about " + l.minutes + " minutes"),
+      el("p", { "class": "eyebrow" }, "Lesson " + (idx + 1) + " · " + KIND[l.kind] + " · " + (l.pair || DATA.shelf.title) + " · about " + l.minutes + " minutes"),
       el("h1", { id: "lesson-title" }, l.title),
       el("p", { "class": "formula" }, ({ official: "One official text.", company: "One company text.", guide: "One research note, in our words." })[l.kind] + " Six phrases. Three sentences."),
       el("p", { "class": "formula-zh" }, ({ official: "一篇官方原文", company: "一篇公司原文", guide: "一份研报导读" })[l.kind] + " · 六个表达 · 三句英文"));
@@ -458,11 +474,13 @@
         hint.textContent = "";
         var i = Number(picked.value);
         if (st.first[q.id] === undefined) st.first[q.id] = i;
+        saveMem();
         setProgress(l.id, "started");
         var ok = i === q.answer;
         fb.hidden = false; fb.setAttribute("data-correct", String(ok)); fb.textContent = q.feedback[i];
         var trap = q.traps[i];
-        if (trap || q.main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + TRAPS[trap] + ". " : "") + (q.main ? "This question trains " + q.main + " · " + TRAPS[q.main] + "." : "")));
+        var main = mainTrap(l, q);
+        if (trap || main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + trapName(trap) + ". " : "") + (main ? "This question trains " + main + " · " + trapName(main) + "." : "")));
         app.querySelectorAll(".s").forEach(function (s) { s.classList.remove("is-evidence"); });
         if (ok) (q.evidence || []).forEach(function (sid) { var n = document.getElementById(l.id + "-" + sid); if (n) n.classList.add("is-evidence"); });
       });
@@ -520,6 +538,7 @@
       });
       if (blank) { res.textContent = "Fill every blank first (" + blank + " left)."; return; }
       if (st.cloze === null) st.cloze = right;
+      saveMem();
       setProgress(l.id, "started");
       res.textContent = right + " of " + l.cloze.items.length + " right" + (right === l.cloze.items.length ? ". Well done." : ". Fix the red ones and check again.");
     });
@@ -550,8 +569,9 @@
     bcheck.addEventListener("click", function () {
       if (picked.length < l.build.pieces.length) { bh.textContent = "Use all the pieces first."; return; }
       bh.textContent = "";
-      var ok = l.build.accept.some(function (a) { return a.join() === picked.join(); });
+      var ok = l.build.accept.some(function (a) { return a.map(function (x) { return typeof x === "number" ? l.build.pieces[x] : x; }).join("\u0000") === picked.map(function (i) { return l.build.pieces[i]; }).join("\u0000"); });
       if (st.build === null) st.build = ok;
+      saveMem();
       setProgress(l.id, "started");
       bf.hidden = false; bf.setAttribute("data-correct", String(ok)); bf.textContent = ok ? l.build.right : l.build.wrong;
     });
@@ -572,6 +592,8 @@
     names.forEach(function (n, i) {
       var f = el("div", { "class": "field" }), id = l.id + "-say-" + i;
       var ta = el("textarea", { id: id, placeholder: l.say.frames[i] });
+      ta.value = (st.notes || [])[i] || "";
+      ta.addEventListener("input", function () { if (!st.notes) st.notes = ["", "", ""]; st.notes[i] = ta.value; saveMem(); });
       add(f, el("label", { "for": id }, n), ta); fields.push(ta); mt.appendChild(f);
     });
     var ans = el("div", { "class": "model-answer", hidden: "" });
@@ -586,7 +608,7 @@
     var sa = el("div", { "class": "actions" });
     add(sa, show, listenButton("Listen to the model answer", function () { return l.say.answer.join(" "); }, sStatus), copyMine, sStatus);
     var checks = el("ul", { "class": "checks", "aria-label": "Self-check" }), boxes = [];
-    l.say.checks.forEach(function (c) { var li = el("li"), lab = el("label"), cbx = el("input", { type: "checkbox" }); boxes.push(cbx); add(lab, cbx, document.createTextNode(" " + c)); li.appendChild(lab); checks.appendChild(li); });
+    l.say.checks.forEach(function (c, i) { var li = el("li"), lab = el("label"), cbx = el("input", { type: "checkbox" }); cbx.checked = !!(st.checks || [])[i]; cbx.addEventListener("change", function () { if (!st.checks) st.checks = [false, false, false]; st.checks[i] = cbx.checked; saveMem(); }); boxes.push(cbx); add(lab, cbx, document.createTextNode(" " + c)); li.appendChild(lab); checks.appendChild(li); });
     add(mt, sa, ans, checks);
     add(s5, mt, zh(l.say.zh));
     app.appendChild(s5);
@@ -640,7 +662,7 @@
         ? "Our paraphrase of " + src.institution + "’s research note “" + src.title + "”, " + src.published + ". The views are the bank’s; the note itself is not reproduced here."
         : "Text: " + src.institution + ", " + src.title + ", " + src.published + ". Quoted word for word; the dotted words and highlights are ours."),
       (src.public_reports && src.public_reports.length) ? el("p", {}, "Publicly reported: " + src.public_reports.map(function (r) { return r.outlet + ", " + r.date; }).join(" · ") + ".") : null,
-      el("p", {}, "Reading traps: " + l.traps.map(function (t) { return t + " " + TRAPS[t]; }).join(" · ") + "."),
+      el("p", {}, "Reading traps: " + lessonTraps(l).map(function (t) { return t + " " + trapName(t); }).join(" · ") + "."),
       el("p", {}, "English reading practice, not investment advice. Prepared with AI assistance; quotations and figures were checked."));
     app.appendChild(foot);
   }

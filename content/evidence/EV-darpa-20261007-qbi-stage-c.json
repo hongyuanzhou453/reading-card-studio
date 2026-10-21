@@ -1,0 +1,78 @@
+{
+  "schema": "evidence/v1",
+  "id": "EV-darpa-20261007-qbi-stage-c",
+  "kind": "web",
+  "institution": "Defense Advanced Research Projects Agency (DARPA)",
+  "title": "Four more teams enter Quantum Benchmarking Initiative’s final stage",
+  "published": "2026-10-07",
+  "url": "https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage",
+  "accessed": "2026-10-21",
+  "retrieved_sha256": "3f72a17ab3dc4d7541400959821d29231724f54204bab9414cb4d20064fed3e4",
+  "rights_tier": "R2",
+  "rights_basis": "DARPA-created works may be used for educational or informational purposes with DARPA acknowledged as source. Do not use logos or trademarks without a separate written license, or imply DARPA/DoD endorsement. Third-party works are excluded; use text only.",
+  "terms_url": "https://www.darpa.mil/policies/usage-policy",
+  "normalization": "Python standard-library HTMLParser(convert_charrefs=True); select first .field--name-field-body-with-summary; p/li/h4 blocks in DOM order; exclude script/style/iframe/noscript; br becomes space; decode HTML entities and collapse continuous whitespace; preserve words, case and punctuation; units are consecutive paragraph/list blocks. Lesson comparison additionally folds curly/straight quotation marks only. No case or dash folding.",
+  "units": [
+    {
+      "id": "p1",
+      "text": "Four more organizations have advanced to the final stage of DARPA’s Quantum Benchmarking Initiative (QBI), which seeks to determine whether any quantum computing approach can achieve utility-scale operation – meaning its computational value exceeds its cost – by the year 2033."
+    },
+    {
+      "id": "p2",
+      "text": "During the yearlong Stage B, QBI rigorously examined the organizations’ detailed research and development plans, including the technical risks that must be overcome, strategies for mitigating those risks, and the prototypes needed to demonstrate progress. In Stage C, QBI’s government evaluation team will work alongside the organizations to test whether their proposed utility-scale systems can ultimately be constructed as designed and operated as intended."
+    },
+    {
+      "id": "p3",
+      "text": "“Stage B is about putting the performers’ plans under a microscope: understanding the assumptions, identifying the risks, and determining whether the proposed development paths could plausibly get all the way to utility scale,” said QBI Managing Director Micah Stoutimore. “Stage C is where we begin moving from plans to proof. Our team will be closely scrutinizing the hardware and systems as they develop to determine whether the technology performs the way the models and roadmaps say it should.”"
+    },
+    {
+      "id": "p4",
+      "text": "The following companies (listed with their qubit technology approach), have been selected for Stage C:"
+    },
+    {
+      "id": "p5",
+      "text": "Atom Computing: Boulder, Colorado (scalable arrays of neutral atoms)"
+    },
+    {
+      "id": "p6",
+      "text": "Diraq: Sydney, Australia (silicon CMOS spin qubits)"
+    },
+    {
+      "id": "p7",
+      "text": "IBM: Yorktown Heights, New York (quantum computing with modular superconducting processors)"
+    },
+    {
+      "id": "p8",
+      "text": "IonQ: College Park, Maryland (trapped-ion quantum computing)"
+    },
+    {
+      "id": "p9",
+      "text": "These organizations join Microsoft and PsiQuantum, which advanced to Stage C following participation in a pilot precursor to QBI, the Underexplored Systems for Utility-Scale Quantum Computing (US2QC)."
+    },
+    {
+      "id": "p10",
+      "text": "QBI is not a competition between companies; it is not intended to pick winners and losers. Rather, it is designed to understand the current state of commercial quantum computing and assess whether different approaches offer credible paths to utility-scale operation in the near term."
+    },
+    {
+      "id": "p11",
+      "text": "Since its launch in mid-2024, QBI has evaluated over 20 companies pursuing a range of quantum computing approaches; Quandela is the most recent entrant, having joined Stage A in May 2026."
+    },
+    {
+      "id": "p12",
+      "text": "Earlier this year, DARPA issued a solicitation inviting new entrants to join Stage A and it is anticipated that additional companies that submitted proposals under this solicitation will be selected. Further, as the performers currently in Stages A and B progress, promotions into subsequent Stages are also expected, including additional companies advancing to Stage C in the near future."
+    },
+    {
+      "id": "p13",
+      "text": "“The quantum computing field is moving quickly, and we increasingly expect that someone will build a utility-scale quantum computer by 2033,” said Stoutimore. “What we don’t yet know is which team or teams, or which technical approach or approaches, will get there. That is exactly why QBI is evaluating each path on its own merits and continuing to bring promising new approaches into the initiative.”"
+    },
+    {
+      "id": "p14",
+      "text": "###"
+    },
+    {
+      "id": "p15",
+      "text": "Media with inquiries should contact DARPA Public Affairs."
+    }
+  ],
+  "terms_retrieved_sha256": "32a3350c64445c36d971a426f1b83671e2c173e2144a8247cf8f06a5dee5b16c"
+}

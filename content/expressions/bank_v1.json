@@ -1,654 +1,658 @@
 {
- "schema": "expressions/v1",
- "updated": "2026-10-21",
- "rights": "R0d: phrases of six words or fewer, our own meanings and example sentences. No sentence from any research note.",
- "method": "Counted on the user's computer with scripts/library/phrase_mine.py and phrase_lookup.py (no model or API): first three pages of English research notes from 2026, disclosures removed, sampled across 12 banks. A phrase is kept only if it recurs at 5 or more banks and no single bank accounts for more than half of its uses. Band: high = in at least 10% of the sampled notes; medium = 3–10%; low = 1–3%. The counts stay in content/private/library/.",
- "categories": {
-  "judgment": {
-   "en": "Views and certainty",
-   "zh": "判断与确定程度"
+  "schema": "expressions/v1",
+  "updated": "2026-10-21",
+  "rights": "R0d: phrases of six words or fewer, our own meanings and example sentences. No sentence from any research note.",
+  "method": "Counted on the user's computer with scripts/library/phrase_mine.py and phrase_lookup.py (no model or API): first three pages of English research notes from 2026, disclosures removed, sampled across 12 banks. A phrase is kept only if it recurs at 5 or more banks and no single bank accounts for more than half of its uses. Band: high = in at least 10% of the sampled notes; medium = 3–10%; low = 1–3%. The counts stay in content/private/library/.",
+  "categories": {
+    "judgment": {
+      "en": "Views and certainty",
+      "zh": "判断与确定程度"
+    },
+    "cause": {
+      "en": "Causes and contrasts",
+      "zh": "原因与转折"
+    },
+    "comparison": {
+      "en": "Comparisons and expectations",
+      "zh": "比较与预期"
+    },
+    "numbers": {
+      "en": "Numbers and change",
+      "zh": "数字与变化"
+    },
+    "time": {
+      "en": "Time and periods",
+      "zh": "时间与期间"
+    },
+    "structure": {
+      "en": "Signposts",
+      "zh": "结构信号词"
+    },
+    "domain": {
+      "en": "Terms",
+      "zh": "领域术语"
+    }
   },
-  "cause": {
-   "en": "Causes and contrasts",
-   "zh": "原因与转折"
-  },
-  "comparison": {
-   "en": "Comparisons and expectations",
-   "zh": "比较与预期"
-  },
-  "numbers": {
-   "en": "Numbers and change",
-   "zh": "数字与变化"
-  },
-  "time": {
-   "en": "Time and periods",
-   "zh": "时间与期间"
-  },
-  "structure": {
-   "en": "Signposts",
-   "zh": "结构信号词"
-  },
-  "domain": {
-   "en": "Terms",
-   "zh": "领域术语"
+  "entries": [
+    {
+      "id": "X001",
+      "phrase": "we expect",
+      "category": "judgment",
+      "band": "high",
+      "mean": "The writer's forecast. The most common way to give a view in a research note.",
+      "zh": "我们预计",
+      "use": "We expect margins to recover in the second half.",
+      "watch": "It is the writer's forecast. When you retell it, keep the owner: “the bank expects…”.",
+      "lessons": []
+    },
+    {
+      "id": "X002",
+      "phrase": "we believe",
+      "category": "judgment",
+      "band": "high",
+      "mean": "States the writer's opinion.",
+      "zh": "我们认为",
+      "use": "We believe demand is stronger than the market thinks.",
+      "watch": "An opinion, not a fact. Retell it as “the analysts believe…”.",
+      "lessons": []
+    },
+    {
+      "id": "X003",
+      "phrase": "in our view",
+      "category": "judgment",
+      "band": "high",
+      "mean": "Marks what follows as the writer's opinion.",
+      "zh": "我们认为；在我们看来",
+      "use": "In our view, the risks are now balanced.",
+      "watch": "Same rule: the view belongs to the writer, not to the company or the market.",
+      "lessons": []
+    },
+    {
+      "id": "X004",
+      "phrase": "is likely to",
+      "category": "judgment",
+      "band": "high",
+      "mean": "Probably will; less certain than “will”.",
+      "zh": "很可能",
+      "use": "Inflation is likely to stay above 3% this year.",
+      "watch": "“Likely” sits between “will” and “may”. Keep that strength when you retell it.",
+      "lessons": []
+    },
+    {
+      "id": "X005",
+      "phrase": "we continue to",
+      "category": "judgment",
+      "band": "high",
+      "mean": "The writer has not changed the view.",
+      "zh": "我们继续……",
+      "use": "We continue to see strong demand for memory chips.",
+      "watch": "Signals no change. Look for what was said before.",
+      "lessons": []
+    },
+    {
+      "id": "X006",
+      "phrase": "we maintain our",
+      "category": "judgment",
+      "band": "medium",
+      "mean": "Keeps a forecast or rating unchanged.",
+      "zh": "我们维持……",
+      "use": "We maintain our forecast of 2% growth.",
+      "watch": "Maintain = keep the same. Check what is being kept: a rating, a forecast or a target.",
+      "lessons": []
+    },
+    {
+      "id": "X007",
+      "phrase": "we raise our / we lower our",
+      "category": "judgment",
+      "band": "medium",
+      "mean": "Changes a forecast or target up or down.",
+      "zh": "我们上调／下调……",
+      "use": "We raise our sales forecast to $12bn from $11bn.",
+      "watch": "Usually followed by “to [new] from [old]”: the new number comes first.",
+      "lessons": []
+    },
+    {
+      "id": "X008",
+      "phrase": "we do not expect",
+      "category": "judgment",
+      "band": "medium",
+      "mean": "Says something is not part of the writer's forecast.",
+      "zh": "我们预计不会……",
+      "use": "We do not expect a rate cut this year.",
+      "watch": "Put “not” on “expect”. “We expect no cut” is also possible but sounds stronger.",
+      "lessons": []
+    },
+    {
+      "id": "X009",
+      "phrase": "driven by",
+      "category": "cause",
+      "band": "high",
+      "mean": "Names the main cause of a change.",
+      "zh": "由……驱动",
+      "use": "Growth was driven by exports.",
+      "watch": "Follow it with a noun: “driven by exports”, not “driven by exports grew”.",
+      "lessons": []
+    },
+    {
+      "id": "X010",
+      "phrase": "due to",
+      "category": "cause",
+      "band": "high",
+      "mean": "Because of.",
+      "zh": "由于",
+      "use": "Sales fell due to bad weather.",
+      "watch": "“Due to” takes a noun. Before a full clause, use “because”: “because the weather was bad”.",
+      "lessons": []
+    },
+    {
+      "id": "X011",
+      "phrase": "supported by",
+      "category": "cause",
+      "band": "high",
+      "mean": "Helped or held up by something.",
+      "zh": "受……支撑",
+      "use": "Prices were supported by tight supply.",
+      "watch": "Softer than “driven by”: it helps, but may not be the main cause.",
+      "lessons": []
+    },
+    {
+      "id": "X012",
+      "phrase": "led by",
+      "category": "cause",
+      "band": "high",
+      "mean": "The biggest part of the change came from this.",
+      "zh": "主要由……带动",
+      "use": "Sales rose 4%, led by groceries.",
+      "watch": "Follow it with a noun. It names the largest contributor, not the only one.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X013",
+      "phrase": "as a result",
+      "category": "cause",
+      "band": "high",
+      "mean": "Introduces an effect of what was just said.",
+      "zh": "因此；结果",
+      "use": "Costs rose. As a result, margins fell.",
+      "watch": "It comes after the cause. Read the sentence before it to find the cause.",
+      "lessons": []
+    },
+    {
+      "id": "X014",
+      "phrase": "offset by / partially offset by",
+      "category": "cause",
+      "band": "medium",
+      "mean": "Reduced by something working the other way.",
+      "zh": "被……抵消／部分抵消",
+      "use": "Higher wages were partially offset by lower freight costs.",
+      "watch": "“Partially” means the first effect is still bigger. Without “partially”, check whether it was fully cancelled.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X015",
+      "phrase": "on the back of",
+      "category": "cause",
+      "band": "medium",
+      "mean": "Because of; usually for good news.",
+      "zh": "得益于；在……推动下",
+      "use": "The shares rose on the back of strong results.",
+      "watch": "It means “because of”, not “behind”.",
+      "lessons": []
+    },
+    {
+      "id": "X016",
+      "phrase": "rather than",
+      "category": "cause",
+      "band": "high",
+      "mean": "Chooses one option over another.",
+      "zh": "而不是",
+      "use": "We see a pause rather than a cut.",
+      "watch": "The first option is the writer's view; the second is the one rejected.",
+      "lessons": []
+    },
+    {
+      "id": "X017",
+      "phrase": "given the",
+      "category": "cause",
+      "band": "high",
+      "mean": "Because of; taking this into account.",
+      "zh": "鉴于",
+      "use": "Given the strong dollar, exports may slow.",
+      "watch": "It gives a reason, not a condition.",
+      "lessons": []
+    },
+    {
+      "id": "X018",
+      "phrase": "headwind / tailwind",
+      "category": "cause",
+      "band": "high",
+      "mean": "Something that pulls a number down (headwind) or pushes it up (tailwind).",
+      "zh": "不利因素／有利因素",
+      "use": "A strong dollar is a headwind to exports.",
+      "watch": "Do not swap them: headwind hurts, tailwind helps.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X019",
+      "phrase": "in line with",
+      "category": "comparison",
+      "band": "high",
+      "mean": "Matches a forecast or a trend.",
+      "zh": "符合；与……一致",
+      "use": "Results were in line with our forecast.",
+      "watch": "Ask whose forecast: the company's guidance, the analyst's own, or consensus.",
+      "lessons": []
+    },
+    {
+      "id": "X020",
+      "phrase": "consensus",
+      "category": "comparison",
+      "band": "high",
+      "mean": "The average forecast of the analysts who cover a company.",
+      "zh": "市场一致预期",
+      "use": "Our forecast is below consensus.",
+      "watch": "Consensus is the analysts' average, not the company's own guidance.",
+      "lessons": []
+    },
+    {
+      "id": "X021",
+      "phrase": "beat / miss",
+      "category": "comparison",
+      "band": "high",
+      "mean": "Came in above (beat) or below (miss) a forecast.",
+      "zh": "超出／低于预期",
+      "use": "Sales beat consensus by 2%.",
+      "watch": "Always ask which forecast was beaten: consensus, guidance, or the writer's own.",
+      "lessons": []
+    },
+    {
+      "id": "X022",
+      "phrase": "guidance",
+      "category": "comparison",
+      "band": "high",
+      "mean": "The company's own forecast for its results.",
+      "zh": "（公司的）业绩指引",
+      "use": "The company raised its full-year guidance.",
+      "watch": "Guidance comes from the company; consensus comes from analysts.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X023",
+      "phrase": "ahead of",
+      "category": "comparison",
+      "band": "high",
+      "mean": "Before (in time) or above (a forecast).",
+      "zh": "在……之前；高于",
+      "use": "Orders came in ahead of expectations.",
+      "watch": "Two meanings. “Ahead of the meeting” is time; “ahead of expectations” is above a forecast.",
+      "lessons": []
+    },
+    {
+      "id": "X024",
+      "phrase": "relative to",
+      "category": "comparison",
+      "band": "high",
+      "mean": "Compared with.",
+      "zh": "相对于",
+      "use": "The stock looks cheap relative to its peers.",
+      "watch": "It names the base of the comparison. Read that base before the number.",
+      "lessons": []
+    },
+    {
+      "id": "X025",
+      "phrase": "above / below consensus",
+      "category": "comparison",
+      "band": "low",
+      "mean": "Higher or lower than the analysts' average forecast.",
+      "zh": "高于／低于市场一致预期",
+      "use": "Our earnings forecast is 5% above consensus.",
+      "watch": "It compares a forecast with other forecasts, not with a result.",
+      "lessons": []
+    },
+    {
+      "id": "X026",
+      "phrase": "yoy / y/y",
+      "category": "numbers",
+      "band": "high",
+      "mean": "Year on year: compared with the same period a year earlier.",
+      "zh": "同比",
+      "use": "Sales rose 5% yoy in the third quarter.",
+      "watch": "Not the same as q/q (compared with the previous quarter).",
+      "lessons": []
+    },
+    {
+      "id": "X027",
+      "phrase": "q/q",
+      "category": "numbers",
+      "band": "medium",
+      "mean": "Compared with the previous quarter.",
+      "zh": "环比（季度）",
+      "use": "Revenue grew 3% q/q.",
+      "watch": "Check whether the q/q rate is annualized before you compare it with a yearly rate.",
+      "lessons": []
+    },
+    {
+      "id": "X028",
+      "phrase": "up [x]%",
+      "category": "numbers",
+      "band": "high",
+      "mean": "A short way to say “x% higher”.",
+      "zh": "增长 x%",
+      "use": "Exports were up 3% in May.",
+      "watch": "After a comma no verb is needed: “Revenue of $10bn, up 5%”.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X029",
+      "phrase": "by [x]%",
+      "category": "numbers",
+      "band": "high",
+      "mean": "Gives the size of a change.",
+      "zh": "（变化了）x%",
+      "use": "Prices rose by 2%.",
+      "watch": "“By” is the size of the change; “to” is the new level.",
+      "lessons": [
+        "m01-fomc"
+      ]
+    },
+    {
+      "id": "X030",
+      "phrase": "to [new] from [old]",
+      "category": "numbers",
+      "band": "low",
+      "mean": "Gives the new number first, then the old one.",
+      "zh": "从（旧值）调至（新值）",
+      "use": "We cut our target to $42 from $45.",
+      "watch": "Research notes put the new number first. Read the word before each number, not the order.",
+      "lessons": []
+    },
+    {
+      "id": "X031",
+      "phrase": "from [start] to [end]",
+      "category": "numbers",
+      "band": "medium",
+      "mean": "Gives a change in time order: start, then end.",
+      "zh": "从……到……",
+      "use": "Growth slowed from 3% to 2%.",
+      "watch": "Here the old number comes first, the opposite of “to [new] from [old]”.",
+      "lessons": [
+        "m02-sep"
+      ]
+    },
+    {
+      "id": "X032",
+      "phrase": "increase in / decline in",
+      "category": "numbers",
+      "band": "high",
+      "mean": "Names what went up or down.",
+      "zh": "……的增加／下降",
+      "use": "A decline in orders hurt sales.",
+      "watch": "Follow it with what changed: “an increase in costs”, not “an increase of costs”.",
+      "lessons": []
+    },
+    {
+      "id": "X033",
+      "phrase": "[x]% of total",
+      "category": "numbers",
+      "band": "medium",
+      "mean": "A share of a whole.",
+      "zh": "占总量的 x%",
+      "use": "China is 20% of total sales.",
+      "watch": "A share is not a growth rate.",
+      "lessons": []
+    },
+    {
+      "id": "X034",
+      "phrase": "bps",
+      "category": "numbers",
+      "band": "medium",
+      "mean": "Basis points: 100 bps = 1 percentage point.",
+      "zh": "基点",
+      "use": "Margins fell 40 bps.",
+      "watch": "40 bps is 0.4 percentage point, not 40%.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X035",
+      "phrase": "the pace of",
+      "category": "numbers",
+      "band": "medium",
+      "mean": "The speed of a change.",
+      "zh": "……的速度",
+      "use": "The pace of hiring slowed.",
+      "watch": "A slower pace can still mean growth.",
+      "lessons": []
+    },
+    {
+      "id": "X036",
+      "phrase": "excluding",
+      "category": "numbers",
+      "band": "medium",
+      "mean": "Leaving something out of the number.",
+      "zh": "剔除……；不含……",
+      "use": "Sales grew 4% excluding fuel.",
+      "watch": "Check what was left out before you compare two numbers.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X037",
+      "phrase": "over the next [x] months",
+      "category": "time",
+      "band": "medium",
+      "mean": "During the coming period.",
+      "zh": "未来 x 个月内",
+      "use": "We expect two rate cuts over the next 12 months.",
+      "watch": "A forecast period, counted from the date of the note.",
+      "lessons": []
+    },
+    {
+      "id": "X038",
+      "phrase": "in the near term",
+      "category": "time",
+      "band": "medium",
+      "mean": "Soon; over the next few months.",
+      "zh": "短期内",
+      "use": "In the near term, prices may stay volatile.",
+      "watch": "No fixed length. Look for a date if the timing matters.",
+      "lessons": []
+    },
+    {
+      "id": "X039",
+      "phrase": "at the end of",
+      "category": "time",
+      "band": "medium",
+      "mean": "On the last day of a period.",
+      "zh": "在……末",
+      "use": "The rate stood at 4.1% at the end of the year.",
+      "watch": "A year-end level is not the average for the year.",
+      "lessons": [
+        "m02-sep"
+      ]
+    },
+    {
+      "id": "X040",
+      "phrase": "since the start of",
+      "category": "time",
+      "band": "low",
+      "mean": "From the beginning of a period until now.",
+      "zh": "自……开始以来",
+      "use": "The shares are up 20% since the start of the year.",
+      "watch": "The base is the start date, not a year earlier.",
+      "lessons": []
+    },
+    {
+      "id": "X041",
+      "phrase": "key takeaways",
+      "category": "structure",
+      "band": "high",
+      "mean": "A heading: the main points follow.",
+      "zh": "要点",
+      "use": "Key takeaways: demand is strong and costs are falling.",
+      "watch": "Read this part first; the rest of the note supports it.",
+      "lessons": []
+    },
+    {
+      "id": "X042",
+      "phrase": "in addition",
+      "category": "structure",
+      "band": "high",
+      "mean": "Adds another point in the same direction.",
+      "zh": "此外",
+      "use": "In addition, the company raised its dividend.",
+      "watch": "It adds; it does not turn the argument.",
+      "lessons": []
+    },
+    {
+      "id": "X043",
+      "phrase": "at the same time",
+      "category": "structure",
+      "band": "medium",
+      "mean": "Adds a second point, often a contrasting one.",
+      "zh": "与此同时",
+      "use": "Demand is strong. At the same time, costs are rising.",
+      "watch": "Often works like a soft “however”.",
+      "lessons": []
+    },
+    {
+      "id": "X044",
+      "phrase": "on the other hand",
+      "category": "structure",
+      "band": "medium",
+      "mean": "Introduces the other side of an argument.",
+      "zh": "另一方面",
+      "use": "Margins improved. On the other hand, sales slowed.",
+      "watch": "It usually follows a first point. Find that point.",
+      "lessons": []
+    },
+    {
+      "id": "X045",
+      "phrase": "we note that",
+      "category": "structure",
+      "band": "medium",
+      "mean": "Flags a point the writer wants you to see.",
+      "zh": "我们注意到",
+      "use": "We note that the guidance excludes the recent acquisition.",
+      "watch": "What follows is often a detail that changes the reading of a number.",
+      "lessons": []
+    },
+    {
+      "id": "X046",
+      "phrase": "risks to our view",
+      "category": "structure",
+      "band": "medium",
+      "mean": "The section on what could make the forecast wrong.",
+      "zh": "（我们观点的）风险",
+      "use": "Risks to our view include a stronger dollar.",
+      "watch": "Risks are possibilities, not things that have happened.",
+      "lessons": []
+    },
+    {
+      "id": "X047",
+      "phrase": "bottom line",
+      "category": "structure",
+      "band": "low",
+      "mean": "The short conclusion.",
+      "zh": "结论；一句话总结",
+      "use": "Bottom line: we see limited downside from here.",
+      "watch": "A summary of the writer's view, not a fact.",
+      "lessons": []
+    },
+    {
+      "id": "X048",
+      "phrase": "price target / target price",
+      "category": "domain",
+      "band": "high",
+      "mean": "The analyst's estimate of where a share price could be, usually in 12 months.",
+      "zh": "目标价",
+      "use": "The analyst raised the price target to $60.",
+      "watch": "An estimate, not a fact or a promise.",
+      "lessons": []
+    },
+    {
+      "id": "X049",
+      "phrase": "downside / upside risks",
+      "category": "domain",
+      "band": "high",
+      "mean": "Things that could make the result worse (downside) or better (upside) than forecast.",
+      "zh": "下行／上行风险",
+      "use": "Downside risks include weaker demand in Europe.",
+      "watch": "They are possibilities, not the base case.",
+      "lessons": []
+    },
+    {
+      "id": "X050",
+      "phrase": "market share",
+      "category": "domain",
+      "band": "high",
+      "mean": "A company's part of total sales in a market.",
+      "zh": "市场份额",
+      "use": "The company gained market share in the US.",
+      "watch": "A share, not a growth rate: share can fall while sales rise.",
+      "lessons": []
+    },
+    {
+      "id": "X051",
+      "phrase": "revenue growth",
+      "category": "domain",
+      "band": "high",
+      "mean": "How fast sales are rising.",
+      "zh": "收入增长",
+      "use": "Revenue growth slowed to 4%.",
+      "watch": "Revenue growth is not profit growth.",
+      "lessons": [
+        "c01-walmart-q2"
+      ]
+    },
+    {
+      "id": "X052",
+      "phrase": "supply chain",
+      "category": "domain",
+      "band": "high",
+      "mean": "The companies and steps that bring a product to market.",
+      "zh": "供应链",
+      "use": "Supply chain problems delayed deliveries.",
+      "watch": "Often used for costs and delays, not only for suppliers.",
+      "lessons": []
+    },
+    {
+      "id": "X053",
+      "phrase": "market cap",
+      "category": "domain",
+      "band": "high",
+      "mean": "Share price times the number of shares.",
+      "zh": "市值",
+      "use": "The company has a market cap of $50bn.",
+      "watch": "Not the same as revenue or enterprise value.",
+      "lessons": []
+    },
+    {
+      "id": "X054",
+      "phrase": "terminal growth rate",
+      "category": "domain",
+      "band": "low",
+      "mean": "The growth rate assumed for the years after the forecast period in a valuation model.",
+      "zh": "永续增长率",
+      "use": "The model uses a terminal growth rate of 2%.",
+      "watch": "A model input, not a forecast for next year.",
+      "lessons": []
+    }
+  ],
+  "approval": {
+    "status": "pending",
+    "decision": "P-027"
   }
- },
- "entries": [
-  {
-   "id": "X001",
-   "phrase": "we expect",
-   "category": "judgment",
-   "band": "high",
-   "mean": "The writer's forecast. The most common way to give a view in a research note.",
-   "zh": "我们预计",
-   "use": "We expect margins to recover in the second half.",
-   "watch": "It is the writer's forecast. When you retell it, keep the owner: “the bank expects…”.",
-   "lessons": []
-  },
-  {
-   "id": "X002",
-   "phrase": "we believe",
-   "category": "judgment",
-   "band": "high",
-   "mean": "States the writer's opinion.",
-   "zh": "我们认为",
-   "use": "We believe demand is stronger than the market thinks.",
-   "watch": "An opinion, not a fact. Retell it as “the analysts believe…”.",
-   "lessons": []
-  },
-  {
-   "id": "X003",
-   "phrase": "in our view",
-   "category": "judgment",
-   "band": "high",
-   "mean": "Marks what follows as the writer's opinion.",
-   "zh": "我们认为；在我们看来",
-   "use": "In our view, the risks are now balanced.",
-   "watch": "Same rule: the view belongs to the writer, not to the company or the market.",
-   "lessons": []
-  },
-  {
-   "id": "X004",
-   "phrase": "is likely to",
-   "category": "judgment",
-   "band": "high",
-   "mean": "Probably will; less certain than “will”.",
-   "zh": "很可能",
-   "use": "Inflation is likely to stay above 3% this year.",
-   "watch": "“Likely” sits between “will” and “may”. Keep that strength when you retell it.",
-   "lessons": []
-  },
-  {
-   "id": "X005",
-   "phrase": "we continue to",
-   "category": "judgment",
-   "band": "high",
-   "mean": "The writer has not changed the view.",
-   "zh": "我们继续……",
-   "use": "We continue to see strong demand for memory chips.",
-   "watch": "Signals no change. Look for what was said before.",
-   "lessons": []
-  },
-  {
-   "id": "X006",
-   "phrase": "we maintain our",
-   "category": "judgment",
-   "band": "medium",
-   "mean": "Keeps a forecast or rating unchanged.",
-   "zh": "我们维持……",
-   "use": "We maintain our forecast of 2% growth.",
-   "watch": "Maintain = keep the same. Check what is being kept: a rating, a forecast or a target.",
-   "lessons": []
-  },
-  {
-   "id": "X007",
-   "phrase": "we raise our / we lower our",
-   "category": "judgment",
-   "band": "medium",
-   "mean": "Changes a forecast or target up or down.",
-   "zh": "我们上调／下调……",
-   "use": "We raise our sales forecast to $12bn from $11bn.",
-   "watch": "Usually followed by “to [new] from [old]”: the new number comes first.",
-   "lessons": []
-  },
-  {
-   "id": "X008",
-   "phrase": "we do not expect",
-   "category": "judgment",
-   "band": "medium",
-   "mean": "Says something is not part of the writer's forecast.",
-   "zh": "我们预计不会……",
-   "use": "We do not expect a rate cut this year.",
-   "watch": "Put “not” on “expect”. “We expect no cut” is also possible but sounds stronger.",
-   "lessons": []
-  },
-  {
-   "id": "X009",
-   "phrase": "driven by",
-   "category": "cause",
-   "band": "high",
-   "mean": "Names the main cause of a change.",
-   "zh": "由……驱动",
-   "use": "Growth was driven by exports.",
-   "watch": "Follow it with a noun: “driven by exports”, not “driven by exports grew”.",
-   "lessons": []
-  },
-  {
-   "id": "X010",
-   "phrase": "due to",
-   "category": "cause",
-   "band": "high",
-   "mean": "Because of.",
-   "zh": "由于",
-   "use": "Sales fell due to bad weather.",
-   "watch": "“Due to” takes a noun. Before a full clause, use “because”: “because the weather was bad”.",
-   "lessons": []
-  },
-  {
-   "id": "X011",
-   "phrase": "supported by",
-   "category": "cause",
-   "band": "high",
-   "mean": "Helped or held up by something.",
-   "zh": "受……支撑",
-   "use": "Prices were supported by tight supply.",
-   "watch": "Softer than “driven by”: it helps, but may not be the main cause.",
-   "lessons": []
-  },
-  {
-   "id": "X012",
-   "phrase": "led by",
-   "category": "cause",
-   "band": "high",
-   "mean": "The biggest part of the change came from this.",
-   "zh": "主要由……带动",
-   "use": "Sales rose 4%, led by groceries.",
-   "watch": "Follow it with a noun. It names the largest contributor, not the only one.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X013",
-   "phrase": "as a result",
-   "category": "cause",
-   "band": "high",
-   "mean": "Introduces an effect of what was just said.",
-   "zh": "因此；结果",
-   "use": "Costs rose. As a result, margins fell.",
-   "watch": "It comes after the cause. Read the sentence before it to find the cause.",
-   "lessons": []
-  },
-  {
-   "id": "X014",
-   "phrase": "offset by / partially offset by",
-   "category": "cause",
-   "band": "medium",
-   "mean": "Reduced by something working the other way.",
-   "zh": "被……抵消／部分抵消",
-   "use": "Higher wages were partially offset by lower freight costs.",
-   "watch": "“Partially” means the first effect is still bigger. Without “partially”, check whether it was fully cancelled.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X015",
-   "phrase": "on the back of",
-   "category": "cause",
-   "band": "medium",
-   "mean": "Because of; usually for good news.",
-   "zh": "得益于；在……推动下",
-   "use": "The shares rose on the back of strong results.",
-   "watch": "It means “because of”, not “behind”.",
-   "lessons": []
-  },
-  {
-   "id": "X016",
-   "phrase": "rather than",
-   "category": "cause",
-   "band": "high",
-   "mean": "Chooses one option over another.",
-   "zh": "而不是",
-   "use": "We see a pause rather than a cut.",
-   "watch": "The first option is the writer's view; the second is the one rejected.",
-   "lessons": []
-  },
-  {
-   "id": "X017",
-   "phrase": "given the",
-   "category": "cause",
-   "band": "high",
-   "mean": "Because of; taking this into account.",
-   "zh": "鉴于",
-   "use": "Given the strong dollar, exports may slow.",
-   "watch": "It gives a reason, not a condition.",
-   "lessons": []
-  },
-  {
-   "id": "X018",
-   "phrase": "headwind / tailwind",
-   "category": "cause",
-   "band": "high",
-   "mean": "Something that pulls a number down (headwind) or pushes it up (tailwind).",
-   "zh": "不利因素／有利因素",
-   "use": "A strong dollar is a headwind to exports.",
-   "watch": "Do not swap them: headwind hurts, tailwind helps.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X019",
-   "phrase": "in line with",
-   "category": "comparison",
-   "band": "high",
-   "mean": "Matches a forecast or a trend.",
-   "zh": "符合；与……一致",
-   "use": "Results were in line with our forecast.",
-   "watch": "Ask whose forecast: the company's guidance, the analyst's own, or consensus.",
-   "lessons": []
-  },
-  {
-   "id": "X020",
-   "phrase": "consensus",
-   "category": "comparison",
-   "band": "high",
-   "mean": "The average forecast of the analysts who cover a company.",
-   "zh": "市场一致预期",
-   "use": "Our forecast is below consensus.",
-   "watch": "Consensus is the analysts' average, not the company's own guidance.",
-   "lessons": []
-  },
-  {
-   "id": "X021",
-   "phrase": "beat / miss",
-   "category": "comparison",
-   "band": "high",
-   "mean": "Came in above (beat) or below (miss) a forecast.",
-   "zh": "超出／低于预期",
-   "use": "Sales beat consensus by 2%.",
-   "watch": "Always ask which forecast was beaten: consensus, guidance, or the writer's own.",
-   "lessons": []
-  },
-  {
-   "id": "X022",
-   "phrase": "guidance",
-   "category": "comparison",
-   "band": "high",
-   "mean": "The company's own forecast for its results.",
-   "zh": "（公司的）业绩指引",
-   "use": "The company raised its full-year guidance.",
-   "watch": "Guidance comes from the company; consensus comes from analysts.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X023",
-   "phrase": "ahead of",
-   "category": "comparison",
-   "band": "high",
-   "mean": "Before (in time) or above (a forecast).",
-   "zh": "在……之前；高于",
-   "use": "Orders came in ahead of expectations.",
-   "watch": "Two meanings. “Ahead of the meeting” is time; “ahead of expectations” is above a forecast.",
-   "lessons": []
-  },
-  {
-   "id": "X024",
-   "phrase": "relative to",
-   "category": "comparison",
-   "band": "high",
-   "mean": "Compared with.",
-   "zh": "相对于",
-   "use": "The stock looks cheap relative to its peers.",
-   "watch": "It names the base of the comparison. Read that base before the number.",
-   "lessons": []
-  },
-  {
-   "id": "X025",
-   "phrase": "above / below consensus",
-   "category": "comparison",
-   "band": "low",
-   "mean": "Higher or lower than the analysts' average forecast.",
-   "zh": "高于／低于市场一致预期",
-   "use": "Our earnings forecast is 5% above consensus.",
-   "watch": "It compares a forecast with other forecasts, not with a result.",
-   "lessons": []
-  },
-  {
-   "id": "X026",
-   "phrase": "yoy / y/y",
-   "category": "numbers",
-   "band": "high",
-   "mean": "Year on year: compared with the same period a year earlier.",
-   "zh": "同比",
-   "use": "Sales rose 5% yoy in the third quarter.",
-   "watch": "Not the same as q/q (compared with the previous quarter).",
-   "lessons": []
-  },
-  {
-   "id": "X027",
-   "phrase": "q/q",
-   "category": "numbers",
-   "band": "medium",
-   "mean": "Compared with the previous quarter.",
-   "zh": "环比（季度）",
-   "use": "Revenue grew 3% q/q.",
-   "watch": "Check whether the q/q rate is annualized before you compare it with a yearly rate.",
-   "lessons": []
-  },
-  {
-   "id": "X028",
-   "phrase": "up [x]%",
-   "category": "numbers",
-   "band": "high",
-   "mean": "A short way to say “x% higher”.",
-   "zh": "增长 x%",
-   "use": "Exports were up 3% in May.",
-   "watch": "After a comma no verb is needed: “Revenue of $10bn, up 5%”.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X029",
-   "phrase": "by [x]%",
-   "category": "numbers",
-   "band": "high",
-   "mean": "Gives the size of a change.",
-   "zh": "（变化了）x%",
-   "use": "Prices rose by 2%.",
-   "watch": "“By” is the size of the change; “to” is the new level.",
-   "lessons": [
-    "m01-fomc"
-   ]
-  },
-  {
-   "id": "X030",
-   "phrase": "to [new] from [old]",
-   "category": "numbers",
-   "band": "low",
-   "mean": "Gives the new number first, then the old one.",
-   "zh": "从（旧值）调至（新值）",
-   "use": "We cut our target to $42 from $45.",
-   "watch": "Research notes put the new number first. Read the word before each number, not the order.",
-   "lessons": []
-  },
-  {
-   "id": "X031",
-   "phrase": "from [start] to [end]",
-   "category": "numbers",
-   "band": "medium",
-   "mean": "Gives a change in time order: start, then end.",
-   "zh": "从……到……",
-   "use": "Growth slowed from 3% to 2%.",
-   "watch": "Here the old number comes first, the opposite of “to [new] from [old]”.",
-   "lessons": [
-    "m02-sep"
-   ]
-  },
-  {
-   "id": "X032",
-   "phrase": "increase in / decline in",
-   "category": "numbers",
-   "band": "high",
-   "mean": "Names what went up or down.",
-   "zh": "……的增加／下降",
-   "use": "A decline in orders hurt sales.",
-   "watch": "Follow it with what changed: “an increase in costs”, not “an increase of costs”.",
-   "lessons": []
-  },
-  {
-   "id": "X033",
-   "phrase": "[x]% of total",
-   "category": "numbers",
-   "band": "medium",
-   "mean": "A share of a whole.",
-   "zh": "占总量的 x%",
-   "use": "China is 20% of total sales.",
-   "watch": "A share is not a growth rate.",
-   "lessons": []
-  },
-  {
-   "id": "X034",
-   "phrase": "bps",
-   "category": "numbers",
-   "band": "medium",
-   "mean": "Basis points: 100 bps = 1 percentage point.",
-   "zh": "基点",
-   "use": "Margins fell 40 bps.",
-   "watch": "40 bps is 0.4 percentage point, not 40%.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X035",
-   "phrase": "the pace of",
-   "category": "numbers",
-   "band": "medium",
-   "mean": "The speed of a change.",
-   "zh": "……的速度",
-   "use": "The pace of hiring slowed.",
-   "watch": "A slower pace can still mean growth.",
-   "lessons": []
-  },
-  {
-   "id": "X036",
-   "phrase": "excluding",
-   "category": "numbers",
-   "band": "medium",
-   "mean": "Leaving something out of the number.",
-   "zh": "剔除……；不含……",
-   "use": "Sales grew 4% excluding fuel.",
-   "watch": "Check what was left out before you compare two numbers.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X037",
-   "phrase": "over the next [x] months",
-   "category": "time",
-   "band": "medium",
-   "mean": "During the coming period.",
-   "zh": "未来 x 个月内",
-   "use": "We expect two rate cuts over the next 12 months.",
-   "watch": "A forecast period, counted from the date of the note.",
-   "lessons": []
-  },
-  {
-   "id": "X038",
-   "phrase": "in the near term",
-   "category": "time",
-   "band": "medium",
-   "mean": "Soon; over the next few months.",
-   "zh": "短期内",
-   "use": "In the near term, prices may stay volatile.",
-   "watch": "No fixed length. Look for a date if the timing matters.",
-   "lessons": []
-  },
-  {
-   "id": "X039",
-   "phrase": "at the end of",
-   "category": "time",
-   "band": "medium",
-   "mean": "On the last day of a period.",
-   "zh": "在……末",
-   "use": "The rate stood at 4.1% at the end of the year.",
-   "watch": "A year-end level is not the average for the year.",
-   "lessons": [
-    "m02-sep"
-   ]
-  },
-  {
-   "id": "X040",
-   "phrase": "since the start of",
-   "category": "time",
-   "band": "low",
-   "mean": "From the beginning of a period until now.",
-   "zh": "自……开始以来",
-   "use": "The shares are up 20% since the start of the year.",
-   "watch": "The base is the start date, not a year earlier.",
-   "lessons": []
-  },
-  {
-   "id": "X041",
-   "phrase": "key takeaways",
-   "category": "structure",
-   "band": "high",
-   "mean": "A heading: the main points follow.",
-   "zh": "要点",
-   "use": "Key takeaways: demand is strong and costs are falling.",
-   "watch": "Read this part first; the rest of the note supports it.",
-   "lessons": []
-  },
-  {
-   "id": "X042",
-   "phrase": "in addition",
-   "category": "structure",
-   "band": "high",
-   "mean": "Adds another point in the same direction.",
-   "zh": "此外",
-   "use": "In addition, the company raised its dividend.",
-   "watch": "It adds; it does not turn the argument.",
-   "lessons": []
-  },
-  {
-   "id": "X043",
-   "phrase": "at the same time",
-   "category": "structure",
-   "band": "medium",
-   "mean": "Adds a second point, often a contrasting one.",
-   "zh": "与此同时",
-   "use": "Demand is strong. At the same time, costs are rising.",
-   "watch": "Often works like a soft “however”.",
-   "lessons": []
-  },
-  {
-   "id": "X044",
-   "phrase": "on the other hand",
-   "category": "structure",
-   "band": "medium",
-   "mean": "Introduces the other side of an argument.",
-   "zh": "另一方面",
-   "use": "Margins improved. On the other hand, sales slowed.",
-   "watch": "It usually follows a first point. Find that point.",
-   "lessons": []
-  },
-  {
-   "id": "X045",
-   "phrase": "we note that",
-   "category": "structure",
-   "band": "medium",
-   "mean": "Flags a point the writer wants you to see.",
-   "zh": "我们注意到",
-   "use": "We note that the guidance excludes the recent acquisition.",
-   "watch": "What follows is often a detail that changes the reading of a number.",
-   "lessons": []
-  },
-  {
-   "id": "X046",
-   "phrase": "risks to our view",
-   "category": "structure",
-   "band": "medium",
-   "mean": "The section on what could make the forecast wrong.",
-   "zh": "（我们观点的）风险",
-   "use": "Risks to our view include a stronger dollar.",
-   "watch": "Risks are possibilities, not things that have happened.",
-   "lessons": []
-  },
-  {
-   "id": "X047",
-   "phrase": "bottom line",
-   "category": "structure",
-   "band": "low",
-   "mean": "The short conclusion.",
-   "zh": "结论；一句话总结",
-   "use": "Bottom line: we see limited downside from here.",
-   "watch": "A summary of the writer's view, not a fact.",
-   "lessons": []
-  },
-  {
-   "id": "X048",
-   "phrase": "price target / target price",
-   "category": "domain",
-   "band": "high",
-   "mean": "The analyst's estimate of where a share price could be, usually in 12 months.",
-   "zh": "目标价",
-   "use": "The analyst raised the price target to $60.",
-   "watch": "An estimate, not a fact or a promise.",
-   "lessons": []
-  },
-  {
-   "id": "X049",
-   "phrase": "downside / upside risks",
-   "category": "domain",
-   "band": "high",
-   "mean": "Things that could make the result worse (downside) or better (upside) than forecast.",
-   "zh": "下行／上行风险",
-   "use": "Downside risks include weaker demand in Europe.",
-   "watch": "They are possibilities, not the base case.",
-   "lessons": []
-  },
-  {
-   "id": "X050",
-   "phrase": "market share",
-   "category": "domain",
-   "band": "high",
-   "mean": "A company's part of total sales in a market.",
-   "zh": "市场份额",
-   "use": "The company gained market share in the US.",
-   "watch": "A share, not a growth rate: share can fall while sales rise.",
-   "lessons": []
-  },
-  {
-   "id": "X051",
-   "phrase": "revenue growth",
-   "category": "domain",
-   "band": "high",
-   "mean": "How fast sales are rising.",
-   "zh": "收入增长",
-   "use": "Revenue growth slowed to 4%.",
-   "watch": "Revenue growth is not profit growth.",
-   "lessons": [
-    "c01-walmart-q2"
-   ]
-  },
-  {
-   "id": "X052",
-   "phrase": "supply chain",
-   "category": "domain",
-   "band": "high",
-   "mean": "The companies and steps that bring a product to market.",
-   "zh": "供应链",
-   "use": "Supply chain problems delayed deliveries.",
-   "watch": "Often used for costs and delays, not only for suppliers.",
-   "lessons": []
-  },
-  {
-   "id": "X053",
-   "phrase": "market cap",
-   "category": "domain",
-   "band": "high",
-   "mean": "Share price times the number of shares.",
-   "zh": "市值",
-   "use": "The company has a market cap of $50bn.",
-   "watch": "Not the same as revenue or enterprise value.",
-   "lessons": []
-  },
-  {
-   "id": "X054",
-   "phrase": "terminal growth rate",
-   "category": "domain",
-   "band": "low",
-   "mean": "The growth rate assumed for the years after the forecast period in a valuation model.",
-   "zh": "永续增长率",
-   "use": "The model uses a terminal growth rate of 2%.",
-   "watch": "A model input, not a forecast for next year.",
-   "lessons": []
-  }
- ]
 }

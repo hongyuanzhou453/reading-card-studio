@@ -1,0 +1,235 @@
+#!/usr/bin/env node
+'use strict';
+// shelf/v1.1-en gate. Node built-ins only. No network, PDFs or external volumes.
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const DIRS = ['content/shelf', 'content/private/shelf'];
+const clean = s => String(s ?? '').replace(/\[\[([^|\]]+)\|([\s\S]*?)\]\]/g, '$2').replace(/\{\{([\s\S]*?)\}\}/g, '$1');
+// Verbatim checks allow ONLY quote folding and whitespace collapse (case/dashes stay significant).
+const norm = s => clean(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+const words = s => norm(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
+const lemma = t => ({kept:'keep',changed:'change',changes:'change',remains:'remain',estimates:'estimate'}[t] || t);
+const tokens = s => words(s).map(lemma);
+const rel = p => path.relative(ROOT, path.resolve(p)).split(path.sep).join('/');
+// Canonical names/ids come from the curriculum, never from a shelf's cached names.
+function trapNames() {
+  const names={};
+  const md=fs.readFileSync(path.join(ROOT,'docs/curriculum/traps.md'),'utf8');
+  for(const m of md.matchAll(/^\| (T\d{2}) \| ([^|]+) \|/gm))names[m[1]]=m[2].trim();
+  if(Object.keys(names).length!==20)throw Error('canonical trap directory must contain 20 names');
+  return names;
+}
+const TRAP_NAMES=trapNames();
+const validTrap = t => typeof t==='string' && (Object.hasOwn(TRAP_NAMES,t) || /^lang:.+/.test(t));
+const KINDS={official:'R2',company:'R1',guide:'R0d'};
+const approved = a => !!a && typeof a==='object' && a.status==='approved' && typeof a.by==='string' && !!a.by.trim() && /^\d{4}-\d{2}-\d{2}$/.test(a.date||'');
+const publicAllowed = l => ['R2','R3'].includes(l.source?.tier) || ['R1','R0d'].includes(l.source?.tier) && approved(l.source.approval);
+// Keep R010's case-sensitive rating names: the ordinary verb 'hold' is not a rating.
+const RATING=/\b(?:price targets?|target prices?|price objectives?|PTs?|ratings?|Buy|Sell|Hold|Overweight|Underweight|Equal[- ]?weight|Neutral|Outperform|Underperform|Market[- ]perform|Sector[- ]perform)\b/;
+const publicReportsOk = src => Array.isArray(src.public_reports) && src.public_reports.length>0 && src.public_reports.every(r=>r && r.outlet && /^\d{4}-\d{2}-\d{2}$/.test(r.date||'') && /^https:\/\//.test(r.url||''));
+const reportWords = s => String(s).toLowerCase().replace(/[’‘]/g,"'").match(/[a-z0-9$%]+(?:[.,'-][a-z0-9%]+)*/g)||[];
+function longestSharedRun(text,source) {
+  const a=reportWords(text),b=reportWords(source),pos=new Map();
+  b.forEach((w,j)=>{if(!pos.has(w))pos.set(w,[]);pos.get(w).push(j);});
+  let best=0,end=-1,prev=new Map();
+  for(let i=0;i<a.length;i++){const cur=new Map();for(const j of pos.get(a[i])||[]){const n=(prev.get(j-1)||0)+1;cur.set(j,n);if(n>best){best=n;end=i;}}prev=cur;}
+  return {length:best,words:best?a.slice(end-best+1,end+1).join(' '):''};
+}
+const cjk = /[\u3400-\u9fff\uf900-\ufaff]/;
+const forbidden = /guaranteed|insider|独家|重磅|爆款|华尔街级|专精|你将收获|这一期你会带走什么|理解有偏差|\p{Emoji_Presentation}|[\u2600-\u27bf]\ufe0f|⚔/u;
+// Merge the D-009 and R010 fictional-wording gates.
+const fiction = /\b(?:fictional|hypothetical company|mock research|practice note|Larkfield|Analyst [AB])\b|虚构|练习研报/i;
+const FICTIONAL=fiction;
+const json = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const permutation = (a,n) => Array.isArray(a) && a.length===n && new Set(a).size===n && a.every(i=>Number.isInteger(i)&&i>=0&&i<n);
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+function buildAnswers(b) {
+  return (b.accept || []).map(a => Array.isArray(a) ? a.map(x => typeof x==='number' ? b.pieces[x] : x) : []);
+}
+function phraseParts(phrase) {
+  // Fixed fragments around [size]/[level]/X/ellipsis are ordered, not loose keyword matches.
+  // Parentheses describe an optional insert; slash separates alternative source forms.
+  return String(phrase).split(/\s*\/\s*/).map(alt=>alt.replace(/\([^)]*\)/g,'').split(/\[[^\]]+\]|\bX\b|…|\.{3}/).map(tokens).filter(a=>a.length));
+}
+function containsParts(text,parts) {
+  const ts=tokens(text);let cursor=0;
+  for(const part of parts){let at=-1;for(let i=cursor;i<=ts.length-part.length;i++)if(part.every((t,k)=>ts[i+k]===t)){at=i;break;}if(at<0)return false;cursor=at+part.length;}
+  return parts.length>0;
+}
+function phraseIn(text,phrase) {
+  // ± is a symbol phrase; its parenthetical reading is explanatory, not part of the source.
+  if(String(phrase).startsWith('±'))return String(text).includes('±');
+  const forms=[String(phrase).replace(/\(([^)]*)\)/g,'$1'),String(phrase).replace(/\([^)]*\)/g,'')];
+  return forms.some(form=>phraseParts(form).some(parts=>containsParts(text,parts)));
+}
+function englishWalk(value,visit,keys=[]) {
+  if(typeof value==='string'){visit(value,keys);return;}
+  if(value&&typeof value==='object')for(const [k,v] of Object.entries(value))englishWalk(v,visit,keys.concat(k));
+}
+function isChineseField(keys) {
+  const key=keys.at(-1);
+  return keys.some(k=>['zh','zh_intro','intro_zh'].includes(k)) ||
+    keys[0]==='terms'&&keys.length===3&&key==='2' ||
+    keys[0]==='phrases'&&['zh','cat'].includes(key) || same(keys,['build','prompt']);
+}
+function evidenceFor(l,file,opts) {
+  if(opts.evidence)return opts.evidence;
+  const id=l.source?.evidence;
+  if(typeof id!=='string'||!/^EV-[a-zA-Z0-9-]+$/.test(id))throw Error('source.evidence must be a snapshot id');
+  // Public lessons never search private evidence directories.
+  const dirs=rel(file).startsWith('content/private/')?['content/private/evidence','content/evidence']:['content/evidence'];
+  const found=dirs.map(d=>path.join(ROOT,d,id+'.json')).find(f=>fs.existsSync(f));
+  if(!found)throw Error('snapshot not found: '+id);
+  const ev=json(found);if(ev.id!==id||ev.schema!=='evidence/v1'||!Array.isArray(ev.units)||!ev.units.length)throw Error('invalid or empty evidence/v1: '+id);
+  return ev;
+}
+function checkLesson(file,l,opts={}) {
+  const issues=[];const add=(level,code,msg)=>issues.push({level,code,msg});const err=(code,msg)=>add('error',code,msg);
+  const result=()=>({file:rel(file),id:l?.id||null,tier:l?.source?.tier||null,issues});
+  if(!l||typeof l!=='object'||Array.isArray(l)){err('schema.lesson','lesson must be an object');return result();}
+  for(const k of ['id','kind','title','minutes','points','doc','terms','questions','phrases','cloze','sentence','build','say','background','source','traps'])if(l[k]==null)err('schema.missing',k+' missing');
+  if(issues.length)return result();
+  if(!['official','company','guide'].includes(l.kind))err('schema.kind','kind must be official/company/guide');
+  if(!/^[a-z0-9-]+$/.test(l.id)||typeof l.title!=='string'||!l.title)err('schema.identity','id/title invalid');
+  for(const k of ['doc','terms','points','cloze','sentence','build','say','background','source'])if(typeof l[k]!=='object'||Array.isArray(l[k]))err('schema.type',k+' must be an object');
+  if(issues.some(i=>i.code==='schema.type'))return result();
+  for(const [name,block,fields] of [['points',l.points,['read','learn','say']],['doc',l.doc,['title','meta']],['sentence',l.sentence,['intro']],['build',l.build,['prompt','right','wrong']],['say',l.say,['lead']],['background',l.background,['title']]])for(const k of fields)if(typeof block[k]!=='string'||!block[k])err('schema.missing',name+'.'+k+' missing');
+  if(!Array.isArray(l.say.frames)||l.say.frames.length!==3||l.say.frames.some(s=>typeof s!=='string'||!s))err('say.frames','3 non-empty sentence frames required');
+  if(!Array.isArray(l.background.paras)||!l.background.paras.length||l.background.paras.some(s=>typeof s!=='string'||!s))err('background.paras','background paragraphs required');
+  if(!Number.isFinite(l.minutes)||l.minutes<=0)err('schema.minutes','minutes must be positive');
+  for(const k of (l.kind==='guide'?['institution','title','published','tier']:['institution','title','published','url','tier','evidence']))if(typeof l.source[k]!=='string'||!l.source[k])err('source.missing','source.'+k+' missing');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(l.source.published))err('source.date','published must be YYYY-MM-DD');
+  const priv=rel(file).startsWith('content/private/');const tier=l.source.tier;
+  if(!['R0','R0d','R1','R2','R3'].includes(tier))err('rights.tier','unknown tier');
+  if(KINDS[l.kind] && tier!==KINDS[l.kind])err('rights.kind',l.kind+' requires '+KINDS[l.kind]);
+  if(!priv&&!publicAllowed(l))err('rights.location',tier+' in content/shelf requires an approved record with by/date');
+  if(['R1','R0d'].includes(tier)&&!Object.hasOwn(l.source,'approval')&&!(priv&&opts.approval))err('rights.approval',tier+' requires approval metadata');
+  if(opts.channel==='public_web'&&!publicAllowed(l))err('channel.denied',tier+' cannot enter public_web without approval');
+  const traps=Array.isArray(l.traps)?l.traps:[l.traps.primary,...(l.traps.secondary||[])];
+  if(!traps.length||traps.some(t=>!validTrap(t)))err('traps.invalid','unknown lesson trap');
+  const sentences=Array.isArray(l.doc.sentences)?l.doc.sentences:[];const ids=new Set(sentences.map(s=>s?.id));
+  if(!sentences.length||ids.size!==sentences.length||sentences.some(s=>!/^S\d+$/.test(s?.id)||typeof s?.text!=='string'||!s.text))err('doc.sentences','unique sentence ids and text required');
+  if(!l.doc.title||!l.doc.meta||!(typeof l.doc.band==='string'||Array.isArray(l.doc.band)&&l.doc.band.every(s=>typeof s==='string')))err('doc.fields','title, meta and string/array band required');
+  let ev=null;if(l.kind!=='guide')try{ev=evidenceFor(l,file,opts);}catch(e){err('evidence.missing',e.message);}
+  if(ev){
+    if(ev.rights_tier!==tier)err('rights.mismatch','snapshot tier differs');
+    const body=norm(ev.units.map(u=>u.text).join(' '));let end=0;
+    for(let i=0;i<sentences.length;i++){
+      const s=sentences[i],text=norm(s.text);const at=body.indexOf(text,end);
+      if(!text||at<0){err('passage.verbatim',s.id+' not found in source order');continue;}
+      const gap=body.slice(end,at).trim();
+      if(s.omit_before===true&&!gap)err('passage.omission',s.id+' marks an omission but no text was omitted');
+      // Leading/trailing omissions need not be tagged; between excerpt sentences every gap must be marked.
+      if(i>0&&s.omit_before!==true&&gap)err('passage.omission',s.id+' has unmarked intervening source text: '+gap.slice(0,100));
+      end=at+text.length;
+    }
+  }
+  const used=new Set();for(const s of [...sentences,{id:'headline',text:l.doc.headline||''}])for(const m of s.text.matchAll(/\[\[([^|\]]+)\|([^\]]+)\]\]/g)){used.add(m[1]);if(!Object.hasOwn(l.terms,m[1]))err('terms.undefined',s.id+': '+m[1]);}
+  for(const [key,v]of Object.entries(l.terms)){if(!Array.isArray(v)||v.length!==3||v.some(x=>typeof x!=='string'||!x))err('terms.shape',key+' requires [term, en, zh]');if(!used.has(key))add('warn','terms.unused',key+' unused');}
+  if(!Array.isArray(l.questions)||l.questions.length!==3)err('questions.count','exactly 3 questions required');
+  for(const q of Array.isArray(l.questions)?l.questions:[]){
+    for(const k of ['id','label','prompt'])if(typeof q[k]!=='string'||!q[k])err('questions.field',k+' missing');
+    for(const k of ['options','feedback'])if(Array.isArray(q[k])&&q[k].some(s=>typeof s!=='string'||!s))err('questions.field',q.id+': '+k+' requires non-empty strings');
+    if(!Array.isArray(q.options)||q.options.length!==3)err('questions.options',q.id+': exactly 3 options');
+    if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options?.length)err('questions.answer',q.id+': invalid answer');
+    if(!Array.isArray(q.feedback)||q.feedback.length!==3)err('questions.feedback',q.id+': 3 feedback entries');
+    if(!Array.isArray(q.traps)||q.traps.length!==q.options?.length)err('questions.traps',q.id+': trap count');
+    else q.traps.forEach((t,i)=>{if(i===q.answer?t!==null:!validTrap(t))err('questions.traps',q.id+' option '+(i+1)+': correct trap must be null; wrong traps T01–T20/lang:');});
+    if(!Array.isArray(q.evidence)||!q.evidence.length||q.evidence.some(id=>!ids.has(id)))err('questions.evidence',q.id+': unknown sentence');
+    if(!(q.main===null||typeof q.main==='boolean'||validTrap(q.main)))err('questions.main',q.id+': main must be boolean or trap id');
+  }
+  if(!Array.isArray(l.phrases)||l.phrases.length!==6)err('phrases.count','exactly 6 expressions required');
+  for(const p of Array.isArray(l.phrases)?l.phrases:[]){
+    const refs=String(p.from||'').match(/\bS\d+\b/g)||[];
+    if(!refs.length||refs.some(id=>!ids.has(id)))err('phrases.from',p.key+': unknown/missing sentence');
+    const text=sentences.filter(s=>refs.includes(s.id)).map(s=>s.text).join(' ');
+    if(!phraseIn(text,p.phrase))err('phrases.absent',p.key+': fixed expression fragments not found in referenced sentences');
+    // E-012 accepts bare sentence ids; when R010 provides source quotes, validate every fragment too.
+    const fullText=norm([l.doc.headline||'',...sentences.map(s=>s.text)].join(' '));
+    for(const m of String(p.from||'').matchAll(/“([^”]+)”/g))for(const fragment of m[1].split('…').map(norm).filter(Boolean))if(!fullText.includes(fragment))err('phrases.quote',p.key+': quoted source fragment absent: '+fragment);
+    if(reportWords(String(p.phrase).replace(/\[[^\]]*\]/g,'x')).length>6)err('phrases.length',p.key+': expression longer than 6 words');
+    for(const k of ['key','phrase','mean','from','use','watch'])if(typeof p[k]!=='string'||!p[k])err('phrases.field',k+' missing');
+  }
+  if(l.phrases.some?.(p=>Object.hasOwn(p,'cat'))&&new Set(l.phrases.map(p=>p.cat).filter(Boolean)).size<4)err('phrases.categories','at least 4 categories required');
+  if(!Array.isArray(l.cloze.items)||l.cloze.items.length!==6)err('cloze.count','exactly 6 cloze items required');
+  for(const c of Array.isArray(l.cloze.items)?l.cloze.items:[])if(!Array.isArray(c.options)||!c.options.includes(c.answer))err('cloze.answer','answer must be an option');
+  const chunks=l.sentence.chunks;
+  // Strictest rule supported by both source shapes: the ordered chunks, separated only by
+  // whitespace, must exactly equal ONE complete doc sentence after the same quote/space normalization.
+  if(!Array.isArray(chunks)||!chunks.length||chunks.some(c=>typeof c.t!=='string'||!c.t)||!sentences.some(s=>norm(s.text)===norm((chunks||[]).map(c=>c.t).join(' '))))err('sentence.coverage','ordered chunks must cover one full source sentence exactly');
+  const b=l.build,n=Array.isArray(b.pieces)?b.pieces.length:0;
+  if(!n||b.pieces.some(p=>typeof p!=='string'||!p))err('build.pieces','non-empty string pieces required');
+  if(!n||!permutation(b.order,n))err('build.order','order must be a permutation of piece indexes');
+  const answers=buildAnswers(b);
+  if(!Array.isArray(b.accept)||!answers.length)err('build.accept','accepted answers required');
+  for(let i=0;i<answers.length;i++){
+    const raw=b.accept[i],a=answers[i];
+    if(!Array.isArray(raw)||raw.some(x=>typeof x!==typeof raw[0])||typeof raw[0]==='number'&&!permutation(raw,n)||!same([...a].sort(),[...(b.pieces||[])].sort()))err('build.accept','each accept must use every piece once, as indexes or strings');
+  }
+  // order is always the initial display order, irrespective of accept's element type.
+  if(permutation(b.order,n)&&answers.some(a=>same(a,b.order.map(i=>b.pieces[i]))))err('build.initial_correct','initial order already equals an accepted answer');
+  if(!Array.isArray(l.say.answer)||l.say.answer.length!==3)err('say.count','3 answer sentences required');
+  if(!Array.isArray(l.say.checks)||l.say.checks.length!==3)err('say.checks','3 self-checks required');
+  const said=(l.say.answer||[]).join(' '),matched=(l.phrases||[]).filter(p=>phraseIn(said,p.phrase));
+  if(matched.length<2)err('say.phrases','model answer uses fewer than 2 expressions: '+matched.map(p=>p.key).join(', '));
+  englishWalk(l,(s,keys)=>{
+    if(!isChineseField(keys)&&cjk.test(s))err('lang.cjk_in_en',keys.join('.')+' contains Chinese');
+    if(forbidden.test(s))err('copy.forbidden',keys.join('.')+' contains a banned phrase or emoji');
+    if(fiction.test(s))err('copy.fiction',keys.join('.')+' contains fictional-example wording');
+  });
+  if(l.kind==='guide'){
+    const rawReport=l.report_text||l.source.report_text;
+    const report=typeof rawReport==='string' && !rawReport.startsWith('content/private/')?path.posix.join('content/private',rawReport):rawReport;
+    let text=null;
+    // Reject traversal, symlink escape and external paths before opening anything.
+    const target=typeof report==='string'?path.resolve(ROOT,report):'';
+    if(!report||path.isAbsolute(rawReport)||rawReport.startsWith('content/')&&!rawReport.startsWith('content/private/')||rawReport.startsWith('tmp/')||!report.startsWith('content/private/')||!target.startsWith(path.join(ROOT,'content/private')+path.sep))err('guide.report_text','report_text must point inside content/private/');
+    else try{
+      if(opts.reportLoader)text=opts.reportLoader(report);
+      else{if(!fs.realpathSync(target).startsWith(fs.realpathSync(path.join(ROOT,'content/private'))+path.sep))throw Error('symlink escape');text=fs.readFileSync(target,'utf8');}
+      if(typeof text!=='string'||!text.trim())throw Error('empty report');
+    }catch(e){err('guide.report_text','report text missing/unreadable: '+e.message);}
+    const docStrings=[];englishWalk(l.doc,s=>docStrings.push(clean(s)));
+    const teaching=[...sentences.map(s=>clean(s.text)),...docStrings].join(' ');
+    if(text){const tw=words(teaching),rw=words(text);const report9=new Set();for(let i=0;i+9<=rw.length;i++)report9.add(rw.slice(i,i+9).join(' '));
+      const compact=rw.join('');let overlap=false;
+      for(let i=0;i+9<=tw.length;i++){const nine=tw.slice(i,i+9);if(report9.has(nine.join(' '))||compact.includes(nine.join(''))){overlap=true;break;}}
+      if(longestSharedRun(teaching,text).length>8)overlap=true;
+      if(overlap)err('guide.overlap','guide has a run of at least 9 words shared with report (also checked without spaces)');
+    }
+    // Also inspect the rest of the guide's English teaching text for ratings.
+    const all=[];englishWalk(l,(s,k)=>{if(!isChineseField(k)&&k[0]!=='source'&&k[0]!=='report_text'&&k[0]!=='public_reports')all.push(s);});
+    if(RATING.test([...all,l.source.title||''].join(' '))){
+      const reports=l.public_reports||l.source.public_reports;
+      if(!publicReportsOk({public_reports:reports}))err('guide.public_reports','rating/target needs public_reports with outlet, date, url');
+    }
+  }
+  // Only explicit, mechanical equality conversions are inferred. Broader economic claims stay gaps.
+  const text=JSON.stringify(l);const conversion=/1\/4\s+percentage point\s*(?:=|equals|is)\s*([\d.]+)\s+percentage point/gi;let m;
+  while((m=conversion.exec(text)))if(Math.abs(Number(m[1])-0.25)>1e-10)err('numbers.conversion','1/4 percentage point must equal 0.25 percentage point');
+  const byNote=text.match(/raised by\s*([\d.]+)\s*point to\s*([\d.]+)[–-]([\d.]+)%/i);
+  if(byNote&&sentences.some(s=>s.text.includes('by 1/4 percentage point to 3-3/4 to 4 percent'))&&[Number(byNote[1]),Number(byNote[2]),Number(byNote[3])].some((v,i)=>v!==[0.25,3.75,4][i]))err('numbers.conversion','FOMC fraction conversion must be 0.25 point to 3.75–4%');
+  add('gap','numbers.context','Units, dates, attribution and non-mechanical numerical/economic claims still need human review.');
+  return result();
+}
+function collectFiles(args=[]) {return args.length?args.map(f=>path.resolve(f)):DIRS.flatMap(d=>fs.existsSync(path.join(ROOT,d))?fs.readdirSync(path.join(ROOT,d)).filter(f=>f.endsWith('.json')).sort().map(f=>path.join(ROOT,d,f)):[]);}
+function checkContainer(file,data,opts={}) {
+  const issues=[];const add=(code,msg)=>issues.push({level:'error',code,msg});
+  if(data?.schema!=='shelf/v1.1-en')add('schema.version','schema must be shelf/v1.1-en');
+  if(!data?.shelf?.id||!data.shelf.title||!data.shelf.intro||!Array.isArray(data.lessons)||!data.lessons.length)add('schema.container','shelf id/title/intro and non-empty lessons required; trap_names is optional');
+  if(data?.trap_names)englishWalk(data.trap_names,(s,k)=>{if(cjk.test(s))add('lang.cjk_in_en','trap_names.'+k.join('.'));if(forbidden.test(s)||fiction.test(s))add('copy.forbidden','trap_names.'+k.join('.'));});
+  if(data?.shelf)englishWalk(data.shelf,(s,k)=>{if(!isChineseField(k)&&cjk.test(s))add('lang.cjk_in_en','shelf.'+k.join('.'));if(forbidden.test(s)||fiction.test(s))add('copy.forbidden','shelf.'+k.join('.'));});
+  if(issues.length)return [{file:rel(file),id:null,tier:null,issues}];
+  return data.lessons.map(l=>{let r;try{r=checkLesson(file,l,{...opts,approval:data.approval});}catch(e){r={file:rel(file),id:l?.id||null,tier:l?.source?.tier||null,issues:[{level:'error',code:'schema.type',msg:e.message}]};}if(l.shelf&&l.shelf!==data.shelf.id)r.issues.push({level:'error',code:'shelf.id',msg:'lesson shelf differs from container'});return r;});
+}
+function checkFiles(files=collectFiles(),opts={}) {
+  const results=[];const seen=new Set();
+  for(const file of files){try{results.push(...checkContainer(file,json(file),opts));}catch(e){results.push({file:rel(file),id:null,tier:null,issues:[{level:'error',code:'json',msg:e.message}]});}}
+  for(const r of results){if(r.id&&seen.has(r.id))r.issues.push({level:'error',code:'id.duplicate',msg:r.id});if(r.id)seen.add(r.id);}
+  const count=level=>results.reduce((n,r)=>n+r.issues.filter(i=>i.level===level).length,0);
+  return {results,totals:{lessons:results.length,errors:count('error'),warns:count('warn'),gaps:count('gap')}};
+}
+function main(argv){let out=null,quiet=false;const files=[],opts={};for(let i=0;i<argv.length;i++){if(argv[i]==='--json')out=argv[++i];else if(argv[i]==='--quiet')quiet=true;else if(argv[i]==='--channel')opts.channel=argv[++i];else files.push(argv[i]);}const report=checkFiles(collectFiles(files),opts);for(const r of report.results){const count=l=>r.issues.filter(i=>i.level===l).length;console.log(`${count('error')?'FAIL':'ok  '} ${String(r.id).padEnd(28)} ${String(r.tier).padEnd(3)} error ${count('error')} warn ${count('warn')} gap ${count('gap')}  ${r.file}`);if(!quiet)for(const i of r.issues)console.log(`       [${i.level}] ${i.code}: ${i.msg}`);}console.log(`lessons ${report.totals.lessons} · error ${report.totals.errors} · warn ${report.totals.warns} · gap ${report.totals.gaps}`);if(out)fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');return report.totals.errors?1:0;}
+module.exports={ROOT,trapNames,TRAP_NAMES,approved,publicAllowed,longestSharedRun,publicReportsOk,RATING,FICTIONAL,clean,norm,words,phraseIn,permutation,buildAnswers,checkLesson,checkContainer,checkFiles,collectFiles};
+if(require.main===module)process.exitCode=main(process.argv.slice(2));
