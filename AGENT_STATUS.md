@@ -10,7 +10,7 @@
 
 本轮维护者：Claude（Claude 应用会话，经 Desktop Commander 在本机执行）
 
-当前状态：E-012、E-014、E-015 已验收。书架 6 课 0 error；检查器测试 91/91；页面检查 132/132；学习流程检查 192/192；已分来源本地提交。Codex 额度用完（E-014 末尾报 workspace out of credits），续费前不派 Codex。
+当前状态：E-012、E-014、E-015 已验收；书架 6 课 0 error，已分来源本地提交。Codex CLI 已按用户同意升到 0.163.0（ChatGPT 账号；0.134 不支持可用模型），试跑通过；E-013（第二版）、E-016、E-019 三个 Codex 会话运行中。
 
 状态文件写入者：Claude 应用会话 claude-39（C-007、C-008），收尾时释放
 
@@ -46,8 +46,9 @@
 |---|---|---|---|---|
 | C-007 | 两组导读课：大摩 9-16 FOMC 点评（配 m01、m02）、大摩 8-21 沃尔玛点评（配 c01）；原文精读课只记位置 | Claude 应用会话 claude-39（“项目优化设计”） | IN_PROGRESS | 用户 21:2x 在该会话回复“使用电脑，利用好研报数据库”，即接手其上一条提出的真实研报课；成课放 `content/private/shelf/`，approval pending，交用户审。另一会话请勿并行写同一课 |
 | C-008 | 研报数据库只读接入与全库表达统计 | Claude 应用会话 claude-39 | IN_PROGRESS | `scripts/library/db_readonly.py`：sandbox-exec 禁写外接盘 + mode=ro，前后核对三文件大小与 mtime；只出汇总 |
-| E-013 | 第 01 期两段（T06、T18）按书架格式成课 | Codex | BLOCKED | Codex 额度用完；P-020 已改课型 |
-| E-016 | 原文精读课：按位置在本机从 PDF 取原文，只进私有构建 | Codex | BACKLOG | 等 Codex 续费；字段由 C-007 先定 |
+| E-013 | 第 01 期两段（T06、T18）按书架格式成课（第二版） | Codex（运行目录 E-013b） | IN_PROGRESS | 任务卡 `tmp/codex_runs/E-013b/task_card.md`；不构建，交 Claude 统一构建 |
+| E-016 | 原文精读课：按位置在本机从 PDF 取原文，只进私有构建 | Codex | IN_PROGRESS | 字段已由 C-007 定（close_reading/v1，样例 p-m04-ms-fomc.json）；任务卡在 `tmp/codex_runs/E-016/` |
+| E-019 | 研报数据库覆盖对账 + db_readonly 回归测试 | Codex | IN_PROGRESS | 只读、不读正文；任务卡在 `tmp/codex_runs/E-019/` |
 | E-009 | 3 位目标学生试学公开版书架，收回学习回执 | 用户 | READY | 每人约 15 分钟加 5 分钟访谈 |
 | E-010 | 从课程数据生成小红书卡片和网盘 PDF | Codex | BACKLOG | 等 P-003、P-014–P-017 |
 | E-011 | 真机核查：iPhone Safari、微信内置浏览器 | Codex 或用户 | BACKLOG | 用公开版书架页走一遍 |
@@ -61,7 +62,10 @@ E-012、E-014、E-015 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Claude 应用会话 claude-39 | C-007、C-008 | `content/private/shelf/guides_*.json`、`content/private/library/db_*`、`scripts/library/db_readonly.py`、`scripts/library/db_phrase_stats.py`、`docs/library/研报数据库只读接入_2026-10-21.md`、`docs/reviews/研报导读C-007记录_2026-10-21.md`、`content/private/build/`、`tmp/claude_runs/claude-39/`、本看板与 `logs/rounds.md` 追加 | 收尾回报后释放 |
+| Claude 应用会话 claude-39 | C-007、C-008 | `content/private/shelf/guides_*.json`、`content/private/close_reading/*.json`、`content/private/library/db_*`、`scripts/library/db_readonly.py`、`scripts/library/db_phrase_stats.py`、`docs/library/研报数据库只读接入_2026-10-21.md`、`docs/reviews/研报导读C-007记录_2026-10-21.md`、`content/private/build/`、`tmp/claude_runs/claude-39/`、本看板与 `logs/rounds.md` 追加 | 收尾回报后释放 |
+| Codex E-013b | E-013 | `content/shelf/macro_lessons.json`（只追加 m05、m06）、`content/evidence/EV-fomc-202607-mpr*.json`、第01期迁移记录（追加）、测试临时目录 | 回报后释放 |
+| Codex E-016 | E-016 | `scripts/private/`、`content/private/close_reading/build/` | 回报后释放 |
+| Codex E-019 | E-019 | `scripts/library/db_coverage.py`、`test_db_readonly.py`、`db_readonly.py`（仅测试所需最小改动）、`content/private/library/db_coverage.json`、`docs/library/研报数据库覆盖对账_2026-10-21.md` | 回报后释放 |
 
 ## 等你决定
 
@@ -71,4 +75,4 @@ E-012、E-014、E-015 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001
 
 1. 用户指定 C-007 由哪个 Claude 会话做；做的会话先在此登记，再写课，成课放私有目录交你审。
 2. 你：定 P-019；按需续费 Codex；批准 P-022、P-025、P-027 后，对应内容才进公开页。
-3. Codex 续费后：E-013、E-016、E-010、E-011。
+3. Codex 运行中：E-013、E-016、E-019，回报后由 Claude 验收；之后再排 E-010、E-011。
