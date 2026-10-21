@@ -13,12 +13,13 @@
 | [D-005](./D-005-english-first.md) | 学习界面英文为主，中文按需展开 | accepted | 2026-10-21 |
 | [D-006](./D-006-three-lines.md) | 学员产品、后台制作台、个人学习三条线分开 | accepted | 2026-10-21 |
 | [D-007](./D-007-trap-curriculum.md) | 课程单位是误读点；v0.2 学习回路是不变量 | accepted | 2026-10-21 |
-| [D-008](./D-008-rights-tiers.md) | 公开内容只用 R2/R3；研报库退到幕后 | accepted | 2026-10-21 |
+| [D-008](./D-008-rights-tiers.md) | 素材权利分级与出口门禁；内容定位已由 D-015 更新，公开导读按 D-014 补充 | accepted（部分更新） | 2026-10-21 |
 | [D-009](./D-009-no-fake-attribution.md) | 清理署名真实机构的虚构示例 | accepted | 2026-10-21 |
 | [D-010](./D-010-studio-freeze.md) | Studio 冻结新功能，模块不删除 | accepted | 2026-10-21 |
 | [D-011](./D-011-process.md) | 协作精简、每轮本地提交、Gemini 暂停 | accepted | 2026-10-21 |
 | [D-012](./D-012-rag-db.md) | 研报库数据库只读核验，迁移前禁止写入 | accepted | 2026-10-21 |
 | [D-014](./D-014-research-guides.md) | 继续做真实研报公开导读；个股研报三篇一组；每篇 3 题、6 表达、6 填空 | accepted | 2026-10-21 |
+| [D-015](./D-015-report-core.md) | 用户 U 盘数据库中的真实外资投行研报是核心学习内容与项目特色；官方/公司材料配套 | accepted | 2026-10-21 |
 | D-013b | 导读等“我们的转述”属 R0d 派生等级，检查器通过、用户逐篇批准后可公开；研报原文只放 `content/private/`（原文在《外资研报使用方案》§5，随 [D-014](./D-014-research-guides.md) 确认） | accepted | 2026-10-21 |
 
 ## 待用户决定

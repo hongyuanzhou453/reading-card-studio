@@ -1,6 +1,14 @@
 # 内容目录
 
+核心学习内容来自用户 U 盘数据库中的真实外资投行研报，源库为 `/Volumes/NAMEZY/外资研报/`，按 [D-015](../docs/decisions/D-015-report-core.md)执行。选题、原文阅读、表达与论证练习从实际研报出发；官方报告和公司披露用于配套理解与核对。
+
 这里保存课程输入与证据；生成页面放在 `deliverables/web/` 或私有构建目录。任务归属和批准状态以[看板](../AGENT_STATUS.md)与[决策登记](../docs/decisions/README.md)为准。
+
+## 真实研报学习入口
+
+研报导读的本机内部页面在 `private/build/shelf_macro_internal_v0_1.html` 和 `private/build/shelf_companies_internal_v0_1.html`。来源与核对证据见[研报导读 C-007 记录](../docs/reviews/研报导读C-007记录_2026-10-21.md)；课程和题目完成状态查根看板。
+
+原文精读定位在 `private/close_reading/`，通过[本机取文工具](../scripts/private/README.md)生成私有原文段落。先用[只读数据库工具](../docs/library/研报数据库只读接入_2026-10-21.md)检索、定位报告；数据库未覆盖的材料按对应 PDF 取文，不改源库。
 
 ## 数据放在哪里
 
