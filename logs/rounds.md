@@ -169,3 +169,32 @@
 - 协调问题：R010 另一会话的暂存包 `tmp/r010/` 在 E-012 开工前已存在，Claude 没先检查，E-012 因此重写了检查器和页面；E-014 已合并，页面用 R010 模板，检查器用 E-012 版。
 - Codex 额度：E-014 末尾报 workspace out of credits；续费前不派 Codex。
 - 提交：主仓库按来源分 4 个提交（R010 claude 原件、R011 claude 决定、R011 codex、R011 claude 验收），私有仓库 3 个；未合并 master，未 push。
+
+## R011 · Claude claude-39：C-007 导读、C-008 研报数据库、派发并验收 E-013/E-016/E-019（2026-10-21，Asia/Seoul）
+
+- Agent 实际身份：Claude 应用会话（本机名 claude-39；配置模型 claude-opus-5-5，实际服务模型未核实），经 Desktop Commander 在本机执行；用户在该会话指示“使用电脑，利用好我的研报数据库”，随后“交给 codex 一些合适的任务”。
+- 结果：C-008 DONE；C-007 REVIEW（两篇导读等用户逐篇批准，精读题另立 C-009）；E-013（第二版）、E-016、E-019 由 Claude 验收 DONE。
+- 做了什么：
+  - 研报数据库只读接入：`sandbox-exec` 禁写外接盘、`mode=ro`、`query_only`，前后核对三文件大小和 mtime。全库表达统计 22,138 篇，用时 114 秒。说明见 [研报数据库只读接入](../docs/library/研报数据库只读接入_2026-10-21.md)。
+  - 两篇摩根士丹利导读（m04、c02，R0d，私有）。和研报最长连续重合分别为 7、5 词。评级和目标价按 P-019 保守做法处理，只写已公开报道且带日期的事实。
+  - 两份私有精读锚点（close_reading/v1）。
+  - Codex CLI 经用户同意升到 0.163.0，三张任务卡并行派发（`tmp/codex_runs/{E-013b,E-016,E-019}/`）。
+  - 验收时改写 m05/m06 共 11 道填空题干；`check_shelf_browser.cjs` 的课数断言改为读页面数据，新增 6 项导读检查。
+- 验证（本机终端）：check_shelf 10 课 0 error；test_check_shelf 95/95；check_lessons 7 课 0 error；test_check_lessons 28/28；build_shelf 通过（公开版不含导读）；check_shelf_browser 175/175；check_shelf_learner 300/300；E-016 测试 25/25 和两份取文；E-019 测试 11/11；数据库三文件前后不变。详见 [研报导读 C-007 记录](../docs/reviews/研报导读C-007记录_2026-10-21.md)。
+- 未验证 / 剩余：两篇私有精读课的题目未写；真机（手机）未看；P-019、P-025、P-027 未决。
+- 协作：另一 Claude 会话（01HuC7…）同时做了 F-08–F-13 裁定和书架提交（eb8d823），并为避免重复暂时放开 C-007；本会话按用户指示认领（a0cf607），无重复写课。
+- 需要用户决策：两篇导读能否公开（D-014）；P-019。
+- 文件占用已释放：yes。
+
+## R011 · E-013（第二版，Codex，运行目录 E-013b）
+
+- 结果：DONE（Claude 验收）。m05-mpr-inflation（T06）、m06-mpr-financial（T15，不硬套 T18）；快照 `EV-fomc-202607-mpr`，A、B 逐字匹配；迁移记录追加第二版一节。Codex 自测：check_shelf 0 error、test_check_shelf 94/94、check_lessons 0 error、28/28。
+- Claude 修订：11 道填空题干改为自然句子，选项与答案不变。
+
+## R011 · E-016（Codex）
+
+- 结果：DONE（Claude 验收）。`scripts/private/extract_passages.py`（pdftotext 按页取文、sha256 和页数校验、锚点唯一性、沙箱防写、正文只写私有 build）、测试 25 项、README。Claude 在沙箱外复跑：测试通过，两份锚点文件取文成功。
+
+## R011 · E-019（Codex）
+
+- 结果：DONE（Claude 验收）。`db_coverage.py`：元数据 34,229、在库 26,069、缺 8,160，全在 2026 年目录；数据库独有 0。`test_db_readonly.py` 共 11 项，Codex 沙箱内跳过 1 项；Claude 在沙箱外复跑 11/11。只读元数据列，三文件不变。

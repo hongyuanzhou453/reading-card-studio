@@ -57,14 +57,16 @@ async function main(argv=process.argv.slice(2)) {
   }
   const noFiction = async (page, where) => { const t = await page.innerText('body'); check(where + ': no fictional wording', !/fictional|practice note|虚构/i.test(t), (t.match(/.{0,40}(fictional|practice note|虚构).{0,40}/i) || [''])[0]); };
 
+  const macro = payload(preview), N = macro.lessons.length, PAIRS = new Set(macro.lessons.map(l => l.pair)).size;
+  const lastId = macro.lessons[N - 1].id;
   const { page } = await open({ viewport: { width: 1280, height: 900 } });
   check('title', (await page.title()) === 'Macro & Markets Shelf');
-  check('shelf: three lesson cards in two pairs', (await page.locator('.lcard').count()) === 3 && (await page.locator('.pair').count()) === 2);
-  check('shelf: progress line', (await page.textContent('#shelf-progress')).startsWith('0 of 3 lessons done · 3 of 20 planned'), await page.textContent('#shelf-progress'));
+  check(`shelf: ${N} lesson cards in ${PAIRS} pairs`, (await page.locator('.lcard').count()) === N && (await page.locator('.pair').count()) === PAIRS);
+  check('shelf: progress line', (await page.textContent('#shelf-progress')).startsWith(`0 of ${N} lessons done · ${N} of 20 planned`), await page.textContent('#shelf-progress'));
   const chips = await page.locator('.filters .chip').evaluateAll(b => b.map(x => x.dataset.filter).join(','));
   check('filters: only kinds on the shelf (all, official, todo)', chips === 'all,official,todo', chips);
   await page.click('[data-filter="official"]');
-  check('filter: official texts', (await page.locator('.lcard.k-official').count()) === 3);
+  check('filter: official texts', (await page.locator('.lcard.k-official').count()) === macro.lessons.filter(l => l.kind === 'official').length);
   await page.click('[data-filter="all"]');
   check('shelf intro and coming-next line', (await page.textContent('#app')).includes('two original texts on the same event') && (await page.textContent('.planned')).startsWith('Coming next on this shelf'));
   await noFiction(page, 'shelf');
@@ -114,9 +116,9 @@ async function main(argv=process.argv.slice(2)) {
 
   await page.click('.lesson-nav a.ghost');
   await page.waitForSelector('#shelf-progress');
-  check('shelf shows lesson 1 done', (await page.textContent('#shelf-progress')).startsWith('1 of 3 lessons done') && (await page.locator('[data-lesson="m01-fomc"] .status-done').count()) === 1);
+  check('shelf shows lesson 1 done', (await page.textContent('#shelf-progress')).startsWith(`1 of ${N} lessons done`) && (await page.locator('[data-lesson="m01-fomc"] .status-done').count()) === 1);
   await page.click('[data-filter="todo"]');
-  check('filter: not done yet', (await page.locator('.lcard').count()) === 2);
+  check('filter: not done yet', (await page.locator('.lcard').count()) === N - 1);
 
   await page.goto(file + '#m02-sep');
   await page.waitForSelector('#lesson-title');
@@ -134,7 +136,12 @@ async function main(argv=process.argv.slice(2)) {
   for (const t of ['Sales in September were', 'up 0.8%', 'from the previous month', 'and up 6.3%', 'from a year earlier.']) await page.click(`.piece:has-text("${t}")`);
   await page.locator('.build button.primary').click();
   check('lesson 3 build correct', (await page.locator('.build .feedback').getAttribute('data-correct')) === 'true');
-  check('lesson 3 is last: no next link', (await page.locator('.lesson-nav a.primary').count()) === 0);
+  check('lesson 3 links on unless it is last', (await page.locator('.lesson-nav a.primary').count()) === (lastId === 'm03-retail' ? 0 : 1));
+  await page.goto(file + '#' + lastId);
+  await page.waitForSelector('#lesson-title');
+  check('last lesson: no next link', (await page.locator('.lesson-nav a.primary').count()) === 0);
+  await page.goto(file + '#m03-retail');
+  await page.waitForSelector('#lesson-title');
   await page.click('details.bg summary');
   check('optional background opens', (await page.textContent('details.bg')).includes('advance estimate'));
   const foot2 = await page.textContent('footer.foot');
@@ -178,6 +185,15 @@ async function main(argv=process.argv.slice(2)) {
       check(data.shelf.id + ': internal warning visible', await page.locator('#internal-warning').isVisible() && await page.textContent('#internal-warning') === '内部预览，含未批准材料');
       if (data.shelf.id === 'companies') check('internal includes pending Walmart', data.lessons.some(l => l.id === 'c01-walmart-q2'));
       if (data.shelf.id === 'tech-industry') check('internal includes pending IonQ alongside DARPA', data.lessons.length === 2 && data.lessons.some(l => l.id === 'ionq-qbi-stage-c-release' && l.source.approval === 'pending'));
+      // C-007 research guides: internal only while approval is pending (D-014); footer names the bank and the public report.
+      for (const g of data.lessons.filter(l => l.kind === 'guide')) {
+        await page.goto(pathToFileURL(path.resolve(filename)).href + '#' + g.id);
+        await page.waitForSelector('#lesson-title');
+        const gfoot = await page.textContent('footer.foot'), geyebrow = await page.textContent('.eyebrow');
+        check(`internal ${g.id}: shown as a research guide with the paraphrase footer`, geyebrow.includes('Research guide') && gfoot.includes('Our paraphrase of ' + g.source.institution) && gfoot.includes('not reproduced'), gfoot);
+        check(`internal ${g.id}: footer lists the dated public report`, (g.source.public_reports || []).every(r => gfoot.includes(r.outlet + ', ' + r.date)), gfoot);
+        check(`internal ${g.id}: approval still pending`, g.source.approval && g.source.approval.status === 'pending');
+      }
     }
     await phone.goto(pathToFileURL(path.resolve(filename)).href);
     check('390px '+data.meta.variant+'/'+data.shelf.id+' shelf: no horizontal scroll', await phone.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth));
