@@ -265,3 +265,21 @@
 - 接手：Claude 按 CLAUDE.md 与对齐记录重读；未来夜间开工取新轮次。E-023 工具可先验收草稿兼容，C-009 最终必须 --require-complete 及真实页完整闭环。未向 Claude 聊天发送消息，也未改计时器脚本/进程、Claude Scheduled、系统配置、课程/源码/构建或私有子仓库。
 - 验证与限制：59 份 Markdown、298 个本地链接、1 个标题锚点通过；看板 78 行；git diff --check 通过；三份本地任务卡的新决定引用/轮次/删除边界/3/6/6 契约一致性通过，SHA-256 记入对齐记录；E-022/E-023 仍未启动，私有仓库 main 干净。不将 R011/R012 的内容或浏览器测试作为本轮结果。下一轮任务实际执行尚待发生。
 - 文件占用与状态写入权已释放：yes。仅本地提交本轮主仓库文件，不 push、不合并 master；三份 tmp 任务卡因既有忽略规则留在本机。
+
+## R015 · E-025 Codex 夜间延后任务卡（2026-10-22 00:20，Asia/Seoul）
+
+- 实际执行者：Codex 桌面本会话 / model unknown，执行兼协调；Payload type: Task Card，可执行 yes；无子 Agent。用户直接授权：“把codex的任务也安排到2：57之后，额度重置之后执行任务”。
+- 目标：E-022/E-023 改为 2026-10-22 03:00（Asia/Seoul）启动，晚于工具核实的 02:57:27 重置；更换原 02:03 计时器，并防止 Claude 02:05 的缺 pid 兜底提前启动。
+- 允许修改：AGENT_STATUS.md、logs/rounds.md、CLAUDE.md、docs/decisions/D-016-student-originals-night-batch.md、docs/reviews/Claude工作对齐_2026-10-22.md；tmp/codex_runs/R013-claude/{timer.sh,timer.pid,timer.log,plan.md}、tmp/codex_runs/launch_batch.sh、tmp/codex_runs/E-022/task_card.md、tmp/codex_runs/E-023/task_card.md。允许停止经 PID/命令核实的旧 timer 并后台启动替代 timer；不删除文件。
+- 范围：只改既有本地排程，不新建 Codex 自动化或重复任务；不执行 E-022/E-023，不改 Claude 排程、系统配置、凭证、课程或源码，不读取/修改研报源库，不 push、不合并 master。
+- 完成标准：旧 timer 不再存活；新 timer 日志为 03:00；启动脚本在 03:00 前仅返回 DEFERRED、不生成任务 pid/events；Claude 计划不再因 03:00 前缺 pid 判失败或提前拉起；Shell 语法、文档链接、看板 <=80 行、git diff --check 通过。
+- 额度口径：00:18 工具快照桌面五小时剩余 23%，重置时间仍为 02:57:27；CLI 是否同账号 unknown。不消耗重置权益，不保证整批额度足够，只保证现有本机触发不早于所定时间。
+
+## R015 · E-025 延后完成（2026-10-22 00:23，Asia/Seoul）
+
+- 结果：**DONE（排程修改与当前验证）**；实际执行者 Codex 桌面本会话 / model unknown。E-022/E-023 改为 2026-10-22 03:00（Asia/Seoul），晚于工具记录重置时间 02:57:27。
+- 排程实测：经 `ps` 完整命令核实旧 PID 42230 后发 SIGTERM，确认退出，再以独立后台会话启动原路径 timer.sh，新 PID 44267。日志 00:21:51 明确目标 03:00；同路径仅一个有效 timer；原 log 保留并追加改期记录，pid 文件更新。没有删除文件、改系统配置或启动夜间模型任务；原 caffeinate 进程仍存活。
+- 防止提前启动：timer 显式使用 Asia/Seoul；launcher 对 E-022/E-023（含 --retry）设同一 03:00 下限。Claude 计划改为 03:00 前缺 pid 正常等待，不提前兜底，也不提前标 IN_PROGRESS；读新轮次时排除已用 R013–R015。两份任务卡同步时间，业务范围不变。
+- 改动：主仓库 AGENT_STATUS.md、CLAUDE.md、D-016 决定、Claude 对齐记录、logs/rounds.md（5 文件）；本地忽略目录 timer.sh、timer.pid、timer.log、plan.md、launch_batch.sh、E-022/task_card.md、E-023/task_card.md（7 文件）。不创建重复的 Codex 应用自动化；只维护现有本地计时器。
+- 验证：两个 Shell 脚本 `sh -n` 通过；03:00 前真实调用 launcher（普通及 --retry）两任务均返回 DEFERRED，未生成任务 pid/events；旧 timer 已退出、新 timer 存活、仅一份。59 份 Markdown、298 个本地链接通过，看板 78 行、git diff --check 通过；目标时间戳 1792605600，经 Asia/Seoul 双重解析一致，比重置时间晚 153 秒；三份任务文档无旧 02:03 启动约定，私有仓库 main 无改动。没有运行课程/应用/浏览器回归。
+- 下一步：03:00 后由既有计时器启动任务；Claude 原 02:05 排程仍由用户自行设置，本轮未改。文件占用与看板写入权已释放：yes；仅本地提交本轮主仓库文件，不 push、不合并 master。
