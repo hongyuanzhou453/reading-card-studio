@@ -198,3 +198,26 @@
 ## R011 · E-019（Codex）
 
 - 结果：DONE（Claude 验收）。`db_coverage.py`：元数据 34,229、在库 26,069、缺 8,160，全在 2026 年目录；数据库独有 0。`test_db_readonly.py` 共 11 项，Codex 沙箱内跳过 1 项；Claude 在沙箱外复跑 11/11。只读元数据列，三文件不变。
+
+## R012 · E-020 项目整理任务卡（2026-10-21 23:29，Asia/Seoul）
+
+- 发送方 / 接收方 / 实际认领：Codex 桌面本会话，工程执行兼协调；model unknown；Payload type: Task Card；可直接执行 yes；费用/额度 unknown，无外部模型调用或子 Agent。
+- 用户授权依据：本会话“整理项目。”；按现有规则做可逆的文档维护，不实施产品重构。已完整读看板，当前无其他文件占用。
+- 目标：让项目入口、目录导航、当前规范和历史资料能相互对上；保留既有文件位置和成果。
+- 允许修改：根 README.md、AGENTS.md、HANDOFF.md、.gitignore、AGENT_STATUS.md、logs/rounds.md；新增 docs/README.md、scripts/README.md、content/README.md、deliverables/README.md；docs/decisions/README.md、docs/specs/书架格式并入方案_2026-10-21.md。
+- 禁止修改：课程/证据/生成页面、Studio 源码、私有子仓库、个人资料、外部研报库、凭证与系统配置；不删除、不迁移、不合并 master、不 push、不发布。初始未跟踪 scripts/library/__pycache__/ 原样保留。
+- 步骤与交付：按实际文件重写根入口；补目录说明；按 D-014 修正过期提案引用、区分待决与已裁定；补缓存忽略；更新看板并本地提交本轮文件。
+- 完成标准 / 验证：所改 Markdown 的本地链接与命令路径可解析；核对两套课程数据/构建出口的数量与边界；只读运行两种内容检查；git diff --check；不因文档更新运行整套应用或浏览器测试。
+- 停止边界：发现并发修改先停止覆盖；课程、代码或格式迁移问题仅记录，不扩范围。下一位接手者沿用看板的 C-007/C-009/E-009，不重新派发。
+
+## R012 · E-020 整理结果（2026-10-21 23:37，Asia/Seoul）
+
+- 实际执行者：Codex 桌面本会话 / model unknown，执行兼协调；无子 Agent、外部模型或研报库调用。结果：**DONE**。
+- 改动（12 文件）：根 README.md 改为学员产品入口；新增 docs/README.md、scripts/README.md、content/README.md、deliverables/README.md 导航与输入输出说明；AGENTS.md 同步书架/私有边界、D-014 补充及验证入口；HANDOFF.md 标明 Studio 历史范围；docs/decisions/README.md 将 6 个已裁定原提案与待决分开、P-004 同步现有分支；docs/specs/书架格式并入方案_2026-10-21.md 去除已裁定事项的重复决策依赖；.gitignore 忽略 Python 缓存；看板与本日志记录本轮。
+- 保留：历史方案、原位置、课程/证据/页面、个人资料、私有子仓库和本地缓存均未删除、迁移或改写。原稿的历史时态与来源在文档导航中解释；未重新撰写产品方案、未批准格式迁移或公开发布。旧一键脚本原样保留，入口提示其会启动研报库服务、强制结束端口进程，D-012 期间使用静态页/单独 Studio/只读工具。
+- 实测验证：`node scripts/check_shelf.cjs` 10 课、0 error、0 warn、10 gap（全部为 numbers.context 人工核查提示）；`node scripts/check_lessons.cjs --quiet` 7 课、0 error、0 warn、0 gap。调用 `build_shelf.prepare` 只在内存准备两种出口，5 个既有 HTML 的 SHA-256 均与当前构建一致，未写出包。
+- 文档验证：以 `git ls-files -z` 正确解析中文路径，扫描 56 份 Markdown，266 个本地路径链接及 1 个标题锚点均可解析；10 个 Shell 代码块通过 `sh -n`，命令中的脚本路径存在；按实际代码核对构建参数、读写位置与 npm test 占位状态；`git diff --check` 通过。缓存忽略规则命中；私有仓库 `git status --short --branch` 为 main、无改动；看板 75 行。
+- 验证脚本修正：首轮按行读取 Git 的路径输出，未完整计入被转义的中文文件名；加强检查时报 FileNotFoundError。改用 NUL 分隔的原始路径后全量重扫，266 个链接通过，前一版 187 的计数作废；未改项目检查器。
+- 未验证：外部链接/平台规则、外接盘数据库现状、专业内容、学生学习效果、真机、应用与浏览器交互；未将 R011 的 95/95、175/175、300/300 当作本轮结果。
+- 交接：按既有看板继续 C-007 用户逐篇审导读、C-009 私有精读题、E-009 学生试学；用户未决项仍以决策登记表为准。本轮无新增产品决策。按 D-011 仅将本轮文件本地提交在原分支，不合并 master、不 push。
+- 文件占用与看板写入权已释放：yes。

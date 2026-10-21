@@ -1,10 +1,12 @@
-# HANDOFF — Reading Card Studio 工程交接与架构维护指南
+# HANDOFF — Reading Card Studio 历史工程背景
 
 > 当前协作入口：每轮先读 [AGENTS.md](./AGENTS.md) 和 [AGENT_STATUS.md](./AGENT_STATUS.md)。本文件保留工程背景；下文日期、测试数量与功能结论是历史快照，不代替当前任务板或本次验证结果。
 
-> 最后更新：2026-10-07 · 工作目录：`/Users/zhouhongyuan/Desktop/English`
+> 2026-10-21 整理：整个 English 项目的入口见 [README.md](./README.md)，课程与书架工具见 [scripts/README.md](./scripts/README.md)，文档见 [docs/README.md](./docs/README.md)。Studio 已按 [D-010](./docs/decisions/D-010-studio-freeze.md) 冻结新功能；其下述功能清单不是学员产品的开发清单。
+
+> 工程快照日期：2026-10-07 · 工作目录：`/Users/zhouhongyuan/Desktop/English`
 > GitHub 私有仓库：`https://github.com/hongyuanzhou453/reading-card-studio`
-> 接手第一步：`cd reading-card-studio && node test.js`（确保 319 项全绿）→ 读本文件 → 读 `CLAUDE.md`
+> 维护 Studio 时：先读 [应用约定](./reading-card-studio/CLAUDE.md)，改后运行 `cd reading-card-studio && node test.js`，按实际输出记录结果；319 项是历史数量。仅整理文档不要求跑应用回归。
 
 ---
 

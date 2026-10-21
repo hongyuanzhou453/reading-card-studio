@@ -18,6 +18,10 @@ yarn-error.log*
 .claude/
 *.log
 
+# Python runtime caches (keep local files out of commits)
+__pycache__/
+*.py[cod]
+
 # Personal learning materials (not part of the product repo, D-006)
 personal/
 

@@ -4,17 +4,17 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-21 22:40（Asia/Seoul）
+更新时间：2026-10-21 23:37（Asia/Seoul）
 
-当前轮次：R011（C-007 两篇导读交用户审；C-008 数据库只读接入完成；E-013、E-016、E-019 已验收）
+当前轮次：R012（E-020 项目入口与文档整理完成；承接 R011 已验收成果）
 
-本轮维护者：Claude 应用会话 claude-39（经 Desktop Commander 在本机执行）
+本轮维护者：Codex 桌面会话（模型版本 unknown），E-020 执行兼协调
 
-当前状态：书架 10 课 0 error；检查器测试 95/95；页面检查 175/175；学习流程检查 300/300；已分来源本地提交。Codex CLI 已升到 0.163.0（ChatGPT 账号），可派任务。
+当前状态：E-020 文档整理完成。本轮实测：书架 10 课 0 error/0 warn/10 gap；lesson/v1 7 课 0 error/0 warn/0 gap；5 个书架页面与当前构建字节一致。应用/浏览器测试见 R011 记录，本轮未重跑。
 
-状态文件写入者：无；Claude claude-39 已释放
+状态文件写入者：无；Codex E-020 已释放
 
-当前分支：`codex/r011-shelf-landing`（R011 本地提交，未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
+当前分支：`codex/r011-shelf-landing`（R011 工程成果及 R012 文档整理；未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
 ## 现在是什么情况
 
@@ -30,6 +30,7 @@
 
 | 文件 | 用途 |
 |---|---|
+| [项目入口](./README.md) · [文档导航](./docs/README.md) · [脚本说明](./scripts/README.md) | 打开体验、找资料、按改动选择验证 |
 | [决策记录](./docs/decisions/README.md) | D-001–D-014、D-013b；待决 P-001–P-027，状态以登记表为准 |
 | [书架合并验证记录](./docs/reviews/书架合并验证记录_2026-10-21.md) | R011 合并、裁定、沙箱外实测 |
 | [研报导读 C-007 记录](./docs/reviews/研报导读C-007记录_2026-10-21.md) | 两篇导读、私有精读锚点、E-013/E-016/E-019 验收与实测 |
@@ -55,13 +56,13 @@
 | C-002 | 第 01 期官方材料专业核查 | Claude | READY | — |
 | E-004 | 学生端实现范围 | Codex + Claude | BACKLOG | 等 E-009 结果 |
 
-E-012–E-016、E-019、C-008 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001、G-001 储备（G-001 因 D-011 暂停）。
+E-012–E-016、E-019、C-008、E-020 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001、G-001 储备（G-001 因 D-011 暂停）。
 
 ### 当前文件占用
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| 无 | — | R011 范围已释放 | 下一位认领者先在此登记 |
+| 无 | — | E-020 文件范围已释放 | 下一位认领者先在此登记 |
 
 ## 等你决定
 
