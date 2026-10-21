@@ -33,7 +33,8 @@ from urllib.parse import quote
 
 sys.dont_write_bytecode = True
 
-VOLUME = "/Volumes/NAMEZY"
+# Override only for tests (a temporary fixture "volume" on the internal disk).
+VOLUME = os.environ.get("RTR_DB_VOLUME", "/Volumes/NAMEZY")
 LIB_ROOT = Path(os.environ.get("RESEARCH_LIB", VOLUME + "/外资研报"))
 DB = LIB_ROOT / "rag_data" / "reports.db"
 FILES = [DB, DB.with_name("reports.db-wal"), DB.with_name("reports.db-shm")]
@@ -48,20 +49,51 @@ def sandboxed() -> bool:
     return os.environ.get("RTR_DB_SANDBOXED") == "1"
 
 
-def reexec_in_sandbox() -> None:
+def reexec_in_sandbox(script: str | None = None) -> None:
+    """Restart the calling script under sandbox-exec (no writes on the external volume)."""
     env = dict(os.environ, RTR_DB_SANDBOXED="1", PYTHONDONTWRITEBYTECODE="1")
-    args = ["/usr/bin/sandbox-exec", "-p", PROFILE, sys.executable, "-B", str(Path(__file__).resolve()), *sys.argv[1:]]
+    target = str(Path(script or sys.argv[0]).resolve())
+    args = ["/usr/bin/sandbox-exec", "-p", PROFILE, sys.executable, "-B", target, *sys.argv[1:]]
     os.execve(args[0], args, env)
 
 
-def prove_sandbox() -> None:
-    """Opening the -shm for writing must be refused by the kernel. Nothing is written."""
+def open_readonly(script: str | None = None):
+    """Sandbox, prove the sandbox, record file state and connect. Returns (con, before_state).
+
+    Inside another sandbox that already denies writes on the volume (for example Codex in
+    workspace-write mode, where a nested sandbox-exec is not allowed), the proof alone is enough.
+    """
+    if not sandboxed() and not volume_is_readonly():
+        reexec_in_sandbox(script)
+    prove_sandbox()
+    before = file_state()
+    return connect(), before
+
+
+def finish(con, before) -> int:
+    """Close and compare file state; 0 when unchanged, 3 otherwise."""
+    con.close()
+    after = file_state()
+    if before != after:
+        emit({"error": "library database files changed", "before": before, "after": after})
+        return 3
+    emit({"files_unchanged": True, "files": after})
+    return 0
+
+
+def volume_is_readonly() -> bool:
+    """True when the kernel refuses to open the -shm for writing. Nothing is written either way."""
     try:
         fd = os.open(str(FILES[2]), os.O_RDWR)
     except PermissionError:
-        return
+        return True
     os.close(fd)
-    raise SystemExit("sandbox is not active: refusing to open the database")
+    return False
+
+
+def prove_sandbox() -> None:
+    if not volume_is_readonly():
+        raise SystemExit("sandbox is not active: refusing to open the database")
 
 
 def file_state() -> dict:
@@ -74,7 +106,8 @@ def file_state() -> dict:
 
 def connect() -> sqlite3.Connection:
     uri = "file:" + quote(str(DB)) + "?mode=ro"
-    con = sqlite3.connect(uri, uri=True, timeout=30)
+    # check_same_thread=False: a pool feeder thread may read the cursor; the connection is never used concurrently.
+    con = sqlite3.connect(uri, uri=True, timeout=30, check_same_thread=False)
     con.execute("PRAGMA query_only=ON")
     return con
 
@@ -125,21 +158,13 @@ def main() -> int:
     if a.cmd == "stat":
         emit(file_state())
         return 0
-    if not sandboxed():
-        reexec_in_sandbox()
-    prove_sandbox()
-    before = file_state()
-    con = connect()
+    con, before = open_readonly(__file__)
     try:
         {"schema": cmd_schema, "sql": cmd_sql}[a.cmd](con, a)
-    finally:
+    except BaseException:
         con.close()
-    after = file_state()
-    if before != after:
-        emit({"error": "library database files changed", "before": before, "after": after})
-        return 3
-    emit({"files_unchanged": True, "files": after})
-    return 0
+        raise
+    return finish(con, before)
 
 
 if __name__ == "__main__":
