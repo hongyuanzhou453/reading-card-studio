@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 03:22（Asia/Seoul）
+更新时间：2026-10-22 08:50（Asia/Seoul）
 
-当前轮次：R016（夜间批次完成：E-022、E-023 验收通过；C-009、C-005 已合并）
+当前轮次：R017（半导体组：博通 AVGO 业绩；Codex E-026 备料与 Claude C-010 写课同步进行）
 
-本轮维护者：Claude 定时会话（配置 claude-opus-5-5，实际服务模型未核实），R016 夜间执行兼协调
+本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R017 协调兼 C-010
 
-当前状态：四项全部交付并在沙箱外复跑通过，记录见[夜间批次 R016 记录](./docs/reviews/夜间批次R016记录_2026-10-22.md)。公开书架新增 3 篇 R2 课（仅本地，未部署）；两篇原文精读课各 3/6/6，严格模式与真实内部页闭环通过。
+当前状态：用户 10-22 上午要求下一组导读做半导体、Codex 同步执行，并选定博通 2026 财年三季度业绩。R016 结果见[夜间批次 R016 记录](./docs/reviews/夜间批次R016记录_2026-10-22.md)。
 
-状态文件写入者：无；Claude R016 已释放
+状态文件写入者：Claude R017
 
 当前分支：`codex/r011-shelf-landing`（R011 工程成果，R012–R016 整理/决定/排期/夜间批次；未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
@@ -49,13 +49,14 @@
 | ID | 任务 | 负责 | 状态 | 下一步 |
 |---|---|---|---|---|
 | E-022 | 下一批投行研报备料（CPI / 杰克逊霍尔 / Salesforce） | Codex CLI | DONE（R016 验收） | 推荐见记录；选材与条款补核随 C-010 |
-| E-023 | 原文精读接入内部页，支持完整 3/6/6 | Codex CLI | DONE（R016 验收） | — |
 | C-007 | 两篇导读：m04-ms-fomc-guide、c02-ms-walmart-guide（R0d，私有） | Claude claude-39 | REVIEW | 等用户逐篇批准（D-014）；配套精读课已由 C-009 完成 |
 | C-009 | 两篇原文精读各 3 题、6 表达、6 填空 | Claude R016 | DONE | 内部页；学员范围待 P-028 |
 | E-009 | 3 位目标学生试学公开版书架，收回学习回执 | 用户 | READY | 每人约 15 分钟加 5 分钟访谈 |
 | E-010 | 从课程数据生成小红书卡片和网盘 PDF | Codex | BACKLOG | 等 P-003、P-014–P-017 |
 | E-011 | 真机核查：iPhone Safari、微信内置浏览器 | Codex 或用户 | BACKLOG | 用公开版书架页走一遍 |
 | C-005 | 3 课 R2：m07 CPI（T02）、m08 GDP（T14）、m09 纪要（T07） | Claude R016 | DONE | 本地公开版书架；部署/发帖需用户确认 |
+| E-026 | 半导体组备料：博通研报候选与全文、业绩新闻稿证据快照（R1） | Codex CLI | IN_PROGRESS | 用户 10-22 上午派发；Claude 验收 |
+| C-010 | 半导体组三篇：c03 博通原文课、c04 大摩导读（R0d）、p-c04 原文精读 3/6/6 | Claude R017 | IN_PROGRESS | 导读先起草；E-026 验收后写公司课与精读 |
 | C-002 | 第 01 期官方材料专业核查 | Claude | READY | — |
 | E-004 | 学生端实现范围 | Codex + Claude | BACKLOG | 等 E-009 结果 |
 
@@ -65,7 +66,8 @@ E-012–E-016、E-019、E-020–E-025、C-008、C-009、C-005 已完成，见 [l
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| 无 | — | R016 范围已释放 | 下一轮取 R017 |
+| Codex CLI | E-026 | content/private/reports/（只新增）、content/private/library/guide_candidates_e026.json、content/private/evidence/EV-sec-avgo-ex991-*.json、tmp/codex_runs/E-026/ | 交付并经 Claude 验收 |
+| Claude R017 | C-010 | content/private/shelf/、content/private/close_reading/p-c04*、content/private/build/、AGENT_STATUS.md、logs/rounds.md、docs/reviews/ | C-010 完成 |
 
 ## 等你决定
 
