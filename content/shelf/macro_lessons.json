@@ -1,0 +1,1267 @@
+{
+  "schema": "shelf/v1.1-en",
+  "shelf": {
+    "id": "macro",
+    "title": "Macro & markets",
+    "zh": "宏观与市场",
+    "planned": 20,
+    "intro": "Each pair puts two original texts on the same event side by side, so you can see who says what.",
+    "intro_zh": "每两篇一组：同一件事的两份原文放在一起读，看清是谁在说什么。",
+    "next": "Coming next on this shelf: a second text on September retail sales, then the October Fed decision, GDP, jobs and inflation releases.",
+    "page_title": "Macro & Markets Shelf"
+  },
+  "lessons": [
+    {
+      "id": "m01-fomc",
+      "pair": "Fed decision, 16 Sep 2026",
+      "kind": "official",
+      "title": "Decided, or expected?",
+      "minutes": 15,
+      "points": {
+        "read": "Read the Fed’s own statement and separate what it did from what it expects.",
+        "learn": "Six phrases: by and to, remain elevated, at a solid pace, owing to, keep pace with, change little.",
+        "say": "Tell a classmate what the Fed decided, in three sentences."
+      },
+      "zh_intro": "这一课读美联储 9 月 16 日议息声明的原文：分清它做了什么、预计什么；学 6 个央行声明里常见的表达；最后用三句英文讲给同学听。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "Federal Reserve · FOMC statement"
+        ],
+        "title": "Federal Reserve issues FOMC statement",
+        "meta": "16 Sep 2026 · approved by a 12–0 vote",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "The Committee decided to raise the [[range|target range]] for the [[ffr|federal funds rate]] {{by 1/4 percentage point to 3-3/4 to 4 percent}}, in support of the Federal Reserve's [[dual|dual mandate]]."
+          },
+          {
+            "id": "S2",
+            "text": "The Committee is continuing its policy of maintaining [[reserves|ample reserves]] in the banking system."
+          },
+          {
+            "id": "S3",
+            "text": "Economic activity is expanding {{at a solid pace}}."
+          },
+          {
+            "id": "S4",
+            "text": "While uncertainty {{remains elevated}} {{owing, in part, to}} geopolitical developments, domestic spending has been [[resilient|resilient]]."
+          },
+          {
+            "id": "S5",
+            "text": "Productivity growth is strong, and capital investment is robust."
+          },
+          {
+            "id": "S6",
+            "text": "Job gains have {{kept pace with}} the workforce, and the unemployment rate has {{changed little}}."
+          },
+          {
+            "id": "S7",
+            "text": "Inflation {{remains elevated}}."
+          },
+          {
+            "id": "S8",
+            "text": "Today's policy action will support a [[timelier|timelier]] return to the Committee's 2 percent goal."
+          },
+          {
+            "id": "S9",
+            "text": "The Committee will deliver price stability."
+          }
+        ],
+        "foot": "Source: Federal Reserve, “Federal Reserve issues FOMC statement”, 16 September 2026, federalreserve.gov. Public domain; the Federal Reserve Board is cited as the source. The opening line on the vote and the press contacts are left out."
+      },
+      "terms": {
+        "range": [
+          "target range",
+          "The band the Fed sets for its main policy rate. After this decision: 3.75% to 4%.",
+          "目标区间"
+        ],
+        "ffr": [
+          "federal funds rate",
+          "The overnight rate banks charge each other. It is the Fed’s main policy rate.",
+          "联邦基金利率"
+        ],
+        "dual": [
+          "dual mandate",
+          "The Fed’s two goals: maximum employment and stable prices.",
+          "双重使命"
+        ],
+        "reserves": [
+          "ample reserves",
+          "Plenty of money that banks hold at the Fed.",
+          "充足的准备金"
+        ],
+        "resilient": [
+          "resilient",
+          "Strong even under pressure.",
+          "有韧性的"
+        ],
+        "timelier": [
+          "timelier",
+          "Sooner than it would otherwise happen.",
+          "更及时的"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T08",
+          "prompt": "The Fed raised rates. Will inflation now return to 2%?",
+          "options": [
+            "Yes. The Fed has decided that inflation will be back at 2% soon.",
+            "The decision is the rate increase. A quicker return to 2% is what the Committee expects.",
+            "The Fed raised its policy rate by 25%."
+          ],
+          "answer": 1,
+          "traps": [
+            "T08",
+            null,
+            "T07"
+          ],
+          "evidence": [
+            "S1",
+            "S8"
+          ],
+          "feedback": [
+            "The Fed decided the rate move. “Will support a timelier return” is its expectation about the effect, not a decision about inflation or a result.",
+            "Yes. “Decided to raise” is the action (S1). “Will support” describes the effect the Committee expects (S8).",
+            "1/4 percentage point is 0.25 percentage point, or 25 basis points. It is not 25%."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "T07",
+          "prompt": "How did the target range change?",
+          "options": [
+            "By 1/4 percentage point, to 3.75%–4%.",
+            "By 25%, to 3.75%–4%.",
+            "By 3-3/4 percentage points, to 4%."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T07",
+            null
+          ],
+          "evidence": [
+            "S1"
+          ],
+          "feedback": [
+            "Yes. “By” gives the size of the change; “to” gives the new level. “3-3/4 to 4 percent” is a range: 3.75% to 4%.",
+            "1/4 percentage point is 0.25 percentage point. A 25% rise would be far bigger.",
+            "Read the two “to”s carefully. The first “to” introduces the new level, and “3-3/4 to 4 percent” is the range 3.75%–4%."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3 · a small word",
+          "main": null,
+          "prompt": "In S4, “While uncertainty remains elevated…, domestic spending has been resilient.” What does “while” mean here?",
+          "options": [
+            "although",
+            "during the time that",
+            "because"
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            null,
+            null
+          ],
+          "evidence": [
+            "S4"
+          ],
+          "feedback": [
+            "Yes. Here “while” sets up a contrast: uncertainty is high, but spending has held up.",
+            "“While” can mean “during”, but here the two halves contrast: high uncertainty against strong spending.",
+            "Nothing here gives a reason. The sentence contrasts two facts."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "byto",
+          "phrase": "by [size] to [level]",
+          "mean": "“By” gives the size of a change; “to” gives where it ends up.",
+          "zh": "by 表示变动幅度，to 表示变动后的水平",
+          "from": "S1: “by 1/4 percentage point to 3-3/4 to 4 percent”",
+          "use": "The bank raised its rate by 0.5 percentage point to 5%.",
+          "watch": "Mixing them up changes the meaning: “raised to 0.5%” is a level, not a change."
+        },
+        {
+          "key": "elevated",
+          "phrase": "remain elevated",
+          "mean": "Stay high.",
+          "zh": "仍处于高位",
+          "from": "S4 and S7: “remains elevated”",
+          "use": "Inflation remains elevated at 3.9%.",
+          "watch": "“Elevated” is formal and a bit softer than “high”. It says nothing about direction."
+        },
+        {
+          "key": "pace",
+          "phrase": "at a solid pace",
+          "mean": "At a good, steady speed.",
+          "zh": "以稳健的速度",
+          "from": "S3: “expanding at a solid pace”",
+          "use": "Hiring grew at a modest pace in the third quarter.",
+          "watch": "Use “at” with pace: at a slow, modest, solid or rapid pace."
+        },
+        {
+          "key": "owing",
+          "phrase": "owing (in part) to",
+          "mean": "(Partly) because of.",
+          "zh": "（部分）由于",
+          "from": "S4: “owing, in part, to geopolitical developments”",
+          "use": "Costs rose, owing in part to higher freight rates.",
+          "watch": "Formal. In speech, “partly because of” sounds more natural."
+        },
+        {
+          "key": "keeppace",
+          "phrase": "keep pace with",
+          "mean": "Grow as fast as something else.",
+          "zh": "跟上；与……同步",
+          "from": "S6: “Job gains have kept pace with the workforce”",
+          "use": "Wages have not kept pace with prices.",
+          "watch": "The past form is “kept pace”."
+        },
+        {
+          "key": "little",
+          "phrase": "change little",
+          "mean": "Barely change.",
+          "zh": "变化不大；基本不变",
+          "from": "S6: “the unemployment rate has changed little”",
+          "use": "The rate has changed little since June.",
+          "watch": "“Changed little” means almost no change. “Changed a little” means a small change."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same phrases in new sentences",
+        "items": [
+          {
+            "before": "The bank raised its policy rate",
+            "after": "0.5 percentage point.",
+            "answer": "by",
+            "options": [
+              "by",
+              "to",
+              "remains",
+              "pace",
+              "at",
+              "little"
+            ],
+            "why": "“By” gives the size of the change."
+          },
+          {
+            "before": "It cut its rate by 0.25 percentage point",
+            "after": "3.5%.",
+            "answer": "to",
+            "options": [
+              "by",
+              "to",
+              "remains",
+              "pace",
+              "at",
+              "little"
+            ],
+            "why": "“To” gives the new level."
+          },
+          {
+            "before": "Inflation",
+            "after": "elevated at 4.2%.",
+            "answer": "remains",
+            "options": [
+              "by",
+              "to",
+              "remains",
+              "pace",
+              "at",
+              "little"
+            ],
+            "why": "“Remains elevated” means it is still high."
+          },
+          {
+            "before": "Wage gains have kept",
+            "after": "with prices.",
+            "answer": "pace",
+            "options": [
+              "by",
+              "to",
+              "remains",
+              "pace",
+              "at",
+              "little"
+            ],
+            "why": "The phrase is “keep pace with”."
+          },
+          {
+            "before": "The economy is growing",
+            "after": "a modest pace.",
+            "answer": "at",
+            "options": [
+              "by",
+              "to",
+              "remains",
+              "pace",
+              "at",
+              "little"
+            ],
+            "why": "Use “at” with pace."
+          },
+          {
+            "before": "Unemployment has changed",
+            "after": "this year.",
+            "answer": "little",
+            "options": [
+              "by",
+              "to",
+              "remains",
+              "pace",
+              "at",
+              "little"
+            ],
+            "why": "“Changed little” means it barely moved."
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S1 carries the whole decision. Here it is in pieces.",
+        "chunks": [
+          {
+            "t": "The Committee",
+            "l": "who"
+          },
+          {
+            "t": "decided to raise",
+            "l": "action"
+          },
+          {
+            "t": "the target range for the federal funds rate",
+            "l": "what"
+          },
+          {
+            "t": "by 1/4 percentage point",
+            "l": "by = how much",
+            "n": true
+          },
+          {
+            "t": "to 3-3/4 to 4 percent,",
+            "l": "to = new level",
+            "n": true
+          },
+          {
+            "t": "in support of the Federal Reserve's dual mandate.",
+            "l": "why"
+          }
+        ],
+        "notes": [
+          "“By” gives the size of the change; “to” gives the new level: raised by 0.25 point to 3.75–4%.",
+          "“3-3/4 to 4 percent” is itself a range, so the sentence has two “to”s with different jobs.",
+          "“In support of” gives the purpose: the move is meant to help the Fed meet its two goals."
+        ],
+        "zh": "句型：谁 + 做了什么 + 对象 + by 幅度 + to 新水平 + 目的。注意两个 to：第一个 to 引出新水平，“3-3/4 to 4 percent” 本身是一个区间（3.75% 到 4%）。"
+      },
+      "build": {
+        "prompt": "Say this in English: 央行把政策利率上调 0.5 个百分点，至 5%。",
+        "pieces": [
+          "The central bank",
+          "raised",
+          "its policy rate",
+          "by 0.5 percentage point",
+          "to 5%."
+        ],
+        "order": [
+          3,
+          0,
+          4,
+          2,
+          1
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "right": "Yes. “By” for the size, “to” for the new level.",
+        "wrong": "Not yet. Start with who and the action (The central bank raised its policy rate), then “by” the size, then “to” the new level."
+      },
+      "say": {
+        "lead": "Your classmate missed the news. Tell them what the Fed decided on 16 September 2026 and what it only expects. Use at least two of today’s phrases.",
+        "frames": [
+          "On 16 September 2026, the Fed raised…",
+          "The Fed said the move will…",
+          "That is an expectation, not a result, so…"
+        ],
+        "answer": [
+          "On 16 September 2026, the Fed raised the target range for the federal funds rate by a quarter point to 3.75–4%.",
+          "It said the move will support a quicker return to its 2% inflation goal, while inflation remains elevated.",
+          "That is an expectation, not an outcome, so I would watch the next inflation data."
+        ],
+        "checks": [
+          "I used “by” for the size of the change and “to” for the new level.",
+          "I marked the expectation with “will” or “said”.",
+          "I used at least two of today’s phrases."
+        ],
+        "zh": "同学没看新闻：用三句英文告诉他美联储 9 月 16 日决定了什么、只是预计什么。至少用上今天的两个表达。"
+      },
+      "background": {
+        "title": "Optional · background: the decision in one minute",
+        "paras": [
+          "The Federal Open Market Committee sets the target range for the federal funds rate at eight meetings a year. On 16 September 2026 it raised the range to 3.75%–4%.",
+          "The same day, its Summary of Economic Projections showed a median projection of 4.1% for the federal funds rate at the end of 2026. The table notes: “Each participant's projections are based on his or her assessment of appropriate monetary policy.” A projection is not a decision.",
+          "The next meeting ends on 28 October 2026."
+        ]
+      },
+      "source": {
+        "institution": "Federal Reserve",
+        "title": "FOMC statement",
+        "published": "2026-09-16",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+        "tier": "R2",
+        "evidence": "EV-fomc-20260916-statement"
+      },
+      "traps": [
+        "T08",
+        "T07"
+      ]
+    },
+    {
+      "id": "m02-sep",
+      "pair": "Fed decision, 16 Sep 2026",
+      "kind": "official",
+      "title": "Whose projection is it?",
+      "minutes": 15,
+      "points": {
+        "read": "Read the notes under the Fed's projections table and find whose numbers they are and which period they cover.",
+        "learn": "Six phrases: based on… assessment of, would be expected to, in the absence of, from… to…, at the end of, the median is the middle…",
+        "say": "Tell a classmate what the September projections say about rates, in three sentences."
+      },
+      "zh_intro": "这一课读美联储 9 月《经济预测摘要》第 1 表的说明原文：分清这些数字是谁的预测、覆盖哪个期间；学 6 个预测说明里常见的表达；最后用三句英文讲给同学听。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "Federal Reserve · Summary of Economic Projections"
+        ],
+        "title": "Summary of Economic Projections, September 2026: Table 1 and its notes",
+        "meta": "Released 16 Sep 2026, with the FOMC statement",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "Table 1. Economic projections of Federal Reserve Board members and Federal Reserve Bank presidents, under their individual assumptions of projected [[appropriate|appropriate monetary policy]], September 2026"
+          },
+          {
+            "id": "S2",
+            "text": "Projections of change in real gross domestic product (GDP) and projections for both measures of inflation are {{percent changes from}} the [[q4|fourth quarter]] of the previous year {{to}} the fourth quarter of the year indicated."
+          },
+          {
+            "id": "S3",
+            "text": "Projections for the unemployment rate are for the average civilian unemployment rate in the fourth quarter of the year indicated."
+          },
+          {
+            "id": "S4",
+            "text": "Each [[participant|participant's]] projections are {{based on his or her assessment of}} appropriate monetary policy."
+          },
+          {
+            "id": "S5",
+            "text": "Longer-run projections represent each participant's assessment of the rate to which each variable {{would be expected to}} [[converge|converge]] under appropriate monetary policy and {{in the absence of}} further [[shocks|shocks]] to the economy."
+          },
+          {
+            "id": "S6",
+            "text": "The projections for the federal funds rate are the value of the [[midpoint|midpoint]] of the projected appropriate target range for the federal funds rate or the projected appropriate target level for the federal funds rate {{at the end of}} the specified calendar year or over the longer run."
+          },
+          {
+            "id": "S7",
+            "text": "Eighteen participants submitted information in conjunction with the September 15–16, 2026, meeting; one of these 18 participants did not submit projections for 2028 and 2029."
+          },
+          {
+            "id": "S8",
+            "text": "For each period, the [[median|median]] {{is the middle projection}} when the projections are arranged from lowest to highest."
+          },
+          {
+            "id": "S9",
+            "text": "When the number of projections is even, the median is the average of the two middle projections."
+          }
+        ],
+        "side": [
+          [
+            "Federal funds rate, end of 2026 (median)",
+            "4.1% (June: 3.8%)"
+          ],
+          [
+            "Federal funds rate, end of 2027 (median)",
+            "4.1% (June: 3.6%)"
+          ],
+          [
+            "PCE inflation, 2026, Q4 to Q4 (median)",
+            "3.7% (June: 3.6%)"
+          ],
+          [
+            "Unemployment rate, Q4 2026 (median)",
+            "4.1% (June: 4.3%)"
+          ]
+        ],
+        "foot": "Source: Federal Reserve, Summary of Economic Projections, Table 1 and notes, 16 September 2026, federalreserve.gov. Public domain; the Federal Reserve Board is cited as the source. S1 is the table title; the table itself and the notes on core inflation and the June meeting are left out. Key figures are medians from Table 1."
+      },
+      "terms": {
+        "appropriate": [
+          "appropriate monetary policy",
+          "The policy path that each participant thinks is right. It is that person's own view, not a decision.",
+          "（各人认为）适当的货币政策"
+        ],
+        "q4": [
+          "fourth quarter",
+          "October to December. Growth “from the fourth quarter of the previous year” compares the last three months of one year with the same months a year earlier.",
+          "第四季度"
+        ],
+        "participant": [
+          "participants",
+          "The people at the FOMC meeting: Board members and Reserve Bank presidents. All of them submit projections; not all of them vote.",
+          "（会议）参与者"
+        ],
+        "converge": [
+          "converge",
+          "Move toward one level and settle there.",
+          "收敛、趋于"
+        ],
+        "shocks": [
+          "shocks",
+          "Sudden events that hit the economy, such as a jump in oil prices.",
+          "冲击"
+        ],
+        "midpoint": [
+          "midpoint",
+          "The middle of a range. The midpoint of 4.00–4.25% is 4.125%.",
+          "区间中点"
+        ],
+        "median": [
+          "median",
+          "The middle value when all the values are put in order.",
+          "中位数"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T09",
+          "prompt": "Table 1 shows “economic projections of Federal Reserve Board members and Federal Reserve Bank presidents” (S1). Whose numbers are these?",
+          "options": [
+            "The Committee's agreed plan for interest rates over the next three years.",
+            "Each participant's own projection, based on his or her view of the right policy.",
+            "The Federal Reserve staff's official forecast for the economy."
+          ],
+          "answer": 1,
+          "traps": [
+            "T08",
+            null,
+            "T09"
+          ],
+          "evidence": [
+            "S1",
+            "S4"
+          ],
+          "feedback": [
+            "S4 says each participant's projections rest on his or her own assessment. A projection is not a decision: the Committee's decision is in the statement.",
+            "Yes. S1 names the people, and S4 says each projection is based on that person's own assessment of appropriate policy.",
+            "S1 names Board members and Reserve Bank presidents. These are their projections, not a staff forecast."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "T06",
+          "prompt": "The median projection for PCE inflation in 2026 is 3.7%. Which period does that number cover (S2)?",
+          "options": [
+            "Average inflation over the whole of 2026, compared with the whole of 2025.",
+            "The change from the fourth quarter of 2025 to the fourth quarter of 2026.",
+            "Inflation in September 2026, the month of the meeting."
+          ],
+          "answer": 1,
+          "traps": [
+            "T06",
+            null,
+            "T08"
+          ],
+          "evidence": [
+            "S2"
+          ],
+          "feedback": [
+            "S2 says the inflation projections run from the fourth quarter of the previous year to the fourth quarter of the year indicated. That is not a yearly average.",
+            "Yes. S2: from the fourth quarter of the previous year (2025) to the fourth quarter of the year indicated (2026).",
+            "3.7% is a projection for the rest of the year, not a figure that has already been measured. S2 gives the period: fourth quarter to fourth quarter."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3",
+          "main": null,
+          "prompt": "S5: longer-run projections show where each variable “would be expected to converge … in the absence of further shocks”. What does “in the absence of” mean here?",
+          "options": [
+            "If no further shocks hit the economy.",
+            "Because there were no shocks this year.",
+            "Even when new shocks hit the economy."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T08",
+            null
+          ],
+          "evidence": [
+            "S5"
+          ],
+          "feedback": [
+            "Yes. “In the absence of” sets a condition: the projection assumes there are no further shocks.",
+            "S5 states a condition for the future, not a fact about this year. Read “in the absence of” as “if there is no…”.",
+            "It means the opposite: the projection assumes no further shocks."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "basedon",
+          "phrase": "based on [someone's] assessment of",
+          "mean": "Says the number comes from a person's own judgment.",
+          "zh": "基于（某人）对……的判断",
+          "from": "S4: “based on his or her assessment of appropriate monetary policy”",
+          "use": "Our forecast is based on our assessment of demand in China.",
+          "watch": "The assessment belongs to someone. Before you quote the number, ask whose judgment it is."
+        },
+        {
+          "key": "expected",
+          "phrase": "would be expected to",
+          "mean": "A careful way to say what should happen if the assumptions hold.",
+          "zh": "（在假设成立时）预计会",
+          "from": "S5: “would be expected to converge”",
+          "use": "Prices would be expected to stabilize once supply recovers.",
+          "watch": "Official texts hedge like this. Research notes say the same thing more often with “we expect” or “is likely to”. Keep the hedge when you retell it."
+        },
+        {
+          "key": "absence",
+          "phrase": "in the absence of",
+          "mean": "If there is no…; without….",
+          "zh": "在没有……的情况下",
+          "from": "S5: “in the absence of further shocks to the economy”",
+          "use": "In the absence of new tariffs, costs should ease next year.",
+          "watch": "It sets a condition. Do not read it as “because there was no…”."
+        },
+        {
+          "key": "fromto",
+          "phrase": "percent changes from [start] to [end]",
+          "mean": "Growth measured from the first period to the second.",
+          "zh": "从……到……的百分比变化",
+          "from": "S2: “percent changes from the fourth quarter of the previous year to the fourth quarter of the year indicated”",
+          "use": "Prices rose 3% from the fourth quarter of 2025 to the fourth quarter of 2026.",
+          "watch": "Here “from” is the start and “to” is the end, in time order. Research notes often put the new number first: “to $42 from $45”."
+        },
+        {
+          "key": "endof",
+          "phrase": "at the end of [period]",
+          "mean": "The level on the last day of the period.",
+          "zh": "在……末",
+          "from": "S6: “at the end of the specified calendar year”",
+          "use": "The rate stood at 4.1% at the end of the year.",
+          "watch": "A year-end level is not the average for the year."
+        },
+        {
+          "key": "median",
+          "phrase": "the median is the middle [value]",
+          "mean": "Put all the values in order: the median is the one in the middle.",
+          "zh": "中位数是排在中间的那个值",
+          "from": "S8: “the median is the middle projection”",
+          "use": "The median forecast is 2.1%, but the forecasts range from 1.5% to 2.8%.",
+          "watch": "The median is not the average, and it is not what everyone thinks."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same phrases in new sentences",
+        "items": [
+          {
+            "before": "The forecast is",
+            "after": "our assessment of demand.",
+            "answer": "based on",
+            "why": "“Based on … assessment of” says whose judgment the number comes from.",
+            "options": [
+              "based on",
+              "expected",
+              "absence",
+              "from",
+              "end",
+              "median"
+            ]
+          },
+          {
+            "before": "Prices would be",
+            "after": "to stabilize next year.",
+            "answer": "expected",
+            "why": "“Would be expected to” is a careful forecast, weaker than “will”.",
+            "options": [
+              "based on",
+              "expected",
+              "absence",
+              "from",
+              "end",
+              "median"
+            ]
+          },
+          {
+            "before": "In the",
+            "after": "of new shocks, growth should hold up.",
+            "answer": "absence",
+            "why": "“In the absence of” sets a condition: if there are no new shocks.",
+            "options": [
+              "based on",
+              "expected",
+              "absence",
+              "from",
+              "end",
+              "median"
+            ]
+          },
+          {
+            "before": "Output grew 2%",
+            "after": "the fourth quarter of 2025 to the fourth quarter of 2026.",
+            "answer": "from",
+            "why": "“From … to …” gives the start and the end of the period.",
+            "options": [
+              "based on",
+              "expected",
+              "absence",
+              "from",
+              "end",
+              "median"
+            ]
+          },
+          {
+            "before": "The rate stood at 4% at the",
+            "after": "of the year.",
+            "answer": "end",
+            "why": "“At the end of” means the level on the last day, not the average.",
+            "options": [
+              "based on",
+              "expected",
+              "absence",
+              "from",
+              "end",
+              "median"
+            ]
+          },
+          {
+            "before": "The",
+            "after": "forecast is the middle one when all the forecasts are put in order.",
+            "answer": "median",
+            "why": "The median is the middle value, not the average.",
+            "options": [
+              "based on",
+              "expected",
+              "absence",
+              "from",
+              "end",
+              "median"
+            ]
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S6 is long because it covers two cases: a target range and a target level. Here it is in pieces.",
+        "chunks": [
+          {
+            "t": "The projections for the federal funds rate",
+            "l": "subject"
+          },
+          {
+            "t": "are the value of the midpoint",
+            "l": "verb + what"
+          },
+          {
+            "t": "of the projected appropriate target range for the federal funds rate",
+            "l": "case 1: a range",
+            "n": true
+          },
+          {
+            "t": "or the projected appropriate target level for the federal funds rate",
+            "l": "case 2: one level",
+            "n": true
+          },
+          {
+            "t": "at the end of the specified calendar year",
+            "l": "when"
+          },
+          {
+            "t": "or over the longer run.",
+            "l": "or: the longer run"
+          }
+        ],
+        "notes": [
+          "Read “the midpoint” first: one number stands for a whole range.",
+          "“Projected appropriate” means each participant's own idea of the right rate, not a decision.",
+          "“At the end of the year” is a level on one date, not an average."
+        ],
+        "zh": "这句是说：联邦基金利率的预测值，是每位参与者认为合适的目标区间的中点（或目标水平），时点是每年年末或更长期。所以 2026 年的中位数 4.1%，代表年末的区间中点，例如 4.00%–4.25% 的中点约为 4.1%。"
+      },
+      "build": {
+        "prompt": "Say this in English: 这些预测是从上一年第四季度到当年第四季度的百分比变化。",
+        "pieces": [
+          "These projections are",
+          "percent changes",
+          "from the fourth quarter",
+          "of the previous year",
+          "to the fourth quarter",
+          "of the year indicated."
+        ],
+        "order": [
+          4,
+          0,
+          3,
+          1,
+          5,
+          2
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "right": "Yes. “From” gives the start of the period and “to” gives the end.",
+        "wrong": "Not yet. Start with the subject and verb, then “percent changes”, then the start (from…) and the end (to…)."
+      },
+      "say": {
+        "lead": "A classmate asks what the Fed's September projections say about interest rates. Answer in three sentences. Use at least two of today's phrases.",
+        "frames": [
+          "In the September projections, the median…",
+          "These numbers are…",
+          "The median is only…"
+        ],
+        "answer": [
+          "In the September 2026 projections, the median participant put the federal funds rate at 4.1% at the end of 2026, up from 3.8% in June.",
+          "These numbers are based on each participant's own assessment of appropriate policy, so they are projections, not decisions.",
+          "The median is only the middle of eighteen projections, so some participants expect a higher rate and some a lower one."
+        ],
+        "checks": [
+          "I said whose projections they are.",
+          "I used “at the end of” for the year-end level.",
+          "I kept it a projection, not a decision."
+        ],
+        "zh": "参考说法：9 月的预测中，参与者的中位数认为 2026 年末联邦基金利率在 4.1%，高于 6 月的 3.8%；这些数字基于每位参与者自己对适当政策的判断，是预测而不是决定；中位数只是 18 个预测里中间的那个，有人预计更高，有人预计更低。"
+      },
+      "background": {
+        "title": "Optional · background: the projections and the dot plot",
+        "paras": [
+          "Four times a year, at the March, June, September and December meetings, each FOMC participant submits projections for growth, unemployment, inflation and the federal funds rate. The Fed publishes them as the Summary of Economic Projections.",
+          "The rate projections are also drawn as a chart of dots, one dot per participant. News reports usually quote the median. All participants submit projections, including those who do not vote that year."
+        ]
+      },
+      "source": {
+        "institution": "Federal Reserve",
+        "title": "Summary of Economic Projections, Table 1 and notes, September 2026",
+        "published": "2026-09-16",
+        "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm",
+        "tier": "R2",
+        "evidence": "EV-fomc-20260916-sep"
+      },
+      "traps": [
+        "T09",
+        "T06",
+        "T08"
+      ]
+    },
+    {
+      "id": "m03-retail",
+      "pair": "US retail sales, September 2026",
+      "kind": "official",
+      "title": "Sales still rising?",
+      "minutes": 15,
+      "points": {
+        "read": "Read a government data release and find the level, the change and the base period.",
+        "learn": "Six phrases: adjusted for… but not for…, up X percent from, the previous month, revised from… to…, plus or minus, advance estimate.",
+        "say": "Explain the September sales numbers to an interviewer, in three sentences."
+      },
+      "zh_intro": "这一课读美国人口普查局的零售数据原文：找到总量、变化和比较基期；学 6 个统计发布里常见的表达和数字读法；最后用三句英文向面试官解释这组数据。",
+      "doc": {
+        "style": "statement",
+        "band": [
+          "Official text · public domain",
+          "U.S. Census Bureau · release CB26-165"
+        ],
+        "title": "Advance Monthly Sales for Retail and Food Services, September 2026",
+        "meta": "Released 15 Oct 2026, 8:30 a.m. EDT",
+        "sentences": [
+          {
+            "id": "S1",
+            "text": "[[advance|Advance estimates]] of U.S. retail and food services sales for September 2026, {{adjusted for}} [[seasonal|seasonal variation]] and holiday and [[tradingday|trading-day differences]], {{but not for}} price changes, were $745.0 billion, {{up 0.8 percent}} ([[pm|±0.4 percent]]) {{from the previous month}}, and up 6.3 percent (±0.5 percent) from September 2025."
+          },
+          {
+            "id": "S2",
+            "text": "Total sales for the July 2026 through September 2026 period were up 5.5 percent (±0.5 percent) from {{the same period a year ago}}."
+          },
+          {
+            "id": "S3",
+            "text": "The July 2026 to August 2026 percent change was {{revised from}} up 1.1 percent (±0.4 percent) {{to}} up 1.3 percent (±0.1 percent)."
+          }
+        ],
+        "foot": "Source: U.S. Census Bureau, Advance Monthly Sales for Retail and Food Services, September 2026 (CB26-165), released 15 October 2026. A work of the U.S. government, not protected by U.S. copyright; the Census Bureau is cited as the source."
+      },
+      "terms": {
+        "advance": [
+          "advance estimates",
+          "Early estimates, published before all the data are in. They can be revised.",
+          "初步估计"
+        ],
+        "seasonal": [
+          "seasonal variation",
+          "Regular ups and downs in every year, such as holiday shopping. Adjusting for it makes months comparable.",
+          "季节性波动"
+        ],
+        "tradingday": [
+          "trading-day differences",
+          "Months have different numbers of shopping days. The figures adjust for this.",
+          "交易日差异"
+        ],
+        "pm": [
+          "±0.4 percent",
+          "Read it as “plus or minus 0.4 percent”: the margin of error around the estimate.",
+          "正负 0.4%，误差范围"
+        ]
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "label": "Question 1",
+          "main": "T01",
+          "prompt": "US retail sales grew 1.3% in August and 0.8% in September, each compared with the previous month. Did sales fall in September?",
+          "options": [
+            "Yes. Sales fell in September, because growth dropped from 1.3% to 0.8%.",
+            "No. Sales rose again in September, just by less than in August.",
+            "Shoppers bought 0.8% more goods in September than in August."
+          ],
+          "answer": 1,
+          "traps": [
+            "T01",
+            null,
+            "T05"
+          ],
+          "evidence": [
+            "S1",
+            "S3"
+          ],
+          "feedback": [
+            "1.3% and 0.8% are growth rates. Both are above zero, so sales rose in both months, more slowly in September.",
+            "Yes. Growth slowed, but the level of sales still went up. These are dollar values, not adjusted for price changes.",
+            "The figures are in dollars and not adjusted for price changes. If prices rose, the amount of goods grew by less than 0.8%."
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Question 2",
+          "main": "T04",
+          "prompt": "In S1, what does “up 6.3 percent (±0.5 percent) from September 2025” compare?",
+          "options": [
+            "September 2026 with September 2025: a year-on-year change.",
+            "September 2026 with August 2026.",
+            "July–September 2026 with July–September 2025."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            "T04",
+            "T04"
+          ],
+          "evidence": [
+            "S1"
+          ],
+          "feedback": [
+            "Yes. “From September 2025” names the base period: one year earlier.",
+            "That comparison is “from the previous month”: up 0.8 percent.",
+            "That is S2: July–September 2026 against the same period a year ago, up 5.5 percent."
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Question 3 · a small phrase",
+          "main": "T05",
+          "prompt": "“…adjusted for seasonal variation… but not for price changes” means the figures…",
+          "options": [
+            "still include the effect of price changes.",
+            "show that prices did not change.",
+            "have had price changes removed."
+          ],
+          "answer": 0,
+          "traps": [
+            null,
+            null,
+            "T05"
+          ],
+          "evidence": [
+            "S1"
+          ],
+          "feedback": [
+            "Yes. “But not for” names what was not adjusted. Part of any rise can come from higher prices.",
+            "The sentence is about how the figures were adjusted, not about whether prices moved.",
+            "That would be “adjusted for price changes”. Here it says the opposite: but not for price changes."
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "key": "adjfor",
+          "phrase": "adjusted for…, but not for…",
+          "mean": "Says which effects were taken out of the numbers, and which were not.",
+          "zh": "经过……调整，但未经……调整",
+          "from": "S1: “adjusted for seasonal variation… but not for price changes”",
+          "use": "The data are adjusted for seasonal effects but not for inflation.",
+          "watch": "Read the “but not for” part. It tells you what is still in the numbers."
+        },
+        {
+          "key": "upfrom",
+          "phrase": "up X percent from…",
+          "mean": "A short way to say “X percent higher than…”.",
+          "zh": "比……增长 X%",
+          "from": "S1: “up 0.8 percent… from the previous month”",
+          "use": "Exports were up 3 percent from a year earlier.",
+          "watch": "After a comma, no new verb is needed: “…were $745.0 billion, up 0.8 percent from the previous month.”"
+        },
+        {
+          "key": "timeref",
+          "phrase": "the previous month / a year ago",
+          "mean": "Names the base period of a comparison.",
+          "zh": "上月 / 去年同期（比较基期）",
+          "from": "S1: “from the previous month”; S2: “from the same period a year ago”",
+          "use": "Sales were up 2% from the previous month and 5% from a year ago.",
+          "watch": "Always check the base period. Month-on-month and year-on-year numbers can tell different stories."
+        },
+        {
+          "key": "revised",
+          "phrase": "revised from [old] to [new]",
+          "mean": "An earlier figure has been changed.",
+          "zh": "从……修正为……",
+          "from": "S3: “revised from up 1.1 percent… to up 1.3 percent”",
+          "use": "Second-quarter growth was revised from 2.1% to 2.4%.",
+          "watch": "Here the old number comes first. Research notes also write “to [new] from [old]”. Follow the prepositions, not the order."
+        },
+        {
+          "key": "plusminus",
+          "phrase": "± (plus or minus)",
+          "mean": "The margin of error around an estimate.",
+          "zh": "正负（误差范围）",
+          "from": "S1: “up 0.8 percent (±0.4 percent)”",
+          "use": "Say it aloud: “up zero point eight percent, plus or minus zero point four percent”.",
+          "watch": "Read $745.0 billion as “seven hundred forty-five billion dollars”."
+        },
+        {
+          "key": "advance",
+          "phrase": "advance estimate",
+          "mean": "An early estimate that may be revised.",
+          "zh": "初步估计",
+          "from": "S1: “Advance estimates of U.S. retail and food services sales”",
+          "use": "The advance estimate showed growth of 1.1%.",
+          "watch": "“Advance” here means early. It has nothing to do with progress."
+        }
+      ],
+      "cloze": {
+        "title": "Practice: the same phrases in new sentences",
+        "items": [
+          {
+            "before": "Sales were",
+            "after": "1.2% from the previous month.",
+            "answer": "up",
+            "options": [
+              "up",
+              "adjusted",
+              "not",
+              "revised",
+              "previous",
+              "plus or minus"
+            ],
+            "why": "“Up 1.2% from…” means 1.2% higher than."
+          },
+          {
+            "before": "The figures are",
+            "after": "for seasonal variation.",
+            "answer": "adjusted",
+            "options": [
+              "up",
+              "adjusted",
+              "not",
+              "revised",
+              "previous",
+              "plus or minus"
+            ],
+            "why": "“Adjusted for” names what was taken out."
+          },
+          {
+            "before": "They are adjusted for seasonal variation but",
+            "after": "for price changes.",
+            "answer": "not",
+            "options": [
+              "up",
+              "adjusted",
+              "not",
+              "revised",
+              "previous",
+              "plus or minus"
+            ],
+            "why": "“But not for” names what is still in the numbers."
+          },
+          {
+            "before": "August growth was",
+            "after": "from 0.4% to 0.6%.",
+            "answer": "revised",
+            "options": [
+              "up",
+              "adjusted",
+              "not",
+              "revised",
+              "previous",
+              "plus or minus"
+            ],
+            "why": "An earlier figure that changed was revised."
+          },
+          {
+            "before": "Sales rose 1.1% from the",
+            "after": "month.",
+            "answer": "previous",
+            "options": [
+              "up",
+              "adjusted",
+              "not",
+              "revised",
+              "previous",
+              "plus or minus"
+            ],
+            "why": "“The previous month” is the month before."
+          },
+          {
+            "before": "The margin of error is",
+            "after": "0.4 percentage point.",
+            "answer": "plus or minus",
+            "options": [
+              "up",
+              "adjusted",
+              "not",
+              "revised",
+              "previous",
+              "plus or minus"
+            ],
+            "why": "± is read “plus or minus”."
+          }
+        ]
+      },
+      "sentence": {
+        "intro": "S1 is long because everything before the verb is the subject. Here it is in pieces.",
+        "chunks": [
+          {
+            "t": "Advance estimates of U.S. retail and food services sales for September 2026,",
+            "l": "subject"
+          },
+          {
+            "t": "adjusted for seasonal variation and holiday and trading-day differences,",
+            "l": "what was adjusted"
+          },
+          {
+            "t": "but not for price changes,",
+            "l": "what was not"
+          },
+          {
+            "t": "were $745.0 billion,",
+            "l": "verb + level"
+          },
+          {
+            "t": "up 0.8 percent (±0.4 percent) from the previous month,",
+            "l": "change 1",
+            "n": true
+          },
+          {
+            "t": "and up 6.3 percent (±0.5 percent) from September 2025.",
+            "l": "change 2",
+            "n": true
+          }
+        ],
+        "notes": [
+          "Everything before “were” is the subject. On a first read, skip the two “adjusted” phrases and find “were $745.0 billion”.",
+          "After the level, “up… from…” adds two changes without a new verb.",
+          "Each change names its base period: the previous month, and September 2025."
+        ],
+        "zh": "主语很长：were 之前都是主语。第一遍读可以先跳过两个 adjusted 短语，找到 were $745.0 billion。后面用 “up … from …” 补充两个变化，不需要再出现动词；每个变化都写明了比较基期。"
+      },
+      "build": {
+        "prompt": "Say this in English: 9 月销售额比上月增长 0.8%，比去年同期增长 6.3%。",
+        "pieces": [
+          "Sales in September were",
+          "up 0.8%",
+          "from the previous month",
+          "and up 6.3%",
+          "from a year earlier."
+        ],
+        "order": [
+          3,
+          0,
+          4,
+          1,
+          2
+        ],
+        "accept": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "right": "Yes. Each “up” comes with its own base period.",
+        "wrong": "Not yet. Start with the subject and verb (Sales in September were), then each change with its base period."
+      },
+      "say": {
+        "lead": "An interviewer asks what happened to US retail sales in September 2026. Answer in three sentences.",
+        "frames": [
+          "The Census Bureau's advance estimate shows…",
+          "Growth slowed from August, but…",
+          "These figures are not adjusted for price changes, so…"
+        ],
+        "answer": [
+          "According to the Census Bureau's advance estimate, US retail sales rose 0.8% in September 2026, after a revised 1.3% rise in August.",
+          "Growth slowed, but sales still increased.",
+          "Because the figures are not adjusted for price changes, I would check inflation before saying people bought more goods."
+        ],
+        "checks": [
+          "I named the base period for each change.",
+          "I said the figures are not adjusted for price changes.",
+          "I said it is an advance estimate."
+        ],
+        "zh": "面试官问：美国 9 月零售发生了什么？用三句英文回答。"
+      },
+      "background": {
+        "title": "Optional · background: why the first estimate can change",
+        "paras": [
+          "The Census Bureau publishes this advance estimate about two weeks after the month ends. Later releases can revise it: in this release, August growth was revised from 1.1% to 1.3%.",
+          "The next release is due on 17 November 2026."
+        ]
+      },
+      "source": {
+        "institution": "U.S. Census Bureau",
+        "title": "Advance Monthly Sales for Retail and Food Services, September 2026 (CB26-165)",
+        "published": "2026-10-15",
+        "url": "https://www.census.gov/retail/marts/www/marts_current.pdf",
+        "tier": "R2",
+        "evidence": "EV-census-marts-202609"
+      },
+      "traps": [
+        "T01",
+        "T04",
+        "T05"
+      ]
+    }
+  ]
+}
