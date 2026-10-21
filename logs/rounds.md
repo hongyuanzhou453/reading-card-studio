@@ -239,3 +239,29 @@
 - 验证：扫描 57 份 Markdown，278 个本地路径链接及已有标题锚点通过；内部宏观/公司书架页与精读定位目录存在；看板不超过 80 行；git diff --check 通过；私有仓库 main 无改动。未读取或生成研报正文，不改课程、构建文件、数据库、脚本及历史日志。
 - 范围：仅文档定位校准，未重跑课程、应用或浏览器检查；未把内容定位重申登记为具体材料公开批准。本轮按 D-011 本地提交，不合并 master、不 push。
 - 下一步：沿用 C-007/C-009 的真实研报课程工作与既有待决项；后续选材和产品介绍按 D-015 保留真实外资投行研报特色。文件占用与看板写入权已释放：yes。
+
+## R014 · E-024 Claude 工作对齐任务卡（2026-10-22 00:04，Asia/Seoul）
+
+- 实际执行者 / 协调：Codex 桌面本会话，model unknown；Payload type: Task Card；可执行 yes。无子 Agent，不派发新任务，不运行外部模型；额度为本机工具返回的桌面账号快照，CLI 是否同一账号 unknown。
+- 用户授权：对齐 Claude 工作、发现不确定内容重新认定；本轮用户已明确：学员也直接读真实研报原文、范围另定；保持 Claude 夜间四项并行；Claude 02:05 开工由用户自行修改。
+- 目标：核对 R011 交付与本地夜间计划、实际运行证据；登记 D-016；把明确决定同步进活跃文档与已有夜间任务卡，解决轮次重号和漏读新决定，不改业务范围或调度设施。
+- 允许修改（13 个主仓库文件 + 3 个忽略的本地文件）：README.md、AGENTS.md、AGENT_STATUS.md、CLAUDE.md、content/README.md、docs/README.md、docs/decisions/README.md、docs/decisions/D-014-research-guides.md、docs/decisions/D-015-report-core.md；新增 docs/decisions/D-016-student-originals-night-batch.md、docs/reviews/Claude工作对齐_2026-10-22.md；docs/specs/研报到课程设计规则_2026-10-21.md、logs/rounds.md；tmp/codex_runs/R013-claude/plan.md、tmp/codex_runs/E-022/task_card.md、tmp/codex_runs/E-023/task_card.md。
+- 禁止：课程/原文/证据/源码/构建文件、私有子仓库、外部研报库；计时器脚本/进程、Claude 排程、系统配置、凭证；不删除、不 push、不合并 master、不发布、不向 Claude 或其他聊天发送消息。
+- 验证：逐项记录来源和可证实范围；核对链接、编号、日期、看板 <=80 行、git diff --check；确认夜间计时器与任务进程状态时只读。不以历史测试通过替代本轮验证，不把 UI 限额提示当作实际后端模型证明。
+- 停止边界：新增内容范围或分发决定继续交用户；共享文档并发修改先停。本轮不执行夜间任务或改动其原实现要求。
+
+### R014 / E-024 任务范围补充（2026-10-22）
+
+用户进一步明确“这轮就补齐3题、6个表达、6道填空，需要扩展任务卡”。据此授权扩展已有 E-023 与 Claude C-009 的本轮活动要求；只修改先前允许的计划/任务卡/文档，不在本会话实施工程。此前任务卡“本轮不改原实现要求”由这一用户直接指令更新。
+
+## R014 · E-024 对齐结果（2026-10-22 00:14，Asia/Seoul）
+
+- 实际执行者：Codex 桌面本会话 / model unknown；无子 Agent，无付费模型执行。结果：**DONE（本地对账与同步；Claude 回读/排程保存未核实）**。
+- 用户确认：D-016 四项重新认定——学员也读研报原文，范围另定；夜间四项并行；Claude 02:05 用户自行修改；E-023/C-009 本轮各课补齐 3/6/6。P-028 登记原文范围与进入方式，其余公开批准不推定变更。
+- 主仓库改动（13 文件）：README.md、AGENTS.md、AGENT_STATUS.md、CLAUDE.md、content/README.md、docs/README.md、docs/decisions/README.md、D-014-research-guides.md、D-015-report-core.md；新增 D-016-student-originals-night-batch.md、docs/reviews/Claude工作对齐_2026-10-22.md；docs/specs/研报到课程设计规则_2026-10-21.md、logs/rounds.md。决定文件均在 docs/decisions/。
+- 本地忽略文件（3 份）：tmp/codex_runs/R013-claude/plan.md、E-022/task_card.md、E-023/task_card.md。补新决定必读入口；夜间动态取下一轮；先登记再修改；删除测试临时目录例外改为保留；E-023 增 6 表达/6 填空字段、草稿/严格完整检查、完成条件、单元与浏览器验收；Claude C-009 同步内容与严格验收。原任务业务边界与文件互斥保留。
+- 实际状态证据：C-007 两篇 approval pending；C-009 两定位文件 4/3 段、均无 questions；E-022/E-023 均无 pid/events/最后消息；E-023 新检查器/规格未存在；现有 timer PID 42230 存活，日志仍为 02:03 等待。看板补记 READY，不记执行成功。主/私有仓库起始干净，未读研报正文或数据库。
+- 排期/额度：Claude UI 显示限额 02:10 重置，02:05 排程由用户自行修改且未核实保存；Codex 桌面快照五小时剩余 32%、02:57:27 重置、周剩余 89%，CLI 同账号 unknown。未消耗重置权益，不承诺届时额度足够。
+- 接手：Claude 按 CLAUDE.md 与对齐记录重读；未来夜间开工取新轮次。E-023 工具可先验收草稿兼容，C-009 最终必须 --require-complete 及真实页完整闭环。未向 Claude 聊天发送消息，也未改计时器脚本/进程、Claude Scheduled、系统配置、课程/源码/构建或私有子仓库。
+- 验证与限制：59 份 Markdown、298 个本地链接、1 个标题锚点通过；看板 78 行；git diff --check 通过；三份本地任务卡的新决定引用/轮次/删除边界/3/6/6 契约一致性通过，SHA-256 记入对齐记录；E-022/E-023 仍未启动，私有仓库 main 干净。不将 R011/R012 的内容或浏览器测试作为本轮结果。下一轮任务实际执行尚待发生。
+- 文件占用与状态写入权已释放：yes。仅本地提交本轮主仓库文件，不 push、不合并 master；三份 tmp 任务卡因既有忽略规则留在本机。

@@ -5,6 +5,10 @@
 1. [项目规则](./AGENTS.md)
 2. [共享进度与任务认领](./AGENT_STATUS.md)
 
+本轮已重新认定：[D-015](./docs/decisions/D-015-report-core.md) 确认真实外资投行研报为核心内容；[D-016](./docs/decisions/D-016-student-originals-night-batch.md) 确认学员也直接读原文（范围另定）、夜间四项并行、E-023/C-009 本轮每课完整 3 题/6 表达/6 填空。开工前读取 [Claude 工作对齐记录](./docs/reviews/Claude工作对齐_2026-10-22.md)，不能沿用早期“只给本人”或“原文＋3题”的范围。
+
+夜间批次的 `tmp/codex_runs/R013-claude/` 是历史路径；R013、R014 已有记录，实际开工按最新日志取下一轮。Claude 02:05 排程由用户自行调整，本会话没有代为修改或确认保存。已有 E-022/E-023 未启动前只能记已排期，不能记 IN_PROGRESS。
+
 协作细则与模板按需查看 [docs/process/协作流程.md](./docs/process/协作流程.md)，已确认的决定见 [docs/decisions/](./docs/decisions/README.md)。
 
 默认承担复杂分析、方案和明确分配的实现；沿用已有产品与课程成果，不重新设计已经完成的部分。先确认任务 ID、实际认领者、文件范围与验证要求，再开始修改。
