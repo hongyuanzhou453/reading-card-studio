@@ -1,0 +1,29 @@
+{
+  "description": "Entirely invented E-045 fixtures; no real report wording.",
+  "dates": [
+    ["22 December 2025", "2025-12-22"],
+    ["December 22, 2025", "2025-12-22"],
+    ["22 Dec 2025", "2025-12-22"],
+    ["2025-12-22", "2025-12-22"],
+    ["2025年12月22日", "2025-12-22"],
+    ["Report Date: 2 Sept. 2026", "2026-09-02"],
+    ["29 February 2024", "2024-02-29"],
+    ["29 February 2025", null],
+    ["as of 22 December 2025", null],
+    ["22 December 2025\n23 December 2025", null],
+    ["22 December 2025\nPrice as of 19 December 2025", "2025-12-22"],
+    ["Nothing dated here", null]
+  ],
+  "prices": [
+    {"text": "Rating: Buy\nPrice Target: HK$ 33.00 (from HK$ 32.00)", "rating": "Buy", "value": 33.0, "currency": "HK$", "prev": 32.0},
+    {"text": "Overweight\nTarget Price (USD): 1,234.50 (prior 1,200.00)", "rating": "Overweight", "value": 1234.5, "currency": "USD", "prev": 1200.0},
+    {"text": "Investment Rating: Equal-weight\n12m Price Target: EUR 45.20\nEPS 2.40", "rating": "Equal-weight", "value": 45.2, "currency": "EUR", "prev": null},
+    {"text": "Not Rated\nTarget price: GBP 15.00 (previous GBP 17.00)", "rating": "Not Rated", "value": 15.0, "currency": "GBP", "prev": 17.0},
+    {"text": "Recommendation: Market Perform\nPrice Objective: $ 88.00", "rating": "Market Perform", "value": 88.0, "currency": "$", "prev": null},
+    {"text": "Rating: Buy\nRating: Sell\nPrice Target USD 33\nPrice Target USD 55", "rating": null, "value": null, "currency": null, "prev": null},
+    {"text": "Readers may buy a sample item.\nEPS: 5.00 (from 4.00)", "rating": null, "value": null, "currency": null, "prev": null},
+    {"text": "Rating: Hold\nPrice target: 40.00", "rating": "Hold", "value": 40.0, "currency": null, "prev": null},
+    {"text": "Price Target: see valuation section", "rating": null, "value": null, "currency": null, "prev": null},
+    {"text": "Target Price USD 35.00 40.00", "rating": null, "value": null, "currency": null, "prev": null}
+  ]
+}
