@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 11:55（Asia/Seoul）
+更新时间：2026-10-22 12:20（Asia/Seoul）
 
-当前轮次：R019（研报库架构：catalog、条款、事件索引、使用登记均已交付；迁库推迟）
+当前轮次：R020（先把试验跑通：试学入口与手机检查、“投行变脸”第一期备料、社媒框架讨论稿）
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R017 协调兼 C-010
 
-当前状态：迁库（L-01）等下周固态硬盘、约两周。研报库已有：catalog v1（34,229 篇）、逐篇条款 terms v1、事件索引 events v1 与查询工具 `scripts/library/find_reports.py`、课程使用登记 usage v1（21 条）。G-005 全盘校验清单 prompt 待转交 Gemini。[架构方案](./docs/library/研报库架构方案_2026-10-22.md)。
+当前状态：D-019 先跑通试验，条款暂停。[社媒课程与试跑方案](./docs/社媒课程与试跑方案_2026-10-22.md) v0.1 待你定系列名与第一期题目（建议高盛油价时间线）。Codex E-030、E-032 进行中；Gemini G-005–G-007 prompt 待转交。迁库等硬盘。
 
-状态文件写入者：无；Claude R019 已释放
+状态文件写入者：Claude R020
 
 当前分支：`codex/r011-shelf-landing`（R011 工程成果，R012–R016 整理/决定/排期/夜间批次；未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
@@ -53,21 +53,21 @@
 | C-009 | 两篇原文精读各 3 题、6 表达、6 填空 | Claude R016 | DONE | 内部页；学员范围待 P-028 |
 | E-009 | 3 位目标学生试学公开版书架，收回学习回执 | 用户 | READY | 每人约 15 分钟加 5 分钟访谈 |
 | E-010 | 从课程数据生成小红书卡片和网盘 PDF | Codex | BACKLOG | 等 P-003、P-014–P-017 |
-| E-011 | 真机核查：iPhone Safari、微信内置浏览器 | Codex 或用户 | BACKLOG | 用公开版书架页走一遍 |
 | C-010 | 半导体组三篇：c03、c04 已公开（D-017），p-c04 精读 3/6/6 内部 | Claude R017 | DONE | 学员区随 P-028 后续工程 |
-| E-027 | 研报库 catalog v1（L-02） | Codex CLI | DONE（R019 验收） | content/private/library/catalog_v1/ |
-| E-028 / E-029 | 逐篇条款 terms v1（L-06）／事件索引 events v1 与 find_reports（L-05） | Codex CLI | DONE（R019 验收） | 已知局限见 logs/rounds.md R019 |
 | L-07 | 课程使用登记 usage v1（`scripts/library/build_usage.py`） | Claude R019 | DONE | 新课落地后重跑 |
+| E-030 | 试学入口页、手机端检查、可上传静态包（不部署） | Codex CLI | IN_PROGRESS | Claude 验收；之后 E-009 试学 |
+| E-032 / C-011 | “投行变脸”第一期：高盛油价时间线备料（Codex）→ 课与 6 张卡片文案（Claude） | Codex / Claude | IN_PROGRESS / 等你定名 | 见方案 §2–§4 |
 | L-01 | reports.db 迁出 FAT32（整盘复制到固态硬盘） | 用户 + Codex + Claude | BLOCKED | 等用户下周的固态硬盘，约两周 |
-| G-002–G-005 | G-002–G-004 只读盘点已验收；G-005 全盘校验清单（迁移准备） | Gemini（用户转交） | G-005 READY | prompt 在 docs/library/gemini/ |
+| G-005–G-007 | 全盘校验清单；试学课表与链接检查；英文文案校对（只读） | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/ |
 
-E-012–E-016、E-019、E-020–E-025、C-008、C-009、C-005 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001、G-001 储备（G-001 因 D-011 暂停）。
+E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001 储备；条款相关工作按 D-019 暂停。
 
 ### 当前文件占用
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| 无 | — | R019 范围已释放 | 下一轮取 R020 |
+| Codex CLI | E-030 | 新 pilot 模板/脚本、shelf_page.html（最小修复）、deliverables/pilot/、重建页面、tmp/codex_runs/E-030/ | 验收 |
+| Codex CLI | E-032 | content/private/reports/（只新增）、content/private/library/gs_oil_e032.json、tmp/codex_runs/E-032/ | 验收 |
 
 ## 等你决定
 
