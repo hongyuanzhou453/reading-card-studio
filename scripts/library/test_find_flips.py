@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E-034 synthetic catalog/CLI tests. Retain fixtures; never read real PDFs."""
+"""E-034 regression + E-035 v2 tests. Retain fixtures; never read real PDFs."""
 
 from contextlib import closing
 from datetime import date
@@ -25,10 +25,10 @@ def report(number, day, title="黄金看涨", broker="机构甲", code="", name=
 
 
 def candidates(rows):
-    return finder.make_candidates(rows)[0]
+    return finder.make_candidates(rows, v1=True)[0]
 
 
-class FlipTests(unittest.TestCase):
+class FixtureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         finder.RUN_ROOT.mkdir(parents=True, exist_ok=True)
@@ -45,6 +45,10 @@ class FlipTests(unittest.TestCase):
                              [tuple(r.get(k) for k in finder.CATALOG_COLUMNS) for r in rows])
             conn.commit()
         return path, directory / "out"
+
+
+class FlipTests(FixtureTests):
+    """Original E-034 assertions, explicitly selecting the --v1 algorithm."""
 
     def test_a_opposing_view(self):
         result = candidates([report(1, "2026-01-05"), report(2, "2026-03-05", "黄金看空")])
@@ -76,7 +80,7 @@ class FlipTests(unittest.TestCase):
     def test_foreign_rate_paths_do_not_become_fed(self):
         titles = ["India RBI policy review: December rate cut expected", "日本经济：预计央行加息", "美联储已经降息"]
         for title in titles:
-            points = finder.object_reports(report(1, "2026-01-05", title))
+            points = finder.object_reports(report(1, "2026-01-05", title), v1=True)
             self.assertFalse(any(o["key"] == "topic:美联储" and p["axes"] for o, p in points), title)
         result = candidates([report(1, "2026-01-05", "美国经济：预计降息"), report(2, "2026-03-05", "美国经济：预计加息")])
         self.assertEqual([c["grade_candidate"] for c in result], ["A"])
@@ -187,7 +191,7 @@ class FlipTests(unittest.TestCase):
         r = report(1, "2026-01-05")
         rows = [r, dict(r, date_status="filename_vs_meta", date_meta="2026-01-06", filepath="a.pdf"),
                 report(2, "2026-03-05", "黄金看空"), report(3, "2026-03-05", "黄金看空")]
-        result, stats, _ = finder.make_candidates(rows)
+        result, stats, _ = finder.make_candidates(rows, v1=True)
         self.assertEqual(stats["duplicate_rows_collapsed"], 1)
         self.assertEqual(len(result[0]["timepoints"]), 3)
         self.assertEqual(result[0]["evidence_metrics"]["timepoint_dates_count"], 2)
@@ -257,7 +261,7 @@ class FlipTests(unittest.TestCase):
             } else sqlite3.SQLITE_OK)
             return conn
         with patch.object(finder.sqlite3, "connect", side_effect=read_only_connect):
-            summary = finder.build(path, out)
+            summary = finder.build(path, out, v1=True)
         self.assertEqual(before, finder.fingerprint(path))
         self.assertTrue(all("?mode=ro&immutable=1" in uri for uri in uris))
         self.assertIn("PRAGMA query_only=ON", traces)
@@ -265,13 +269,13 @@ class FlipTests(unittest.TestCase):
         self.assertEqual({p.name for p in path.parent.iterdir()}, {"catalog.sqlite", "out"})
         self.assertEqual({p.name for p in out.iterdir()}, {"flips.jsonl", "report.md"})
         output = (out / "flips.jsonl").read_bytes()
-        finder.build(path, out)
+        finder.build(path, out, v1=True)
         self.assertEqual(output, (out / "flips.jsonl").read_bytes())
         self.assertTrue(path.exists())
 
     def test_cli_and_path_guards(self):
         path, out = self.fixture([report(1, "2026-01-05"), report(2, "2026-03-05", "黄金看空")])
-        result = subprocess.run([sys.executable, "-B", str(Path(finder.__file__)), "--catalog", str(path), "--out", str(out)],
+        result = subprocess.run([sys.executable, "-B", str(Path(finder.__file__)), "--v1", "--catalog", str(path), "--out", str(out)],
                                 capture_output=True, text=True, check=False)
         (path.parent / "cli.stdout.json").write_text(result.stdout, encoding="utf-8")
         (path.parent / "cli.stderr.txt").write_text(result.stderr, encoding="utf-8")
@@ -290,7 +294,7 @@ class FlipTests(unittest.TestCase):
         path, out = self.fixture([])
         Path(str(path) + "-wal").write_bytes(b"synthetic active sidecar")
         with self.assertRaisesRegex(ValueError, "sidecar"):
-            finder.build(path, out)
+            finder.build(path, out, v1=True)
         self.assertFalse(out.exists())
 
     def test_catalog_change_rejected_before_outputs(self):
@@ -299,15 +303,201 @@ class FlipTests(unittest.TestCase):
         changed = {**before, "sha256": "changed"}
         with patch.object(finder, "fingerprint", side_effect=[before, changed]):
             with self.assertRaisesRegex(ValueError, "changed"):
-                finder.build(path, out)
+                finder.build(path, out, v1=True)
         self.assertFalse(out.exists())
 
     def test_empty_catalog_still_produces_report(self):
         path, out = self.fixture([])
-        summary = finder.build(path, out)
+        summary = finder.build(path, out, v1=True)
         self.assertEqual(summary["candidate_count"], 0)
         self.assertEqual((out / "flips.jsonl").read_text(), "")
         self.assertIn("候选 **0**", (out / "report.md").read_text())
+
+
+class FlipV2Tests(FixtureTests):
+    def company(self, number, day, title="公司近况", **extra):
+        return report(number, day, title, code="A.US", name="示例公司", **extra)
+
+    def find(self, rows):
+        return finder.make_candidates(rows)[0]
+
+    def test_metadata_tier_change_without_title_signal(self):
+        rows = [self.company(1, "2026-01-05", rating_raw="增持", rating_action_raw="维持"),
+                self.company(2, "2026-03-05", rating_raw="中性", rating_action_raw="下调")]
+        c = self.find(rows)[0]
+        self.assertEqual(c["grade_candidate"], "A")
+        self.assertEqual(c["matched_pairs"][0]["axes"], ["rating"])
+        self.assertEqual(c["initial_scores"]["cover_explainability"], 2)
+        self.assertNotIn("selection_blocked", c)
+        self.assertEqual(c["timepoints"][1]["axes"]["rating_action"], [-1])
+        self.assertEqual(candidates(rows), [])
+
+    def test_all_five_tiers_and_english_aliases(self):
+        for raw, level in (("买入", 2), ("增持", 1), ("跑赢大市", 1), ("持有", 0), ("中性", 0),
+                           ("跑输行业", -1), ("减持", -1), ("卖出", -2), ("Outperform", 1),
+                           ("Equal-weight", 0), ("Underweight", -1), ("Buy", 2), ("Sell", -2)):
+            with self.subTest(raw=raw):
+                point = finder.object_reports(self.company(1, "2026-01-05", rating_raw=raw))[0][1]
+                self.assertEqual(point["axes"]["rating"], [level])
+
+    def test_title_rating_cross_tier_in_same_week_is_a(self):
+        c = self.find([self.company(1, "2026-01-05", "维持跑赢评级"),
+                       self.company(2, "2026-01-06", "评级下调至中性")])[0]
+        self.assertEqual(c["grade_candidate"], "A")
+        self.assertEqual(c["initial_scores"]["change_strength"], 2)
+
+    def test_explicit_from_tier_keeps_destination(self):
+        p = finder.object_reports(self.company(1, "2026-01-05", "评级从买入下调至中性"))[0][1]
+        self.assertEqual(p["axes"]["rating"], [0])
+
+    def test_unknown_tiers_actions_and_unchanged_ratings_do_not_flip(self):
+        for raw in ("", "买入"):
+            rows = [self.company(1, "2026-01-05", rating_raw=raw, rating_action_raw="上调"),
+                    self.company(2, "2026-03-05", rating_raw=raw, rating_action_raw="下调")]
+            self.assertEqual(self.find(rows), [])
+        self.assertEqual(self.find([self.company(1, "2026-01-05", "维持买入"),
+                                    self.company(2, "2026-03-05", "首次覆盖，买入")]), [])
+
+    def test_conflicting_metadata_and_title_are_ambiguous(self):
+        self.assertEqual(self.find([self.company(1, "2026-01-05", "卖出评级", rating_raw="买入"),
+                                    self.company(2, "2026-03-05", "中性评级")]), [])
+
+    def test_target_reversal_even_with_unchanged_buy(self):
+        c = self.find([self.company(1, "2026-01-05", "维持买入，上调目标价"),
+                       self.company(2, "2026-03-05", "维持买入，下调目标价")])[0]
+        self.assertEqual(c["grade_candidate"], "A")
+        self.assertEqual(c["matched_pairs"][0]["axes"], ["target_price_revision"])
+        self.assertEqual(c["initial_scores"]["cover_explainability"], 2)
+
+    def test_same_direction_target_and_earnings_b(self):
+        for title in ("上调目标价", "目标价下调", "盈利预测上修", "下调每股收益预测", "We raise our price target"):
+            with self.subTest(title=title):
+                c = self.find([self.company(1, "2026-01-05", title), self.company(2, "2026-03-05", title)])[0]
+                self.assertEqual(c["grade_candidate"], "B")
+                self.assertIn("幅度待正文核实", c["matched_pairs"][0]["magnitude_status"])
+                self.assertEqual(c["initial_scores"]["cover_explainability"], 1)
+
+    def test_target_and_earnings_do_not_cross_axes(self):
+        self.assertEqual(self.find([self.company(1, "2026-01-05", "上调目标价"),
+                                    self.company(2, "2026-03-05", "下调盈利预测")]), [])
+        c = self.find([self.company(1, "2026-01-05", "上调目标价、下调盈利预测"),
+                       self.company(2, "2026-03-05", "上调目标价、下调盈利预测")])[0]
+        self.assertEqual(c["grade_candidate"], "B")
+
+    def test_small_target_only_cover_zero_not_assumed_from_missing_numbers(self):
+        for title in ("目标价从100元上调至105元", "上调目标价5%"):
+            c = self.find([self.company(1, "2026-01-05", title), self.company(2, "2026-03-05", title)])[0]
+            self.assertEqual(c["initial_scores"]["cover_explainability"], 0)
+            self.assertNotIn("selection_blocked", c)
+        c = self.find([self.company(1, "2026-01-05", "上调目标价10%"),
+                       self.company(2, "2026-03-05", "上调目标价10%")])[0]
+        self.assertEqual(c["initial_scores"]["cover_explainability"], 1)
+
+    def test_small_target_from_two_dates_same_currency_and_no_cross_currency_math(self):
+        c = self.find([self.company(1, "2026-01-05", "目标价上调至43元"),
+                       self.company(2, "2026-03-05", "上调目标价至45元人民币")])[0]
+        self.assertEqual(c["initial_scores"]["cover_explainability"], 0)
+        self.assertAlmostEqual(c["matched_pairs"][0]["target_change_pct"], 100 * (45 / 43 - 1))
+        c = self.find([self.company(1, "2026-01-05", "目标价上调至新台币2，750元"),
+                       self.company(2, "2026-03-05", "上调目标价至3000新台币")])[0]
+        self.assertEqual(c["initial_scores"]["cover_explainability"], 0)
+        for title in ("目标价上调至45港元", "目标价上调至45", "目标价上调至45元人民币、60港元"):
+            c = self.find([self.company(1, "2026-01-05", "目标价上调至43元"),
+                           self.company(2, "2026-03-05", title)])[0]
+            self.assertEqual(c["initial_scores"]["cover_explainability"], 1)
+            self.assertIsNone(c["matched_pairs"][0]["target_change_pct"])
+
+    def test_rating_tier_inside_action_field(self):
+        c = self.find([self.company(1, "2026-01-05", rating_action_raw="上调至买入"),
+                       self.company(2, "2026-03-05", rating_action_raw="下调至中性")])[0]
+        self.assertEqual(c["grade_candidate"], "A")
+
+    def test_same_day_merge_retains_all_reports_and_uses_dates_for_evidence(self):
+        rows = [self.company(1, "2026-01-05", rating_raw="买入"),
+                self.company(2, "2026-01-05", rating_raw="买入"),
+                self.company(3, "2026-03-05", rating_raw="中性")]
+        c = self.find(rows)[0]
+        self.assertEqual(len(c["timepoints"]), 2)
+        self.assertEqual(len(c["timepoints"][0]["reports"]), 2)
+        self.assertEqual(c["timepoints"][0]["report_ids"], [f"{1:016x}", f"{2:016x}"])
+        self.assertEqual(c["evidence_metrics"]["reports_count"], 3)
+        self.assertEqual(c["initial_scores"]["evidence_availability"], 1)
+        self.assertEqual(self.find(rows), self.find(list(reversed(rows))))
+
+    def test_same_day_conflict_c_and_no_ambiguous_cross_day_a(self):
+        rows = [self.company(1, "2026-01-05", rating_raw="买入"),
+                self.company(2, "2026-01-05", rating_raw="卖出"),
+                self.company(3, "2026-03-05", rating_raw="中性")]
+        result = self.find(rows)
+        self.assertEqual([c["grade_candidate"] for c in result], ["C"])
+        self.assertEqual(len(result[0]["timepoints"]), 1)
+        self.assertEqual(result[0]["initial_scores"]["change_strength"], 0)
+        self.assertEqual(result[0]["initial_scores"]["evidence_availability"], 0)
+
+    def test_same_day_operating_view_and_topic_conflicts_merge(self):
+        for rows in ([self.company(1, "2026-01-05", "前景乐观"), self.company(2, "2026-01-05", "前景悲观")],
+                     [report(1, "2026-01-05"), report(2, "2026-01-05", "黄金看空")]):
+            c = self.find(rows)[0]
+            self.assertEqual(c["grade_candidate"], "C")
+            self.assertEqual(len(c["timepoints"]), 1)
+            self.assertEqual(c["evidence_metrics"]["reports_count"], 2)
+
+    def test_hot_table_names_codes_and_no_substring_or_peer_leak(self):
+        for name in finder.COMPANY_HEAT_TABLE:
+            obj = {"kind": "company", "key": "name:test", "label": name, "stock_code": ""}
+            self.assertEqual(finder.company_heat(obj, [], {})[0], 2, name)
+        for name in ("Alphabet Inc.", "NVIDIA Corporation", "Li Auto Inc.", "Advanced Micro Devices"):
+            obj = {"key": "name:test", "label": name, "stock_code": ""}
+            self.assertEqual(finder.company_heat(obj, [], {})[0], 2)
+        obj = {"key": "code:A.US", "label": "Camden Property Trust", "stock_code": "A.US"}
+        self.assertEqual(finder.company_heat(obj, [{"title": "英伟达供应链受益"}], {})[0], 0)
+        self.assertEqual(finder.company_heat({**obj, "stock_code": "NVDA.OQ"}, [], {})[0], 2)
+        self.assertEqual(finder.company_heat(obj, [{"title": "华为供应链"}], {})[0], 2)
+        for name in ("Tencent Music Entertainment", "腾讯音乐", "BYD Electronic", "比亚迪电子", "Alibaba Health", "阿里健康"):
+            self.assertEqual(finder.company_heat({**obj, "label": name}, [], {})[0], 0, name)
+
+    def test_heat_30_distinct_catalog_reports_and_topic_unchanged(self):
+        rows = [self.company(i, "2026-01-05") for i in range(1, 31)]
+        obj = finder.company_object(rows[0])
+        self.assertEqual(finder.company_heat(obj, [], finder.company_report_counts(rows[:29]))[0], 0)
+        self.assertEqual(finder.company_heat(obj, [], finder.company_report_counts(rows))[0], 1)
+        self.assertEqual(finder.company_heat(obj, [], finder.company_report_counts(rows[:29] + [rows[0]]))[0], 0)
+        rows[-1]["stock_code"] = "A.OQ"
+        self.assertEqual(finder.company_heat(obj, [], finder.company_report_counts(rows))[0], 1)
+        c = self.find([report(1, "2026-01-05"), report(2, "2026-03-05", "黄金看空")])[0]
+        self.assertEqual(c["initial_scores"]["heat"], finder.HEAT_MAP["黄金"])
+
+    def test_twelve_months_and_no_cross_broker_or_company(self):
+        a = self.company(1, "2025-01-05", rating_raw="买入")
+        b = self.company(2, "2026-01-05", rating_raw="卖出")
+        self.assertEqual(len(self.find([a, b])), 1)
+        self.assertEqual(self.find([a, {**b, "date_meta": "2026-01-06"}]), [])
+        self.assertEqual(self.find([a, {**b, "broker": "其他机构"}]), [])
+        self.assertEqual(self.find([a, {**b, "stock_code": "B.US"}]), [])
+        rows = [a, b, {**a, "report_id": "c", "broker": "其他机构"}, {**b, "report_id": "d", "broker": "其他机构"}]
+        result = self.find(rows)
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result[0]["initial_scores"], result[1]["initial_scores"])
+
+    def test_v2_cli_report_sections_determinism_and_v1_write_guard(self):
+        path, out = self.fixture([self.company(1, "2026-01-05", rating_raw="增持"),
+                                  self.company(2, "2026-03-05", rating_raw="中性")])
+        before = finder.fingerprint(path)
+        summary = finder.build(path, out)
+        self.assertEqual(summary["candidate_count"], 1)
+        self.assertEqual(before, finder.fingerprint(path))
+        original = (out / "flips.jsonl").read_bytes()
+        result = subprocess.run([sys.executable, "-B", str(Path(finder.__file__)), "--catalog", str(path), "--out", str(out)],
+                                capture_output=True, text=True, check=False)
+        (path.parent / "cli.stdout.json").write_text(result.stdout)
+        (path.parent / "cli.stderr.txt").write_text(result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(original, (out / "flips.jsonl").read_bytes())
+        rendered = (out / "report.md").read_text()
+        for heading in ("跨机构前 30", "个股前 15", "非个股前 15", "按机构分布", *finder.MAJOR_BROKERS):
+            self.assertIn(heading, rendered)
+        with self.assertRaises(ValueError):
+            finder.validate_paths(path, finder.ROOT / "content/private/library/flips_v1")
 
 
 if __name__ == "__main__":

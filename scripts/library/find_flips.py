@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""E-034: metadata-only flip candidates, never a finding about report bodies.
+"""E-035: metadata-only flip candidates, never a finding about report bodies.
 
-Directory contract: flips_v1/{flips.jsonl,report.md}; retained synthetic catalogs
-and verification evidence: tmp/codex_runs/E-034/. Standard library only. Run as
+Directory contract: flips_v2/{flips.jsonl,report.md}; retained synthetic catalogs
+and verification evidence: tmp/codex_runs/E-035/. --v1 replays E-034 detection
+into E-035/v1_replay, never overwriting flips_v1. Standard library only. Run as
 PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/library/find_flips.py.
 Only the local catalog SQLite is opened, with mode=ro, immutable and query_only.
 No PDF paths are opened, no events/source DB is connected, no network is used.
@@ -22,8 +23,8 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CATALOG = ROOT / "content/private/library/catalog_v1/catalog.sqlite"
-DEFAULT_OUT = ROOT / "content/private/library/flips_v1"
-RUN_ROOT = ROOT / "tmp/codex_runs/E-034"
+DEFAULT_OUT = ROOT / "content/private/library/flips_v2"
+RUN_ROOT = ROOT / "tmp/codex_runs/E-035"
 ALLOWED_DATE_STATUSES = {"agree", "filename_vs_meta"}
 INDEX_CODE_TOPICS = {"MXCN": "MSCI中国", "HSI": "港股/恒生", "CSI300": "A股", "000300.SH": "A股"}
 OTHER_INDEX_CODES = {"KOSPI", "KOSDAQ", "SPX", "NDX", "NIFTY", "MXAPJ"}
@@ -64,8 +65,8 @@ GENERIC_OBJECT_NAMES = set(TOPIC_PATTERNS) | {
     "美联储", "美国", "中国", "存储", "内存", "中国房地产", "中国股票",
 }
 
-# SOP §3 heat, operationalized for the requested vocabulary. Unlisted company
-# names default to 0; this is a fixed selection heuristic, not measured traffic.
+# V1 SOP §3 topic heat. V1 unlisted company names default to 0; v2 companies
+# use COMPANY_HEAT_TABLE and catalog counts. None of these measure traffic.
 HEAT_MAP = {
     "黄金": 2, "原油": 0, "A股": 2, "港股/恒生": 2, "MSCI中国": 2,
     "中国股票": 2, "人民币": 2, "美元": 0, "日元": 0, "中国房地产": 2,
@@ -73,9 +74,58 @@ HEAT_MAP = {
     "白酒/茅台": 1, "新能源车": 1, "美联储": 1, "美国通胀": 1, "中国经济/GDP": 2,
 }
 
+# E-035 fixed Chinese-social-topic heuristic, NOT measured traffic/popularity.
+# Match company names (bounded English aliases), or explicit stock codes. Only
+# Huawei-related status may come from the title; mentioning another hot stock
+# in a peer's title must not transfer that stock's heat to the peer.
+COMPANY_HEAT_TABLE = {
+    "英伟达": (r"英伟达|\bNVIDIA\b", "NVDA"),
+    "苹果": (r"苹果|\bApple\b", "AAPL"),
+    "特斯拉": (r"特斯拉|\bTesla\b", "TSLA"),
+    "台积电": (r"台积电|台積電|\bTSMC\b|Taiwan Semiconductor", "TSM|2330"),
+    "微软": (r"微软|\bMicrosoft\b", "MSFT"),
+    "谷歌/Alphabet": (r"谷歌|\b(?:Google|Alphabet)\b", "GOOG|GOOGL"),
+    "Meta": (r"\bMeta\b|\bFacebook\b", "META"),
+    "亚马逊": (r"亚马逊|\bAmazon\b", "AMZN"),
+    "腾讯": (r"腾讯(?!音乐)|騰訊(?!音樂)|\bTencent\b(?!\s+Music)", "0700|700|TCEHY"),
+    "阿里巴巴": (r"阿里(?:巴巴)?(?!巴巴|健康|影业|影業)|\bAlibaba\b(?!\s+(?:Health|Pictures))", "BABA|9988"),
+    "美团": (r"美团|美團|\bMeituan\b", "3690"),
+    "拼多多": (r"拼多多|\bPinduoduo\b|\bPDD\b", "PDD"),
+    "小米": (r"小米|\bXiaomi\b", "1810"),
+    "比亚迪": (r"比亚迪(?!电子)|比亞迪(?!電子)|\bBYD\b(?!\s+Electronic)", "1211|01211|002594"),
+    "宁德时代": (r"宁德时代|寧德時代|\bCATL\b|Contemporary Amperex", "300750|3750"),
+    "贵州茅台": (r"贵州茅台|貴州茅台|\b(?:Kweichow )?Moutai\b", "600519"),
+    "泡泡玛特": (r"泡泡玛特|泡泡瑪特|\bPop Mart\b", "9992"),
+    "中芯国际": (r"中芯国际|中芯國際|\bSMIC\b|Semiconductor Manufacturing International", "0981|981|688981"),
+    "华为相关": (r"华为|華為|\bHuawei\b", ""),
+    "理想": (r"理想(?:汽车)?|\bLi Auto\b", "LI|2015"),
+    "蔚来": (r"蔚来|蔚來|\bNIO\b", "NIO|9866"),
+    "小鹏": (r"小鹏|小鵬|\bXPeng\b", "XPEV|9868"),
+    "博通": (r"博通|\bBroadcom\b", "AVGO"),
+    "AMD": (r"\bAMD\b|Advanced Micro Devices|超微半导体", "AMD"),
+}
+MAJOR_BROKERS = ("高盛", "摩根士丹利", "摩根大通", "美银", "花旗", "瑞银", "德银", "野村", "巴克莱", "汇丰", "杰富瑞", "伯恩斯坦")
+
+# Five ordinal buckets, compared only WITHIN the same institution/company:
+# +2 buy/买入, +1 overweight/outperform/增持/跑赢, 0 hold/neutral/持有/中性,
+# -1 underweight/underperform/减持/跑输, -2 sell/卖出. These are title/metadata
+# aliases, not a claim that banks' formal rating systems are equivalent.
+RATING_TIERS = (
+    (2, r"强烈买入|买入|\b(?:strong buy|buy)\b"),
+    (1, r"增持|超配|跑赢(?:大市|行业|市场|同业)?|优于大市|\b(?:overweight|outperform|accumulate|OW)\b"),
+    (0, r"持有|中性|均配|标配|与大市同步|\b(?:hold|neutral|equal[- ]weight|market[- ]perform|market[- ]weight|EW)\b"),
+    (-1, r"减持|低配|跑输(?:大市|行业|市场|同业)?|弱于大市|\b(?:underweight|underperform|reduce|UW)\b"),
+    (-2, r"强烈卖出|卖出|\b(?:strong sell|sell)\b"),
+)
+RATING_TIER_RES = [(level, re.compile(pattern, re.I)) for level, pattern in RATING_TIERS]
+ACTION_RE = re.compile(r"上调|上修|调高|提高|升至|下调|下修|调低|调降|降低|降至|\b(?:raise[sd]?|raising|increase[sd]?|cut(?:s|ting)?|lower(?:s|ed|ing)?|upgrade[sd]?|downgrade[sd]?)\b", re.I)
+DOWN_ACTION_RE = re.compile(r"下调|下修|调低|调降|降低|降至|\b(?:cut|lower|downgrade)", re.I)
+TARGET_RE = re.compile(r"目标价(?:格)?|price target|target price|\bPT\b", re.I)
+EARNINGS_RE = re.compile(r"盈利(?:预测|预期)?|利润预测|每股收益|\bEPS\b|earnings (?:forecast|estimat|projection)|(?:forecast|estimat).{0,8}earnings", re.I)
+
 # (axis, level, regex). Levels compare ONLY within an axis: a rate hike is not
 # an optimistic market view; rising risks are adverse, falling risks favorable.
-# Maintain/initiation are markers, never changes on their own. English ratings
+# V1 rules: maintain/initiation are markers, never changes alone. English ratings
 # and title recommendations are primary title signals; rating_* metadata below
 # is retained only as auxiliary evidence and cannot seed a candidate.
 SIGNAL_RULES = (
@@ -216,7 +266,9 @@ def scope_signal(title, signal, spans):
     return chosen[2]
 
 
-def object_reports(row):
+def object_reports(row, *, v1=False):
+    if not v1 and company_object(row):
+        return company_reports_v2(row)
     title = normalize(row.get("topic"))
     signals = title_signals(title)
     if not signals:
@@ -267,8 +319,10 @@ def make_point(row, signals):
             "pages": row.get("pages")}
 
 
-def compare_pair(earlier, later, kind):
-    """Return one provisional grade; C takes precedence for same-week conflict."""
+def compare_pair(earlier, later, kind, *, v1=False):
+    """One candidate grade; v1/topic conflicts in the same ISO week prefer C."""
+    if not v1 and kind == "company":
+        return compare_company_v2(earlier, later)
     a, b = earlier["axes"], later["axes"]
     opposed, shifted = [], []
     for axis in sorted(set(a) & set(b)):
@@ -313,7 +367,9 @@ def compare_pair(earlier, later, kind):
             "grade_candidate": grade, "match_basis": basis, "axes": axes, "rating_reliant": rating_reliant}
 
 
-def score_candidate(obj, points, grade, pairs):
+def score_candidate(obj, points, grade, pairs, *, v1=False, company_counts=None):
+    if not v1:
+        return score_v2(obj, points, grade, pairs, company_counts or {})
     dates = len({p["date"] for p in points})
     english = sum(p["text_layer"] == "en" and isinstance(p["first_page_en_words"], int)
                   and p["first_page_en_words"] > 0 for p in points)
@@ -338,7 +394,230 @@ def score_candidate(obj, points, grade, pairs):
                         "rating_reliant_pair_ratio": reliance}
 
 
-def make_candidates(rows):
+def company_report_counts(rows):
+    """Count distinct catalog IDs, including all date statuses, never copies.
+
+    Counts union exact company-name matches across code suffixes for heat ONLY.
+    Detection still uses the full code/name identity and never joins tickers.
+    """
+    by_key, by_name, names = defaultdict(set), defaultdict(set), defaultdict(set)
+    for row in rows:
+        obj = company_object(row)
+        if obj:
+            name = normalize(obj["label"]).casefold()
+            by_key[obj["key"]].add(row["report_id"])
+            by_name[name].add(row["report_id"])
+            names[obj["key"]].add(name)
+    return {key: len(ids.union(*(by_name[name] for name in names[key]))) for key, ids in by_key.items()}
+
+
+def company_heat(obj, points, counts):
+    reports = [r for p in points for r in p.get("reports", [p])]
+    labels = [obj["label"]] + [r.get("company_label", "") for r in reports]
+    code = obj["stock_code"].upper()
+    for label, (pattern, tickers) in COMPANY_HEAT_TABLE.items():
+        if any(re.search(pattern, name, re.I) for name in labels):
+            return 2, "固定个股热度表：" + label
+        if tickers and re.fullmatch(r"(?:" + tickers + r")(?:[. ][A-Z]+)?", code):
+            return 2, "固定个股热度表代码：" + label
+        if label == "华为相关" and any(re.search(pattern, r["title"], re.I) for r in reports):
+            return 2, "标题明确涉及华为；关联程度待正文核实"
+    count = counts.get(obj["key"], 0)
+    return (1 if count >= 30 else 0), f"catalog 同公司去重报告 {count} 篇；≥30 篇记1分"
+
+
+def rating_signals(text, source):
+    found = []
+    for level, regex in RATING_TIER_RES:
+        for match in regex.finditer(text):
+            prefix = text[max(0, match.start() - 12):match.start()]
+            if re.search(r"并非|不是|不再|未必|(?:not|no)\s+$", prefix, re.I):
+                continue
+            # In explicit from/to constructions retain the destination only,
+            # rather than combining historical and current tiers on one date.
+            if re.search(r"(?:从|由|\bfrom)\s*$", prefix, re.I):
+                continue
+            found.append({"term": match.group(), "axis": "rating", "level": level,
+                          "start": match.start(), "end": match.end(), "source": source,
+                          "forecast_revision": False, "rating_related": True})
+    return found
+
+
+def target_change_pct(clause):
+    # Only explicit target-change percentages or explicit old/new target prices.
+    # Never use upside potential, EPS percentages, or other clauses as magnitude.
+    number = r"[$￥¥€£]?\s*(\d+(?:\.\d+)?)\s*(?:元|美元|港元|港币|美金|HKD|USD)?"
+    for pattern in (
+        r"(?:从|由|\bfrom\b)\s*" + number + r"\s*(?:上调|下调|上修|下修|调高|调低)?\s*(?:至|到|\bto\b)\s*" + number,
+    ):
+        match = re.search(pattern, clause, re.I)
+        if match and float(match[1]):
+            return abs(float(match[2]) / float(match[1]) - 1) * 100
+    match = re.search(r"(?:上调|下调|上修|下修|调高|调低)\s*(?:目标价)?\s*(\d+(?:\.\d+)?)\s*%", clause)
+    return float(match[1]) if match else None
+
+
+def target_price_value(title):
+    """One explicit new target with currency, for cover scoring only.
+
+    Do not compare multi-listing/currency targets, bare numbers, upside space,
+    or currency changes. All arithmetic is still unverified title arithmetic.
+    """
+    if re.search(r"(?:元|币|幣)\s*[、,]\s*\d", title):
+        return None
+    currency = r"新台币|新台幣|NT\$|TWD|港币|港幣|港元|HK\$|HKD|美元|US\$|USD|\$|人民币|人民幣|RMB|CNY|韩元|韓元|KRW|日元|JPY|€|EUR|元"
+    pattern = (r"(?:目标价(?:格)?|price target|target price|\bPT\b)\s*"
+               r"(?:上调|下调|上修|下修|调高|调低|提高|降低)?\s*(?:至|到|为|to|at)\s*"
+               r"(?P<before>" + currency + r")?\s*(?P<value>\d+(?:,\d{3})*(?:\.\d+)?)\s*"
+               r"(?P<scale>万)?\s*(?P<after>" + currency + r")?")
+    matches = list(re.finditer(pattern, title, re.I))
+    if len(matches) != 1:
+        return None
+    match = matches[0]
+    unit = match["before"] or match["after"]
+    if not unit:
+        return None
+    units = (("TWD", r"台|NT\$|TWD"), ("HKD", r"港|HK\$|HKD"), ("USD", r"美元|US\$|USD|^\$$"),
+             ("CNY", r"人民币|人民幣|RMB|CNY|^元$"), ("KRW", r"韩|韓|KRW"), ("JPY", r"日|JPY"), ("EUR", r"€|EUR"))
+    normalized_unit = next((name for name, regex in units if re.search(regex, unit, re.I)), None)
+    return {"currency": normalized_unit, "value": float(match["value"].replace(",", "")) * (10000 if match["scale"] else 1)}
+
+
+def target_pair_pct(earlier, later):
+    values = []
+    for point in (earlier, later):
+        targets = {(r["target_price_value"]["currency"], r["target_price_value"]["value"])
+                   for r in point.get("reports", [point]) if r.get("target_price_value")}
+        if len(targets) != 1:
+            return None
+        values.append(next(iter(targets)))
+    (unit_a, old), (unit_b, new) = values
+    return abs(new / old - 1) * 100 if old and unit_a and unit_a == unit_b else None
+
+
+def company_reports_v2(row):
+    title, obj = normalize(row.get("topic")), company_object(row)
+    signals = [s for s in title_signals(title) if s["axis"] not in {"rating", "allocation", "allocation_change", "revision"}]
+    signals += rating_signals(title, "title")
+    signals += rating_signals(normalize(row.get("rating_raw")), "rating_raw")
+    signals += rating_signals(normalize(row.get("rating_action_raw")), "rating_action_raw")
+    # Actions are evidence markers, never an invented tier. An upgrade followed
+    # by downgrade cannot prove a cross-tier change if both tier levels lack.
+    for source in ("rating_raw", "rating_action_raw"):
+        for match in ACTION_RE.finditer(normalize(row.get(source))):
+            signals.append({"term": match.group(), "axis": "rating_action",
+                            "level": -1 if DOWN_ACTION_RE.search(match.group()) else 1,
+                            "source": source, "start": match.start(), "end": match.end(),
+                            "forecast_revision": False, "rating_related": True})
+    # Bind each verb to the nearest explicitly named metric in its clause.
+    # Thus '上调目标价、下调盈利预测' does not become a target reversal.
+    for clause_match in re.finditer(r"(?:[^，,、；;。！？!?]|(?<=\d)[，,](?=\d))+", title):
+        clause, offset = clause_match.group(), clause_match.start()
+        metrics = [(m, axis) for regex, axis in ((TARGET_RE, "target_price_revision"), (EARNINGS_RE, "earnings_revision"))
+                   for m in regex.finditer(clause)]
+        for action in ACTION_RE.finditer(clause):
+            if re.search(r"并非|不是|不再|未必|(?:not|no)\s+$", clause[max(0, action.start() - 6):action.start()], re.I):
+                continue
+            if not metrics:
+                continue
+            metric, axis = min(metrics, key=lambda item: (max(item[0].start() - action.end(), action.start() - item[0].end(), 0), item[0].start()))
+            if max(metric.start() - action.end(), action.start() - metric.end(), 0) > 18:
+                continue
+            signals.append({"term": action.group() + "→" + metric.group(), "axis": axis,
+                            "level": -1 if DOWN_ACTION_RE.search(action.group()) else 1,
+                            "source": "title", "start": offset + action.start(), "end": offset + action.end(),
+                            "forecast_revision": True, "rating_related": axis == "target_price_revision",
+                            "target_change_pct": target_change_pct(clause) if axis == "target_price_revision" else None})
+    if not signals:
+        return []
+    point = make_point(row, sorted(signals, key=lambda s: (s.get("source", "title"), s["start"], s["axis"], s["term"])))
+    point["company_label"] = obj["label"]
+    point["target_price_value"] = target_price_value(title)
+    return [(obj, point)]
+
+
+def merge_same_day(points):
+    days = defaultdict(list)
+    for point in points:
+        days[point["date"]].append(point)
+    merged = []
+    for day, reports in sorted(days.items()):
+        reports.sort(key=lambda p: p["report_id"])
+        point = dict(reports[0])
+        signals = [{**s, "report_id": r["report_id"]} for r in reports for s in r["signals"]]
+        axes = defaultdict(set)
+        for s in signals:
+            if s["level"] is not None:
+                axes[s["axis"]].add(s["level"])
+        point.update(report_ids=[r["report_id"] for r in reports], reports=reports,
+                     titles=[r["title"] for r in reports], signals=signals,
+                     matched_terms=sorted({s["term"] for s in signals}),
+                     axes={k: sorted(v) for k, v in sorted(axes.items())})
+        merged.append(point)
+    return merged
+
+
+def compare_company_v2(earlier, later):
+    a, b = earlier["axes"], later["axes"]
+    changed, revisions = [], []
+    for axis in ("rating", "target_price_revision"):
+        if len(a.get(axis, [])) == len(b.get(axis, [])) == 1 and a[axis] != b[axis]:
+            changed.append(axis)
+    if changed:
+        grade = "C" if earlier["date"] == later["date"] else "A"
+        basis = "same_day_company_conflict_teams_unverified" if grade == "C" else "company_rating_tier_or_target_direction_change"
+        axes = changed
+    else:
+        for axis in ("target_price_revision", "earnings_revision"):
+            if earlier["date"] != later["date"] and len(a.get(axis, [])) == len(b.get(axis, [])) == 1 and a[axis] == b[axis]:
+                revisions.append(axis)
+        if revisions:
+            grade, basis, axes = "B", "same_direction_company_revision_magnitude_unverified", revisions
+        else:
+            # Keep v1's operating-view leads, but never compare action markers or
+            # earnings verbs as rating levels. Weekly C remains for view leads.
+            skip = {"rating", "rating_action", "target_price_revision", "earnings_revision"}
+            old, new = ({**p, "axes": {k: v for k, v in p["axes"].items() if k not in skip}}
+                        for p in (earlier, later))
+            return compare_pair(old, new, "company", v1=True)
+    return {"earlier_report_id": earlier["report_id"], "later_report_id": later["report_id"],
+            "earlier_report_ids": earlier.get("report_ids", [earlier["report_id"]]),
+            "later_report_ids": later.get("report_ids", [later["report_id"]]),
+            "grade_candidate": grade, "match_basis": basis, "axes": axes,
+            "rating_reliant": bool(set(axes) & {"rating", "target_price_revision"}),
+            "target_change_pct": target_pair_pct(earlier, later) if "target_price_revision" in axes else None,
+            "magnitude_status": "幅度待正文核实" if grade == "B" else "等级、理由与期限待正文核实",
+            "rating_source_note": "评级元数据/标题别名可能不一致，不等于已核实调档；须正文核对该行评级体系"}
+
+
+def score_v2(obj, points, grade, pairs, company_counts):
+    reports = [r for p in points for r in p["reports"]]
+    # Reuse the unchanged v1 first-page proxy on the underlying reports.
+    scores, statuses, metrics = score_candidate(obj, reports, grade, pairs, v1=True)
+    if obj["kind"] == "company":
+        heat, heat_status = company_heat(obj, points, company_counts)
+        target_only = all(p["axes"] == ["target_price_revision"] for p in pairs)
+        changes = [s.get("target_change_pct") for p in points for s in p["signals"] if s["axis"] == "target_price_revision"]
+        pair_changes = [p.get("target_change_pct") for p in pairs]
+        small_only = target_only and (
+            (pair_changes and all(x is not None and x < 10 - 1e-9 for x in pair_changes)) or
+            (changes and all(x is not None and x < 10 - 1e-9 for x in changes)))
+        cover = 0 if small_only else (2 if grade == "A" else 1)
+        metrics["catalog_company_reports_count"] = company_counts.get(obj["key"], 0)
+    else:
+        heat, heat_status, cover = HEAT_MAP.get(obj["label"], 0), "沿用 v1 主题热度表", 2
+    scores.pop("card_compliance")
+    statuses.pop("card_compliance")
+    scores.update(heat=heat, change_strength={"A": 2, "B": 1, "C": 0}[grade], cover_explainability=cover)
+    statuses.update(heat=heat_status,
+                    cover_explainability="仅标题可算的目标价变化均<10%，封面0分不选；正文待核" if cover == 0 else
+                    "D-020：封面只写方向，不写目标价数字；实际文案待人工核实",
+                    magnitude="幅度待正文核实（B：目标价≥10%；价格/盈利预测≥5%）" if grade == "B" else "等级与每次理由待正文核实")
+    metrics["merged_timepoints_count"] = len(points)
+    return scores, statuses, metrics
+
+
+def make_candidates(rows, *, v1=False):
     stats = Counter(input_rows=len(rows))
     unique = {}
     def priority(row):
@@ -349,6 +628,7 @@ def make_candidates(rows):
             raise ValueError("catalog row lacks report_id")
         unique.setdefault(row["report_id"], row)
     stats.update(unique_reports=len(unique), duplicate_rows_collapsed=len(rows) - len(unique))
+    company_counts = company_report_counts(unique.values()) if not v1 else {}
     groups, objects = defaultdict(list), {}
     valid_dates = []
     for row in unique.values():
@@ -363,7 +643,7 @@ def make_candidates(rows):
         if not broker or broker == "unknown":
             stats["excluded_unknown_broker"] += 1
             continue
-        entries = object_reports(row)
+        entries = object_reports(row, v1=v1)
         stats["reports_with_scoped_title_signals"] += bool(entries)
         for obj, point in entries:
             key = (broker, obj["key"])
@@ -374,11 +654,22 @@ def make_candidates(rows):
     for key, points in sorted(groups.items()):
         points.sort(key=lambda p: (p["date"], p["report_id"]))
         by_grade = defaultdict(list)
+        if not v1:
+            # Preserve same-day disagreement leads without inventing two dates.
+            for j, later in enumerate(points):
+                for earlier in reversed(points[:j]):
+                    if earlier["date"] != later["date"]:
+                        break
+                    pair = compare_pair(earlier, later, objects[key]["kind"])
+                    if pair and pair["grade_candidate"] == "C":
+                        pair["start"] = pair["end"] = later["date"]
+                        by_grade["C"].append(pair)
+            points = merge_same_day(points)
         for j, later in enumerate(points):
             for earlier in points[:j]:
                 if parse_date(later["date"]) > anniversary(parse_date(earlier["date"])):
                     continue
-                pair = compare_pair(earlier, later, objects[key]["kind"])
+                pair = compare_pair(earlier, later, objects[key]["kind"], v1=v1)
                 if pair:
                     pair["start"], pair["end"] = earlier["date"], later["date"]
                     by_grade[pair["grade_candidate"]].append(pair)
@@ -393,19 +684,21 @@ def make_candidates(rows):
                 start = min(p["start"] for p in included)
                 members = [p for p in points if start <= p["date"] <= end]
                 included.sort(key=lambda p: (p["start"], p["end"], p["earlier_report_id"], p["later_report_id"]))
-                scores, statuses, metrics = score_candidate(objects[key], members, grade, included)
+                scores, statuses, metrics = score_candidate(objects[key], members, grade, included,
+                                                            v1=v1, company_counts=company_counts)
                 identity = [*key, grade, start, end, [p["report_id"] for p in members]]
                 flip_id = "flip_" + hashlib.sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()[:16]
-                candidate = {"schema": "flip-candidate/v1", "candidate_id": flip_id,
+                candidate = {"schema": "flip-candidate/v1" if v1 else "flip-candidate/v2", "candidate_id": flip_id,
                              "broker": key[0], "object": objects[key], "grade_candidate": grade,
                              "status": "候选，待正文核实", "window_start": start, "window_end": end,
                              "timepoints": members, "matched_pairs": included,
                              "initial_scores": scores, "score_status": statuses, "evidence_metrics": metrics,
                              "total_score_lower_bound": sum(v for v in scores.values() if v is not None),
-                             "total_score_note": "机器估分的已填项合计（/12）；不是已核实SOP总分，待人工两项按0计",
-                             "selection_blocked": scores["card_compliance"] == 0}
+                             "total_score_note": "机器估分的已填项合计（/12）；不是已核实SOP总分，待人工两项按0计"}
+                if v1:
+                    candidate["selection_blocked"] = scores["card_compliance"] == 0
                 candidates.append(candidate)
-    candidates.sort(key=lambda c: (-c["total_score_lower_bound"], c["selection_blocked"],
+    candidates.sort(key=lambda c: (-c["total_score_lower_bound"], c.get("selection_blocked", False),
                                    -date.fromisoformat(c["window_end"]).toordinal(),
                                    c["broker"], c["object"]["key"], c["grade_candidate"], c["candidate_id"]))
     stats["groups_with_title_signals"] = len(groups)
@@ -440,7 +733,72 @@ def candidate_table(candidates):
     return lines
 
 
-def render_report(candidates, stats, coverage, provenance):
+def candidate_table_v2(candidates):
+    lines = ["|机构|对象|等级候选|时间点（日/报告）；范围|初分 /12|热/变/证/封|", "|---|---|---|---|---:|---|"]
+    for c in candidates:
+        metrics, scores = c["evidence_metrics"], c["initial_scores"]
+        obj = c["object"]["label"] + (f" ({c['object']['stock_code']})" if c["object"]["stock_code"] else "")
+        values = (c["broker"], obj, c["grade_candidate"] + " 候选",
+                  f"{metrics['timepoint_dates_count']}日/{metrics['reports_count']}篇；{c['window_start']}–{c['window_end']}",
+                  str(c["total_score_lower_bound"]) + ("（封面0，不选）" if scores["cover_explainability"] == 0 else ""),
+                  "/".join(str(scores[k]) for k in ("heat", "change_strength", "evidence_availability", "cover_explainability")))
+        lines.append("|" + "|".join(md(v) for v in values) + "|")
+    return lines
+
+
+def render_report_v2(candidates, stats, coverage, provenance):
+    grades = Counter(c["grade_candidate"] for c in candidates)
+    companies = [c for c in candidates if c["object"]["kind"] == "company"]
+    topics = [c for c in candidates if c["object"]["kind"] != "company"]
+    lines = ["# E-035 投行变脸 v2：跨机构元数据候选", "",
+             f"生成：{datetime.now().astimezone().isoformat(timespec='seconds')}；R020；Codex / GPT-6，精确服务版本 unknown。",
+             "状态：REVIEW，待 Claude 验收。只做 S0 选题线索；全部等级与分数待正文、金融逻辑和文案核实。", "",
+             "## 输入与数量", "",
+             f"- 只读 `{provenance['catalog']}`；SHA256 `{provenance['sha256']}`；前后哈希、大小、纳秒修改时间一致。",
+             f"- catalog {stats['input_rows']:,} 行，唯一 report_id {stats['unique_reports']:,}；折叠副本 {stats['duplicate_rows_collapsed']:,}。",
+             f"- 有效日期 {coverage['start']}–{coverage['end']}；扫描全部合格日期，不代表当前自然月材料齐全。",
+             f"- 排除日期状态 {stats.get('excluded_date_status', 0):,} 篇、无效日期 {stats.get('excluded_invalid_date', 0):,} 篇、未知机构 {stats.get('excluded_unknown_broker', 0):,} 篇。",
+             f"- 候选 **{len(candidates):,}**：A **{grades['A']:,}** / B **{grades['B']:,}** / C **{grades['C']:,}**；个股 **{len(companies):,}**，非个股 **{len(topics):,}**。",
+             f"- 封面可讲 0 分 **{sum(c['initial_scores']['cover_explainability'] == 0 for c in candidates)}** 个：保留供核查，不进入选题。个股评级不再自动排除；v2 无 selection_blocked 字段。",
+             "- 单位为机构×对象×等级×有界时间窗；重叠窗口与等级可能共用报告，不是独立事件或唯一研报数。", "",
+             "## 规则与分数", "",
+             "1. 所有机构使用同一提取、分级、评分和排序规则，不加机构权重。机构名称精确分组；公司优先完整代码，无代码用公司名；不跨代码合并时间线。指数与主题识别沿用 v1。events_v1 仅只读查看格式，不参与评分或连接其 SQLite。",
+             "2. 个股评级用标题、rating_raw 与 rating_action_raw。五档：买入 +2、增持/跑赢 +1、持有/中性 0、减持/跑输 -1、卖出 -2；英文别名见代码注释。只在同一机构对象内比较；不同已知档位（含增持→中性）列 A。动作字段不补造档位；同日同轴多值冲突不跨日推断 A。特别是元数据里的买入/增持切换可能只是翻译或抽取差异；高分与跨档本身不能确认真实改口。",
+             "3. 目标价上/下调单列信号轴，方向相反列 A；同向目标价或盈利预测修订列 B，并标注“幅度待正文核实”。只用相同指标轴配对；同档评级维持、首次覆盖或动作字段本身不算反转。正文未核实每次理由，A 不是已确认转向。",
+             "4. 相同机构对象日期合为一个时间点，内含所有不同 report_id 的报告与信号；不因同日多稿增加证据日期。同日相反保留 C 线索，团队未核。不同日期明确评级/目标价变化可记 A；其余主题/经营立场沿用 v1 的 ISO 同周 C 规则。",
+             "5. 配对及完整候选跨度均≤12 个自然月（包含周年边界；闰日钳至次年二月末），不串接超窗事件。主题 B 的方向减弱线索、重复明确调档与对象子句归属沿用 v1，均须正文核实。",
+             "6. 热度：任务卡固定个股表 2 分；其他公司 catalog 去重 report_id≥30 篇 1 分，其余 0。计数包含无效日期行；精确公司名可跨代码后缀计热度，但检测时间线不合并。只对名称/代码命中，华为相关可用标题明确提及；不是实测社媒流量。主题热度沿用 v1。",
+             "7. 变化强度按 SOP v1.1：A=2、B=1、C=0。封面可讲：个股 A=2、B/C=1；若仅目标价且标题中所有可比变幅均明确<10%，记0不选。变幅只取标题明确百分比/前后价，或跨日期唯一同币种目标价；不跨币种或多目标价计算，缺幅度不假定小幅。非个股沿用2分。所有 B 幅度待正文核实，目标价≥10%、价格/盈利预测≥5%门槛未验。",
+             "8. 证据分仍是首页元数据代理：≥3日且所有报告首页 en 且英文词数>0 估2；≥2日且至少一篇符合估1，否则0。理由清晰、教学价值为 null；初分仅已填4项之和，不是已核实总分或自动进入备料的许可。",
+             "9. 按初分降序、末日降序、稳定机构/对象/等级/ID排序；各机构同分无额外优先级。封面只写方向，不写目标价数字；数字只可带日期、归属写入课与时间线卡。", "",
+             "## 按机构分布", "", "|机构|A|B|C|合计|", "|---|---:|---:|---:|---:|"]
+    for broker in sorted({c["broker"] for c in candidates} | set(MAJOR_BROKERS)):
+        counts = Counter(c["grade_candidate"] for c in candidates if c["broker"] == broker)
+        lines.append(f"|{md(broker)}|{counts['A']}|{counts['B']}|{counts['C']}|{sum(counts.values())}|")
+    lines += ["", "## 跨机构前 30", ""] + candidate_table_v2(candidates[:30])
+    lines += ["", "## 每家主要投行前 5", ""]
+    for broker in MAJOR_BROKERS:
+        matches = [c for c in candidates if c["broker"] == broker][:5]
+        lines += ["", "### " + broker, ""]
+        lines += candidate_table_v2(matches) if matches else ["无命中候选；不表示该机构没有变化。"]
+    for label, subset in (("个股前 15", companies), ("非个股前 15", topics)):
+        lines += ["", "## " + label, ""] + candidate_table_v2(subset[:15])
+    lines += ["", "## v1 已知对象回归", "", "这里只验 v2 继续召回；--v1 的完整重放及逐字节比较另存 E-035 临时目录。"]
+    for r in regressions(candidates):
+        lines.append(f"- {r['label']}（{r['expected_grade']}）：{'PASS' if r['passed'] else 'FAIL'}；{', '.join(r['candidate_ids']) or '无'}。")
+    lines += ["", "## 用法与未验证项", "", "```sh",
+              "python3 -B scripts/library/find_flips.py",
+              "python3 -B scripts/library/find_flips.py --v1",
+              "python3 -B scripts/library/test_find_flips.py", "```", "",
+              "仅生成 flips.jsonl 与本报告；合成夹具、命令输出与核验记录留在 tmp/codex_runs/E-035/，不删除。--v1 默认输出 E-035/v1_replay/；不允许写 flips_v1。相同输入的候选 JSONL 稳定，报告时间随运行更新。",
+              "未验证：正文评级含义、每次调整理由、目标价/预测期限口径与变幅、不同团队、实际发行日期、正文可读性、数字页码、专业金融判断、全库召回率/误报率、实际社媒热度与最终封面文案。metadata 的公司名/代码可能错误或缺失，完整代码分组可能拆散同一公司。",
+              "没有网络、PDF、rag_data 或外接源库访问；没有 Git 写操作、删除、依赖安装或发布。未改 catalog/events/v1/课程/共享文档；看板与日志由 Claude 验收后串行更新。", ""]
+    return "\n".join(lines)
+
+
+def render_report(candidates, stats, coverage, provenance, *, v1=False):
+    if not v1:
+        return render_report_v2(candidates, stats, coverage, provenance)
     grades = Counter(c["grade_candidate"] for c in candidates)
     blocked = sum(c["selection_blocked"] for c in candidates)
     lines = ["# E-034 投行变脸：元数据候选", "",
@@ -490,9 +848,9 @@ def fingerprint(path):
 def validate_paths(catalog, out):
     catalog, out = Path(catalog).resolve(), Path(out).resolve()
     if not (catalog == DEFAULT_CATALOG or catalog.is_relative_to(RUN_ROOT)) or catalog.suffix != ".sqlite":
-        raise ValueError("--catalog must be catalog_v1/catalog.sqlite or an E-034 synthetic SQLite")
+        raise ValueError("--catalog must be catalog_v1/catalog.sqlite or an E-035 synthetic SQLite")
     if not (out == DEFAULT_OUT or out.is_relative_to(RUN_ROOT)):
-        raise ValueError("--out must be flips_v1 or inside tmp/codex_runs/E-034")
+        raise ValueError("--out must be flips_v2 or inside tmp/codex_runs/E-035 (flips_v1 is read-only)")
     for name in ("flips.jsonl", "report.md"):
         if (out / name).resolve().parent != out or (out / name).resolve() == catalog:
             raise ValueError("output symlink/path escapes the allowed output directory")
@@ -503,23 +861,27 @@ def validate_paths(catalog, out):
     return catalog, out
 
 
-def build(catalog=DEFAULT_CATALOG, out=DEFAULT_OUT):
+def build(catalog=DEFAULT_CATALOG, out=None, *, v1=False):
+    if out is None:
+        out = RUN_ROOT / "v1_replay" if v1 else DEFAULT_OUT
     catalog, out = validate_paths(catalog, out)
     before = fingerprint(catalog)
     with closing(sqlite3.connect(catalog.as_uri() + "?mode=ro&immutable=1", uri=True)) as conn:
         conn.execute("PRAGMA query_only=ON")
         conn.row_factory = sqlite3.Row
         rows = [dict(row) for row in conn.execute("SELECT " + ",".join(CATALOG_COLUMNS) + " FROM catalog")]
-    candidates, stats, coverage = make_candidates(rows)
+    candidates, stats, coverage = make_candidates(rows, v1=v1)
     if fingerprint(catalog) != before:
         raise ValueError("catalog changed during candidate detection; no output written")
     provenance = {"catalog": str(catalog.relative_to(ROOT)), **before}
     out.mkdir(parents=True, exist_ok=True)
     (out / "flips.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in candidates), encoding="utf-8")
-    (out / "report.md").write_text(render_report(candidates, stats, coverage, provenance), encoding="utf-8")
+    (out / "report.md").write_text(render_report(candidates, stats, coverage, provenance, v1=v1), encoding="utf-8")
     return {"out": str(out.relative_to(ROOT)), "candidate_count": len(candidates),
             "grade_distribution": {grade: sum(c["grade_candidate"] == grade for c in candidates) for grade in "ABC"},
-            "selection_blocked_count": sum(c["selection_blocked"] for c in candidates),
+            **({"selection_blocked_count": sum(c["selection_blocked"] for c in candidates)} if v1 else
+               {"cover_zero_count": sum(c["initial_scores"]["cover_explainability"] == 0 for c in candidates),
+                "broker_distribution": dict(sorted(Counter(c["broker"] for c in candidates).items()))}),
             "stats": stats, "coverage": coverage, "catalog_provenance": provenance,
             "regressions": regressions(candidates)}
 
@@ -527,10 +889,11 @@ def build(catalog=DEFAULT_CATALOG, out=DEFAULT_OUT):
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
-    cli.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    cli.add_argument("--out", type=Path)
+    cli.add_argument("--v1", action="store_true", help="replay E-034 into tmp/codex_runs/E-035/v1_replay")
     args = cli.parse_args(argv)
     try:
-        print(json.dumps(build(args.catalog, args.out), ensure_ascii=False, indent=2))
+        print(json.dumps(build(args.catalog, args.out, v1=args.v1), ensure_ascii=False, indent=2))
     except (ValueError, OSError, sqlite3.Error) as exc:
         cli.exit(1, f"find_flips: {exc}\n")
 

@@ -28,6 +28,13 @@ const publicAllowed = l => ['R2','R3'].includes(l.source?.tier) || ['R1','R0d'].
 // Keep R010's case-sensitive rating names: the ordinary verb 'hold' is not a rating.
 const RATING=/\b(?:price targets?|target prices?|price objectives?|PTs?|ratings?|Buy|Sell|Hold|Overweight|Underweight|Equal[- ]?weight|Neutral|Outperform|Underperform|Market[- ]perform|Sector[- ]perform)\b/;
 const publicReportsOk = src => Array.isArray(src.public_reports) && src.public_reports.length>0 && src.public_reports.every(r=>r && r.outlet && /^\d{4}-\d{2}-\d{2}$/.test(r.date||'') && /^https:\/\//.test(r.url||''));
+// D-020's alternative requires attribution in EACH rating/target sentence. These
+// explicit forms accept straight/curly quotes via norm(); another sentence cannot supply it.
+const RATING_ATTRIBUTION=[/\bthe bank's\b/i,/\bits view\b/i,/\brated\b/i];
+const ratingBasisOk = b => !!b && typeof b==='object' && !Array.isArray(b) && b.decision==='D-020' &&
+  Array.isArray(b.ratings) && b.ratings.length>0 && b.ratings.every(r=>r &&
+    typeof r.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) &&
+    typeof r.label==='string' && !!r.label.trim() && Number.isInteger(r.page) && r.page>0);
 const reportWords = s => String(s).toLowerCase().replace(/[’‘]/g,"'").match(/[a-z0-9$%]+(?:[.,'-][a-z0-9%]+)*/g)||[];
 function longestSharedRun(text,source) {
   const a=reportWords(text),b=reportWords(source),pos=new Map();
@@ -200,10 +207,22 @@ function checkLesson(file,l,opts={}) {
       if(overlap)err('guide.overlap','guide has a run of at least 9 words shared with report (also checked without spaces)');
     }
     // Also inspect the rest of the guide's English teaching text for ratings.
-    const all=[];englishWalk(l,(s,k)=>{if(!isChineseField(k)&&k[0]!=='source'&&k[0]!=='report_text'&&k[0]!=='public_reports')all.push(s);});
-    if(RATING.test([...all,l.source.title||''].join(' '))){
+    const all=[];englishWalk(l,(s,k)=>{if(!isChineseField(k)&&k[0]!=='source'&&k[0]!=='report_text'&&k[0]!=='public_reports')all.push({text:s,field:k.join('.')});});
+    if(RATING.test([...all.map(s=>s.text),l.source.title||''].join(' '))){
       const reports=l.public_reports||l.source.public_reports;
-      if(!publicReportsOk({public_reports:reports}))err('guide.public_reports','rating/target needs public_reports with outlet, date, url');
+      if(!publicReportsOk({public_reports:reports})){
+        const basis=l.source.rating_basis;
+        if(!ratingBasisOk(basis))err(basis==null?'guide.public_reports':'guide.rating_basis','rating/target needs public_reports with outlet, date, url OR source.rating_basis with decision D-020 and non-empty ratings [{date: YYYY-MM-DD, label: non-empty text, page: positive integer}]');
+        else{
+          // The guide.report_text gate above also applies to this route, including
+          // existence, non-empty text, traversal and symlink checks. Do not open a new path.
+          const labels=basis.ratings.map(r=>norm(r.label));
+          for(const s of all)for(const sentence of clean(s.text).split(/(?<=[.!?])\s+|[\r\n]+/).map(norm)){
+            // A target label (e.g. $505) may occur without a RATING keyword in its sentence.
+            if((RATING.test(sentence)||labels.some(label=>sentence.includes(label)))&&!RATING_ATTRIBUTION.some(a=>a.test(sentence)))err('guide.rating_attribution',s.field+': rating/target sentence needs bank attribution: '+sentence.slice(0,140));
+          }
+        }
+      }
     }
   }
   // Only explicit, mechanical equality conversions are inferred. Broader economic claims stay gaps.

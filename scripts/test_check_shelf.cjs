@@ -108,6 +108,36 @@ test('R0d pending rejected publicly and permitted privately',()=>{const l=clone(
 test('approved R0d allowed publicly',()=>{const l=clone(fixture);setGuide(l);assert.deepEqual(errors(l,{channel:'public_web',reportLoader:()=> 'unrelated private test text'}),[]);});
 
 inject('R010 rating in displayed source title needs public source','guide.public_reports',l=>{setGuide(l);l.source.title='Buy rating';},{reportLoader:()=> 'unrelated private test text'});
+
+// E-036: D-020 is an explicit alternative; existing public_reports tests remain intact.
+const ratingOpts={reportLoader:()=> 'unrelated private test text'};
+function ratingGuide(){
+  const l=clone(fixture);setGuide(l);
+  l.source.rating_basis={decision:'D-020',ratings:[{date:'2026-10-22',label:'Overweight',page:1},{date:'2026-10-22',label:'$505.50',page:2}]};
+  l.background.paras.push("On 2026-10-22, the bank's rating was Overweight. In its view, the price target was $505.50.");
+  return l;
+}
+function ratingReject(name,code,mutate,opts=ratingOpts){test('D-020 '+name,()=>{const l=ratingGuide();mutate(l);assert(errors(l,opts).some(i=>i.code===code),'missing '+code);});}
+test('D-020 dated, paged ratings with attribution pass without public reports',()=>assert.deepEqual(errors(ratingGuide(),ratingOpts),[]));
+ratingReject('missing page fails','guide.rating_basis',l=>delete l.source.rating_basis.ratings[0].page);
+for(const page of [0,-1,1.5,'1'])ratingReject('invalid page fails: '+JSON.stringify(page),'guide.rating_basis',l=>l.source.rating_basis.ratings[0].page=page);
+ratingReject('date format fails','guide.rating_basis',l=>l.source.rating_basis.ratings[0].date='22 Oct 2026');
+ratingReject('another decision fails','guide.rating_basis',l=>l.source.rating_basis.decision='D-014');
+ratingReject('empty ratings fail','guide.rating_basis',l=>l.source.rating_basis.ratings=[]);
+ratingReject('blank label fails','guide.rating_basis',l=>l.source.rating_basis.ratings[0].label='  ');
+ratingReject('every rating entry is validated','guide.rating_basis',l=>delete l.source.rating_basis.ratings[1].page);
+ratingReject('missing attribution fails','guide.rating_attribution',l=>l.background.paras.push('The rating was Overweight.'));
+ratingReject('attribution in a different sentence cannot qualify','guide.rating_attribution',l=>l.background.paras.push("The bank's view changed. The price target was $505.50."));
+ratingReject('bare target label also needs attribution','guide.rating_attribution',l=>l.doc.sentences.push({id:'S99',text:'It moved to $505.50.'}));
+ratingReject('attribution inside a longer word fails','guide.rating_attribution',l=>l.background.paras.push('The unrated price target was $505.50.'));
+for(const text of ["The bank’s rating was Overweight.",'In its view, the price target was $505.50.','On 2026-10-22, it rated the shares Overweight.'])test('D-020 attribution form passes: '+text,()=>{const l=ratingGuide();l.background.paras.push(text);assert.deepEqual(errors(l,ratingOpts),[]);});
+ratingReject('private report still must exist','guide.report_text',()=>{},{reportLoader:()=>{throw Error('test report missing');}});
+ratingReject('empty private report fails','guide.report_text',()=>{},{reportLoader:()=>''});
+ratingReject('report traversal remains blocked','guide.report_text',l=>l.report_text='content/private/../../tmp/report.txt');
+test('D-020 supports the existing source.report_text reference',()=>{const l=ratingGuide();delete l.report_text;l.source.report_text='test-only-report.txt';let requested;assert.deepEqual(errors(l,{reportLoader:p=>{requested=p;return 'unrelated private test text';}}),[]);assert.equal(requested,'content/private/test-only-report.txt');});
+test('D-020 cannot substitute for approval to publish',()=>{const l=ratingGuide();l.source.approval={status:'pending'};assert(errors(l,{...ratingOpts,channel:'public_web'}).some(i=>i.code==='channel.denied'));});
+test('public_reports still qualifies independently of D-020 and attribution',()=>{const l=ratingGuide();l.source.rating_basis.decision='D-014';l.source.public_reports=[{outlet:'Public outlet',date:'2026-10-07',url:'https://example.org/public'}];l.background.paras.push('The rating was Overweight.');assert.deepEqual(errors(l,ratingOpts),[]);});
+test('D-020 can qualify when public_reports is malformed',()=>{const l=ratingGuide();l.source.public_reports=[{outlet:'Public outlet',date:'unknown',url:'invalid'}];assert.deepEqual(errors(l,ratingOpts),[]);});
 const out=process.argv.indexOf('--json');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify({passed:results.filter(r=>r.ok).length,failed:results.filter(r=>!r.ok).length,results},null,2)+'\n');
 console.log(`${results.filter(r=>r.ok).length} passed, ${results.filter(r=>!r.ok).length} failed (includes current corpus acceptance)`);
 process.exitCode=results.some(r=>!r.ok)?1:0;
