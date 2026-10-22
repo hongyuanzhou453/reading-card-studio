@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 14:45（Asia/Seoul）
+更新时间：2026-10-22 15:00（Asia/Seoul）
 
-当前轮次：R020（先把试验跑通：试学入口与手机检查、“投行变脸”第一期备料、社媒框架讨论稿）
+当前轮次：R021（同步：Codex E-037 BL-01 摩根士丹利·小米备料；Claude 前端视觉与学员体验）
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R017 协调兼 C-010
 
-当前状态：D-020 生效，[SOP v1.1](./docs/series/投行变脸/SOP.md)。E-035 探测 v2（267 候选）与 E-036 检查器放宽已验收；Gemini G-008 文案小修已验收。第一期在瑞银·特斯拉、摩根士丹利·小米、德银·泡泡玛特三选一，待你定。迁库等硬盘。
+当前状态：用户选第一期“摩根士丹利·小米”，并要求同步：Codex 备料（E-037），Claude 主攻视觉与前端体验（C-012）。[SOP v1.1](./docs/series/投行变脸/SOP.md)。迁库等硬盘。
 
-状态文件写入者：Claude R020
+状态文件写入者：Claude R021
 
 当前分支：`codex/r011-shelf-landing`（R011 工程成果，R012–R016 整理/决定/排期/夜间批次；未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
@@ -52,11 +52,10 @@
 | C-007 | 两篇导读：m04-ms-fomc-guide、c02-ms-walmart-guide（R0d，私有） | Claude claude-39 | REVIEW | 等用户逐篇批准（D-014）；配套精读课已由 C-009 完成 |
 | C-009 | 两篇原文精读各 3 题、6 表达、6 填空 | Claude R016 | DONE | 内部页；学员范围待 P-028 |
 | E-009 | 3 位目标学生试学公开版书架，收回学习回执 | 用户 | READY | 每人约 15 分钟加 5 分钟访谈 |
-| E-010 | 从课程数据生成小红书卡片和网盘 PDF | Codex | BACKLOG | 等 P-003、P-014–P-017 |
 | C-010 | 半导体组三篇：c03、c04 已公开（D-017），p-c04 精读 3/6/6 内部 | Claude R017 | DONE | 学员区随 P-028 后续工程 |
-| L-07 | 课程使用登记 usage v1（`scripts/library/build_usage.py`） | Claude R019 | DONE | 新课落地后重跑 |
 | E-030 | 试学入口页 `deliverables/pilot/`、手机端检查、静态包 | Codex CLI | DONE（R020 验收） | 可开始 E-009 试学；真机未测 |
-| E-033 / C-011 | 投行变脸 BL-01 高盛与黄金：备料已验收（B 级）→ 课与卡片 | Codex / Claude | 备料 DONE；写课待你确认首期方向 | 见题材库 |
+| E-037 / C-011 | 投行变脸 BL-01 摩根士丹利·小米：备料（Codex）→ 课与卡片（Claude）；黄金改为后续期 | Codex / Claude | E-037 IN_PROGRESS | 见题材库 |
+| C-012 | 前端视觉与学员体验：书架、课程页、试学首页、变脸时间线组件 | Claude R021 | IN_PROGRESS | 按设计语言与钩子层 |
 | E-034–E-036 | 变脸探测 v1/v2、检查器按 D-020 放宽 | Codex CLI | DONE（R020 验收） | flips_v2/report.md；docs/specs/rating_basis_D-020.md |
 | L-01 | reports.db 迁出 FAT32（整盘复制到固态硬盘） | 用户 + Codex + Claude | BLOCKED | 等用户下周的固态硬盘，约两周 |
 | G-005–G-010 | G-005–G-008 已验收；G-009 公司代码补全建议、G-010 例行巡检 | Gemini（用户转交） | G-009/G-010 READY | prompt 在 docs/library/gemini/ |
@@ -67,7 +66,8 @@ E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [lo
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| 无 | — | Codex 当前无运行任务 | 下次派单时登记 |
+| Codex CLI | E-037 | content/private/reports/（只新增）、content/private/series/投行变脸/BL-01/、tmp/codex_runs/E-037/ | 验收 |
+| Claude R021 | C-012 | scripts/templates/shelf_page.html、pilot_index.html、重建页面、check 脚本中与新组件相关的断言 | 完成后释放 |
 
 ## 等你决定
 
