@@ -138,6 +138,66 @@ test('D-020 supports the existing source.report_text reference',()=>{const l=rat
 test('D-020 cannot substitute for approval to publish',()=>{const l=ratingGuide();l.source.approval={status:'pending'};assert(errors(l,{...ratingOpts,channel:'public_web'}).some(i=>i.code==='channel.denied'));});
 test('public_reports still qualifies independently of D-020 and attribution',()=>{const l=ratingGuide();l.source.rating_basis.decision='D-014';l.source.public_reports=[{outlet:'Public outlet',date:'2026-10-07',url:'https://example.org/public'}];l.background.paras.push('The rating was Overweight.');assert.deepEqual(errors(l,ratingOpts),[]);});
 test('D-020 can qualify when public_reports is malformed',()=>{const l=ratingGuide();l.source.public_reports=[{outlet:'Public outlet',date:'unknown',url:'invalid'}];assert.deepEqual(errors(l,ratingOpts),[]);});
+
+// E-040: timeline structure and the existing guide gates, using only in-memory clones.
+function timelineLesson(guide=false){
+  const l=clone(fixture);if(guide)setGuide(l);
+  l.doc.timeline={
+    factor:'Memory costs for phones',who:'The bank on phone makers',
+    points:[
+      {date:'2025-12-05',stance:'manageable',label:'Premium models can absorb higher costs',figure:'Phone gross margin 10%'},
+      {date:'2026-03-24',stance:'headwind',label:'Rising costs squeeze phone margins'},
+      {date:'2026-08-19',stance:'easing',label:'Cost pressure starts to ease'}
+    ],
+    question:'Did the cost increase change the view?',zh:'成本变化后，机构的判断怎样改变？'
+  };
+  return l;
+}
+function timelineReject(name,code,mutate){test('timeline '+name,()=>{const l=timelineLesson();mutate(l.doc.timeline);assert(errors(l).some(i=>i.code===code),'missing '+code);});}
+test('timeline valid three-point course passes with Chinese zh',()=>assert.deepEqual(errors(timelineLesson()),[]));
+test('timeline optional fields may be omitted',()=>{const l=timelineLesson(),t=l.doc.timeline;for(const k of ['who','question','zh'])delete t[k];delete t.points[0].figure;assert.deepEqual(errors(l),[]);});
+test('timeline six points are allowed',()=>{const l=timelineLesson(),t=l.doc.timeline;t.points=Array.from({length:6},(_,i)=>({...t.points[i%3],date:'2026-01-0'+(i+1)}));assert.deepEqual(errors(l),[]);});
+for(const stance of ['tailwind','manageable','easing'])test('timeline '+stance+' to headwind passes',()=>{const l=timelineLesson();l.doc.timeline.points[0].stance=stance;assert.deepEqual(errors(l),[]);});
+test('timeline reverse turn through neutral passes',()=>{const l=timelineLesson();['headwind','neutral','tailwind'].forEach((s,i)=>l.doc.timeline.points[i].stance=s);assert.deepEqual(errors(l),[]);});
+for(const value of [null,[],42])test('timeline rejects non-object '+JSON.stringify(value),()=>{const l=timelineLesson();l.doc.timeline=value;assert(errors(l).some(i=>i.code==='timeline.type'));});
+timelineReject('factor missing','timeline.field',t=>delete t.factor);
+timelineReject('blank factor','timeline.field',t=>t.factor='  ');
+timelineReject('points must be an array','timeline.points',t=>t.points={});
+timelineReject('two points fail','timeline.points',t=>t.points.pop());
+timelineReject('seven points fail','timeline.points',t=>t.points=Array.from({length:7},(_,i)=>({...t.points[i%3],date:'2026-01-0'+(i+1)})));
+timelineReject('point must be an object','timeline.point',t=>t.points[0]=null);
+timelineReject('date missing','timeline.date',t=>delete t.points[0].date);
+timelineReject('date format','timeline.date',t=>t.points[0].date='2025-12-5');
+timelineReject('impossible calendar date','timeline.date',t=>t.points[0].date='2025-02-30');
+timelineReject('dates out of order','timeline.order',t=>t.points.reverse());
+timelineReject('duplicate dates','timeline.order',t=>t.points[1].date=t.points[0].date);
+timelineReject('unknown stance','timeline.stance',t=>t.points[0].stance='bullish');
+timelineReject('missing stance','timeline.stance',t=>delete t.points[0].stance);
+timelineReject('blank label','timeline.field',t=>t.points[0].label=' ');
+timelineReject('15-word label','timeline.label',t=>t.points[0].label=Array(15).fill('cost').join(' '));
+test('timeline 14-word label is allowed',()=>{const l=timelineLesson();l.doc.timeline.points[0].label=Array(14).fill('cost').join(' ');assert.deepEqual(errors(l),[]);});
+for(const stances of [['tailwind','manageable','easing'],['headwind','neutral','headwind'],['tailwind','neutral','manageable']])timelineReject('no direction change '+stances.join('/'),'timeline.flip',t=>stances.forEach((s,i)=>t.points[i].stance=s));
+test('timeline no-turn error names the logical problem',()=>{const l=timelineLesson();l.doc.timeline.points.forEach(p=>p.stance='neutral');assert(errors(l).some(i=>i.code==='timeline.flip'&&i.msg==='时间线没有逻辑转向'));});
+timelineReject('question needs a question mark','timeline.question',t=>t.question='What changed');
+for(const k of ['who','question','zh'])timelineReject('non-string '+k,'timeline.field',t=>t[k]=42);
+timelineReject('non-string label','timeline.field',t=>t.points[0].label=42);
+timelineReject('non-string figure','timeline.field',t=>t.points[0].figure=42);
+for(const [name,mutate] of [
+  ['factor',t=>t.factor+=' 中文'],['who',t=>t.who+=' 中文'],
+  ['label',t=>t.points[0].label+=' 中文'],['figure',t=>t.points[0].figure+=' 中文'],
+  ['question',t=>t.question='What changed 中文?']
+])timelineReject('Chinese in English '+name,'lang.cjk_in_en',mutate);
+
+const timelineTextField=(t,key,value)=>{if(key==='question')t.question=value;else t.points[0][key]=value;};
+test('timeline valid guide passes',()=>assert.deepEqual(errors(timelineLesson(true),ratingOpts),[]));
+for(const key of ['label','figure','question']){
+  test('timeline guide '+key+' copies nine report words',()=>{const l=timelineLesson(true),text='one two three four five six seven eight nine';timelineTextField(l.doc.timeline,key,text+(key==='question'?'?':''));assert(errors(l,{reportLoader:()=>text}).some(i=>i.code==='guide.overlap'));});
+  test('timeline guide '+key+' rating needs a basis',()=>{const l=timelineLesson(true);timelineTextField(l.doc.timeline,key,"The bank's price target was $505.50"+(key==='question'?'?':'.'));assert(errors(l,ratingOpts).some(i=>i.code==='guide.public_reports'));});
+  test('timeline guide '+key+' accepts D-020 attribution',()=>{const l=timelineLesson(true);l.source.rating_basis=ratingGuide().source.rating_basis;timelineTextField(l.doc.timeline,key,"The bank's price target was $505.50"+(key==='question'?'?':'.'));assert.deepEqual(errors(l,ratingOpts),[]);});
+  test('timeline guide '+key+' needs its own attribution',()=>{const l=timelineLesson(true);l.source.rating_basis=ratingGuide().source.rating_basis;timelineTextField(l.doc.timeline,key,'The price target was $505.50'+(key==='question'?'?':'.'));assert(errors(l,ratingOpts).some(i=>i.code==='guide.rating_attribution'&&i.msg.startsWith('doc.timeline.')));});
+}
+test('timeline guide eight report words are allowed',()=>{const l=timelineLesson(true),text='one two three four five six seven eight';l.doc.timeline.points[0].label=text;assert.deepEqual(errors(l,{reportLoader:()=>text}),[]);});
+test('timeline guide glued report words are checked',()=>{const l=timelineLesson(true),text='one two three four five six seven eight nine';l.doc.timeline.points[0].label=text;assert(errors(l,{reportLoader:()=>text.replace(/ /g,'')}).some(i=>i.code==='guide.overlap'));});
 const out=process.argv.indexOf('--json');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify({passed:results.filter(r=>r.ok).length,failed:results.filter(r=>!r.ok).length,results},null,2)+'\n');
 console.log(`${results.filter(r=>r.ok).length} passed, ${results.filter(r=>!r.ok).length} failed (includes current corpus acceptance)`);
 process.exitCode=results.some(r=>!r.ok)?1:0;

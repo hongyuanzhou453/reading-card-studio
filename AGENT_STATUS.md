@@ -10,7 +10,7 @@
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R017 协调兼 C-010
 
-当前状态：第一批目标 60 节课（用户确认，[生产计划](./docs/series/第一批60节_生产计划.md)）；投行变脸以逻辑转向为核心（D-021）。Codex E-038 逻辑转向探测、E-039 腾讯备料、E-040 时间线校验进行中。C-012 第二批：时间线组件与录屏动画已完成。迁库等硬盘。
+当前状态：第一批目标 60 节课（用户确认，[生产计划](./docs/series/第一批60节_生产计划.md)）；投行变脸以逻辑转向为核心（D-021）。E-038/E-039/E-040 已验收（R022）。C-012 第二批完成；宣传录屏工具 scripts/promo/（虚拟鼠标、镜头推近、字幕）已上线，首条样片 bl01 待用户看。迁库等硬盘。
 
 状态文件写入者：Claude R021
 
@@ -55,7 +55,7 @@
 | C-010 | 半导体组三篇：c03、c04 已公开（D-017），p-c04 精读 3/6/6 内部 | Claude R017 | DONE | 学员区随 P-028 后续工程 |
 | E-030 | 试学入口页 `deliverables/pilot/`、手机端检查、静态包 | Codex CLI | DONE（R020 验收） | 可开始 E-009 试学；真机未测 |
 | E-037 / C-011 | 投行变脸 BL-01 摩根士丹利·小米：备料（Codex）→ 课与卡片（Claude）；黄金改为后续期 | Codex / Claude | E-037 IN_PROGRESS | 见题材库 |
-| E-038–E-040 | 逻辑转向探测；腾讯（0700.HK）各家投行突变备料；check_shelf 校验 doc.timeline | Codex CLI | IN_PROGRESS | Claude 验收 |
+| E-038–E-040 | 逻辑转向探测（116 条标题线索，L3 0）；腾讯备料（30 份全文，未确认 L1/L2）；check_shelf 校验 doc.timeline（181 测试） | Codex CLI | DONE（R022 验收） | — |
 | C-012 | 前端视觉：第一批（设计语言、试学首页）＋第二批（变脸时间线组件、录屏动画 ?rec=1）已完成；下一批系列筛选、数字条/声音条、深色、回执卡 | Claude R021 | 进行中 | docs/specs/前端视觉_C-012_2026-10-22.md |
 | E-034–E-036 | 变脸探测 v1/v2、检查器按 D-020 放宽 | Codex CLI | DONE（R020 验收） | flips_v2/report.md；docs/specs/rating_basis_D-020.md |
 | G-005–G-010 | G-005–G-008 已验收；G-009 公司代码补全建议、G-010 例行巡检 | Gemini（用户转交） | G-009/G-010 READY | prompt 在 docs/library/gemini/ |
@@ -66,7 +66,7 @@ E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [lo
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Codex CLI | E-038–E-040 | find_logic_flips.py 等与 logic_flips_v1/；reports/（只新增）、series/投行变脸/tencent/；check_shelf.cjs、test_check_shelf.cjs、C-012 文档末尾；各自 tmp | 验收 |
+| Codex CLI | — | 无占用 | 待派 |
 | Claude R021 | C-012 下一批 | scripts/templates/、build_pilot.cjs、重建页面 | 下一批完成后释放 |
 
 ## 等你决定

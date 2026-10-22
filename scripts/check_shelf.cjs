@@ -80,6 +80,36 @@ function isChineseField(keys) {
     keys[0]==='terms'&&keys.length===3&&key==='2' ||
     keys[0]==='phrases'&&['zh','cat'].includes(key) || same(keys,['build','prompt']);
 }
+function checkTimeline(t,err) {
+  if(!t||typeof t!=='object'||Array.isArray(t)){err('timeline.type','doc.timeline must be an object');return;}
+  const field=(o,k,name,required=false)=>{
+    if(required||Object.hasOwn(o,k))if(typeof o[k]!=='string'||!o[k].trim())err('timeline.field',name+' must be a non-empty string');
+  };
+  field(t,'factor','doc.timeline.factor',true);
+  field(t,'who','doc.timeline.who');
+  field(t,'question','doc.timeline.question');
+  if(typeof t.question==='string'&&!t.question.trim().endsWith('?'))err('timeline.question','doc.timeline.question must end with ?');
+  if(Object.hasOwn(t,'zh')&&typeof t.zh!=='string')err('timeline.field','doc.timeline.zh must be a string');
+  if(!Array.isArray(t.points)){err('timeline.points','doc.timeline.points must contain 3–6 points');return;}
+  if(t.points.length<3||t.points.length>6)err('timeline.points','doc.timeline.points must contain 3–6 points');
+  const stances=new Set(['tailwind','headwind','manageable','easing','neutral']);
+  const positive=new Set(['tailwind','manageable','easing']);
+  let previous='',hasPositive=false,hasHeadwind=false;
+  for(const [i,p] of t.points.entries()){
+    const name='doc.timeline.points.'+i;
+    if(!p||typeof p!=='object'||Array.isArray(p)){err('timeline.point',name+' must be an object');continue;}
+    if(typeof p.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||!Number.isFinite(Date.parse(p.date))||new Date(p.date).toISOString().slice(0,10)!==p.date)err('timeline.date',name+'.date must be a valid YYYY-MM-DD date');
+    else{if(previous&&p.date<=previous)err('timeline.order',name+'.date must be strictly ascending without duplicates');previous=p.date;}
+    if(!stances.has(p.stance))err('timeline.stance',name+'.stance is unknown');
+    if(positive.has(p.stance))hasPositive=true;
+    if(p.stance==='headwind')hasHeadwind=true;
+    field(p,'label',name+'.label',true);
+    if(typeof p.label==='string'&&reportWords(clean(p.label)).length>14)err('timeline.label',name+'.label exceeds 14 words');
+    field(p,'figure',name+'.figure');
+  }
+  // Neutral does not establish a turn; positive stances and headwind must both occur.
+  if(!hasPositive||!hasHeadwind)err('timeline.flip','时间线没有逻辑转向');
+}
 function evidenceFor(l,file,opts) {
   if(opts.evidence)return opts.evidence;
   const id=l.source?.evidence;
@@ -118,6 +148,7 @@ function checkLesson(file,l,opts={}) {
   const sentences=Array.isArray(l.doc.sentences)?l.doc.sentences:[];const ids=new Set(sentences.map(s=>s?.id));
   if(!sentences.length||ids.size!==sentences.length||sentences.some(s=>!/^S\d+$/.test(s?.id)||typeof s?.text!=='string'||!s.text))err('doc.sentences','unique sentence ids and text required');
   if(!l.doc.title||!l.doc.meta||!(typeof l.doc.band==='string'||Array.isArray(l.doc.band)&&l.doc.band.every(s=>typeof s==='string')))err('doc.fields','title, meta and string/array band required');
+  if(Object.hasOwn(l.doc,'timeline'))checkTimeline(l.doc.timeline,err);
   let ev=null;if(l.kind!=='guide')try{ev=evidenceFor(l,file,opts);}catch(e){err('evidence.missing',e.message);}
   if(ev){
     if(ev.rights_tier!==tier)err('rights.mismatch','snapshot tier differs');
@@ -198,6 +229,7 @@ function checkLesson(file,l,opts={}) {
       else{if(!fs.realpathSync(target).startsWith(fs.realpathSync(path.join(ROOT,'content/private'))+path.sep))throw Error('symlink escape');text=fs.readFileSync(target,'utf8');}
       if(typeof text!=='string'||!text.trim())throw Error('empty report');
     }catch(e){err('guide.report_text','report text missing/unreadable: '+e.message);}
+    // Includes timeline labels/figures/question in the existing report-overlap gate.
     const docStrings=[];englishWalk(l.doc,s=>docStrings.push(clean(s)));
     const teaching=[...sentences.map(s=>clean(s.text)),...docStrings].join(' ');
     if(text){const tw=words(teaching),rw=words(text);const report9=new Set();for(let i=0;i+9<=rw.length;i++)report9.add(rw.slice(i,i+9).join(' '));
@@ -206,7 +238,7 @@ function checkLesson(file,l,opts={}) {
       if(longestSharedRun(teaching,text).length>8)overlap=true;
       if(overlap)err('guide.overlap','guide has a run of at least 9 words shared with report (also checked without spaces)');
     }
-    // Also inspect the rest of the guide's English teaching text for ratings.
+    // Includes timeline labels/figures/question and the rest of the English teaching text.
     const all=[];englishWalk(l,(s,k)=>{if(!isChineseField(k)&&k[0]!=='source'&&k[0]!=='report_text'&&k[0]!=='public_reports')all.push({text:s,field:k.join('.')});});
     if(RATING.test([...all.map(s=>s.text),l.source.title||''].join(' '))){
       const reports=l.public_reports||l.source.public_reports;
