@@ -1,0 +1,73 @@
+{
+  "schema": "evidence/v1",
+  "id": "EV-sec-avgo-ex991-20260902",
+  "kind": "web",
+  "institution": "Broadcom Inc.",
+  "title": "Broadcom Inc. Announces Third Quarter Fiscal Year 2026 Financial Results and Quarterly Dividend (Form 8-K, Exhibit 99.1)",
+  "published": "2026-09-02",
+  "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm",
+  "accessed": "2026-10-22",
+  "retrieved_sha256": "e652a014c5f40a26c6562859bf58d8be2916eda864f383b23f09d2879670dfc8",
+  "rights_tier": "R1",
+  "rights_basis": "Company earnings release furnished to the SEC on Form 8-K (Exhibit 99.1, filed 2026-09-02, accession 0001730168-26-000076). Copyright Broadcom; quoted briefly with attribution for teaching. R1: private; needs the user's approval quote by quote before any public use (D-014).",
+  "terms_url": null,
+  "normalization": "HTML tags removed, character references decoded, whitespace collapsed; spaces that tag removal created before , . ; : ) dropped; leading bullet characters removed; words and punctuation unchanged. Units are the headline, the summary bullets, the dateline paragraph, the CEO and CFO quotation paragraphs and the outlook paragraphs, in page order; financial tables, the non-GAAP explanation and contact details are left out.",
+  "units": [
+    {
+      "id": "headline",
+      "text": "Broadcom Inc. Announces Third Quarter Fiscal Year 2026 Financial Results and Quarterly Dividend"
+    },
+    {
+      "id": "b-revenue",
+      "text": "Revenue of $29.6 billion for the third quarter, up 86 percent from the prior year period"
+    },
+    {
+      "id": "b-opinc",
+      "text": "GAAP operating income of $16.0 billion for the third quarter; Non-GAAP operating income of $20.1 billion for the third quarter"
+    },
+    {
+      "id": "b-eps",
+      "text": "GAAP diluted EPS of $2.68 for the third quarter; Non-GAAP diluted EPS of $3.32 for the third quarter"
+    },
+    {
+      "id": "b-fcf",
+      "text": "Cash from operations of $14.2 billion for the third quarter, less capital expenditures of $0.5 billion, resulted in $13.7 billion of free cash flow, or 46 percent of revenue"
+    },
+    {
+      "id": "b-guide-rev",
+      "text": "Fourth quarter fiscal year 2026 revenue guidance of approximately $34.8 billion, an increase of 93 percent from the prior year period"
+    },
+    {
+      "id": "b-guide-oi",
+      "text": "Fourth quarter fiscal year 2026 Non-GAAP operating income guidance of approximately 66 percent of projected revenue (1)"
+    },
+    {
+      "id": "dateline",
+      "text": "PALO ALTO, Calif. – September 2, 2026 – Broadcom Inc. (Nasdaq: AVGO), a global technology leader that designs, develops and supplies semiconductor and infrastructure software solutions, today reported financial results for its third quarter of fiscal year 2026, ended August 2, 2026, provided guidance for its fourth quarter of fiscal year 2026 and announced its quarterly dividend."
+    },
+    {
+      "id": "ceo",
+      "text": "“Demand for our custom AI accelerators and networking continues to be very strong. Q3 AI semiconductor revenue of $16.7 billion grew 221% year-over-year, and 54% quarter-over-quarter,” said Hock Tan, President and CEO of Broadcom Inc. “In Q4 the momentum continues, and we expect AI semiconductor revenue to accelerate to $21.7 billion, up 236% year-over-year.”"
+    },
+    {
+      "id": "cfo",
+      "text": "“Broadcom achieved record revenue, operating profit and free cash flow in Q3. We delivered non-GAAP operating income growth of 92% year-over-year, as consolidated revenue grew 86% year-over-year to $29.6 billion,” said Amie Thuener, CFO of Broadcom Inc. “Q4 consolidated revenue growth is forecasted to increase 93% year-over-year to $34.8 billion, and we expect to maintain our non-GAAP operating margin at 66%, flat from a year ago.”"
+    },
+    {
+      "id": "outlook",
+      "text": "Based on current business trends and conditions, the outlook for the fourth quarter of fiscal year 2026, ending November 1, 2026, is expected to be as follows:"
+    },
+    {
+      "id": "o-rev",
+      "text": "Fourth quarter revenue guidance of approximately $34.8 billion;"
+    },
+    {
+      "id": "o-oi",
+      "text": "Fourth quarter non-GAAP operating income guidance of approximately 66 percent of projected revenue."
+    },
+    {
+      "id": "o-caveat",
+      "text": "The guidance provided above is only an estimate of what the Company believes is realizable as of the date of this release. The Company is not readily able to provide a reconciliation of projected non-GAAP financial measures to the relevant projected GAAP measures without unreasonable effort. Actual results will vary from the guidance and the variations may be material. The Company undertakes no intent or obligation to publicly update or revise any of these projections, whether as a result of new information, future events or otherwise, except as required by law."
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 const fs=require('fs'), path=require('path'), os=require('os');
 const {pathToFileURL}=require('url');
 const C=require('./check_shelf.cjs');
-const DEFAULT_FILES=['deliverables/web/shelf_macro_v0_1.html','deliverables/web/shelf_tech_industry_v0_1.html','content/private/build/shelf_macro_internal_v0_1.html','content/private/build/shelf_companies_internal_v0_1.html','content/private/build/shelf_tech_industry_internal_v0_1.html'];
+const DEFAULT_FILES=['deliverables/web/shelf_macro_v0_1.html','deliverables/web/shelf_tech_industry_v0_1.html','deliverables/web/shelf_companies_v0_1.html','content/private/build/shelf_macro_internal_v0_1.html','content/private/build/shelf_companies_internal_v0_1.html','content/private/build/shelf_tech_industry_internal_v0_1.html'];
 function options(argv,folder='browser') {
   const args=[...argv];
   const take=(key,fallback)=>{const i=args.indexOf(key);return i<0?fallback:args.splice(i,2)[1];};
@@ -196,7 +196,7 @@ async function main(argv=process.argv.slice(2)) {
         const gfoot = await page.textContent('footer.foot'), geyebrow = await page.textContent('.eyebrow');
         check(`internal ${g.id}: shown as a research guide with the paraphrase footer`, geyebrow.includes('Research guide') && gfoot.includes('Our paraphrase of ' + g.source.institution) && gfoot.includes('not reproduced'), gfoot);
         check(`internal ${g.id}: footer lists the dated public report`, (g.source.public_reports || []).every(r => gfoot.includes(r.outlet + ', ' + r.date)), gfoot);
-        check(`internal ${g.id}: approval still pending`, g.source.approval && g.source.approval.status === 'pending');
+        check(`internal ${g.id}: approval pending, or approved with by/date (D-017)`, g.source.approval && (g.source.approval.status === 'pending' || g.source.approval.status === 'approved' && !!g.source.approval.by && /^\d{4}-\d{2}-\d{2}$/.test(g.source.approval.date || '')));
       }
     }
     await phone.goto(pathToFileURL(path.resolve(filename)).href);
