@@ -298,3 +298,10 @@
 - 结果：E-026 DONE（研报 3 份全文与来源卡；Codex 沙箱访问 SEC/IR 为 403，公司快照由 Claude 在 Mac 上取得并制作 EV-sec-avgo-ex991-20260902）；C-010 REVIEW（c03 公司原文课 R1、c04 大摩导读 R0d、p-c04 精读 3/6/6，均私有，待用户批准）。发现大摩点评营收同比 64.3% 与新闻稿 +86% 冲突，课程按公司数字。
 - 验证：check_shelf 15 课 0 error；test_check_shelf 100/100；check_close_reading --require-complete 3 课 0 error；test_check_close_reading 91/91；浏览器 359/359；学习流程 444 项 ok；公开页无变化。
 - 提交（本地）：私有仓库 2d6f193（E-026）、473d3e5（C-010）；主仓库看板与记录。未 push、未部署。详见[半导体组 R017 记录](../docs/reviews/半导体组R017记录_2026-10-22.md)。文件占用已释放：yes。
+
+## R018 · 博通两篇公开、只用研报库、研报库架构启动（2026-10-22 09:37–10:50，Asia/Seoul）
+
+- 用户：“批准公开，学员所有原文都能读到”→ [D-017](../docs/decisions/D-017-avgo-public-learner-originals.md)；“后续不再需要去官网看了，只需要关注我的研报数据库里的研报了，我希望能进一步完善我的研报数据库架构”“简单工作你提供prompt，我交给gemini来完成”→ [D-018](../docs/decisions/D-018-library-only-gemini.md)。
+- 做了：c03/c04 approval 改 approved 并移入公开 `content/shelf/companies_lessons.json`，新公开页 `shelf_companies_v0_1.html`，博通证据复制到 `content/evidence/`；`check_shelf_browser.cjs` 允许已批准导读并纳入新公开页。研报库只读调研，写成[架构方案 v0.1](../docs/library/研报库架构方案_2026-10-22.md)；Gemini prompt G-002–G-004；派 Codex E-027 catalog v1。
+- 验证：check_shelf 15 课 0 error；check_close_reading --require-complete 3 课 0 error；test_check_shelf 100/100；test_check_close_reading 91/91；浏览器 380/380；学习流程 482 项 ok。
+- 如实记录：调研时用 sqlite3 只读打开过一次 reports.db，db 与 -wal 不变，-shm 修改时间变为 10:34（SQLite 读者正常行为）。学员读原文的学员区未实施；转发风险已告知用户。
