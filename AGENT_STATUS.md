@@ -4,7 +4,7 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 13:05（Asia/Seoul）
+更新时间：2026-10-22 14:05（Asia/Seoul）
 
 当前轮次：R020（先把试验跑通：试学入口与手机检查、“投行变脸”第一期备料、社媒框架讨论稿）
 
@@ -57,9 +57,9 @@
 | L-07 | 课程使用登记 usage v1（`scripts/library/build_usage.py`） | Claude R019 | DONE | 新课落地后重跑 |
 | E-030 | 试学入口页 `deliverables/pilot/`、手机端检查、静态包 | Codex CLI | DONE（R020 验收） | 可开始 E-009 试学；真机未测 |
 | E-033 / C-011 | 投行变脸 BL-01 高盛与黄金：备料已验收（B 级）→ 课与卡片 | Codex / Claude | 备料 DONE；写课待你确认首期方向 | 见题材库 |
-| E-034 | 变脸探测工具 find_flips（SOP S0） | Codex CLI | IN_PROGRESS | Claude 验收 |
+| E-034 | 变脸探测 find_flips | Codex CLI | DONE（R020 验收） | 54 候选（A 35、B 19）；见 flips_v1/report.md |
 | L-01 | reports.db 迁出 FAT32（整盘复制到固态硬盘） | 用户 + Codex + Claude | BLOCKED | 等用户下周的固态硬盘，约两周 |
-| G-005–G-007 | 全盘校验清单；试学课表与链接检查；英文文案校对（只读） | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/ |
+| G-005–G-010 | G-005–G-007 已交回并验收；G-008 文案小修、G-009 公司代码补全建议、G-010 例行巡检（可重复） | Gemini（用户转交） | G-008–G-010 READY | prompt 在 docs/library/gemini/ |
 
 E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001 储备；条款相关工作按 D-019 暂停。
 
@@ -67,7 +67,7 @@ E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [lo
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Codex CLI | E-034 | scripts/library/find_flips.py、test_find_flips.py、content/private/library/flips_v1/、tmp/codex_runs/E-034/ | 验收 |
+| 无 | — | Codex 当前无运行任务 | 下次派单时登记 |
 
 ## 等你决定
 
