@@ -175,6 +175,25 @@
   .book li span { color: var(--muted); }
   .book li .src { font-size: 12px; }
   .receipt { width: 100%; min-height: 190px; padding: 12px; border: 1px solid var(--line); background: var(--sheet); font: 12.5px/1.7 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
+  /* E-046: a proportional 3:4 screenshot preview; the source canvas keeps readable export type. */
+  .receipt-time { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; }
+  .receipt-time input { width: 96px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface-raised); }
+  .receipt-card { position: relative; width: 100%; max-width: 480px; aspect-ratio: 3 / 4; margin-top: 16px; overflow: hidden; }
+  .receipt-card-canvas { position: absolute; inset: 0 auto auto 0; width: 600px; height: 800px; transform-origin: top left; padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--hairline); border-top: 6px solid var(--fam); border-radius: var(--radius-sheet); background: var(--surface-raised); color: var(--ink-ds); font: 18px/1.3 var(--font-ui); overflow-wrap: anywhere; }
+  .receipt-card-canvas > * { min-width: 0; flex-shrink: 0; margin: 0; }
+  .receipt-card-canvas h3 { font: 700 28px/1.15 var(--font-ui); }
+  .receipt-card-meta { color: var(--ink-muted); font: 16px/1.3 var(--font-mono); }
+  .receipt-card-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .receipt-card-result { padding: 10px 8px; border: 1px solid var(--control-line); border-radius: var(--radius-control); font: 18px/1.3 var(--font-mono); }
+  .receipt-card-result[data-ok="true"] { background: var(--correct-tint); color: var(--correct); }
+  .receipt-card-result[data-ok="false"] { background: var(--wrong-tint); color: var(--wrong); }
+  .receipt-card-label { font: 600 16px/1.3 var(--font-mono); color: var(--fam); }
+  .receipt-card-traps { display: grid; gap: 5px; }
+  .receipt-card-traps p { margin: 0; }
+  .receipt-card-zh { padding-top: 8px; border-top: 1px solid var(--hairline); font-size: 18px; line-height: 1.4; }
+  .receipt-card-phrases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  .receipt-card-phrases span { min-width: 0; padding-top: 6px; border-top: 1px solid var(--hairline); }
+  .receipt-card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--hairline); color: var(--ink-muted); font-size: 16px; line-height: 1.35; }
   .bg p { margin: 0 0 8px; font-size: 14px; max-width: 64ch; }
   .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--ink); padding-top: 16px; }
   .foot { border-top: 1px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
@@ -369,6 +388,67 @@ __INTERNAL_WARNING__
 <div class="popover" id="popover" role="tooltip" hidden></div>
 
 <script type="application/json" id="lesson-data">__LESSON_DATA__</script>
+<script id="receipt-codec">
+/* E-046: pure functions, also loaded unchanged by scripts/pilot/receipt_codec.cjs. */
+(function (root) {
+  "use strict";
+  function fail(message) { throw new Error(message); }
+  function keys(value, wanted) {
+    return value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).sort().join(",") === wanted.split(",").sort().join(",");
+  }
+  function integer(n) { return Number.isSafeInteger(n) && n >= 0; }
+  function text(s) { return typeof s === "string" && s.trim().length > 0 && s.length <= 256 && !/[\u0000-\u001f\u007f]/.test(s); }
+  function date(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && s.slice(0, 4) !== "0000" && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s; }
+  function validate(p) {
+    if (!keys(p, "v,lesson,ver,d,q,cloze,min") || p.v !== 1) fail("expected RTR1 v=1 fields");
+    if (!text(p.lesson) || !text(p.ver) || !date(p.d)) fail("invalid lesson, version or date");
+    if (!Array.isArray(p.q) || p.q.length !== 3) fail("expected three questions");
+    var ids = [];
+    p.q.forEach(function (q) {
+      if (!keys(q, "id,pick,ok,trap") || !text(q.id) || ids.indexOf(q.id) >= 0) fail("invalid or duplicate question id");
+      ids.push(q.id);
+      if (q.pick === null) { if (q.ok !== null || q.trap !== null) fail("unanswered question must use nulls"); }
+      else if (!integer(q.pick) || q.pick > 2 || typeof q.ok !== "boolean") fail("invalid first choice or result");
+      if (q.trap !== null && (typeof q.trap !== "string" || !/^(T(0[1-9]|1[0-9]|20)|lang:[a-z0-9][a-z0-9 =._-]{0,119})$/.test(q.trap))) fail("invalid trap id");
+    });
+    if (!Array.isArray(p.cloze) || p.cloze.length !== 2 || !integer(p.cloze[1]) || (p.cloze[0] !== null && (!integer(p.cloze[0]) || p.cloze[0] > p.cloze[1]))) fail("invalid cloze counts");
+    if (!integer(p.min)) fail("invalid minutes");
+    return p;
+  }
+  function pack(json) {
+    var binary = "";
+    new TextEncoder().encode(json).forEach(function (b) { binary += String.fromCharCode(b); });
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function encode(p) { return "RTR1:" + pack(JSON.stringify(validate(p))); }
+  function decode(line) {
+    if (typeof line !== "string" || !/^RTR1:[A-Za-z0-9_-]+$/.test(line) || line.length > 16384) fail("invalid RTR1 base64url line");
+    var token = line.slice(5), binary;
+    try { binary = atob(token.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - token.length % 4) % 4)); }
+    catch (e) { fail("invalid base64url"); }
+    var json;
+    try { json = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(binary, function (c) { return c.charCodeAt(0); })); }
+    catch (e) { fail("invalid UTF-8"); }
+    if (pack(json) !== token) fail("non-canonical base64url");
+    var p;
+    try { p = JSON.parse(json); } catch (e) { fail("invalid JSON"); }
+    return validate(p);
+  }
+  function version(l, schema) {
+    var h = 2166136261;
+    new TextEncoder().encode(JSON.stringify(l)).forEach(function (b) { h = Math.imul(h ^ b, 16777619) >>> 0; });
+    return schema + ":fnv1a32-" + ("00000000" + h.toString(16)).slice(-8);
+  }
+  function payload(l, st, schema, day, minutes) {
+    return validate({ v: 1, lesson: l.id, ver: version(l, schema), d: day,
+      q: l.questions.map(function (q) {
+        var f = st.first[q.id], missing = f === undefined;
+        return { id: q.id, pick: missing ? null : f, ok: missing ? null : f === q.answer, trap: missing ? null : q.traps[f] || null };
+      }), cloze: [st.cloze == null ? null : st.cloze, l.cloze.items.length], min: minutes });
+  }
+  root.ReceiptCodec = { validate: validate, encode: encode, decode: decode, payload: payload, version: version };
+})(globalThis);
+</script>
 <script>
 (function () {
   "use strict";
@@ -792,6 +872,7 @@ __INTERNAL_WARNING__
 
   function renderLesson(l) {
     var st = lessonState(l.id);
+    var receiptStartedAt = Date.now(); // E-046: local visit time only; nothing new is stored.
     currentTerms = l.terms || {};
     var idx = LESSONS.indexOf(l);
 
@@ -901,8 +982,64 @@ __INTERNAL_WARNING__
     var s6 = el("section", { "aria-labelledby": "h-keep" });
     add(s6, stepHead(6, "Keep what you learned", "h-keep"), el("p", { "class": "lead" }, "Saved phrases go to My phrasebook, across all lessons. Make a receipt if you want feedback on this lesson."));
     var rStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var receiptCard = null, receiptObserver = null;
+    var receiptMinutes = el("input", { id: "receipt-minutes", type: "number", min: "0", step: "1", inputmode: "numeric", placeholder: "Auto" });
+    var receiptTime = el("div", { "class": "receipt-time" });
+    add(receiptTime, el("label", { "for": "receipt-minutes" }, "Time spent (minutes)"), receiptMinutes,
+      el("span", { "class": "hint" }, "Leave blank to use time on this visit, including breaks. Or enter your own time."));
+    // Names transcribed from docs/curriculum/traps.md; the codec tests check this mapping.
+    var RECEIPT_TRAP_ZH = {
+      T01: "增速放缓不等于下降", T02: "百分点不等于百分比", T03: "比率变化不等于数量变化", T04: "同比、环比、年化混用",
+      T05: "名义不等于实际", T06: "看错期间和截止日", T07: "基点不等于百分比", T08: "预测不等于已发生",
+      T09: "把作者的话当成官方的话", T10: "风险情景不等于基准判断", T11: "只看标题下结论", T12: "把语气强弱读平",
+      T13: "超预期不问是谁的预期", T14: "支出不等于 GDP 贡献", T15: "一个指标不代表整体", T16: "收入增长不等于利润增长",
+      T17: "归因于不等于已证实的因果", T18: "加息不等于融资成本立即同步上升", T19: "估值倍数变化不等于盈利变化", T20: "评级、目标价不等于事实"
+    };
+    function makeReceiptCard(p) {
+      if (receiptObserver) receiptObserver.disconnect();
+      if (receiptCard) receiptCard.remove();
+      receiptCard = el("div", { "class": "receipt-card-wrap" });
+      var frame = el("article", { "class": "receipt-card", "aria-label": "Learning receipt card" });
+      var canvas = el("div", { "class": "receipt-card-canvas" });
+      var results = el("div", { "class": "receipt-card-results", "aria-label": "First answers" });
+      p.q.forEach(function (q, i) { results.appendChild(el("div", { "class": "receipt-card-result", "data-ok": String(q.ok) }, "Q" + (i + 1) + " " + (q.ok === null ? "— Open" : q.ok ? "✓ Right" : "× Review"))); });
+      var traps = [];
+      p.q.forEach(function (q) { if (q.ok === false && q.trap && traps.indexOf(q.trap) < 0) traps.push(q.trap); });
+      var review = el("div", { "class": "receipt-card-traps" });
+      add(review, el("p", { "class": "receipt-card-label" }, "Reading traps to review"));
+      traps.forEach(function (t) { review.appendChild(el("p", {}, t + " · " + trapName(t))); });
+      if (!traps.length) review.appendChild(el("p", {}, p.q.some(function (q) { return q.ok === null; }) ? "Finish the open questions to check for traps." : "No reading traps in these first answers."));
+      var chinese = el("details", { "class": "zh" });
+      add(chinese, el("summary", {}, "Need Chinese?"), el("div", { "class": "zh-body", lang: "zh-CN" }, traps.map(function (t) { return t + " · " + (RECEIPT_TRAP_ZH[t] || trapName(t)); }).join("；") || "本次已提交的首次答案没有记录误读。"));
+      var chineseOnCard = el("div", { "class": "receipt-card-zh", lang: "zh-CN", hidden: "" }, chinese.querySelector(".zh-body").textContent);
+      var phrases = el("div", { "class": "receipt-card-phrases" });
+      l.phrases.forEach(function (ph) { phrases.appendChild(el("span", {}, ph.phrase)); });
+      add(canvas, el("p", { "class": "receipt-card-label" }, "Read the Research · Learning receipt"), el("h3", {}, l.title),
+        el("p", { "class": "receipt-card-meta" }, p.d + " · " + p.min + " min · " + l.id), results, review, chineseOnCard,
+        el("p", { "class": "receipt-card-label" }, "Six expressions"), phrases,
+        el("p", { "class": "receipt-card-foot" }, "English reading practice, not investment advice. AI-assisted."));
+      frame.appendChild(canvas); add(receiptCard, frame, chinese); s6.appendChild(receiptCard);
+      function fit() {
+        if (!receiptCard.isConnected) { if (receiptObserver) receiptObserver.disconnect(); return; }
+        // Keep the whole card in 3:4, including long course titles and expanded Chinese.
+        // Widen the export canvas if required, then scale its preview to the page width.
+        var width = 600;
+        do { canvas.style.width = width + "px"; canvas.style.height = width * 4 / 3 + "px"; width += 60; }
+        while (canvas.scrollHeight > canvas.clientHeight + 1 && width <= 1800);
+        canvas.style.transform = "scale(" + frame.clientWidth / (width - 60) + ")";
+      }
+      chinese.addEventListener("toggle", function () { chineseOnCard.hidden = !chinese.open; fit(); });
+      fit();
+      if (typeof ResizeObserver !== "undefined") { receiptObserver = new ResizeObserver(fit); receiptObserver.observe(frame); }
+    }
     var mk = el("button", { "class": "primary", type: "button" }, "Make my receipt");
     mk.addEventListener("click", function () {
+      var now = new Date(), minutes = receiptMinutes.value.trim() === "" ? Math.max(0, Math.ceil((now.getTime() - receiptStartedAt) / 60000)) : Number(receiptMinutes.value);
+      if (!Number.isSafeInteger(minutes) || minutes < 0 || !receiptMinutes.validity.valid) { rStatus.textContent = "Enter minutes as a whole number, zero or more."; return; }
+      var day = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+      var encoded, receiptPayload;
+      try { receiptPayload = ReceiptCodec.payload(l, st, DATA.schema, day, minutes); encoded = ReceiptCodec.encode(receiptPayload); }
+      catch (e) { rStatus.textContent = "Receipt could not be made. Check your answers and try again."; return; }
       var lines = ["Receipt · " + l.id + " · " + l.title];
       l.questions.forEach(function (q, i) {
         var f = st.first[q.id];
@@ -916,14 +1053,16 @@ __INTERNAL_WARNING__
       var written = fields.filter(function (f) { return f.value.trim(); }).length, ticked = boxes.filter(function (b) { return b.checked; }).length;
       lines.push("Three sentences: " + written + "/3 written · self-check " + ticked + "/3");
       fields.forEach(function (f, i) { if (f.value.trim()) lines.push(names[i] + ": " + f.value.trim()); });
+      lines.push(encoded);
       receiptBox.value = lines.join("\n");
+      makeReceiptCard(receiptPayload);
       setProgress(l.id, "done");
       rStatus.textContent = "Receipt ready. This lesson is marked as done.";
     });
     var cr = el("button", { "class": "ghost", type: "button" }, "Copy receipt");
     cr.addEventListener("click", function () { copyText(receiptBox.value, rStatus, receiptBox); });
     var ra = el("div", { "class": "actions", style: "margin-bottom: 10px" }); add(ra, mk, cr, el("a", { "class": "ghost", href: "#book" }, "Open my phrasebook"), rStatus);
-    add(s6, ra, receiptBox);
+    add(s6, receiptTime, ra, receiptBox);
     app.appendChild(s6);
 
     /* optional background */

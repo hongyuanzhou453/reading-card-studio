@@ -175,6 +175,25 @@
   .book li span { color: var(--muted); }
   .book li .src { font-size: 12px; }
   .receipt { width: 100%; min-height: 190px; padding: 12px; border: 1px solid var(--line); background: var(--sheet); font: 12.5px/1.7 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
+  /* E-046: a proportional 3:4 screenshot preview; the source canvas keeps readable export type. */
+  .receipt-time { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; }
+  .receipt-time input { width: 96px; min-height: 40px; padding: 6px 8px; border: 1px solid var(--control-line); border-radius: var(--radius-control); background: var(--surface-raised); }
+  .receipt-card { position: relative; width: 100%; max-width: 480px; aspect-ratio: 3 / 4; margin-top: 16px; overflow: hidden; }
+  .receipt-card-canvas { position: absolute; inset: 0 auto auto 0; width: 600px; height: 800px; transform-origin: top left; padding: 28px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--hairline); border-top: 6px solid var(--fam); border-radius: var(--radius-sheet); background: var(--surface-raised); color: var(--ink-ds); font: 18px/1.3 var(--font-ui); overflow-wrap: anywhere; }
+  .receipt-card-canvas > * { min-width: 0; flex-shrink: 0; margin: 0; }
+  .receipt-card-canvas h3 { font: 700 28px/1.15 var(--font-ui); }
+  .receipt-card-meta { color: var(--ink-muted); font: 16px/1.3 var(--font-mono); }
+  .receipt-card-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .receipt-card-result { padding: 10px 8px; border: 1px solid var(--control-line); border-radius: var(--radius-control); font: 18px/1.3 var(--font-mono); }
+  .receipt-card-result[data-ok="true"] { background: var(--correct-tint); color: var(--correct); }
+  .receipt-card-result[data-ok="false"] { background: var(--wrong-tint); color: var(--wrong); }
+  .receipt-card-label { font: 600 16px/1.3 var(--font-mono); color: var(--fam); }
+  .receipt-card-traps { display: grid; gap: 5px; }
+  .receipt-card-traps p { margin: 0; }
+  .receipt-card-zh { padding-top: 8px; border-top: 1px solid var(--hairline); font-size: 18px; line-height: 1.4; }
+  .receipt-card-phrases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  .receipt-card-phrases span { min-width: 0; padding-top: 6px; border-top: 1px solid var(--hairline); }
+  .receipt-card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--hairline); color: var(--ink-muted); font-size: 16px; line-height: 1.35; }
   .bg p { margin: 0 0 8px; font-size: 14px; max-width: 64ch; }
   .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--ink); padding-top: 16px; }
   .foot { border-top: 1px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
@@ -369,6 +388,67 @@
 <div class="popover" id="popover" role="tooltip" hidden></div>
 
 <script type="application/json" id="lesson-data">{"schema":"shelf/v1.1-en","meta":{"variant":"public","title":"Technology & industry Shelf"},"shelf":{"id":"tech-industry","title":"Technology & industry","intro":"Read a source release about quantum computing.","page_title":"Technology & industry Shelf"},"trap_names":{"T01":"Slower growth is not a fall","T02":"Percentage points are not percent","T03":"A ratio change is not an amount change","T04":"Year on year, month on month, annualized","T05":"Nominal is not real","T06":"Wrong period or cut-off date","T07":"Basis points are not percent","T08":"A forecast is not a decision","T09":"Whose view is it?","T10":"A risk scenario is not the base case","T11":"The headline is not the conclusion","T12":"Hedging strength flattened","T13":"Beat whose expectations?","T14":"Spending is not GDP contribution","T15":"One indicator is not the whole picture","T16":"Revenue growth is not profit growth","T17":"Attributed to is not proven cause","T18":"A rate move is not an instant change in funding costs","T19":"A multiple change is not an earnings change","T20":"A rating is not a fact"},"lessons":[{"id":"darpa-qbi-stage-c","pair":"quantum-stage-c-2026-10","kind":"official","title":"Did DARPA pick IonQ as a winner?","minutes":15,"shelf":"tech-industry","points":{"read":"Selected for testing is not the same as proven.","learn":"seeks to determine whether · as designed · pick winners and losers · rather","say":"Say what a new stage means without saying more than the text does."},"zh_intro":"10 月 7 日，美国国防高级研究计划局（DARPA）宣布 IonQ 等四家公司进入量子基准测试计划的 C 阶段。这篇读的是 DARPA 自己的原文：它说的是“接下来要检验”，不是“已经证明”。","doc":{"style":"statement","band":"Official release","title":"Four more teams enter Quantum Benchmarking Initiative’s final stage","meta":"DARPA news release · 7 Oct 2026","sentences":[{"id":"S1","text":"Four more organizations have advanced to the final stage of DARPA’s Quantum Benchmarking Initiative (QBI), which {{seeks to determine whether}} any quantum computing approach can achieve [[utility|utility-scale]] operation – meaning its computational value exceeds its cost – by the year 2033."},{"id":"S2","text":"In Stage C, QBI’s government evaluation team will work alongside the organizations to test whether their proposed utility-scale systems can ultimately be constructed {{as designed}} and operated as intended.","omit_before":true},{"id":"S3","omit_before":true,"text":"“Stage C is where we begin {{moving from plans to proof}}."},{"id":"S4","text":"Our team will be closely [[scrutinize|scrutinizing]] the hardware and systems as they develop to determine whether the technology performs the way the models and roadmaps say it should.”"},{"id":"S5","omit_before":true,"text":"IonQ: College Park, Maryland (trapped-ion quantum computing)"},{"id":"S6","omit_before":true,"text":"QBI is not a competition between companies; it is not intended to {{pick winners and losers}}."},{"id":"S7","text":"{{Rather}}, it is designed to understand the current state of commercial quantum computing and assess whether different approaches offer [[credible|credible]] paths to utility-scale operation {{in the near term}}."},{"id":"S8","omit_before":true,"text":"Further, as the [[performers|performers]] currently in Stages A and B progress, [[promotions|promotions]] into subsequent Stages are also expected, including additional companies advancing to Stage C in the near future."}],"side":"S3–S4 are words of Micah Stoutimore, QBI managing director. S5 is one line from DARPA’s list of four companies.","foot":"Source: DARPA, news release, 7 Oct 2026. “…” marks text left out."},"terms":{"utility":["utility-scale","big and good enough that the value it creates is more than what it costs to run","实用规模（产生的价值超过成本）"],"scrutinize":["scrutinize","to look at something very closely to find problems","仔细审查"],"credible":["credible","believable enough to be taken seriously","可信的、站得住的"],"performers":["performers","in a government program: the companies or teams doing the funded work","（项目里的）承担方、执行团队"],"promotions":["promotions","moves up to the next stage","晋级"]},"questions":[{"id":"Q1","label":"Main idea","main":true,"prompt":"A classmate says: “DARPA has confirmed that IonQ can build a useful quantum computer.” What does the release actually say?","options":["DARPA will now test whether the planned systems can be built and work as intended.","DARPA has confirmed the systems work, because IonQ reached the final stage.","DARPA expects IonQ to be the first team to reach utility scale by 2033."],"answer":0,"traps":[null,"T08","T09"],"evidence":["S2","S3"],"feedback":["Right. S2 says the team “will work … to test whether” the systems can be built as designed. The test is ahead, not behind. S3 calls it “moving from plans to proof”.","This reads a plan as a result (T08). Reaching Stage C means the test starts now. S2 uses “will … test whether”, which is an open question.","This puts a forecast in DARPA’s mouth (T09). DARPA never names a likely winner. S6 says it does not want to pick winners and losers."]},{"id":"Q2","label":"Detail","main":false,"prompt":"Which statement about 2033 matches S1?","options":["QBI asks whether any approach can reach utility scale by 2033.","DARPA says useful quantum computers will exist by 2033.","Stage C ends in 2033, when DARPA chooses the best company."],"answer":0,"traps":[null,"T08","T06"],"evidence":["S1"],"feedback":["Right. “seeks to determine whether” sets up a question. 2033 is the date in the question, not a forecast.","This turns a question into a forecast (T08). S1 says QBI “seeks to determine whether”, which leaves the answer open.","This mixes up the date in the question with the end of a stage (T06). S1 gives 2033 as the target date. It says nothing about when Stage C ends, and S6 says DARPA is not picking a winner."]},{"id":"Q3","label":"Small word","main":false,"prompt":"In S7, what does “Rather” do?","options":["It introduces what QBI is, after S6 said what it is not.","It means “quite” or “very”, so DARPA is very sure.","It means “sooner”, so DARPA will finish the review earlier."],"answer":0,"traps":[null,"lang:rather=quite","lang:rather=sooner"],"evidence":["S6","S7"],"feedback":["Right. S6: “not a competition … not intended to pick winners”. S7: “Rather, it is designed to understand …”. The pattern is not X; rather, Y.","“Rather” can mean “quite” before an adjective (rather good). At the start of a sentence after a “not”, it means “instead”.","“Would rather” is about preference, and “sooner” is a different idea. Here “Rather” corrects the idea in S6."]}],"phrases":[{"key":"seeks-to-determine","cat":"判断与确定程度","phrase":"seeks to determine whether","mean":"tries to find out if something is true; the answer is not known yet","zh":"旨在确定是否……（答案未定）","from":"S1","use":"The review seeks to determine whether the new design can work at scale.","watch":"Do not report it as a result. “seeks to determine whether X” ≠ “has shown X”."},{"key":"as-designed","cat":"比较与预期","phrase":"as designed","mean":"in the way the plan said it would","zh":"按设计的那样","from":"S2","use":"The first prototype worked as designed, but the second one did not.","watch":"Not “as design”. Here “designed” is a past participle."},{"key":"plans-to-proof","cat":"结构信号词","phrase":"moving from plans to proof","mean":"going from talking about a plan to testing whether it really works","zh":"从计划走向验证","from":"S3","use":"With the first factory open, the project is moving from plans to proof.","watch":"It marks the start of the test, not its result."},{"key":"winners-losers","cat":"领域术语","phrase":"pick winners and losers","mean":"choose which companies should succeed and which should fail","zh":"挑选赢家和输家（常用于政府或监管）","from":"S6","use":"The agency said it does not want to pick winners and losers in the market.","watch":"Usually used in the negative: “not … pick winners and losers”."},{"key":"rather","cat":"原因与转折","phrase":"Rather","mean":"instead; used after a “not” to give the correct idea","zh":"而是（纠正前面的说法）","from":"S7","use":"The fund is not a short-term bet. Rather, it is a ten-year research program.","watch":"At the start of a sentence it corrects; before an adjective (rather good) it means “quite”."},{"key":"near-term","cat":"数字与变化","phrase":"in the near term","mean":"in the next short period of time","zh":"近期、短期内","from":"S7","use":"Analysts do not expect profits in the near term.","watch":"“in the near term”, not “at near term” or “in near terms”."}],"cloze":{"title":"Fill the gap","items":[{"before":"The review","after":"the plan can work at scale.","answer":"seeks to determine whether","options":["seeks to determine whether","has determined that","determines that"],"why":"The answer is not known yet, so the sentence needs a question, not a result."},{"before":"The new chip performed","after":", so testing moved to the next step.","answer":"as designed","options":["as designed","as design","by designed"],"why":"Use the past participle: as designed = in the way it was designed."},{"before":"The first prototype is being built, so the project is now","after":".","answer":"moving from plans to proof","options":["moving from plans to proof","moving from proof to plans","moved plans to proof"],"why":"The order is plans first, then proof; the verb needs “from … to”."},{"before":"The agency said it will not","after":"; it will judge each approach on its own merits.","answer":"pick winners and losers","options":["pick winners and losers","pick up winners","choose win and lose"],"why":"The fixed phrase is “pick winners and losers”."},{"before":"The fund is not a short-term bet.","after":", it is a ten-year research program.","answer":"Rather","options":["Rather","Rather than","Quite"],"why":"After a “not” sentence, “Rather,” starts the correct idea. “Rather than” needs a noun or verb after it."},{"before":"Analysts do not expect profits","after":", but sales are rising.","answer":"in the near term","options":["in the near term","at near term","in near terms"],"why":"The fixed form is “in the near term”."}]},"sentence":{"intro":"S2 carries the main message. Break it into parts.","chunks":[{"t":"In Stage C,","l":"when"},{"t":"QBI’s government evaluation team","l":"who"},{"t":"will work alongside the organizations","l":"does what (future)"},{"t":"to test","l":"purpose"},{"t":"whether their proposed utility-scale systems","l":"what is tested"},{"t":"can ultimately be constructed as designed","l":"check 1","n":"as designed"},{"t":"and operated as intended.","l":"check 2"}],"notes":["“will work … to test” is future: the testing has not happened yet.","“whether” opens a yes-or-no question. The answer is not in this sentence.","“ultimately” points to the end goal. Stage C checks the path, not a finished machine."],"zh":"这句话的骨架是“团队将……以检验……能否……”。重点在 will 和 whether：检验还没开始，结果也还没有。"},"build":{"prompt":"Say this in English: DARPA 将检验这些系统能否按设计运行。","pieces":["as designed.","whether","DARPA","can work","will test","the systems"],"order":[0,1,2,3,4,5],"accept":[["DARPA","will test","whether","the systems","can work","as designed."]],"right":"Right: DARPA will test whether the systems can work as designed.","wrong":"Start with who (DARPA), then the verb (will test), then the question (whether …)."},"say":{"lead":"Morning meeting. Your manager asks: “What does the DARPA news mean for IonQ?” Answer in three sentences.","frames":["Fact: On 7 October, DARPA said …","Interpretation: This means …","Limit: However, …"],"answer":["Fact: On 7 October 2026, DARPA said IonQ was one of four more companies moving to Stage C of its Quantum Benchmarking Initiative.","Interpretation: In Stage C, DARPA will test whether the planned systems can be built as designed, so the work is moving from plans to proof.","Limit: DARPA says it does not want to pick winners and losers, so this is a test, not a verdict on which company will succeed."],"checks":["I used “will test whether”, not “has proved”.","I said who said it: DARPA.","I kept “not … pick winners and losers” as DARPA’s words, not my own forecast."],"zh":"事实句说清“谁、哪天、说了什么”；解释句用 will test whether 保留“还没检验”；边界句说明这不是 DARPA 选出了赢家。"},"background":{"title":"Background (optional)","paras":["DARPA is a US defense research agency. Its Quantum Benchmarking Initiative (QBI) checks whether quantum computers could become useful enough to be worth their cost.","QBI has three stages. Stage A: a company describes its concept. Stage B: DARPA reviews the detailed plan and risks. Stage C: DARPA’s team tests the hardware as it is built.","“Utility scale” is DARPA’s test: the computer must create more value than it costs. A company can reach Stage C and still not pass this test later."]},"source":{"institution":"Defense Advanced Research Projects Agency (DARPA)","title":"Four more teams enter Quantum Benchmarking Initiative’s final stage","published":"2026-10-07","url":"https://www.darpa.mil/news/2026/four-more-teams-enter-quantum-benchmarking-initiative-final-stage","tier":"R2","license":"DARPA Usage Policy: works may be used for educational or informational purposes; acknowledge DARPA; no logos; no implied endorsement","license_url":"https://www.darpa.mil/policies/usage-policy","checked":"2026-10-21","attribution":"Source: DARPA, news release, 7 Oct 2026","evidence":"EV-darpa-20261007-qbi-stage-c","public_reports":[]},"traps":{"primary":"T08","secondary":["T09","T06"]}}]}</script>
+<script id="receipt-codec">
+/* E-046: pure functions, also loaded unchanged by scripts/pilot/receipt_codec.cjs. */
+(function (root) {
+  "use strict";
+  function fail(message) { throw new Error(message); }
+  function keys(value, wanted) {
+    return value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).sort().join(",") === wanted.split(",").sort().join(",");
+  }
+  function integer(n) { return Number.isSafeInteger(n) && n >= 0; }
+  function text(s) { return typeof s === "string" && s.trim().length > 0 && s.length <= 256 && !/[\u0000-\u001f\u007f]/.test(s); }
+  function date(s) { return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && s.slice(0, 4) !== "0000" && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s; }
+  function validate(p) {
+    if (!keys(p, "v,lesson,ver,d,q,cloze,min") || p.v !== 1) fail("expected RTR1 v=1 fields");
+    if (!text(p.lesson) || !text(p.ver) || !date(p.d)) fail("invalid lesson, version or date");
+    if (!Array.isArray(p.q) || p.q.length !== 3) fail("expected three questions");
+    var ids = [];
+    p.q.forEach(function (q) {
+      if (!keys(q, "id,pick,ok,trap") || !text(q.id) || ids.indexOf(q.id) >= 0) fail("invalid or duplicate question id");
+      ids.push(q.id);
+      if (q.pick === null) { if (q.ok !== null || q.trap !== null) fail("unanswered question must use nulls"); }
+      else if (!integer(q.pick) || q.pick > 2 || typeof q.ok !== "boolean") fail("invalid first choice or result");
+      if (q.trap !== null && (typeof q.trap !== "string" || !/^(T(0[1-9]|1[0-9]|20)|lang:[a-z0-9][a-z0-9 =._-]{0,119})$/.test(q.trap))) fail("invalid trap id");
+    });
+    if (!Array.isArray(p.cloze) || p.cloze.length !== 2 || !integer(p.cloze[1]) || (p.cloze[0] !== null && (!integer(p.cloze[0]) || p.cloze[0] > p.cloze[1]))) fail("invalid cloze counts");
+    if (!integer(p.min)) fail("invalid minutes");
+    return p;
+  }
+  function pack(json) {
+    var binary = "";
+    new TextEncoder().encode(json).forEach(function (b) { binary += String.fromCharCode(b); });
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function encode(p) { return "RTR1:" + pack(JSON.stringify(validate(p))); }
+  function decode(line) {
+    if (typeof line !== "string" || !/^RTR1:[A-Za-z0-9_-]+$/.test(line) || line.length > 16384) fail("invalid RTR1 base64url line");
+    var token = line.slice(5), binary;
+    try { binary = atob(token.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - token.length % 4) % 4)); }
+    catch (e) { fail("invalid base64url"); }
+    var json;
+    try { json = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(binary, function (c) { return c.charCodeAt(0); })); }
+    catch (e) { fail("invalid UTF-8"); }
+    if (pack(json) !== token) fail("non-canonical base64url");
+    var p;
+    try { p = JSON.parse(json); } catch (e) { fail("invalid JSON"); }
+    return validate(p);
+  }
+  function version(l, schema) {
+    var h = 2166136261;
+    new TextEncoder().encode(JSON.stringify(l)).forEach(function (b) { h = Math.imul(h ^ b, 16777619) >>> 0; });
+    return schema + ":fnv1a32-" + ("00000000" + h.toString(16)).slice(-8);
+  }
+  function payload(l, st, schema, day, minutes) {
+    return validate({ v: 1, lesson: l.id, ver: version(l, schema), d: day,
+      q: l.questions.map(function (q) {
+        var f = st.first[q.id], missing = f === undefined;
+        return { id: q.id, pick: missing ? null : f, ok: missing ? null : f === q.answer, trap: missing ? null : q.traps[f] || null };
+      }), cloze: [st.cloze == null ? null : st.cloze, l.cloze.items.length], min: minutes });
+  }
+  root.ReceiptCodec = { validate: validate, encode: encode, decode: decode, payload: payload, version: version };
+})(globalThis);
+</script>
 <script>
 (function () {
   "use strict";
@@ -792,6 +872,7 @@
 
   function renderLesson(l) {
     var st = lessonState(l.id);
+    var receiptStartedAt = Date.now(); // E-046: local visit time only; nothing new is stored.
     currentTerms = l.terms || {};
     var idx = LESSONS.indexOf(l);
 
@@ -901,8 +982,64 @@
     var s6 = el("section", { "aria-labelledby": "h-keep" });
     add(s6, stepHead(6, "Keep what you learned", "h-keep"), el("p", { "class": "lead" }, "Saved phrases go to My phrasebook, across all lessons. Make a receipt if you want feedback on this lesson."));
     var rStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var receiptCard = null, receiptObserver = null;
+    var receiptMinutes = el("input", { id: "receipt-minutes", type: "number", min: "0", step: "1", inputmode: "numeric", placeholder: "Auto" });
+    var receiptTime = el("div", { "class": "receipt-time" });
+    add(receiptTime, el("label", { "for": "receipt-minutes" }, "Time spent (minutes)"), receiptMinutes,
+      el("span", { "class": "hint" }, "Leave blank to use time on this visit, including breaks. Or enter your own time."));
+    // Names transcribed from docs/curriculum/traps.md; the codec tests check this mapping.
+    var RECEIPT_TRAP_ZH = {
+      T01: "增速放缓不等于下降", T02: "百分点不等于百分比", T03: "比率变化不等于数量变化", T04: "同比、环比、年化混用",
+      T05: "名义不等于实际", T06: "看错期间和截止日", T07: "基点不等于百分比", T08: "预测不等于已发生",
+      T09: "把作者的话当成官方的话", T10: "风险情景不等于基准判断", T11: "只看标题下结论", T12: "把语气强弱读平",
+      T13: "超预期不问是谁的预期", T14: "支出不等于 GDP 贡献", T15: "一个指标不代表整体", T16: "收入增长不等于利润增长",
+      T17: "归因于不等于已证实的因果", T18: "加息不等于融资成本立即同步上升", T19: "估值倍数变化不等于盈利变化", T20: "评级、目标价不等于事实"
+    };
+    function makeReceiptCard(p) {
+      if (receiptObserver) receiptObserver.disconnect();
+      if (receiptCard) receiptCard.remove();
+      receiptCard = el("div", { "class": "receipt-card-wrap" });
+      var frame = el("article", { "class": "receipt-card", "aria-label": "Learning receipt card" });
+      var canvas = el("div", { "class": "receipt-card-canvas" });
+      var results = el("div", { "class": "receipt-card-results", "aria-label": "First answers" });
+      p.q.forEach(function (q, i) { results.appendChild(el("div", { "class": "receipt-card-result", "data-ok": String(q.ok) }, "Q" + (i + 1) + " " + (q.ok === null ? "— Open" : q.ok ? "✓ Right" : "× Review"))); });
+      var traps = [];
+      p.q.forEach(function (q) { if (q.ok === false && q.trap && traps.indexOf(q.trap) < 0) traps.push(q.trap); });
+      var review = el("div", { "class": "receipt-card-traps" });
+      add(review, el("p", { "class": "receipt-card-label" }, "Reading traps to review"));
+      traps.forEach(function (t) { review.appendChild(el("p", {}, t + " · " + trapName(t))); });
+      if (!traps.length) review.appendChild(el("p", {}, p.q.some(function (q) { return q.ok === null; }) ? "Finish the open questions to check for traps." : "No reading traps in these first answers."));
+      var chinese = el("details", { "class": "zh" });
+      add(chinese, el("summary", {}, "Need Chinese?"), el("div", { "class": "zh-body", lang: "zh-CN" }, traps.map(function (t) { return t + " · " + (RECEIPT_TRAP_ZH[t] || trapName(t)); }).join("；") || "本次已提交的首次答案没有记录误读。"));
+      var chineseOnCard = el("div", { "class": "receipt-card-zh", lang: "zh-CN", hidden: "" }, chinese.querySelector(".zh-body").textContent);
+      var phrases = el("div", { "class": "receipt-card-phrases" });
+      l.phrases.forEach(function (ph) { phrases.appendChild(el("span", {}, ph.phrase)); });
+      add(canvas, el("p", { "class": "receipt-card-label" }, "Read the Research · Learning receipt"), el("h3", {}, l.title),
+        el("p", { "class": "receipt-card-meta" }, p.d + " · " + p.min + " min · " + l.id), results, review, chineseOnCard,
+        el("p", { "class": "receipt-card-label" }, "Six expressions"), phrases,
+        el("p", { "class": "receipt-card-foot" }, "English reading practice, not investment advice. AI-assisted."));
+      frame.appendChild(canvas); add(receiptCard, frame, chinese); s6.appendChild(receiptCard);
+      function fit() {
+        if (!receiptCard.isConnected) { if (receiptObserver) receiptObserver.disconnect(); return; }
+        // Keep the whole card in 3:4, including long course titles and expanded Chinese.
+        // Widen the export canvas if required, then scale its preview to the page width.
+        var width = 600;
+        do { canvas.style.width = width + "px"; canvas.style.height = width * 4 / 3 + "px"; width += 60; }
+        while (canvas.scrollHeight > canvas.clientHeight + 1 && width <= 1800);
+        canvas.style.transform = "scale(" + frame.clientWidth / (width - 60) + ")";
+      }
+      chinese.addEventListener("toggle", function () { chineseOnCard.hidden = !chinese.open; fit(); });
+      fit();
+      if (typeof ResizeObserver !== "undefined") { receiptObserver = new ResizeObserver(fit); receiptObserver.observe(frame); }
+    }
     var mk = el("button", { "class": "primary", type: "button" }, "Make my receipt");
     mk.addEventListener("click", function () {
+      var now = new Date(), minutes = receiptMinutes.value.trim() === "" ? Math.max(0, Math.ceil((now.getTime() - receiptStartedAt) / 60000)) : Number(receiptMinutes.value);
+      if (!Number.isSafeInteger(minutes) || minutes < 0 || !receiptMinutes.validity.valid) { rStatus.textContent = "Enter minutes as a whole number, zero or more."; return; }
+      var day = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+      var encoded, receiptPayload;
+      try { receiptPayload = ReceiptCodec.payload(l, st, DATA.schema, day, minutes); encoded = ReceiptCodec.encode(receiptPayload); }
+      catch (e) { rStatus.textContent = "Receipt could not be made. Check your answers and try again."; return; }
       var lines = ["Receipt · " + l.id + " · " + l.title];
       l.questions.forEach(function (q, i) {
         var f = st.first[q.id];
@@ -916,14 +1053,16 @@
       var written = fields.filter(function (f) { return f.value.trim(); }).length, ticked = boxes.filter(function (b) { return b.checked; }).length;
       lines.push("Three sentences: " + written + "/3 written · self-check " + ticked + "/3");
       fields.forEach(function (f, i) { if (f.value.trim()) lines.push(names[i] + ": " + f.value.trim()); });
+      lines.push(encoded);
       receiptBox.value = lines.join("\n");
+      makeReceiptCard(receiptPayload);
       setProgress(l.id, "done");
       rStatus.textContent = "Receipt ready. This lesson is marked as done.";
     });
     var cr = el("button", { "class": "ghost", type: "button" }, "Copy receipt");
     cr.addEventListener("click", function () { copyText(receiptBox.value, rStatus, receiptBox); });
     var ra = el("div", { "class": "actions", style: "margin-bottom: 10px" }); add(ra, mk, cr, el("a", { "class": "ghost", href: "#book" }, "Open my phrasebook"), rStatus);
-    add(s6, ra, receiptBox);
+    add(s6, receiptTime, ra, receiptBox);
     app.appendChild(s6);
 
     /* optional background */
