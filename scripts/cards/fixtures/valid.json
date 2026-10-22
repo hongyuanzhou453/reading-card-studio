@@ -1,0 +1,46 @@
+{
+  "schema": "cards/v1",
+  "series": "投行变脸",
+  "issue": "BL-01",
+  "grade": "L3",
+  "institution": "示例银行",
+  "family": "companies",
+  "shelf_code": "C1",
+  "shelf_name": "Companies & deals",
+  "approval": "pending",
+  "source_line": "Example Bank · Sample Co. practice notes · Jan–Aug 2026 (fictional)",
+  "post": "同一项成本，年初可消化，年中却压缩利润。条件变了，还是判断错了？读 Sample Co. 的虚构案例，找出每次判断的理由。打开试学，读材料并做三道题。",
+  "cards": [
+    {
+      "type": "cover",
+      "title": "成本变了，示例银行改了什么？",
+      "contrast": ["1月：成本可消化", "6月：利润受挤压"]
+    },
+    {
+      "type": "timeline",
+      "nodes": [
+        {"date": "2026-01", "text": "成本可消化，需求仍稳", "reason": "需求仍稳", "stance": "manageable"},
+        {"date": "2026-06-12", "text": "成本上升挤压利润", "reason": "成本上升", "stance": "headwind"},
+        {"date": "2026-08-19", "text": "供应恢复，成本压力缓解", "reason": "供应恢复", "stance": "easing"}
+      ]
+    },
+    {
+      "type": "quiz",
+      "question": "成本从可消化变成压力，先核对什么？",
+      "options": ["机构名是否相同", "需求和供应条件", "标题是否更长"],
+      "answer_index": 1
+    },
+    {
+      "type": "answer",
+      "text": "先核对需求与供应条件。你若只看成本方向，就漏掉了作者改变判断的理由；作者的归因仍需证据支持。",
+      "trap": "T17"
+    },
+    {
+      "type": "expression",
+      "en": "ease the pressure",
+      "zh": "缓解压力",
+      "example": "A new supplier may ease the pressure on Sample Co.'s costs."
+    },
+    {"type": "entry", "text": "读虚构案例原文，找出判断变化的理由。"}
+  ]
+}

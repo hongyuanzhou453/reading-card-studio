@@ -1,0 +1,2431 @@
+{
+  "format": "cards-negative-cases/v1",
+  "base": "valid.json",
+  "cases": [
+    {
+      "name": "schema-wrong",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "schema"
+          ],
+          "value": "cards/v2"
+        }
+      ],
+      "expected": {
+        "code": "schema",
+        "field": "schema"
+      }
+    },
+    {
+      "name": "cards-count",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards"
+          ],
+          "value": []
+        }
+      ],
+      "expected": {
+        "code": "count",
+        "field": "cards"
+      }
+    },
+    {
+      "name": "card-order",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "type"
+          ],
+          "value": "quiz"
+        }
+      ],
+      "expected": {
+        "code": "order",
+        "field": "cards[0].type"
+      }
+    },
+    {
+      "name": "card-object",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            3
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "code": "object",
+        "field": "cards[3]"
+      }
+    },
+    {
+      "name": "missing-series",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "series"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "series"
+      }
+    },
+    {
+      "name": "missing-issue",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "issue"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "issue"
+      }
+    },
+    {
+      "name": "missing-grade",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "grade"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "grade"
+      }
+    },
+    {
+      "name": "missing-institution",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "institution"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "institution"
+      }
+    },
+    {
+      "name": "missing-family",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "family"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "family"
+      }
+    },
+    {
+      "name": "missing-shelf_code",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "shelf_code"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "shelf_code"
+      }
+    },
+    {
+      "name": "missing-shelf_name",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "shelf_name"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "shelf_name"
+      }
+    },
+    {
+      "name": "missing-approval",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "approval"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "approval"
+      }
+    },
+    {
+      "name": "missing-source_line",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "source_line"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "source_line"
+      }
+    },
+    {
+      "name": "missing-post",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "post"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "post"
+      }
+    },
+    {
+      "name": "blank-title",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": " \n\t"
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "missing-card-1-title",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "missing-card-2-nodes",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            1,
+            "nodes"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "timeline_count",
+        "field": "cards[1].nodes"
+      }
+    },
+    {
+      "name": "missing-card-3-question",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            2,
+            "question"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[2].question"
+      }
+    },
+    {
+      "name": "missing-card-4-text",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            3,
+            "text"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[3].text"
+      }
+    },
+    {
+      "name": "missing-card-5-en",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            4,
+            "en"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[4].en"
+      }
+    },
+    {
+      "name": "missing-card-5-zh",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            4,
+            "zh"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[4].zh"
+      }
+    },
+    {
+      "name": "missing-card-5-example",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            4,
+            "example"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[4].example"
+      }
+    },
+    {
+      "name": "missing-card-6-text",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            5,
+            "text"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[5].text"
+      }
+    },
+    {
+      "name": "enum-grade",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "grade"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "expected": {
+        "code": "enum",
+        "field": "grade"
+      }
+    },
+    {
+      "name": "enum-family",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "family"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "expected": {
+        "code": "enum",
+        "field": "family"
+      }
+    },
+    {
+      "name": "enum-approval",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "approval"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "expected": {
+        "code": "enum",
+        "field": "approval"
+      }
+    },
+    {
+      "name": "contrast-count",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "contrast"
+          ],
+          "value": [
+            "只有一句"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "count",
+        "field": "cards[0].contrast"
+      }
+    },
+    {
+      "name": "contrast-type",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "contrast",
+            0
+          ],
+          "value": 42
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[0].contrast[0]"
+      }
+    },
+    {
+      "name": "options-count",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "options"
+          ],
+          "value": [
+            "只有一个"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "count",
+        "field": "cards[2].options"
+      }
+    },
+    {
+      "name": "option-type",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "options",
+            0
+          ],
+          "value": false
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[2].options[0]"
+      }
+    },
+    {
+      "name": "answer-index-out-of-range",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "answer_index"
+          ],
+          "value": 3
+        }
+      ],
+      "expected": {
+        "code": "answer_index",
+        "field": "cards[2].answer_index"
+      }
+    },
+    {
+      "name": "answer-index-negative",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "answer_index"
+          ],
+          "value": -1
+        }
+      ],
+      "expected": {
+        "code": "answer_index",
+        "field": "cards[2].answer_index"
+      }
+    },
+    {
+      "name": "answer-index-fraction",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "answer_index"
+          ],
+          "value": 1.5
+        }
+      ],
+      "expected": {
+        "code": "answer_index",
+        "field": "cards[2].answer_index"
+      }
+    },
+    {
+      "name": "answer-index-string",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "answer_index"
+          ],
+          "value": "1"
+        }
+      ],
+      "expected": {
+        "code": "answer_index",
+        "field": "cards[2].answer_index"
+      }
+    },
+    {
+      "name": "answer-index-boolean",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "answer_index"
+          ],
+          "value": true
+        }
+      ],
+      "expected": {
+        "code": "answer_index",
+        "field": "cards[2].answer_index"
+      }
+    },
+    {
+      "name": "missing-answer-index",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            2,
+            "answer_index"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "answer_index",
+        "field": "cards[2].answer_index"
+      }
+    },
+    {
+      "name": "trap-out-of-range",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            3,
+            "trap"
+          ],
+          "value": "T21"
+        }
+      ],
+      "expected": {
+        "code": "trap",
+        "field": "cards[3].trap"
+      }
+    },
+    {
+      "name": "trap-wrong-format",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            3,
+            "trap"
+          ],
+          "value": "T1"
+        }
+      ],
+      "expected": {
+        "code": "trap",
+        "field": "cards[3].trap"
+      }
+    },
+    {
+      "name": "trap-unknown",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            3,
+            "trap"
+          ],
+          "value": "X17"
+        }
+      ],
+      "expected": {
+        "code": "trap",
+        "field": "cards[3].trap"
+      }
+    },
+    {
+      "name": "missing-trap",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            3,
+            "trap"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[3].trap"
+      }
+    },
+    {
+      "name": "length-cover-title",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "length-contrast",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "contrast",
+            0
+          ],
+          "value": "xxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[0].contrast[0]"
+      }
+    },
+    {
+      "name": "length-node-text",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "text"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[1].nodes[0].text"
+      }
+    },
+    {
+      "name": "length-quiz-question",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "question"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[2].question"
+      }
+    },
+    {
+      "name": "length-quiz-option",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "options",
+            0
+          ],
+          "value": "xxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[2].options[0]"
+      }
+    },
+    {
+      "name": "length-answer-text",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            3,
+            "text"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[3].text"
+      }
+    },
+    {
+      "name": "length-expression-en",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            4,
+            "en"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[4].en"
+      }
+    },
+    {
+      "name": "length-expression-zh",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            4,
+            "zh"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[4].zh"
+      }
+    },
+    {
+      "name": "length-expression-example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            4,
+            "example"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[4].example"
+      }
+    },
+    {
+      "name": "length-entry",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            5,
+            "text"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "cards[5].text"
+      }
+    },
+    {
+      "name": "length-post",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "expected": {
+        "code": "length",
+        "field": "post"
+      }
+    },
+    {
+      "name": "timeline-count-2",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes"
+          ],
+          "value": [
+            {
+              "date": "2026-01",
+              "text": "成本可消化，需求仍稳",
+              "reason": "需求仍稳",
+              "stance": "manageable"
+            },
+            {
+              "date": "2026-06-12",
+              "text": "成本上升挤压利润",
+              "reason": "成本上升",
+              "stance": "headwind"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "code": "timeline_count",
+        "field": "cards[1].nodes"
+      }
+    },
+    {
+      "name": "timeline-count-6",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes"
+          ],
+          "value": [
+            {
+              "date": "2026-01",
+              "text": "成本可消化，需求仍稳",
+              "reason": "需求仍稳",
+              "stance": "manageable"
+            },
+            {
+              "date": "2026-06-12",
+              "text": "成本上升挤压利润",
+              "reason": "成本上升",
+              "stance": "headwind"
+            },
+            {
+              "date": "2026-08-19",
+              "text": "供应恢复，成本压力缓解",
+              "reason": "供应恢复",
+              "stance": "easing"
+            },
+            {
+              "date": "2026-01",
+              "text": "成本可消化，需求仍稳",
+              "reason": "需求仍稳",
+              "stance": "manageable"
+            },
+            {
+              "date": "2026-06-12",
+              "text": "成本上升挤压利润",
+              "reason": "成本上升",
+              "stance": "headwind"
+            },
+            {
+              "date": "2026-08-19",
+              "text": "供应恢复，成本压力缓解",
+              "reason": "供应恢复",
+              "stance": "easing"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "code": "timeline_count",
+        "field": "cards[1].nodes"
+      }
+    },
+    {
+      "name": "node-object",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "code": "object",
+        "field": "cards[1].nodes[0]"
+      }
+    },
+    {
+      "name": "date-format",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "date"
+          ],
+          "value": "2026/01"
+        }
+      ],
+      "expected": {
+        "code": "date",
+        "field": "cards[1].nodes[0].date"
+      }
+    },
+    {
+      "name": "date-calendar",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "date"
+          ],
+          "value": "2026-02-30"
+        }
+      ],
+      "expected": {
+        "code": "date",
+        "field": "cards[1].nodes[0].date"
+      }
+    },
+    {
+      "name": "date-non-leap",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "date"
+          ],
+          "value": "2026-02-29"
+        }
+      ],
+      "expected": {
+        "code": "date",
+        "field": "cards[1].nodes[0].date"
+      }
+    },
+    {
+      "name": "date-invalid-month",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "date"
+          ],
+          "value": "2026-13"
+        }
+      ],
+      "expected": {
+        "code": "date",
+        "field": "cards[1].nodes[0].date"
+      }
+    },
+    {
+      "name": "date-year-zero",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "date"
+          ],
+          "value": "0000-01"
+        }
+      ],
+      "expected": {
+        "code": "date",
+        "field": "cards[1].nodes[0].date"
+      }
+    },
+    {
+      "name": "date-equal",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            1,
+            "date"
+          ],
+          "value": "2026-01"
+        }
+      ],
+      "expected": {
+        "code": "date_order",
+        "field": "cards[1].nodes[1].date"
+      }
+    },
+    {
+      "name": "date-descending",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            1,
+            "date"
+          ],
+          "value": "2025-12"
+        }
+      ],
+      "expected": {
+        "code": "date_order",
+        "field": "cards[1].nodes[1].date"
+      }
+    },
+    {
+      "name": "date-mixed-same-day",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            1,
+            "date"
+          ],
+          "value": "2026-01-01"
+        }
+      ],
+      "expected": {
+        "code": "date_order",
+        "field": "cards[1].nodes[1].date"
+      }
+    },
+    {
+      "name": "stance-invalid",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "stance"
+          ],
+          "value": "positive"
+        }
+      ],
+      "expected": {
+        "code": "enum",
+        "field": "cards[1].nodes[0].stance"
+      }
+    },
+    {
+      "name": "reason-not-substring",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "reason"
+          ],
+          "value": "供应改善"
+        }
+      ],
+      "expected": {
+        "code": "reason",
+        "field": "cards[1].nodes[0].reason"
+      }
+    },
+    {
+      "name": "reason-empty",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "reason"
+          ],
+          "value": ""
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[1].nodes[0].reason"
+      }
+    },
+    {
+      "name": "missing-date",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "date"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "required",
+        "field": "cards[1].nodes[0].date"
+      }
+    },
+    {
+      "name": "missing-stance",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "stance"
+          ]
+        }
+      ],
+      "expected": {
+        "code": "enum",
+        "field": "cards[1].nodes[0].stance"
+      }
+    },
+    {
+      "name": "turn-no-headwind",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes"
+          ],
+          "value": [
+            {
+              "date": "2026-01",
+              "text": "成本可消化，需求仍稳",
+              "reason": "需求仍稳",
+              "stance": "tailwind"
+            },
+            {
+              "date": "2026-06-12",
+              "text": "成本上升挤压利润",
+              "reason": "成本上升",
+              "stance": "tailwind"
+            },
+            {
+              "date": "2026-08-19",
+              "text": "供应恢复，成本压力缓解",
+              "reason": "供应恢复",
+              "stance": "tailwind"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "code": "turn",
+        "field": "cards[1].nodes"
+      }
+    },
+    {
+      "name": "turn-no-positive",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes"
+          ],
+          "value": [
+            {
+              "date": "2026-01",
+              "text": "成本可消化，需求仍稳",
+              "reason": "需求仍稳",
+              "stance": "headwind"
+            },
+            {
+              "date": "2026-06-12",
+              "text": "成本上升挤压利润",
+              "reason": "成本上升",
+              "stance": "headwind"
+            },
+            {
+              "date": "2026-08-19",
+              "text": "供应恢复，成本压力缓解",
+              "reason": "供应恢复",
+              "stance": "headwind"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "code": "turn",
+        "field": "cards[1].nodes"
+      }
+    },
+    {
+      "name": "turn-neutral-only",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes"
+          ],
+          "value": [
+            {
+              "date": "2026-01",
+              "text": "成本可消化，需求仍稳",
+              "reason": "需求仍稳",
+              "stance": "neutral"
+            },
+            {
+              "date": "2026-06-12",
+              "text": "成本上升挤压利润",
+              "reason": "成本上升",
+              "stance": "neutral"
+            },
+            {
+              "date": "2026-08-19",
+              "text": "供应恢复，成本压力缓解",
+              "reason": "供应恢复",
+              "stance": "neutral"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "code": "turn",
+        "field": "cards[1].nodes"
+      }
+    },
+    {
+      "name": "cover-rating-1",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "买入？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-2",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "卖出？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-3",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "增持？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-4",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "减持？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-5",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "超配？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-6",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "低配？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-7",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "Buy？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-8",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "Sell？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-9",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "Overweight？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-rating-10",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "Underweight？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-contrast-rating",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "contrast",
+            1
+          ],
+          "value": "评级 Buy"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].contrast[1]"
+      }
+    },
+    {
+      "name": "cover-price-82",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "港元10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-83",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10港元？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-84",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "美元10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-85",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10美元？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-86",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "元10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-87",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10元？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-88",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "HK$10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-89",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10HK$？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-90",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "US$10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-91",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10US$？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-92",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "$10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-93",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10$？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-94",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "HKD10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-95",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10HKD？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-96",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "USD10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-97",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10USD？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-98",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "RMB10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-99",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10RMB？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-100",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "CNY10？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-101",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "title"
+          ],
+          "value": "10CNY？"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].title"
+      }
+    },
+    {
+      "name": "cover-price-label",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            0,
+            "contrast",
+            0
+          ],
+          "value": "目标价不变"
+        }
+      ],
+      "expected": {
+        "code": "cover_financial",
+        "field": "cards[0].contrast[0]"
+      }
+    },
+    {
+      "name": "node-rating-no-attribution",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            1,
+            "text"
+          ],
+          "value": "维持增持"
+        }
+      ],
+      "expected": {
+        "code": "attribution",
+        "field": "cards[1].nodes[1].text"
+      }
+    },
+    {
+      "name": "node-price-no-attribution",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            1,
+            "text"
+          ],
+          "value": "预测32港元"
+        }
+      ],
+      "expected": {
+        "code": "attribution",
+        "field": "cards[1].nodes[1].text"
+      }
+    },
+    {
+      "name": "answer-rating-no-attribution",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            3,
+            "text"
+          ],
+          "value": "维持 Buy"
+        }
+      ],
+      "expected": {
+        "code": "attribution",
+        "field": "cards[3].text"
+      }
+    },
+    {
+      "name": "quiz-price-no-attribution",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            2,
+            "options",
+            0
+          ],
+          "value": "USD32"
+        }
+      ],
+      "expected": {
+        "code": "attribution",
+        "field": "cards[2].options[0]"
+      }
+    },
+    {
+      "name": "expression-price-no-attribution",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            4,
+            "example"
+          ],
+          "value": "It may reach $32."
+        }
+      ],
+      "expected": {
+        "code": "attribution",
+        "field": "cards[4].example"
+      }
+    },
+    {
+      "name": "entry-rating-no-attribution",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            5,
+            "text"
+          ],
+          "value": "维持增持"
+        }
+      ],
+      "expected": {
+        "code": "attribution",
+        "field": "cards[5].text"
+      }
+    },
+    {
+      "name": "attribution-cannot-cross-nodes",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            0,
+            "text"
+          ],
+          "value": "该行认为需求仍稳"
+        },
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            1,
+            "nodes",
+            1,
+            "text"
+          ],
+          "value": "预计32港元"
+        }
+      ],
+      "expected": {
+        "code": "attribution",
+        "field": "cards[1].nodes[1].text"
+      }
+    },
+    {
+      "name": "banned-拙劣",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "拙劣"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-打脸",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "打脸"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-翻车",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "翻车"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-割韭菜",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "割韭菜"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-神预测",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "神预测"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-独家",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "独家"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-重磅",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "重磅"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-爆款",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "爆款"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-华尔街级",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "华尔街级"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "post"
+      }
+    },
+    {
+      "name": "banned-source-line",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "source_line"
+          ],
+          "value": "Example Bank · 独家 · 2026"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "source_line"
+      }
+    },
+    {
+      "name": "banned-nested-extension",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "cards",
+            5,
+            "note"
+          ],
+          "value": "重磅"
+        }
+      ],
+      "expected": {
+        "code": "banned",
+        "field": "cards[5].note"
+      }
+    },
+    {
+      "name": "advice-要不要买",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "要不要买"
+        }
+      ],
+      "expected": {
+        "code": "advice",
+        "field": "post"
+      }
+    },
+    {
+      "name": "advice-抄底",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "抄底"
+        }
+      ],
+      "expected": {
+        "code": "advice",
+        "field": "post"
+      }
+    },
+    {
+      "name": "advice-建议买入",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "建议买入"
+        }
+      ],
+      "expected": {
+        "code": "advice",
+        "field": "post"
+      }
+    },
+    {
+      "name": "advice-建议卖出",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "建议卖出"
+        }
+      ],
+      "expected": {
+        "code": "advice",
+        "field": "post"
+      }
+    },
+    {
+      "name": "advice-可以买",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "可以买"
+        }
+      ],
+      "expected": {
+        "code": "advice",
+        "field": "post"
+      }
+    },
+    {
+      "name": "advice-赶紧上车",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "赶紧上车"
+        }
+      ],
+      "expected": {
+        "code": "advice",
+        "field": "post"
+      }
+    },
+    {
+      "name": "emoji-supplement-start",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "test🀀"
+        }
+      ],
+      "expected": {
+        "code": "emoji",
+        "field": "post"
+      }
+    },
+    {
+      "name": "emoji-supplement-end",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "test🫿"
+        }
+      ],
+      "expected": {
+        "code": "emoji",
+        "field": "post"
+      }
+    },
+    {
+      "name": "emoji-symbol-start",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "test☀"
+        }
+      ],
+      "expected": {
+        "code": "emoji",
+        "field": "post"
+      }
+    },
+    {
+      "name": "emoji-symbol-end",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "test➿"
+        }
+      ],
+      "expected": {
+        "code": "emoji",
+        "field": "post"
+      }
+    },
+    {
+      "name": "emoji-variation-selector",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "post"
+          ],
+          "value": "test️"
+        }
+      ],
+      "expected": {
+        "code": "emoji",
+        "field": "post"
+      }
+    }
+  ]
+}
