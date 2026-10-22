@@ -1,0 +1,1421 @@
+{
+  "schema_version": "e049/pipeline/v1",
+  "task_id": "E-049",
+  "round": "R024",
+  "status": "REVIEW",
+  "generated_at": "2026-10-23T01:02:05+09:00",
+  "agent": {
+    "framework": "Codex",
+    "actual_model_version": "unknown",
+    "reviewer": "Claude"
+  },
+  "source_root": "/Volumes/NAMEZY/外资研报",
+  "report": "diagnosis.md",
+  "read_only_diagnosis": true,
+  "scope_controls": {
+    "db_opened": false,
+    "db_content_read": false,
+    "summary_body_read": false,
+    "pdf_read": false,
+    "library_modules_imported": false,
+    "library_scripts_executed": false,
+    "network_used": false,
+    "dependencies_installed": false,
+    "source_writes": false,
+    "source_git_commands": [
+      "git -C <library> log"
+    ],
+    "output_files": [
+      "tmp/codex_runs/E-049/diagnosis.md",
+      "tmp/codex_runs/E-049/pipeline.json"
+    ]
+  },
+  "input_assumptions": [
+    {
+      "claim": "内容日期截止2026-09-20",
+      "origin": "task_card",
+      "independently_verified": false
+    },
+    {
+      "claim": "7月后约3354份图片版无正文",
+      "origin": "task_card",
+      "independently_verified": false
+    }
+  ],
+  "limitations": [
+    "未读取rag_system或OCR/T5驱动源码，仅识别文档/测试接口。",
+    "未读取原PDF或正式元数据正文；原始采集截止日期与3354候选未重算。",
+    "数据库行数/逻辑页数/完整性转述HANDOFF历史核验，本轮未打开任何DB。",
+    "嵌入日志无时区，带+09:00的成功时间为项目时区解读。",
+    "mtime仅是活动时间，null表示没有确证最后成功时间。"
+  ],
+  "pipeline_steps": [
+    {
+      "id": "S01",
+      "name": "原始 PDF 接收",
+      "scripts": [
+        {
+          "path": null,
+          "source_reviewed": false,
+          "basis": "collector_not_identified_within_scope"
+        }
+      ],
+      "inputs": [
+        "人工或外部采集来源 unknown"
+      ],
+      "outputs": [
+        "2025年/**/*.pdf",
+        "2026年/**/*.pdf"
+      ],
+      "environment": [
+        "源卷挂载",
+        "采集方式 unknown"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "unknown",
+        "evidence_refs": [],
+        "detail": "2026-09-20 为任务卡给定内容截止日期，未读取原件或目录内容验证。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "unknown",
+      "evidence_refs": [
+        "E01",
+        "E02"
+      ],
+      "notes": "没有采集器运行日志，不能定位 9/20 后停止接收的原因。"
+    },
+    {
+      "id": "S02",
+      "name": "元数据分类与年度目录登记",
+      "scripts": [
+        {
+          "path": "classify_reports.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        },
+        {
+          "path": "lib/config_loader.py",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        },
+        {
+          "path": "lib/paths.py",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        }
+      ],
+      "inputs": [
+        "2025年/**/*.pdf",
+        "2026年/**/*.pdf",
+        "config/brokers.yaml",
+        "config/classification_rules.yaml",
+        "config/entities.yaml"
+      ],
+      "outputs": [
+        "output/2025_report_meta.jsonl",
+        "output/2026_report_meta.jsonl",
+        "output/*_report_index.md"
+      ],
+      "environment": [
+        "Python",
+        "JSON-compatible YAML parsed by stdlib json"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "historical_sync_snapshot",
+        "evidence_refs": [
+          "E15"
+        ],
+        "detail": "7/10 报告证明当时 26,069 条正式元数据存在并与 DB 一致；分类生成的最后成功时间未知。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "artifact_activity_without_current_validation",
+      "evidence_refs": [
+        "E02",
+        "E15"
+      ],
+      "notes": "2026-09-22 11:34:40 +09:00 是当前元数据 mtime，不是最后成功时间。"
+    },
+    {
+      "id": "S03",
+      "name": "分类目录符号链接",
+      "scripts": [
+        {
+          "path": "organize_files.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        }
+      ],
+      "inputs": [
+        "output/*_report_meta.jsonl",
+        "年度原始 PDF"
+      ],
+      "outputs": [
+        "整理后/ 符号链接",
+        "整理后/ 年度 _目录索引.txt"
+      ],
+      "environment": [
+        "文件系统链接能力",
+        "目标路径可解析"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "unknown",
+        "evidence_refs": [],
+        "detail": "仅有 7/10 待补链接计划，没有完成日志。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "historical_catalogue_gap",
+      "evidence_refs": [
+        "E23"
+      ],
+      "notes": "7/10 planned_link_rows=4203，conflict_rows=13；不等同于当前缺口。"
+    },
+    {
+      "id": "S04",
+      "name": "DB 元数据登记",
+      "scripts": [
+        {
+          "path": "rag_system/pipeline.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        },
+        {
+          "path": "rag_system/sync_metadata.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        }
+      ],
+      "inputs": [
+        "正式或指定目录元数据 JSONL"
+      ],
+      "outputs": [
+        "rag_data/reports.db:reports 元数据",
+        "rag_data/reports.db-wal",
+        "rag_data/reports.db-shm",
+        "output/rag_sync_plan/ 计划报告"
+      ],
+      "environment": [
+        "Python",
+        "SQLite",
+        "授权后的单写入者"
+      ],
+      "last_success_time": "2026-06-30T22:17:50+09:00",
+      "last_success": {
+        "at": "2026-06-30T22:17:50+09:00",
+        "evidence_kind": "historical_applied_run",
+        "evidence_refs": [
+          "E16"
+        ],
+        "detail": "新增20249、更新2283，post reports=26069；7/10 in_sync，后来最后一次登记写入时间未知。",
+        "raw_timestamp": "20260630_221750",
+        "timestamp_interpretation": "Asia/Seoul assumed for timezone-less embedded timestamps"
+      },
+      "status": "blocked_pending_migration_and_reconciliation",
+      "evidence_refs": [
+        "E15",
+        "E16",
+        "E01"
+      ],
+      "notes": "10/21 HANDOFF 仍为26069条；与34229份文档原件数的8160差额须逐项重算。--apply 之外的 sync 默认只是计划。"
+    },
+    {
+      "id": "S05",
+      "name": "原生文本抽取",
+      "scripts": [
+        {
+          "path": "rag_system/pipeline.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        },
+        {
+          "path": "rag_system/pdf_processor.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        }
+      ],
+      "inputs": [
+        "DB 未处理队列",
+        "原始 PDF"
+      ],
+      "outputs": [
+        "reports 正文及状态",
+        "分块输入（由同一步写 chunks/FTS）"
+      ],
+      "environment": [
+        "/opt/anaconda3/bin/python3 推荐但当前未探测",
+        "pypdf",
+        "requests",
+        "pdfplumber 文档记载的兜底"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "unknown",
+        "evidence_refs": [
+          "E06",
+          "E01"
+        ],
+        "detail": "7/10 只有267份正文快照，10/21历史chunks增多；无直接原生抽取最后成功时间。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "historically_blocked_python_imports_and_current_storage_freeze",
+      "evidence_refs": [
+        "E06",
+        "E21",
+        "E21_limits",
+        "E01"
+      ],
+      "notes": "7/10 Homebrew Python3.14 无pypdf，default_command为空。未读取rag_system源码。"
+    },
+    {
+      "id": "S06",
+      "name": "图片/不可读文本的 OCR 分支",
+      "scripts": [
+        {
+          "path": null,
+          "source_reviewed": false,
+          "basis": "T2_driver_not_identified_in_allowed_logs"
+        }
+      ],
+      "inputs": [
+        "已登记但无可用正文的PDF",
+        "源hash/页号任务清单（建议）"
+      ],
+      "outputs": [
+        "OCR逐页正文（未来私有产物）",
+        "DB正文回写（历史db_updated=true）",
+        "rag_data/t2_ocr/ocr_log.jsonl",
+        "rag_data/t2_ocr/full_run.log"
+      ],
+      "environment": [
+        "pdftoppm 历史渲染器",
+        "mimo-v2.5 历史识别模型",
+        "未来在外部运行识别，engine=unknown",
+        "API quota/budget=unknown"
+      ],
+      "last_success_time": "2026-07-19T09:49:33+09:00",
+      "last_success": {
+        "at": "2026-07-19T09:49:33+09:00",
+        "evidence_kind": "direct_log_metadata",
+        "evidence_refs": [
+          "E09"
+        ],
+        "detail": "行7–10：4份、54页、260900字符，db_updated=true；55条中51 raster_failed。",
+        "raw_timestamp": "2026-07-19T09:49:33",
+        "timestamp_interpretation": "Asia/Seoul assumed for timezone-less embedded timestamps"
+      },
+      "status": "partial_historical_success_then_rasterization_failures",
+      "evidence_refs": [
+        "E09",
+        "E10"
+      ],
+      "notes": "7/20只记录45次渲染失败，目标2703未闭合；不是3354候选的完整扫描。日志失败发生在模型调用前，tokens为0。"
+    },
+    {
+      "id": "S07",
+      "name": "正文、chunks 与 FTS 提交",
+      "scripts": [
+        {
+          "path": "rag_system/database.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        },
+        {
+          "path": "rag_system/pipeline.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        }
+      ],
+      "inputs": [
+        "原生文本或验收的OCR文本",
+        "报告ID",
+        "分块及页码"
+      ],
+      "outputs": [
+        "reports.db:reports 正文",
+        "reports.db:chunks",
+        "reports.db:chunks_fts",
+        "SQLite WAL/SHM"
+      ],
+      "environment": [
+        "SQLite FTS5",
+        "单写入者与事务",
+        "大于4GiB文件支持的新卷"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "unknown",
+        "evidence_refs": [
+          "E01",
+          "E09"
+        ],
+        "detail": "OCR日志7/19证明部分DB正文更新，10/21历史核验称1086922 chunks；未有FTS提交成功的独立时间记录。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "blocked_by_file_size_ceiling_pending_copy_recovery",
+      "evidence_refs": [
+        "E01",
+        "E06",
+        "E21_limits"
+      ],
+      "notes": "本轮仅stat DB三件套。FTS触发器、事务与重复写入语义未审查；不把历史完整性检查冒充本轮结果。"
+    },
+    {
+      "id": "S08",
+      "name": "DB 摘要生成",
+      "scripts": [
+        {
+          "path": "rag_system/pipeline.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        },
+        {
+          "path": "rag_system/run_summaries.py",
+          "source_reviewed": false,
+          "basis": "documented_interface_only"
+        }
+      ],
+      "inputs": [
+        "DB有正文但未摘要的reports",
+        "模型/API"
+      ],
+      "outputs": [
+        "DB摘要及has_summary",
+        "摘要文件（具体路径未审查）"
+      ],
+      "environment": [
+        "Python",
+        "requests",
+        "外部模型/凭证/额度 unknown"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "unknown",
+        "evidence_refs": [
+          "E21_limits"
+        ],
+        "detail": "只检查测试契约，未执行。7/10快照为267条DB摘要，无法确定最后实际成功。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "unknown_live_api_and_frozen_db",
+      "evidence_refs": [
+        "E21_limits",
+        "E06"
+      ],
+      "notes": "Step3在Step2正文写入后；不能与T5 JSONL产物混同。"
+    },
+    {
+      "id": "S09",
+      "name": "T3/T4结构化处理与T5/补充速览产物",
+      "scripts": [
+        {
+          "path": null,
+          "source_reviewed": false,
+          "basis": "drivers_not_identified_within_source_whitelist"
+        },
+        {
+          "path": "lib/summary_classifier.py",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        }
+      ],
+      "inputs": [
+        "DB/正文输入（驱动未审查）",
+        "元数据",
+        "模型/API"
+      ],
+      "outputs": [
+        "rag_data/t5_summaries/burn_t5.jsonl",
+        "rag_data/t5_summaries/quick_summaries_supplement.jsonl",
+        "output/classified_with_summary/*_report_meta.jsonl"
+      ],
+      "environment": [
+        "历史T3 mimo-v2.5",
+        "T5与补充引擎 unknown",
+        "API quota unknown"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "unknown",
+        "evidence_refs": [
+          "E11",
+          "E13",
+          "E14"
+        ],
+        "detail": "T3完整批次4286结果，mtime7/17；7/20有后续单项成功但批次未闭合。无T5生成日志，T5最后成功时间未知。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "partial_historical_progress_and_unverified_t5_coverage",
+      "evidence_refs": [
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E19"
+      ],
+      "notes": "只stat摘要文件，没有读取其中正文；T5 mtime7/22、补充mtime9/28仅为活动证据。"
+    },
+    {
+      "id": "S10",
+      "name": "派生报告、预检与 generation 刷新",
+      "scripts": [
+        {
+          "path": "refresh_research_library.py",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        },
+        {
+          "path": "config/refresh_workflow.yaml",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        },
+        {
+          "path": "lib/redline_watch.py",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        }
+      ],
+      "inputs": [
+        "配置与脚本",
+        "正式元数据",
+        "DB相关计划/覆盖率（子脚本可能打开DB）",
+        "现有output产物"
+      ],
+      "outputs": [
+        "output/refresh/last_refresh.*",
+        "output/architecture_audit/",
+        "output/diagnostics/",
+        "output/rag_*/",
+        "output/health/",
+        "派生dashboard与核查报告"
+      ],
+      "environment": [
+        "启动解释器sys.executable",
+        "RAG_PYTHON须显式一致",
+        "macOS sandbox-exec",
+        "FSEvents",
+        "generation contract"
+      ],
+      "last_success_time": "2026-07-06T09:59:51+09:00",
+      "last_success": {
+        "at": "2026-07-06T09:59:51+09:00",
+        "evidence_kind": "historical_health_success_report",
+        "evidence_refs": [
+          "E08"
+        ],
+        "detail": "完整刷新39/39、post-summary8/8、静态验证0 fail；非本轮运行。",
+        "raw_timestamp": "2026-07-06T09:59:51",
+        "timestamp_interpretation": "Asia/Seoul assumed for timezone-less embedded timestamps"
+      },
+      "status": "historical_failed_refresh_with_stale_followup_baselines",
+      "evidence_refs": [
+        "E05",
+        "E07",
+        "E07_tail",
+        "E22"
+      ],
+      "notes": "7/10 15:14:05 failed/pending，static_view_validation=1；10/2仍DB mtime基线失败。当前命令组35/40/8/6；没有实际采集/入库/OCR/摘要生成命令。dry_run也不可本轮执行。"
+    },
+    {
+      "id": "S11",
+      "name": "浏览器与英语即时抽页",
+      "scripts": [
+        {
+          "path": "launch_report_browser.py",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        },
+        {
+          "path": "lib/english_study_extractor.py",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        },
+        {
+          "path": "start_learning_ecosystem.sh",
+          "source_reviewed": true,
+          "basis": "allowlisted_source"
+        }
+      ],
+      "inputs": [
+        "增强元数据优先或正式元数据",
+        "T5/补充摘要JSONL",
+        "output/report_browser/index.html",
+        "原始PDF（按需抽页）"
+      ],
+      "outputs": [
+        "127.0.0.1:8765 HTTP视图/API",
+        "核心观点和元数据内存搜索",
+        "PDF前几页学习文本",
+        "127.0.0.1:4870 工坊"
+      ],
+      "environment": [
+        "Python标准库HTTP",
+        "pypdf/pdfplumber用于抽页",
+        "Node>=18用于工坊",
+        "固定旧路径需迁后修改"
+      ],
+      "last_success_time": null,
+      "last_success": {
+        "at": null,
+        "evidence_kind": "unknown",
+        "evidence_refs": [
+          "E19",
+          "E20_launcher"
+        ],
+        "detail": "只有代码/提交和HANDOFF运行声明；没有当前启动或HTTP实测。",
+        "raw_timestamp": null,
+        "timestamp_interpretation": null
+      },
+      "status": "source_present_runtime_unverified",
+      "evidence_refs": [
+        "E19",
+        "E20",
+        "E20_launcher"
+      ],
+      "notes": "当前搜索不接chunks_fts。增强元数据any-exists选择和固定100%启动文案会掩盖数据新鲜度/覆盖率。启动器会kill端口进程，未运行。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "S01",
+      "to": "S02",
+      "kind": "documented"
+    },
+    {
+      "from": "S02",
+      "to": "S03",
+      "kind": "documented"
+    },
+    {
+      "from": "S02",
+      "to": "S04",
+      "kind": "documented"
+    },
+    {
+      "from": "S04",
+      "to": "S05",
+      "kind": "documented_contract"
+    },
+    {
+      "from": "S05",
+      "to": "S06",
+      "kind": "proposed_external_ocr_branch"
+    },
+    {
+      "from": "S05",
+      "to": "S07",
+      "kind": "documented_contract"
+    },
+    {
+      "from": "S06",
+      "to": "S07",
+      "kind": "historical_db_update_and_proposed_unified_import"
+    },
+    {
+      "from": "S07",
+      "to": "S08",
+      "kind": "documented_contract"
+    },
+    {
+      "from": "S09",
+      "to": "S11",
+      "kind": "verified_consumer_source"
+    },
+    {
+      "from": "S02",
+      "to": "S11",
+      "kind": "verified_consumer_source"
+    },
+    {
+      "from": "S10",
+      "to": "S11",
+      "kind": "derived_artifact_side_path"
+    }
+  ],
+  "key_failures": [
+    {
+      "stage": "S05",
+      "first_known_failure": "2026-07-10T15:13:20",
+      "timezone_in_log": null,
+      "cause": "Homebrew Python3.14 lacks pypdf; verified extraction command empty",
+      "certainty": "direct_historical_diagnostic",
+      "evidence_refs": [
+        "E06",
+        "E21"
+      ]
+    },
+    {
+      "stage": "S10",
+      "first_known_failure": "2026-07-10T15:14:05",
+      "timezone_in_log": null,
+      "cause": "static_view_validation nonzero: extraction/preflight guard failures and health/generation inconsistency",
+      "certainty": "direct_historical_failure_tail; exact health root cause unresolved",
+      "evidence_refs": [
+        "E07",
+        "E07_tail"
+      ]
+    },
+    {
+      "stage": "S09",
+      "first_known_failure": null,
+      "date_window": "2026-07-16 late night to 2026-07-17; inferred from mtime and duration",
+      "cause": "database is locked after 5 retries",
+      "certainty": "direct_error; lock holder/root cause unknown",
+      "evidence_refs": [
+        "E11",
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "stage": "S06",
+      "first_known_failure": "2026-07-19T09:49:33",
+      "timezone_in_log": null,
+      "cause": "pdftoppm rc=1 trailer/xref parse error before model; 7/20 45 failures",
+      "certainty": "direct_log; PDF corruption/wrong-input cause not verified",
+      "evidence_refs": [
+        "E09",
+        "E10"
+      ]
+    },
+    {
+      "stage": "S07",
+      "first_known_failure": null,
+      "cause": "main DB at FAT32 maximum whole-page size; WAL checkpoint/growth blocked according to historical verification",
+      "certainty": "current_stat_plus_historical_handoff; no SQLITE_FULL error reproduced",
+      "evidence_refs": [
+        "E01"
+      ],
+      "do_not_infer": "DB mtime is not latest successful import or full checkpoint"
+    }
+  ],
+  "repair_plan": [
+    {
+      "id": "A",
+      "action": "确认新卷和整体/仅rag_data布局，先验收合成迁移演练",
+      "estimated_person_hours": [
+        0.5,
+        1
+      ],
+      "execute_now": false
+    },
+    {
+      "id": "B",
+      "action": "确认无写者，三件套稳定复制、hash校验、封存与工作副本分离，在工作副本核验/checkpoint",
+      "estimated_person_hours": [
+        1,
+        2
+      ],
+      "execute_now": false
+    },
+    {
+      "id": "C",
+      "action": "审查并修启动器、路径常量、metadata/DB filepath、符号链接与旧预检基线",
+      "estimated_person_hours": [
+        2,
+        4
+      ],
+      "execute_now": false
+    },
+    {
+      "id": "D",
+      "action": "统一Anaconda/RAG_PYTHON，验证依赖/FTS5，扩展DB/WAL/SHM保护",
+      "estimated_person_hours": [
+        1,
+        2
+      ],
+      "execute_now": false
+    },
+    {
+      "id": "E",
+      "action": "副本重算新增集合，补metadata，再Step2 10→100，单写入者与幂等/FTS核验",
+      "estimated_person_hours": [
+        2,
+        4
+      ],
+      "execute_now": false
+    },
+    {
+      "id": "F",
+      "action": "外部OCR适配和验收/导入接口，先20–50份，不在Mac识别",
+      "estimated_person_hours": [
+        4,
+        8
+      ],
+      "execute_now": false
+    },
+    {
+      "id": "G",
+      "action": "修health/generation闭环、覆盖率和消费端新鲜度",
+      "estimated_person_hours": [
+        2,
+        4
+      ],
+      "execute_now": false
+    }
+  ],
+  "estimated_total_person_hours": [
+    12.5,
+    25
+  ],
+  "estimate_excludes": [
+    "新盘等待",
+    "整库复制机器时",
+    "OCR/模型运行时间",
+    "用户/验收等待"
+  ],
+  "ocr_plan": {
+    "candidate_count_approx": 3354,
+    "count_origin": "task_card",
+    "engine": "unknown",
+    "recognition_location": "external, not Mac",
+    "attach_after": "S05 no usable native text",
+    "attach_before": "S07 text/chunks/FTS then S08 summary",
+    "sample_documents": [
+      20,
+      50
+    ],
+    "quota_remaining": "unknown",
+    "quota_reset_time": "unknown",
+    "budget": "unknown",
+    "provenance": [
+      "source_sha256",
+      "report_id",
+      "relative_source_path",
+      "page_number",
+      "engine_version",
+      "timestamp",
+      "status",
+      "error_code",
+      "usage",
+      "retry_history"
+    ],
+    "schema_change_authorized": false
+  },
+  "user_decisions": [
+    "新卷格式与整体/仅rag_data布局",
+    "后续成套迁移、工作副本恢复及DB路径回填的明确授权",
+    "外部OCR引擎、运行地点/资料可传出范围、费用上限与额度"
+  ],
+  "artifact_observations": [
+    {
+      "path": "rag_data/reports.db",
+      "size_bytes": 4294963200,
+      "mtime": "2026-10-16T16:49:06+09:00",
+      "mtime_ns": 1792136946000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/reports.db-wal",
+      "size_bytes": 2113934952,
+      "mtime": "2026-07-19T10:05:10+09:00",
+      "mtime_ns": 1784423110000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/reports.db-shm",
+      "size_bytes": 4128768,
+      "mtime": "2026-10-22T10:34:16+09:00",
+      "mtime_ns": 1792632856000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "output/2025_report_meta.jsonl",
+      "size_bytes": 12873490,
+      "mtime": "2026-09-22T11:34:40+09:00",
+      "mtime_ns": 1790044480000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "output/2026_report_meta.jsonl",
+      "size_bytes": 9018411,
+      "mtime": "2026-09-22T11:34:40+09:00",
+      "mtime_ns": 1790044480000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "output/classified_with_summary/2025_report_meta.jsonl",
+      "size_bytes": 12873490,
+      "mtime": "2026-09-22T11:34:40+09:00",
+      "mtime_ns": 1790044480000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "output/classified_with_summary/2026_report_meta.jsonl",
+      "size_bytes": 9018411,
+      "mtime": "2026-09-22T11:34:40+09:00",
+      "mtime_ns": 1790044480000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/t5_summaries/burn_t5.jsonl",
+      "size_bytes": 74843358,
+      "mtime": "2026-07-22T20:11:50+09:00",
+      "mtime_ns": 1784718710000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/t5_summaries/quick_summaries_supplement.jsonl",
+      "size_bytes": 15835051,
+      "mtime": "2026-09-28T11:10:42+09:00",
+      "mtime_ns": 1790561442000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "output/report_browser/index.html",
+      "size_bytes": 78379,
+      "mtime": "2026-10-16T16:38:36+09:00",
+      "mtime_ns": 1792136316000000000,
+      "method": "Path.stat only",
+      "content_opened": false,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/burn_t3_all.log",
+      "size_bytes": 523701,
+      "mtime": "2026-07-17T01:41:18+09:00",
+      "mtime_ns": 1784220078000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/burn_t3_sweep.log",
+      "size_bytes": 34840,
+      "mtime": "2026-07-19T10:16:12+09:00",
+      "mtime_ns": 1784423772000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/burn_t3_sweep2.log",
+      "size_bytes": 8891,
+      "mtime": "2026-07-20T20:06:02+09:00",
+      "mtime_ns": 1784545562000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/burn_t4_all.log",
+      "size_bytes": 6051,
+      "mtime": "2026-07-20T20:05:54+09:00",
+      "mtime_ns": 1784545554000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/t2_ocr/full_run.log",
+      "size_bytes": 2913,
+      "mtime": "2026-07-20T20:03:34+09:00",
+      "mtime_ns": 1784545414000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "rag_data/t2_ocr/ocr_log.jsonl",
+      "size_bytes": 29948,
+      "mtime": "2026-07-20T20:03:34+09:00",
+      "mtime_ns": 1784545414000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "output/refresh/last_refresh.md",
+      "size_bytes": 5281,
+      "mtime": "2026-07-10T15:14:04+09:00",
+      "mtime_ns": 1783664044000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    },
+    {
+      "path": "output/health/library_health.md",
+      "size_bytes": 8377,
+      "mtime": "2026-07-06T08:59:50+09:00",
+      "mtime_ns": 1783295990000000000,
+      "method": "Path.stat only",
+      "content_opened": true,
+      "mtime_is_success_evidence": false
+    }
+  ],
+  "git_evidence": [
+    {
+      "commit": "5e4b675",
+      "at": "2026-07-04T22:07:34+09:00",
+      "meaning": "Phase0修复提交，stat含pipeline路径；未读范围外补丁"
+    },
+    {
+      "commit": "076b9bf",
+      "at": "2026-07-05T13:24:52+09:00",
+      "meaning": "刷新工作流外置"
+    },
+    {
+      "commit": "3bf8424",
+      "at": "2026-07-08T12:47:30+09:00",
+      "meaning": "RAG planning共享库"
+    },
+    {
+      "commit": "7d4002f",
+      "at": "2026-07-08T18:36:14+09:00",
+      "meaning": "RAG planning编排"
+    },
+    {
+      "commit": "9d092a6",
+      "at": "2026-09-28T21:09:52+09:00",
+      "meaning": "浏览器与生态启动"
+    },
+    {
+      "commit": "300eba6",
+      "at": "2026-09-30T09:31:52+09:00",
+      "meaning": "UI与视图产物归档"
+    },
+    {
+      "commit": "1283512",
+      "at": "2026-10-02T21:33:16+09:00",
+      "meaning": "对比搜索；当次log最新提交，不等于运行验证"
+    }
+  ],
+  "evidence": {
+    "E01": {
+      "path": "HANDOFF.md",
+      "lines": [
+        [
+          7,
+          13
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          37,
+          44
+        ]
+      ],
+      "kind": "historical_handoff_and_risk_notice"
+    },
+    "E02": {
+      "path": "lib/paths.py",
+      "lines": [
+        [
+          6,
+          16
+        ]
+      ],
+      "kind": "source"
+    },
+    "E04": {
+      "path": "config/refresh_workflow.yaml",
+      "lines": [
+        [
+          56,
+          99
+        ],
+        [
+          570,
+          595
+        ],
+        [
+          1007,
+          1074
+        ],
+        [
+          1441,
+          1582
+        ],
+        [
+          2382,
+          2937
+        ]
+      ],
+      "kind": "source_config"
+    },
+    "E05": {
+      "path": "refresh_research_library.py",
+      "lines": [
+        [
+          4,
+          9
+        ],
+        [
+          139,
+          174
+        ],
+        [
+          185,
+          219
+        ],
+        [
+          254,
+          285
+        ],
+        [
+          894,
+          909
+        ]
+      ],
+      "kind": "source"
+    },
+    "E06": {
+      "path": "output/rag_extract_preflight/rag_extract_preflight_report.md",
+      "lines": [
+        [
+          3,
+          15
+        ],
+        [
+          29,
+          42
+        ]
+      ],
+      "kind": "historical_diagnostic"
+    },
+    "E07": {
+      "path": "output/refresh/last_refresh.md",
+      "lines": [
+        [
+          3,
+          26
+        ],
+        [
+          46,
+          79
+        ]
+      ],
+      "kind": "historical_failed_run"
+    },
+    "E07_tail": {
+      "path": "output/refresh/last_refresh.json",
+      "lines": [
+        [
+          9221,
+          9228
+        ]
+      ],
+      "kind": "preserved_historical_error_tail"
+    },
+    "E08": {
+      "path": "output/health/library_health.md",
+      "lines": [
+        [
+          3,
+          4
+        ],
+        [
+          24,
+          43
+        ],
+        [
+          89,
+          92
+        ]
+      ],
+      "kind": "historical_success_report"
+    },
+    "E09": {
+      "path": "rag_data/t2_ocr/ocr_log.jsonl",
+      "lines": [
+        [
+          1,
+          10
+        ],
+        [
+          11,
+          55
+        ]
+      ],
+      "kind": "operational_log_metadata_and_error_only"
+    },
+    "E10": {
+      "path": "rag_data/t2_ocr/full_run.log",
+      "lines": [
+        [
+          1,
+          47
+        ]
+      ],
+      "kind": "operational_log"
+    },
+    "E11": {
+      "path": "rag_data/burn_t3_all.log",
+      "lines": [
+        [
+          101,
+          107
+        ],
+        [
+          5276,
+          5307
+        ]
+      ],
+      "kind": "operational_log"
+    },
+    "E12": {
+      "path": "rag_data/burn_t3_sweep.log",
+      "lines": [
+        [
+          51,
+          52
+        ],
+        [
+          386,
+          393
+        ]
+      ],
+      "kind": "operational_log"
+    },
+    "E13": {
+      "path": "rag_data/burn_t3_sweep2.log",
+      "lines": [
+        [
+          45,
+          47
+        ],
+        [
+          93,
+          100
+        ]
+      ],
+      "kind": "operational_log"
+    },
+    "E14": {
+      "path": "rag_data/burn_t4_all.log",
+      "lines": [
+        [
+          1,
+          1
+        ],
+        [
+          53,
+          65
+        ]
+      ],
+      "kind": "operational_log"
+    },
+    "E15": {
+      "path": "output/rag_sync_plan/sync_metadata_report.md",
+      "lines": [
+        [
+          3,
+          23
+        ]
+      ],
+      "kind": "historical_diagnostic"
+    },
+    "E16": {
+      "path": "output/rag_sync_plan/p4_sync_result.json",
+      "lines": [
+        [
+          2,
+          22
+        ],
+        [
+          34,
+          47
+        ]
+      ],
+      "kind": "historical_applied_run"
+    },
+    "E19": {
+      "path": "launch_report_browser.py",
+      "lines": [
+        [
+          61,
+          75
+        ],
+        [
+          98,
+          176
+        ],
+        [
+          217,
+          218
+        ],
+        [
+          299,
+          313
+        ],
+        [
+          631,
+          654
+        ],
+        [
+          704,
+          705
+        ]
+      ],
+      "kind": "source"
+    },
+    "E20": {
+      "path": "lib/english_study_extractor.py",
+      "lines": [
+        [
+          117,
+          184
+        ]
+      ],
+      "kind": "source"
+    },
+    "E20_launcher": {
+      "path": "start_learning_ecosystem.sh",
+      "lines": [
+        [
+          9,
+          10
+        ],
+        [
+          16,
+          27
+        ],
+        [
+          44,
+          63
+        ]
+      ],
+      "kind": "source"
+    },
+    "E21": {
+      "path": "lib/rag_planning.py",
+      "lines": [
+        [
+          19,
+          31
+        ],
+        [
+          88,
+          116
+        ],
+        [
+          190,
+          198
+        ]
+      ],
+      "kind": "source"
+    },
+    "E21_limits": {
+      "path": "validate_rag_pipeline_limits.py",
+      "lines": [
+        [
+          59,
+          101
+        ],
+        [
+          104,
+          158
+        ],
+        [
+          198,
+          250
+        ]
+      ],
+      "kind": "source_test_contract_not_executed"
+    },
+    "E21_guard": {
+      "path": "validate_refresh_redline_guard.py",
+      "lines": [
+        [
+          19,
+          44
+        ]
+      ],
+      "kind": "source_test_contract_not_executed"
+    },
+    "E22": {
+      "path": "output/static_view_validation/static_view_validation_report.md",
+      "lines": [
+        [
+          3,
+          7
+        ],
+        [
+          20,
+          42
+        ]
+      ],
+      "kind": "historical_diagnostic_20261002"
+    },
+    "E23": {
+      "path": "output/catalogue_sync_preflight/catalogue_sync_preflight.md",
+      "lines": [
+        [
+          3,
+          18
+        ],
+        [
+          28,
+          38
+        ]
+      ],
+      "kind": "historical_diagnostic"
+    }
+  },
+  "validation": {
+    "artifact_json_parse": "passed",
+    "required_fields": "passed: 11 steps, unique IDs, required fields and edges",
+    "evidence_line_ranges": "passed: allowlisted source/report/log paths and line ranges",
+    "cross_artifact_consistency": "passed: timeline, status, 12.5-25 person-hour total and output link",
+    "document_whitespace": "passed: final newlines and no trailing whitespace",
+    "git_diff_check": {
+      "command": "git diff --no-index --check /dev/null <delivery file>",
+      "files": [
+        "diagnosis.md",
+        "pipeline.json"
+      ],
+      "exit_codes": [
+        1,
+        1
+      ],
+      "stdout": "",
+      "stderr": "",
+      "interpretation": "no whitespace diagnostics; no-index reports a difference for each added file"
+    },
+    "database_three_file_metadata_unchanged": "passed: size and mtime unchanged against initial observations; stat only, no content hash",
+    "library_runtime_tests": "not_run_by_task_boundary",
+    "validation_scope": "local deliverable structure, allowlisted evidence and source file metadata only; no library imports, no DB/summary content"
+  },
+  "handoff": {
+    "next_agent": "Claude",
+    "result": "REVIEW",
+    "shared_board_and_round_log": "coordinator_update_required",
+    "git_commit": "not_run_task_forbids_git_writes",
+    "file_occupancy": "return_to_coordinator_after_delivery"
+  }
+}
