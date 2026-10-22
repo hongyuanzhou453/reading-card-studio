@@ -335,16 +335,13 @@
     @keyframes rr-line-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes rr-line-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     @keyframes rr-glow { 0% { box-shadow: 0 0 0 0 rgba(31, 122, 74, .35); } 100% { box-shadow: 0 0 0 10px rgba(31, 122, 74, 0); } }
-    .anim-in { animation: rr-up calc(.5s * var(--rr-speed)) cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 80ms * var(--rr-speed)); }
+    /* C-013: backwards fill, so a card's hover and press transforms work once it has arrived */
+    .anim-in { animation: rr-up calc(.44s * var(--rr-speed)) cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 60ms * var(--rr-speed)); }
     .tl.play .tl-track::before { transform-origin: left center; animation: rr-line-x calc(1.1s * var(--rr-speed)) ease-out both; }
     .tl.play .tl-pt { animation: rr-up calc(.45s * var(--rr-speed)) ease-out both; animation-delay: calc((.3s + var(--i, 0) * .45s) * var(--rr-speed)); }
     .tl.play .tl-dot { animation: rr-pop calc(.4s * var(--rr-speed)) ease-out both; animation-delay: calc((.3s + var(--i, 0) * .45s) * var(--rr-speed)); }
     .tl.play .tl-q { animation: rr-up calc(.5s * var(--rr-speed)) ease-out both; animation-delay: calc((.5s + var(--n, 4) * .45s) * var(--rr-speed)); }
-    .feedback:not([hidden]) { animation: rr-up calc(.35s * var(--rr-speed)) ease-out both; }
-    .feedback[data-correct="true"]:not([hidden]) { animation: rr-up calc(.35s * var(--rr-speed)) ease-out both, rr-glow calc(1s * var(--rr-speed)) ease-out calc(.2s * var(--rr-speed)); }
-    .s, .ph { transition: background-color calc(.5s * var(--rr-speed)), border-color calc(.5s * var(--rr-speed)); }
-    .choice, .lcard, .chip, .primary, .ghost { transition: background-color .15s, border-color .15s, transform .12s, box-shadow .12s; }
-    .choice:active, .primary:active, .ghost:active, .piece:active { transform: scale(.98); }
+    /* feedback, evidence, press and ripple motion: see C-013 motion v1 below */
     @media (max-width: 720px) { .tl.play .tl-track::before { transform-origin: center top; animation-name: rr-line-y; } }
   }
   @media (max-width: 720px) {
@@ -369,6 +366,121 @@
     .sheet-body > *, .rating > * { min-width: 0; overflow-wrap: anywhere; }
     table.changes th, table.changes td { white-space: normal; overflow-wrap: anywhere; }
     .receipt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+  /* ---------- C-013 · motion v1 (动效 v1) ----------
+     One rule for every tap: answer within 0.1 s where the finger is (sink + ripple), then show where the result came from or went to.
+     Guard rails, which the browser audits check: reading content is never hidden at rest; small controls never shrink (40px tap rule);
+     nothing moves to the right of its own box (no sideways scroll); popovers never scale. Only transform, opacity, clip-path, colour,
+     outline and shadow animate. All movement sits inside prefers-reduced-motion: no-preference, and the script checks the same query;
+     ?rec=1 slows every duration through --rr-speed. The script half is the rr-motion script at the end of this page. */
+  :root {
+    --mo-press: 70ms; --mo-fast: 160ms; --mo-base: 260ms; --mo-slow: 420ms; --mo-ripple: 560ms;
+    --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-io: cubic-bezier(.65, 0, .35, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+    --press: #dde3e9;
+  }
+  a, button, summary, label, select { -webkit-tap-highlight-color: transparent; }
+  /* pressed colour is instant, so it still works with reduced motion */
+  .primary:active, .ghost[aria-pressed="true"]:active, .chip[aria-pressed="true"]:active { filter: brightness(.9); }
+  .ghost:not([aria-pressed="true"]):active, .chip:not([aria-pressed="true"]):active, .piece:not(:disabled):active, .choice:not([data-rr]):active { background-color: var(--press); }
+  #app summary:active { color: var(--ink-ds); }
+  @media (hover: hover) and (pointer: fine) {
+    .piece:not(:disabled):hover, .chip:not([aria-pressed="true"]):hover { border-color: var(--fam); color: var(--fam); }
+    .choice:not([data-rr]):hover { border-color: var(--fam); }
+    .nav a:hover, .brand:hover { color: var(--fam); }
+  }
+  /* ripple layer under the label text; the script sets --rip-x / --rip-y / --rip-r from the finger */
+  .primary, .ghost, .chip, .piece, .choice, .lcard { position: relative; isolation: isolate; }
+  .primary::after, .ghost::after, .chip::after, .piece::after, .choice::after, .lcard::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: var(--fam); opacity: 0; clip-path: circle(0 at var(--rip-x, 50%) var(--rip-y, 50%)); --rip-a: .16;
+  }
+  /* on a filled control the ripple is light; a toggle that turns on mid-ripple simply carries on in white */
+  .primary::after, .ghost[aria-pressed="true"]::after, .chip[aria-pressed="true"]::after { background: currentColor; --rip-a: .24; }
+  /* answer states stay on the chosen option until the learner picks again; a 3px bar plus the named result below, never colour alone */
+  .choice:has(input:checked) { box-shadow: inset 3px 0 0 var(--fam); }
+  .choice[data-rr="right"]:has(input:checked) { border-color: var(--correct); background: var(--correct-tint); box-shadow: inset 3px 0 0 var(--correct); }
+  .choice[data-rr="wrong"]:has(input:checked) { border-color: var(--wrong); background: var(--wrong-tint); box-shadow: inset 3px 0 0 var(--wrong); }
+  .feedback::before { content: "× Not quite"; }
+  .feedback[data-correct="true"]::before { content: "✓ Right"; }
+  .cloze .why[data-correct="true"] { color: var(--correct); }
+  .lcard .status-done::before { content: "✓ "; }
+  /* evidence tint is a background that sweeps in from the left, so it can wait until the sentence is on screen */
+  .note-text .s { background-image: linear-gradient(var(--fam-tint), var(--fam-tint)); background-repeat: no-repeat; background-size: 0% 100%; }
+  .note-text .s.is-evidence { background-color: transparent; background-image: linear-gradient(var(--fam-tint), var(--fam-tint)); background-size: 100% 100%; }
+  .note-text .s.is-evidence.rr-hold { background-size: 0% 100%; border-left-color: transparent; }
+  /* disclosure arrow that can turn (replaces the browser triangle) */
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 10px 3px 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+  details[open] > summary::before { transform: rotate(45deg); }
+  /* current page: a family-colour bar instead of the plain underline */
+  .nav a { position: relative; }
+  .nav a[aria-current="page"] { text-decoration: none; }
+  .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: var(--fam); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+  .nav a[aria-current="page"]::after { transform: scaleX(1); }
+  /* decorations the script adds while something moves; all aria-hidden, none of them takes a tap */
+  .rr-ghost { position: fixed; left: 0; top: 0; z-index: 30; margin: 0; padding: 7px 12px; border: 1px solid var(--fam); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--ink-ds); font: 16px/1.3 var(--font-ui); white-space: nowrap; pointer-events: none; opacity: 0; box-shadow: 0 12px 24px -14px rgba(23, 32, 42, .6); }
+  .rr-tray { position: fixed; top: max(10px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); z-index: 30; padding: 6px 12px; border: 1px solid var(--fam); border-radius: var(--radius-pill); background: var(--surface-raised); color: var(--fam); font: 600 14px/1.4 var(--font-ui); pointer-events: none; box-shadow: 0 10px 24px -16px rgba(23, 32, 42, .6); }
+  .rr-dot { position: fixed; left: 0; top: 0; z-index: 30; width: 22px; height: 16px; border-radius: 5px; background: var(--fam); pointer-events: none; opacity: 0; box-shadow: 0 6px 14px -6px var(--fam); }
+  ::highlight(rr-landing) { color: transparent; }
+  .rr-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 25; display: none; height: 3px; background: var(--fam); transform: scaleX(var(--rr-p, 0)); transform-origin: 0 50%; pointer-events: none; }
+  body:has(#lesson-title) .rr-progress { display: block; }
+  .rr-speaking::before { content: ""; display: inline-block; width: 13px; height: 12px; margin-right: 8px; vertical-align: -1px; background: linear-gradient(currentColor 0 0) 0 100% / 3px 45% no-repeat, linear-gradient(currentColor 0 0) 5px 100% / 3px 90% no-repeat, linear-gradient(currentColor 0 0) 10px 100% / 3px 65% no-repeat; }
+  .receipt-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 45%, rgba(255, 255, 255, .55) 50%, transparent 55%) no-repeat; background-size: 260% 100%; background-position: 130% 0; }
+  @media (max-width: 720px) { .nav a::after { bottom: 5px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* press: small controls sink 1px and spring back; lesson cards (far above 40px) shrink a little */
+    .primary, .ghost, .chip, .piece, .choice { transition: background-color var(--mo-fast), border-color var(--mo-fast), color var(--mo-fast), box-shadow var(--mo-base) var(--ease-out), filter var(--mo-fast), opacity var(--mo-base) var(--ease-out), transform calc(var(--mo-base) * var(--rr-speed)) var(--ease-spring); }
+    .primary:active, .ghost:active, .chip:active, .piece:not(:disabled):active, .choice:active { transform: translateY(1px); transition-duration: var(--mo-press); }
+    .lcard { transition: transform calc(var(--mo-base) * var(--rr-speed)) var(--ease-spring), box-shadow var(--mo-base) var(--ease-out), border-color var(--mo-fast), background-color var(--mo-fast); }
+    .lcard:active { transform: scale(.985); box-shadow: none; transition-duration: var(--mo-press); }
+    .piece:disabled { transform: scale(.94); }
+    @media (hover: hover) and (pointer: fine) {
+      .primary:hover { box-shadow: 0 8px 18px -12px var(--fam); }
+      .lcard:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -22px rgba(23, 32, 42, .6); }
+      .lcard:active { transform: translateY(-1px) scale(.985); }
+    }
+    .rr-rip::after { animation: rr-ripple calc(var(--mo-ripple) * var(--rr-speed)) var(--ease-out); }
+    :focus-visible { animation: rr-focus calc(var(--mo-fast) * var(--rr-speed)) var(--ease-out); }
+    /* answers: first appearance here; repeat checks, rings and shakes come from the script */
+    .choice input:checked, .checks input:checked { animation: rr-tick calc(var(--mo-slow) * var(--rr-speed)) var(--ease-spring); }
+    .feedback:not([hidden]) { animation: rr-drop calc(var(--mo-base) * var(--rr-speed)) var(--ease-out) backwards; }
+    .feedback[data-correct="true"]:not([hidden]) { animation: rr-drop calc(var(--mo-base) * var(--rr-speed)) var(--ease-out) backwards, rr-glow calc(1s * var(--rr-speed)) var(--ease-out) calc(.15s * var(--rr-speed)); }
+    .feedback:not([hidden])::before { animation: rr-label calc(var(--mo-slow) * var(--rr-speed)) var(--ease-spring) backwards; }
+    .feedback .trap { animation: rr-fade calc(var(--mo-slow) * var(--rr-speed)) var(--ease-out) calc(.12s * var(--rr-speed)) backwards; }
+    .cloze .why:not([hidden]) { animation: rr-drop calc(var(--mo-base) * var(--rr-speed)) var(--ease-out) backwards; }
+    .cloze select { transition: border-color var(--mo-fast), background-color var(--mo-fast); }
+    .note-text .s { transition: background-size calc(.6s * var(--rr-speed)) var(--ease-out), border-color calc(var(--mo-base) * var(--rr-speed)); }
+    .note-text .s.is-evidence { transition-delay: calc(var(--k, 0) * 120ms * var(--rr-speed)); }
+    .close-passage { transition: border-color calc(var(--mo-base) * var(--rr-speed)); }
+    .ph { transition: background-color calc(.5s * var(--rr-speed)); }
+    .term { transition: background-color var(--mo-fast); }
+    /* disclosures, model answer, navigation */
+    details > summary::before { transition: transform calc(var(--mo-fast) * var(--rr-speed)) var(--ease-out); }
+    details[open] > :not(summary) { animation: rr-reveal calc(var(--mo-base) * var(--rr-speed)) var(--ease-out) backwards; }
+    .model-answer:not([hidden]) p { animation: rr-up calc(var(--mo-slow) * var(--rr-speed)) var(--ease-out) backwards; }
+    .model-answer:not([hidden]) p:nth-child(2) { animation-delay: calc(90ms * var(--rr-speed)); }
+    .model-answer:not([hidden]) p:nth-child(3) { animation-delay: calc(180ms * var(--rr-speed)); }
+    .nav a::after { transition: transform calc(var(--mo-base) * var(--rr-speed)) var(--ease-out); }
+    .rr-quick .lcard.anim-in { animation-duration: calc(.34s * var(--rr-speed)); animation-delay: calc(var(--i, 0) * 40ms * var(--rr-speed)); }
+    .rr-speaking::before { animation: rr-eq calc(.9s * var(--rr-speed)) ease-in-out infinite; }
+    .receipt-card.rr-print::after { animation: rr-sheen calc(.9s * var(--rr-speed)) var(--ease-io) calc(.1s * var(--rr-speed)); }
+    /* Chrome 131+: Chinese and background boxes open with a height transition too (other browsers just slide the text in) */
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      details { interpolate-size: allow-keywords; }
+      details::details-content { block-size: 0; overflow: clip; transition: block-size calc(var(--mo-base) * var(--rr-speed)) var(--ease-out), content-visibility calc(var(--mo-base) * var(--rr-speed)) allow-discrete; }
+      details[open]::details-content { block-size: auto; }
+    }
+    @keyframes rr-ripple { 0% { opacity: var(--rip-a); clip-path: circle(0 at var(--rip-x) var(--rip-y)); } 55% { opacity: calc(var(--rip-a) * .7); } 100% { opacity: 0; clip-path: circle(var(--rip-r) at var(--rip-x) var(--rip-y)); } }
+    @keyframes rr-focus { from { outline-offset: 8px; outline-color: transparent; } }
+    @keyframes rr-tick { from { transform: scale(.4); } }
+    @keyframes rr-drop { from { opacity: .2; transform: translateY(-6px); } }
+    @keyframes rr-label { from { opacity: 0; transform: translateX(-8px); } }
+    @keyframes rr-fade { from { opacity: 0; } }
+    @keyframes rr-reveal { from { opacity: 0; transform: translateY(-4px); } }
+    @keyframes rr-eq { 0%, 100% { background-size: 3px 45%, 3px 90%, 3px 65%; } 33% { background-size: 3px 90%, 3px 40%, 3px 80%; } 66% { background-size: 3px 60%, 3px 75%, 3px 35%; } }
+    @keyframes rr-sheen { from { opacity: 1; background-position: 130% 0; } to { opacity: 1; background-position: -30% 0; } }
   }
 </style></head><body>
 
@@ -1136,6 +1248,261 @@
   window.addEventListener("hashchange", function () { if (location.hash !== lastHash) { lastHash = location.hash; render(); window.scrollTo(0, 0); } });
   lastHash = location.hash;
   render();
+})();
+</script>
+<script id="rr-motion">
+/* C-013 motion v1 (动效 v1). Presentation only: it listens after the lesson script, never changes lesson state, stores nothing and
+   adds only aria-hidden decorations. Off when the reader asks for reduced motion; ?rec=1 slows it with the page (--rr-speed).
+   Errors are swallowed so motion can never break a lesson; add ?motiondebug=1 to see them in the console. */
+(function () {
+  "use strict";
+  var doc = document, body = doc.body, app = doc.getElementById("app");
+  if (!app || !doc.addEventListener || !window.Element || !Element.prototype.closest) return;
+  var debug = /[?&]motiondebug=1\b/.test(location.search);
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var canAnimate = typeof body.animate === "function";
+  var canPseudo = canAnimate && typeof KeyframeEffect === "function" && "pseudoElement" in KeyframeEffect.prototype;
+  var EASE = "cubic-bezier(.2, .7, .2, 1)", EASE_IO = "cubic-bezier(.65, 0, .35, 1)", SPRING = "cubic-bezier(.34, 1.56, .64, 1)";
+  var OK = "31, 122, 74", ATTN = "162, 122, 14";
+  /* shakes only travel left, so a full-width box never makes the page scroll sideways */
+  var SHAKE = [{ transform: "none" }, { transform: "translateX(-7px)", offset: .18 }, { transform: "translateX(-1px)", offset: .38 }, { transform: "translateX(-5px)", offset: .58 }, { transform: "translateX(-1px)", offset: .78 }, { transform: "none" }];
+  var DROP = [{ opacity: .2, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }];
+  var LABEL = [{ opacity: 0, transform: "translateX(-8px)" }, { opacity: 1, transform: "none" }];
+  var NUDGE = [{ opacity: .25, transform: "translateX(-6px)" }, { opacity: 1, transform: "none" }];
+  var POP = [{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }];
+  var BADGE = [{ opacity: .2, transform: "scale(.4) rotate(-30deg)" }, { opacity: 1, transform: "none" }];
+
+  function calm() { return !canAnimate || !!(mq && mq.matches); }
+  function speed() { var v = parseFloat(getComputedStyle(body).getPropertyValue("--rr-speed")); return v > 0 ? v : 1; }
+  function token(name, fallback) { return getComputedStyle(body).getPropertyValue(name).trim() || fallback; }
+  function each(list, fn) { Array.prototype.forEach.call(list || [], fn); }
+  function safe(fn) { return function (a) { try { fn(a); } catch (err) { if (debug && window.console) console.warn("rr-motion", err); } }; }
+  function restart(node, cls) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
+  function ring(rgb) {
+    return [{ outlineStyle: "solid", outlineWidth: "2px", outlineColor: "rgba(" + rgb + ", .55)", outlineOffset: "0px" },
+      { outlineStyle: "solid", outlineWidth: "2px", outlineColor: "rgba(" + rgb + ", 0)", outlineOffset: "9px" }];
+  }
+  var live = typeof WeakMap === "function" ? new WeakMap() : null;
+  function play(node, frames, ms, o) {
+    if (!node || calm()) return null;
+    o = o || {};
+    var opts = { duration: ms * speed(), easing: o.easing || EASE, delay: (o.delay || 0) * speed(), fill: o.fill || "none" };
+    if (o.pseudo) { if (!canPseudo) return null; opts.pseudoElement = o.pseudo; }
+    var key = o.key || o.pseudo || "main", mine = (live && live.get(node)) || {};
+    if (mine[key]) mine[key].cancel();
+    var a = node.animate(frames, opts);
+    mine[key] = a; if (live) live.set(node, mine);
+    return a;
+  }
+  /* flights follow a gentle curve instead of a straight line */
+  function arc(x0, y0, x1, y1, lift, s0, s1, o0, o1) {
+    var cx = (x0 + x1) / 2, cy = Math.min(y0, y1) + lift, out = [];
+    for (var i = 0; i <= 10; i++) {
+      var t = i / 10, u = 1 - t;
+      out.push({ offset: t, opacity: o0 + (o1 - o0) * t,
+        transform: "translate(" + (u * u * x0 + 2 * u * t * cx + t * t * x1).toFixed(1) + "px, " + (u * u * y0 + 2 * u * t * cy + t * t * y1).toFixed(1) + "px) scale(" + (s0 + (s1 - s0) * t).toFixed(3) + ")" });
+    }
+    return out;
+  }
+  function decoration(cls, text) { var n = doc.createElement("span"); n.className = cls; n.setAttribute("aria-hidden", "true"); if (text) n.textContent = text; body.appendChild(n); return n; }
+
+  /* ---------- 1. every tap: ripple from the finger, under the label text ---------- */
+  var RIPPLE = ".primary, .ghost, .chip, .piece, .choice, .lcard", lastHost = null, lastAt = 0;
+  function aim(host, x, y) {
+    var r = host.getBoundingClientRect(), px = x == null ? r.width / 2 : x - r.left, py = y == null ? r.height / 2 : y - r.top;
+    var dx = Math.max(px, r.width - px), dy = Math.max(py, r.height - py);
+    host.style.setProperty("--rip-x", px.toFixed(1) + "px");
+    host.style.setProperty("--rip-y", py.toFixed(1) + "px");
+    host.style.setProperty("--rip-r", Math.ceil(Math.sqrt(dx * dx + dy * dy)) + 2 + "px");
+  }
+  function ripple(host, x, y) { if (calm()) return; aim(host, x, y); restart(host, "rr-rip"); }
+  doc.addEventListener("pointerdown", safe(function (e) {
+    if (calm() || (e.pointerType === "mouse" && e.button !== 0) || !e.target.closest) return;
+    var host = e.target.closest(RIPPLE);
+    if (!host || host.disabled) return;
+    lastHost = host; lastAt = Date.now();
+    ripple(host, e.clientX, e.clientY);
+  }), { passive: true });
+  /* keyboard activation (Enter or Space) ripples from the centre */
+  doc.addEventListener("click", safe(function (e) {
+    if (calm() || !e.isTrusted || e.detail !== 0 || !e.target.closest) return;
+    var host = e.target.closest(RIPPLE);
+    if (!host || !host.isConnected || (host === lastHost && Date.now() - lastAt < 800)) return;
+    ripple(host);
+  }));
+
+  /* ---------- 2. shelf filters: the page stays put, the ripple carries on in the new chip, cards deal in quickly ---------- */
+  var chipTap = null;
+  doc.addEventListener("click", safe(function (e) {
+    var chip = e.target.closest ? e.target.closest(".chip[data-filter]") : null;
+    chipTap = chip ? { f: chip.getAttribute("data-filter"), x: e.detail ? e.clientX : null, y: e.detail ? e.clientY : null, on: chip.getAttribute("aria-pressed") === "true" } : null;
+  }), true);
+  function onFilter(tap) {
+    app.classList.add("rr-quick");
+    each(app.children, function (n) { n.classList.remove("anim-in"); });
+    each(app.querySelectorAll(".lcard.anim-in"), function (c, i) { c.style.setProperty("--i", Math.min(i, 12)); });
+    var chip = app.querySelector('.chip[data-filter="' + tap.f + '"]');
+    if (chip) ripple(chip, tap.x, tap.y);
+  }
+
+  /* ---------- 3. reading questions: result stays on the chosen option; evidence lights up when you look back ---------- */
+  var sweepIO = window.IntersectionObserver ? new IntersectionObserver(safe(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { sweepIO.unobserve(en.target); en.target.classList.remove("rr-hold"); } });
+  }), { threshold: .35 }) : null;
+  function holdEvidence() {
+    var ev = app.querySelectorAll(".note-text .s.is-evidence");
+    each(app.querySelectorAll(".note-text .s.rr-hold"), function (s) { if (!s.classList.contains("is-evidence")) { s.classList.remove("rr-hold"); if (sweepIO) sweepIO.unobserve(s); } });
+    each(ev, function (s, i) { s.style.setProperty("--k", i); });
+    if (!sweepIO || calm()) return;
+    var h = window.innerHeight || doc.documentElement.clientHeight;
+    each(ev, function (s) { var r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) { s.classList.add("rr-hold"); sweepIO.observe(s); } });
+  }
+  function mark(box) {
+    var fb = box.querySelector(".feedback"), pick = box.querySelector(".choices input:checked");
+    if (!fb || fb.hidden || !pick) return null;
+    var ok = fb.getAttribute("data-correct") === "true", lab = pick.closest(".choice");
+    each(box.querySelectorAll(".choice[data-rr]"), function (n) { n.removeAttribute("data-rr"); });
+    lab.setAttribute("data-rr", ok ? "right" : "wrong");
+    return { ok: ok, lab: lab, fb: fb };
+  }
+  function replayFeedback(fb) { play(fb, DROP, 260); play(fb, LABEL, 420, { pseudo: "::before", easing: SPRING }); }
+  function onCheckQuestion(btn, trusted) {
+    var box = btn.closest(".q"), m = box && mark(box);
+    if (!m || !trusted) return;   // "Pick an answer first." is handled by the hint watcher below
+    if (m.ok) play(m.lab, ring(OK), 700); else play(m.lab, SHAKE, 420, { easing: EASE_IO, key: "shake" });
+    replayFeedback(m.fb);
+    holdEvidence();
+  }
+  doc.addEventListener("change", safe(function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches(".choice input")) each(t.closest(".choices").querySelectorAll(".choice[data-rr]"), function (n) { n.removeAttribute("data-rr"); });
+  }));
+
+  /* ---------- 4. blanks: each select answers in turn ---------- */
+  function onCheckCloze(btn, trusted) {
+    var cz = btn.closest(".cloze"), k = 0;
+    if (!cz || !trusted) return;
+    each(cz.querySelectorAll("select"), function (s) {
+      var why = s.parentNode.querySelector(".why"), d = 70 * k;
+      if (s.classList.contains("ok")) play(s, ring(OK), 700, { delay: d });
+      else if (s.classList.contains("no")) play(s, SHAKE, 420, { delay: d, easing: EASE_IO, key: "shake" });
+      else if (!s.value) { play(s, ring(ATTN), 800, { delay: d }); play(s, SHAKE, 420, { delay: d, easing: EASE_IO, key: "shake" }); }
+      else return;
+      if (why && !why.hidden) play(why, DROP, 260, { delay: d, fill: "backwards" });
+      k++;
+    });
+  }
+
+  /* ---------- 5. building the sentence: each piece travels into the line ---------- */
+  function flyPiece(piece) {
+    if (calm()) return;
+    var bd = piece.closest(".build"), line = bd && bd.querySelector(".answer-line");
+    var node = line && line.firstChild, word = piece.textContent;
+    if (!node || node.nodeType !== 3 || !word) return;
+    var at = node.data.lastIndexOf(word);
+    if (at < 0) return;
+    var range = doc.createRange(); range.setStart(node, at); range.setEnd(node, at + word.length);
+    var dest = range.getClientRects()[0], from = piece.getBoundingClientRect();
+    if (!dest || !from.width) return;
+    var ghost = decoration("rr-ghost", word), gh = ghost.offsetHeight;
+    var hl = null;
+    try { if (window.CSS && CSS.highlights && window.Highlight) { hl = CSS.highlights.get("rr-landing") || new Highlight(); hl.add(range); CSS.highlights.set("rr-landing", hl); } } catch (err) { hl = null; }
+    var base = getComputedStyle(line).borderTopColor;
+    var a = play(ghost, arc(from.left, from.top + (from.height - gh) / 2, dest.left - 13, dest.top + (dest.height - gh) / 2, -36, 1, 1, 1, 1), 440, { easing: "cubic-bezier(.45, 0, .2, 1)", fill: "forwards" });
+    function land() { ghost.remove(); if (hl) hl.delete(range); play(line, [{ borderColor: token("--fam", "#1d4f7a") }, { borderColor: base }], 420, { key: "land" }); }
+    if (a) { a.onfinish = land; a.oncancel = land; } else land();
+  }
+  function onCheckBuild(btn, trusted) {
+    var bd = btn.closest(".build"), fb = bd && bd.querySelector(".feedback"), line = bd && bd.querySelector(".answer-line");
+    if (!fb || fb.hidden || !trusted) return;
+    if (fb.getAttribute("data-correct") === "true") play(line, ring(OK), 700); else play(line, SHAKE, 420, { easing: EASE_IO, key: "shake" });
+    replayFeedback(fb);
+  }
+
+  /* ---------- 6. saving a phrase: a token flies to My phrasebook and the count bumps; if the link has scrolled away, a small copy of it appears top right to catch the token ---------- */
+  function bump(node) {
+    var c = getComputedStyle(node).color;
+    play(node, [{ transform: "none", color: c }, { transform: "translateY(-3px)", color: token("--fam", c), offset: .35 }, { transform: "none", color: c }], 440, { key: "bump" });
+  }
+  function flyTo(from, to) {
+    var a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), h = window.innerHeight || doc.documentElement.clientHeight, tray = null;
+    if (b.bottom < 0 || b.top > h) { tray = decoration("rr-tray", to.textContent.trim()); play(tray, POP, 200, { key: "in" }); b = tray.getBoundingClientRect(); }
+    var dot = decoration("rr-dot");
+    var anim = play(dot, arc(a.left + a.width / 2 - 11, a.top + a.height / 2 - 8, b.left + b.width / 2 - 11, b.top + b.height / 2 - 8, -90, 1, .5, 1, .4), 720, { easing: "cubic-bezier(.45, 0, .25, 1)", fill: "forwards" });
+    function leave() { var out = play(tray, [{ opacity: 1 }, { opacity: 0 }], 260, { fill: "forwards", key: "out" }); if (out) out.onfinish = out.oncancel = function () { tray.remove(); }; else tray.remove(); }
+    function done() { dot.remove(); bump(tray || to); if (tray) setTimeout(leave, 900 * speed()); }
+    if (anim) { anim.onfinish = done; anim.oncancel = done; } else { dot.remove(); if (tray) tray.remove(); }
+  }
+  function onSave(btn, e) {
+    if (calm()) return;
+    var target = doc.querySelector(app.querySelector(".close-passage, #private-book-title") ? '.nav a[href="#private-book"]' : "#nav-book");
+    if (btn.getAttribute("aria-pressed") === "true") { if (target) flyTo(btn, target); }
+    else if (target) bump(target);
+  }
+
+  /* ---------- 7. glossary popover and the receipt ---------- */
+  function popIn() { var p = doc.getElementById("popover"); if (p && !p.hidden) play(p, POP, 170); }
+  function onReceipt(btn, trusted) {
+    var keep = btn.closest('section[aria-labelledby="h-keep"]'), card = keep && keep.querySelector(".receipt-card"), box = keep && keep.querySelector("textarea.receipt");
+    if (!trusted || !card || calm()) return;
+    restart(card, "rr-print");
+    if (box) play(box, [{ backgroundColor: token("--mark-ds", "#fbefc7") }, { backgroundColor: getComputedStyle(box).backgroundColor }], 900);
+  }
+
+  /* one listener after the lesson script's own handlers, so it always sees the result of the click */
+  doc.addEventListener("click", safe(function (e) {
+    var t = e.target, trusted = e.isTrusted, b;
+    if (!t || !t.closest) return;
+    if (chipTap && t.closest(".chip[data-filter]")) { var tap = chipTap; chipTap = null; onFilter(tap); return; }
+    if ((b = t.closest(".piece"))) { if (trusted && b.disabled) flyPiece(b); return; }
+    if ((b = t.closest("button[data-save]"))) { if (trusted) onSave(b, e); return; }
+    if (t.closest(".term")) { popIn(); return; }
+    if (!(b = t.closest("button.primary"))) return;
+    if (b.closest(".q")) onCheckQuestion(b, trusted);
+    else if (b.closest(".cloze")) onCheckCloze(b, trusted);
+    else if (b.closest(".build")) onCheckBuild(b, trusted);
+    else if (b.closest('section[aria-labelledby="h-keep"]')) onReceipt(b, trusted);
+  }));
+
+  /* ---------- 8. status lines nudge in; listening buttons show a moving level while they speak ---------- */
+  if (window.MutationObserver) new MutationObserver(safe(function (records) {
+    var rendering = records.some(function (r) { return r.target === app; });
+    records.forEach(function (r) {
+      var t = r.target;
+      if (!t || t.nodeType !== 1) return;
+      if (t.matches("button[data-label]")) t.classList.toggle("rr-speaking", t.textContent === "Stop");
+      else if (!rendering && t.matches(".hint") && t.textContent.trim()) play(t, NUDGE, 300, { key: "hint" });
+    });
+  })).observe(app, { childList: true, subtree: true });
+
+  /* ---------- 9. each view: step numbers pop as they scroll in; a thin reading-progress line on lessons ---------- */
+  var primed = false;
+  var badgeIO = window.IntersectionObserver ? new IntersectionObserver(safe(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      badgeIO.unobserve(en.target);
+      if (primed) play(en.target, BADGE, 480, { easing: SPRING });
+    });
+    primed = true;
+  }), { threshold: 1 }) : null;
+  var bar = decoration("rr-progress"), queued = false;
+  function measure() {
+    queued = false;
+    var el = doc.scrollingElement || doc.documentElement, max = el.scrollHeight - el.clientHeight;
+    bar.style.setProperty("--rr-p", max > 0 ? Math.min(1, Math.max(0, el.scrollTop / max)).toFixed(4) : "0");
+  }
+  function schedule() { if (!queued) { queued = true; if (window.requestAnimationFrame) window.requestAnimationFrame(safe(measure)); else setTimeout(safe(measure), 16); } }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  function onView() {
+    app.classList.remove("rr-quick");
+    each(app.querySelectorAll(".q"), mark);   // answers restored by the lesson script while rendering
+    if (sweepIO) sweepIO.disconnect();
+    if (badgeIO) { badgeIO.disconnect(); primed = false; each(app.querySelectorAll("h2 .step"), function (s) { badgeIO.observe(s); }); }
+    schedule();
+  }
+  window.addEventListener("hashchange", safe(onView));
+  safe(onView)();
 })();
 </script>
 </body></html>

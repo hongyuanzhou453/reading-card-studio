@@ -85,7 +85,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       @keyframes rr-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-      .kicker, #pilot-title, .lead, .how li, .reading-order li, .shelves a { animation: rr-up .55s cubic-bezier(.2, .7, .2, 1) both; }
+      .kicker, #pilot-title, .lead, .how li, .reading-order li, .shelves a { animation: rr-up .55s cubic-bezier(.2, .7, .2, 1) backwards; }
       #pilot-title { animation-delay: .08s; } .lead { animation-delay: .16s; }
       .how li:nth-child(1) { animation-delay: .3s; } .how li:nth-child(2) { animation-delay: .42s; } .how li:nth-child(3) { animation-delay: .54s; } .how li:nth-child(4) { animation-delay: .66s; }
       .reading-order li:nth-child(1) { animation-delay: .85s; } .reading-order li:nth-child(2) { animation-delay: .97s; } .reading-order li:nth-child(3) { animation-delay: 1.09s; }
@@ -93,6 +93,33 @@
     }
     @media (max-width: 720px) { .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kicker, .shelf-link .code { font-size: 14px; } }
     @media (max-width: 720px) { .shelves { grid-template-columns: minmax(0, 1fr); } }
+    /* C-013 motion v1 (CSS only: this page carries no script). Press, a centred ripple, a turning disclosure arrow; movement is off with reduced motion. */
+    a, summary { -webkit-tap-highlight-color: transparent; }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 10px 3px 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+    details[open] > summary::before { transform: rotate(45deg); }
+    summary:active { color: var(--ink); }
+    .lesson-link, .shelf-link { position: relative; isolation: isolate; }
+    .lesson-link::after, .shelf-link::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(circle, rgba(23, 32, 42, .16) 10%, transparent 10.01%) no-repeat 50% 50% / 1000% 1000%; }
+    .lesson-link:active, .shelf-link:active { background: #eef1f4; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      .lesson-link, .shelf-link { transition: transform .26s cubic-bezier(.34, 1.56, .64, 1), box-shadow .26s cubic-bezier(.2, .7, .2, 1), background-color .16s, border-color .16s; }
+      .lesson-link:active, .shelf-link:active { transform: scale(.985); box-shadow: none; transition-duration: 70ms; }
+      .lesson-link::after, .shelf-link::after { transition: background-size .6s cubic-bezier(.2, .7, .2, 1), opacity .9s cubic-bezier(.2, .7, .2, 1); }
+      .lesson-link:active::after, .shelf-link:active::after { background-size: 0% 0%; opacity: 1; transition: 0s; }
+      summary::before { transition: transform .16s cubic-bezier(.2, .7, .2, 1); }
+      details[open] > :not(summary) { animation: rr-reveal .26s cubic-bezier(.2, .7, .2, 1) backwards; }
+      a:focus-visible, summary:focus-visible { animation: rr-focus .16s cubic-bezier(.2, .7, .2, 1); }
+      @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+        details { interpolate-size: allow-keywords; }
+        details::details-content { block-size: 0; overflow: clip; transition: block-size .26s cubic-bezier(.2, .7, .2, 1), content-visibility .26s allow-discrete; }
+        details[open]::details-content { block-size: auto; }
+      }
+      @keyframes rr-reveal { from { opacity: 0; transform: translateY(-4px); } }
+      @keyframes rr-focus { from { outline-offset: 8px; outline-color: transparent; } }
+    }
   </style>
 </head>
 <body>
