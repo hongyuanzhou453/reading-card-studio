@@ -276,7 +276,58 @@
   .close-passage { border-radius: var(--radius-sheet); border-top: 3px solid var(--fam); }
   .close-passage .src-label { font-family: var(--font-mono); font-size: 12px; color: var(--fam); letter-spacing: .04em; }
   .popover { border-radius: var(--radius-control); }
+
+  /* C-012 batch 2 · 投行变脸 timeline: how one factor's effect was read over time. Stance is shown by glyph AND word, never by colour alone. */
+  .tl { margin: 0 0 18px; padding: 16px 18px 14px; background: var(--surface-raised); border: 1px solid var(--hairline); border-top: 3px solid var(--fam); border-radius: var(--radius-sheet); }
+  .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 14px; }
+  .tl-factor { font-weight: 700; font-size: 16px; }
+  .tl-factor small { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--ink-muted); letter-spacing: .04em; text-transform: uppercase; margin-right: 8px; }
+  .tl-who { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+  .tl-track { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; position: relative; }
+  .tl-track::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--hairline); }
+  .tl-pt { position: relative; padding: 0 10px 0 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .tl-dot { position: relative; z-index: 1; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--fam); background: var(--surface-raised); color: var(--fam); font: 700 16px/1 var(--font-ui); }
+  .tl-pt[data-stance="headwind"] .tl-dot { background: var(--fam); color: var(--on-fam); }
+  .tl-date { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+  .tl-stance { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--control-line); }
+  .tl-pt[data-stance="headwind"] .tl-stance { background: var(--fam-tint); border-color: var(--fam); color: var(--fam); }
+  .tl-label { font-weight: 600; font-size: 14.5px; line-height: 1.4; }
+  .tl-fig { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-muted); }
+  .tl-q { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--hairline); font-size: 14px; }
+  .tl-q b { color: var(--fam); }
+  @media (max-width: 720px) {
+    .tl-track { grid-auto-flow: row; grid-auto-columns: auto; gap: 14px; }
+    .tl-track::before { left: 13px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+    .tl-pt { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 0; }
+    .tl-pt .tl-dot { grid-row: 1 / span 5; }
+    .tl-date, .tl-stance, .tl-fig, .tl-factor small, .tl-who { font-size: 14px; }
+    .tl-date { margin-top: 0; }
+    .tl-stance { justify-self: start; }
+  }
   @media (max-width: 720px) { .eyebrow { letter-spacing: 0; line-height: 1.5; } .wrap { padding-block: 20px 48px; gap: 32px; } .shelf-code, .close-passage .src-label, .rating .k { font-size: 14px; } }
+
+  /* C-012 batch 2 · simple motion for screen recording (off when the viewer asks for reduced motion). ?rec=1 slows everything down for video. */
+  .tl-replay { margin-left: auto; padding: 2px 10px; min-height: 0; font-size: 12px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :root { --rr-speed: 1; }
+    body.rec { --rr-speed: 1.7; }
+    @keyframes rr-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes rr-pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes rr-line-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes rr-line-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes rr-glow { 0% { box-shadow: 0 0 0 0 rgba(31, 122, 74, .35); } 100% { box-shadow: 0 0 0 10px rgba(31, 122, 74, 0); } }
+    .anim-in { animation: rr-up calc(.5s * var(--rr-speed)) cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 80ms * var(--rr-speed)); }
+    .tl.play .tl-track::before { transform-origin: left center; animation: rr-line-x calc(1.1s * var(--rr-speed)) ease-out both; }
+    .tl.play .tl-pt { animation: rr-up calc(.45s * var(--rr-speed)) ease-out both; animation-delay: calc((.3s + var(--i, 0) * .45s) * var(--rr-speed)); }
+    .tl.play .tl-dot { animation: rr-pop calc(.4s * var(--rr-speed)) ease-out both; animation-delay: calc((.3s + var(--i, 0) * .45s) * var(--rr-speed)); }
+    .tl.play .tl-q { animation: rr-up calc(.5s * var(--rr-speed)) ease-out both; animation-delay: calc((.5s + var(--n, 4) * .45s) * var(--rr-speed)); }
+    .feedback:not([hidden]) { animation: rr-up calc(.35s * var(--rr-speed)) ease-out both; }
+    .feedback[data-correct="true"]:not([hidden]) { animation: rr-up calc(.35s * var(--rr-speed)) ease-out both, rr-glow calc(1s * var(--rr-speed)) ease-out calc(.2s * var(--rr-speed)); }
+    .s, .ph { transition: background-color calc(.5s * var(--rr-speed)), border-color calc(.5s * var(--rr-speed)); }
+    .choice, .lcard, .chip, .primary, .ghost { transition: background-color .15s, border-color .15s, transform .12s, box-shadow .12s; }
+    .choice:active, .primary:active, .ghost:active, .piece:active { transform: scale(.98); }
+    @media (max-width: 720px) { .tl.play .tl-track::before { transform-origin: center top; animation-name: rr-line-y; } }
+  }
   @media (max-width: 720px) {
     .sheet-body { grid-template-columns: minmax(0, 1fr); }
     .cards, .lgrid { grid-template-columns: minmax(0, 1fr); }
@@ -344,6 +395,7 @@
   var KIND = { official: "Official text", company: "Company text", guide: "Research guide" };
   var KIND_PLURAL = { official: "Official texts", company: "Company texts", guide: "Research guides" };
   var app = document.getElementById("app");
+  try { if (/[?&]rec=1\b/.test(location.search)) document.body.classList.add("rec"); } catch (e) {}
   /* C-012: design-system family (macro = Economy & policy, company = Companies & deals) and shelf code. */
   var SHELF_CODE = { macro: ["M1", "macro"], companies: ["C1", "company"], "tech-industry": ["C2", "company"] };
   var SRC_LABEL = { official: "Official text", company: "Company text", guide: "Our summary of a bank note" };
@@ -559,6 +611,31 @@
     return art;
   }
 
+
+  /* C-012 batch 2: 投行变脸 timeline (doc.timeline). */
+  var STANCE = { tailwind: ["↑", "Tailwind"], headwind: ["↓", "Headwind"], manageable: ["→", "Manageable"], easing: ["↘", "Easing"], neutral: ["·", "Neutral"] };
+  function renderTimeline(l) {
+    var t = l.doc && l.doc.timeline; if (!t || !Array.isArray(t.points) || !t.points.length) return null;
+    var box = el("section", { "class": "tl", "aria-label": "How the view changed over time" });
+    var head = el("div", { "class": "tl-head" });
+    var f = el("span", { "class": "tl-factor" }); add(f, el("small", {}, "Factor"), document.createTextNode(t.factor));
+    var replay = el("button", { "class": "ghost tl-replay", type: "button", "aria-label": "Replay the timeline" }, "Replay");
+    replay.addEventListener("click", function () { box.classList.remove("play"); void box.offsetWidth; box.classList.add("play"); });
+    add(head, f, el("span", { "class": "tl-who" }, t.who || ""), replay);
+    box.style.setProperty("--n", t.points.length);
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { box.classList.add("play"); io.disconnect(); } }); }, { threshold: 0.35 }); setTimeout(function () { io.observe(box); }, 0); } else box.classList.add("play");
+    var ol = el("ol", { "class": "tl-track" });
+    t.points.forEach(function (p, i) {
+      var s = STANCE[p.stance] || STANCE.neutral;
+      var li = el("li", { "class": "tl-pt", "data-stance": p.stance in STANCE ? p.stance : "neutral", style: "--i:" + i });
+      add(li, el("span", { "class": "tl-dot", "aria-hidden": "true" }, s[0]), el("span", { "class": "tl-date" }, p.date), el("span", { "class": "tl-stance" }, s[1]), el("span", { "class": "tl-label" }, p.label), p.figure ? el("span", { "class": "tl-fig" }, p.figure) : null);
+      ol.appendChild(li);
+    });
+    add(box, head, ol);
+    if (t.question) { var q = el("p", { "class": "tl-q" }); add(q, el("b", {}, "Ask: "), document.createTextNode(t.question)); box.appendChild(q); }
+    if (t.zh) box.appendChild(zh(t.zh));
+    return box;
+  }
   function stepHead(n, title, id) { var h = el("h2", { id: id }); add(h, el("span", { "class": "step" }, String(n)), document.createTextNode(title)); return h; }
 
   // Original expressions and answers never enter the shared phrasebook/receipt export.
@@ -733,7 +810,7 @@
     var docText = function () { return [l.doc.headline ? plain(l.doc.headline) : l.doc.title].concat(l.doc.sentences.map(function (s) { return plain(s.text); })).join(" "); };
     var lr = el("div", { "class": "actions", style: "margin-top: 12px" });
     add(lr, listenButton(l.kind === "guide" ? "Listen to the guide" : "Listen to the text", docText, listenStatus), listenStatus);
-    add(s1, stepHead(1, "Read", "h-read"), el("p", { "class": "lead" }, "Read it once at your own pace. Tap a dotted word for its meaning. Today’s six phrases are highlighted."), renderDoc(l), lr);
+    add(s1, stepHead(1, "Read", "h-read"), el("p", { "class": "lead" }, "Read it once at your own pace. Tap a dotted word for its meaning. Today’s six phrases are highlighted."), renderTimeline(l), renderDoc(l), lr);
     app.appendChild(s1);
 
     /* 2 check */
@@ -910,6 +987,8 @@
     document.getElementById("nav-book").setAttribute("aria-current", h === "book" ? "page" : "false");
     if (lesson) { if (isClose(lesson)) renderClose(lesson); else renderLesson(lesson); } else if (h === "private-book" && CLOSE.length) renderPrivateBook(); else if (h === "book") renderBook(); else renderShelf();
     updateBookLink();
+    Array.prototype.forEach.call(app.children, function (n, i) { if (i < 8) { n.classList.add("anim-in"); n.style.setProperty("--i", i); } });
+    Array.prototype.forEach.call(app.querySelectorAll(".lcard"), function (n, i) { n.classList.add("anim-in"); n.style.setProperty("--i", Math.min(i, 10) + 2); });
   }
   if (CLOSE.length) document.querySelector(".nav").appendChild(el("a", { href: "#private-book" }, "Private phrases"));
   var lastHash = null;
