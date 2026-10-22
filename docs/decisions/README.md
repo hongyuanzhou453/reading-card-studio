@@ -25,6 +25,7 @@
 | [D-018](./D-018-library-only-gemini.md) | 只用研报库作来源；完善研报库架构；简单任务交 Gemini（更新 D-011） | accepted | 2026-10-22 |
 | [D-019](./D-019-pilot-first.md) | 先把试验跑通；条款工作暂停 | accepted | 2026-10-22 |
 | [D-020](./D-020-bianlian-scope-ratings.md) | 投行变脸覆盖所有投行与个股；个股评级、目标价课里写、封面不写数字（本系列关闭 P-019） | accepted | 2026-10-22 |
+| [D-021](./D-021-bianlian-logic-flip.md) | 投行变脸以“逻辑转向”为核心（因素由利好变利空或反之），评级/目标价只作佐证；SOP v1.2 | accepted | 2026-10-22 |
 | D-013b | 导读等“我们的转述”属 R0d 派生等级，检查器通过、用户逐篇批准后可公开；研报原文只放 `content/private/`（原文在《外资研报使用方案》§5，随 [D-014](./D-014-research-guides.md) 确认） | accepted | 2026-10-21 |
 
 ## 待用户决定
