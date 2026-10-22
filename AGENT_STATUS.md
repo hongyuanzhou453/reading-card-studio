@@ -4,9 +4,9 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-23 01:00（Asia/Seoul）
+更新时间：2026-10-23 01:09（Asia/Seoul）
 
-当前轮次：R024（前期准备与派工：E-046、E-047、E-050 已验收提交；Codex E-048、E-049、E-051 在跑，E-052 排队）
+当前轮次：R024（前期准备与派工：E-046 至 E-050 已验收提交；Codex E-051（续跑）、E-052 在跑）
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R024 协调
 
@@ -42,9 +42,8 @@
 
 | ID | 任务 | 负责 | 状态 | 下一步 |
 |---|---|---|---|---|
-| E-048 / E-049 | 迁库演练工具（合成数据）；入库流程诊断（只读） | Codex CLI | IN_PROGRESS（10-23 00:49 重跑；上次 23:36 额度用完中断） | Claude 验收 |
-| E-051 | 第 2 期写课备料：德银 · 泡泡玛特（精读定位与取文、时间线节点、表达与填空候选、出题角度） | Codex CLI | IN_PROGRESS（00:56 起） | Claude 验收后写两节课和 6 张卡（你定题后公开） |
-| E-052 | 候选证据包：美团 · 瑞银 · 到店竞争；英伟达 · 伯恩斯坦 · 中国 H200 | Codex CLI | 排队（queue.sh，最多 3 个并行） | Claude 验收，交你定第 3 期 |
+| E-051 | 第 2 期写课备料：德银 · 泡泡玛特（精读定位与取文、时间线节点、表达与填空候选、出题角度） | Codex CLI | IN_PROGRESS（首跑停在取文：第 3 段混入侧栏；01:07 续跑） | Claude 验收后写两节课和 6 张卡（你定题后公开） |
+| E-052 | 候选证据包：美团 · 瑞银 · 到店竞争；英伟达 · 伯恩斯坦 · 中国 H200 | Codex CLI | IN_PROGRESS（01:03 起） | Claude 验收，交你定第 3 期 |
 | 试学分发 | 试学页（deliverables/pilot/）怎么交到同学手里 | 你 | 等你决定 | Claude 把试学页传到外部托管的操作被会话安全检查拦下，未做；由你选择分发方式 |
 | BL-01 | 投行变脸第 1 期：两节课＋6 张卡片（内部样片） | Claude | REVIEW | G-011 质检 → 你批准，封面三选一 |
 | G-013b / G-011 / G-012 | 因素表逐条阅读重做；BL-01 质检；备料对页核查 | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/ |
@@ -53,24 +52,24 @@
 | C-007 | 两篇导读 m04、c02（R0d，私有） | Claude | REVIEW | 等你批准（D-014） |
 | E-022 | 事件导读备料（德银 CPI / 花旗杰克逊霍尔 / 大摩 Salesforce） | Codex CLI | DONE | 等你选组，或交 Claude 按热度选 |
 
-已完成项（E-010、E-012–E-047、E-050、C-005、C-008–C-010、G-002–G-010 等）见 [logs/rounds.md](./logs/rounds.md)。条款工作按 D-019 暂停。
+已完成项（E-010、E-012–E-050、C-005、C-008–C-010、G-002–G-010 等）见 [logs/rounds.md](./logs/rounds.md)；迁库工具 `scripts/library/migrate/`，入库诊断 [E-049](./docs/library/E-049_入库流程诊断/README.md)。条款工作按 D-019 暂停。
 
 ### 当前文件占用
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Codex CLI | E-048 / E-049 | scripts/library/migrate/；tmp/codex_runs/E-048/、E-049/ | Claude 验收后 |
 | Codex CLI | E-051 | close_reading/p-bl02-db-popmart.json 与其 build 文件、db-popmart/lesson_prep.*、tmp/codex_runs/E-051/ | Claude 验收后 |
-| Codex CLI（排队） | E-052 | meituan/、nvda/ 下新增 evidence.*；content/private/reports/（只新增）；tmp/codex_runs/E-052/ | Claude 验收后 |
+| Codex CLI | E-052 | meituan/、nvda/ 下新增 evidence.*；content/private/reports/（只新增）；tmp/codex_runs/E-052/ | Claude 验收后 |
 | Claude | C-012 下一批 | scripts/templates/（回执部分除外）、scripts/build_pilot.cjs | 下一批完成后释放 |
+| 未登记的另一会话（01:08 仍在改） | C-013 动效 v1（工作目录 tmp/codex_runs/C-013/） | scripts/templates/shelf_page.html、pilot_index.html 与重建的 deliverables/，均未提交 | 由该会话自己验收提交；R024 不碰、不提交这些改动 |
 | Gemini | G-011 / G-012 / G-013b | 只写 tmp/gemini/、content/private/library/factor_table_v1/ | 交回后 Claude 验收 |
 
 ## 等你决定
 
-1. BL-01 批准公开、封面三选一。2. 第 2 期定德银 · 泡泡玛特（L3 成立）？腾讯 · 游戏不构成转向，建议改作 T01 误读点课；第 3 期等 E-052。3. 是否允许 A/B/C 类单独成期（D-021）。4. 写课时 Claude 读原文段落会被会话安全检查拦下，弹出确认时请放行。5. 研报库：2026 年 1–3 月研报在不在别处；7 月后图片版用什么识别；全文检索放固态硬盘；房地产、金融按行业主题覆盖。6. 账号名（P-014，水印暂用“读对原文”）、承接方式（P-003）、是否注册商标。7. C-007、E-022、P-004、P-002，见[待用户决定](./docs/decisions/README.md#待用户决定)。8. 试学页的分发方式（见待办表“试学分发”）。
+1. BL-01 批准公开、封面三选一。2. 第 2 期定德银 · 泡泡玛特（L3 成立）？腾讯 · 游戏不构成转向，建议改作 T01 误读点课；第 3 期等 E-052。3. 是否允许 A/B/C 类单独成期（D-021）。4. 写课时 Claude 读原文段落会被会话安全检查拦下，弹出确认时请放行。5. 研报库：2026 年 1–3 月研报在不在别处；7 月后图片版用什么识别、预算多少；全文检索放固态硬盘；房地产、金融按行业主题覆盖；迁库后新盘目录布局与数据库写入授权（E-049）。6. 账号名（P-014，水印暂用“读对原文”）、承接方式（P-003）、是否注册商标。7. C-007、E-022、P-004、P-002，见[待用户决定](./docs/decisions/README.md#待用户决定)。8. 试学页的分发方式（见待办表“试学分发”）。
 
 ## 下一步
 
 1. 你：按试学包邀请 3–5 位同学；把 G-013b、G-011、G-012、G-010 交给 Gemini；回复上面 1–7。
-2. Claude：验收 E-048、E-049、E-051、E-052；E-051 通过后写第 2 期两节课与卡片（私有，等你定题）。
+2. Claude：验收 E-051、E-052；E-051 通过后写第 2 期两节课与卡片（私有，等你定题）。
 3. Codex：跑完队列；之后按你对第 2、5 项的答复派下一批。
