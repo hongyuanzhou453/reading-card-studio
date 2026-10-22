@@ -4,13 +4,13 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 12:40（Asia/Seoul）
+更新时间：2026-10-22 12:50（Asia/Seoul）
 
 当前轮次：R020（先把试验跑通：试学入口与手机检查、“投行变脸”第一期备料、社媒框架讨论稿）
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R017 协调兼 C-010
 
-当前状态：D-019 先跑通试验，条款暂停。系列名“投行变脸”、标题写机构名，第一期“高盛与黄金”（用户选定，见[方案](./docs/社媒课程与试跑方案_2026-10-22.md) §6）。Codex E-030、E-033 进行中；E-032 油价已停。Gemini G-005–G-007 prompt 待转交。迁库等硬盘。
+当前状态：D-019 先跑通试验。“投行变脸”系列 [SOP v1.0](./docs/series/投行变脸/SOP.md) 与[题材库](./docs/series/投行变脸/题材库.md)已建；BL-01 高盛与黄金经 E-033 核实为 B 级（修正，非多次转向）。E-030、E-033 交付待验收；E-034 变脸探测进行中。Gemini G-005–G-007 待转交。迁库等硬盘。
 
 状态文件写入者：Claude R020
 
@@ -55,8 +55,9 @@
 | E-010 | 从课程数据生成小红书卡片和网盘 PDF | Codex | BACKLOG | 等 P-003、P-014–P-017 |
 | C-010 | 半导体组三篇：c03、c04 已公开（D-017），p-c04 精读 3/6/6 内部 | Claude R017 | DONE | 学员区随 P-028 后续工程 |
 | L-07 | 课程使用登记 usage v1（`scripts/library/build_usage.py`） | Claude R019 | DONE | 新课落地后重跑 |
-| E-030 | 试学入口页、手机端检查、可上传静态包（不部署） | Codex CLI | IN_PROGRESS | Claude 验收；之后 E-009 试学 |
-| E-033 / C-011 | “投行变脸”第一期：高盛与黄金——备料（Codex）→ 课与 6 张卡片文案（Claude） | Codex / Claude | IN_PROGRESS | E-032 油价已停 |
+| E-030 | 试学入口页、手机端检查、静态包 | Codex CLI | REVIEW | 沙箱内浏览器未起，Claude 沙箱外复跑 |
+| E-033 / C-011 | 投行变脸 BL-01 高盛与黄金：备料（交付待验收）→ 课与卡片（Claude） | Codex / Claude | REVIEW / 待写 | B 级标题，见题材库 |
+| E-034 | 变脸探测工具 find_flips（SOP S0） | Codex CLI | IN_PROGRESS | Claude 验收 |
 | L-01 | reports.db 迁出 FAT32（整盘复制到固态硬盘） | 用户 + Codex + Claude | BLOCKED | 等用户下周的固态硬盘，约两周 |
 | G-005–G-007 | 全盘校验清单；试学课表与链接检查；英文文案校对（只读） | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/ |
 
@@ -66,8 +67,7 @@ E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [lo
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Codex CLI | E-030 | 新 pilot 模板/脚本、shelf_page.html（最小修复）、deliverables/pilot/、重建页面、tmp/codex_runs/E-030/ | 验收 |
-| Codex CLI | E-033 | content/private/reports/（只新增）、content/private/library/gs_gold_e033.json、tmp/codex_runs/E-033/ | 验收 |
+| Codex CLI | E-034 | scripts/library/find_flips.py、test_find_flips.py、content/private/library/flips_v1/、tmp/codex_runs/E-034/ | 验收 |
 
 ## 等你决定
 
