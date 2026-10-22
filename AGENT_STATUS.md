@@ -66,8 +66,7 @@ E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [lo
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Codex CLI | E-037 | content/private/reports/（只新增）、content/private/series/投行变脸/BL-01/、tmp/codex_runs/E-037/ | 验收 |
-| Codex CLI | E-038 | scripts/library/find_logic_flips.py、test_find_logic_flips.py、content/private/library/logic_flips_v1/、tmp/codex_runs/E-038/ | 验收 |
+| Codex CLI | E-037、E-038 | content/private/reports/（只新增）、series/投行变脸/BL-01/；find_logic_flips.py 及测试、logic_flips_v1/；各自 tmp 目录 | 验收 |
 | Claude R021 | C-012 下一批 | scripts/templates/、build_pilot.cjs、重建页面 | 下一批完成后释放 |
 
 ## 等你决定
