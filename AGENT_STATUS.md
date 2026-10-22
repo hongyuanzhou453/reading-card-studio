@@ -4,9 +4,9 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 19:53（Asia/Seoul）
+更新时间：2026-10-22 22:01（Asia/Seoul）
 
-当前轮次：R023（盘点与派工；E-010、E-041–E-044 已验收；研报库诊断；Codex E-045 目录 v1.1 进行中；Gemini G-011/G-012 待转交）
+当前轮次：R023（盘点与派工；E-010、E-041–E-045 已验收；研报库诊断；Gemini G-013 第 3 步退回，G-013b 待转交）
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R023 协调
 
@@ -43,9 +43,9 @@
 | ID | 任务 | 负责 | 状态 | 下一步 |
 |---|---|---|---|---|
 | BL-01 | 投行变脸第 1 期：导读＋精读（私有）、6 张卡片已出图 | Claude | REVIEW | G-011 质检 → 你批准，封面三选一 |
-| E-045 | 目录 v1.1：可读性分级、发布日期、首页评级与目标价、多版本归并、覆盖报告（L-08） | Codex CLI | IN_PROGRESS（19:51 起） | Claude 验收 |
+| E-045 | 目录 v1.1（L-08）：文字版 23,192、图片版 6,141、很薄 4,767；日期修复 2,892；单股评级覆盖 31.6%、目标价 24.8% | Codex CLI | DONE（R023 验收） | content/private/library/catalog_v1_1/；目标价抽查 8/10，写课前核 |
 | L-09–L-11 | 正文层：图片版识别、页级全文检索、因素—极性表 | Codex / Claude | 待你定 | 见“等你决定”第 5 项 |
-| G-013 | 大规模：覆盖名单＋因素—极性表 v0（用研报库现有大模型摘要，10 个板块） | Gemini（用户转交） | READY | 输出 content/private/library/factor_table_v0/；可中断续跑 |
+| G-013 / G-013b | 覆盖名单与分批已接受（24 家公司＋6 个主题；房地产、金融无达标个股）；因素表 v0 是关键词规则生成，退回；G-013b 逐条阅读重做 | Gemini（用户转交） | G-013b READY | factor_table_v0/ACCEPTANCE.md |
 | G-011 / G-012 | BL-01 课程与卡片质检；备料时间线对页核查（现有 13 个目录） | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/；G-010 巡检也请重跑 |
 | BL-02 / BL-03 | 第 2 期腾讯 · 游戏、第 3 期德银 · 泡泡玛特；第 4 期候选美团到店竞争（瑞银） | Claude | 待定题 | 写课需读原文段落（“等你决定”第 4 项） |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色、回执卡；卡片版式留白 | Claude | 待做 | docs/specs/前端视觉_C-012_2026-10-22.md |
@@ -59,9 +59,9 @@
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Codex CLI | E-045 | scripts/library/build_catalog_v1_1.py、test_build_catalog_v1_1.py、fixtures_v1_1/；content/private/library/catalog_v1_1/；tmp/codex_runs/E-045/ | Claude 验收后 |
+| Codex CLI | — | 无占用 | 待派 |
 | Claude | C-012 下一批 | scripts/templates/、scripts/build_pilot.cjs、重建页面 | 下一批完成后释放 |
-| Gemini | G-011 / G-012 / G-013 | 只写 tmp/gemini/、content/private/library/factor_table_v0/ | 交回后 Claude 验收 |
+| Gemini | G-011 / G-012 / G-013b | 只写 tmp/gemini/、content/private/library/factor_table_v1/ | 交回后 Claude 验收 |
 
 ## 等你决定
 
@@ -69,6 +69,6 @@
 
 ## 下一步
 
-1. 你：把 G-011、G-012、G-010 交给 Gemini；开始找试学同学（E-009）；回复上面 1–5。
+1. 你：把 G-013b（优先）、G-011、G-012、G-010 交给 Gemini；开始找试学同学（E-009）；回复上面 1–5。
 2. Claude：验收 E-045；拟 L-11 覆盖名单（约 40 家公司、10 个主题）；定题后写第 2、3 期。
 3. Codex：E-045 交回后，按你对第 5 项的答复派 L-09 至 L-11。
