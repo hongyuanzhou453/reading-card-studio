@@ -187,6 +187,24 @@
   @media (max-width: 720px) {
     .sheet-body { grid-template-columns: minmax(0, 1fr); }
     .cards, .lgrid { grid-template-columns: minmax(0, 1fr); }
+    /* E-030: readable small text and touch targets on narrow screens. */
+    .nav, .eyebrow, .formula-zh, details summary, .primary, .ghost, .hint,
+    .progress, .chip, .pair-title, .planned, .sheet-band, .company small,
+    .sector, .s .sid, .after, .rating .k, table.changes, table.changes caption,
+    .sheet-foot, .popover, .q-label, .feedback .trap, .card .num, .card .zh,
+    .card .from, .card .watch, .cloze .why, .chunk small, .field label,
+    .model-answer b, .book li .src, .receipt, .foot, .lcard .row,
+    .lcard .phr span, .points b, .answer-line:empty::before { font-size: 14px; }
+    button, select, summary, .nav a, .brand, .primary, .ghost, .checks label {
+      min-width: 40px; min-height: 40px;
+    }
+    .nav a, .brand { display: inline-flex; align-items: center; }
+    .term { display: inline-block; padding: 4px 2px; }
+    .checks label { padding-block: 6px; }
+    .actions > *, .lesson-nav > * { max-width: 100%; overflow-wrap: anywhere; }
+    .sheet-body > *, .rating > * { min-width: 0; overflow-wrap: anywhere; }
+    table.changes th, table.changes td { white-space: normal; overflow-wrap: anywhere; }
+    .receipt { white-space: pre-wrap; overflow-wrap: anywhere; }
   }
 </style></head><body>
 

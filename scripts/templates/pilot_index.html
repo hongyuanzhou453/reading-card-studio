@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Start reading · Read the Research</title>
+  <style>
+    :root {
+      --paper: #f4f2ec;
+      --sheet: #fffefa;
+      --ink: #192a36;
+      --muted: #5f6a72;
+      --line: #d8dbd8;
+      --accent: #a64e30;
+      --focus: #d28b60;
+      --serif: "Iowan Old Style", "Source Serif 4", "Baskerville", Georgia, serif;
+      --sans: "Avenir Next", "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.65 var(--sans); }
+    a { color: inherit; text-underline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .bar { border-bottom: 1px solid var(--ink); }
+    .bar-inner, .wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .bar-inner { padding-block: 14px; }
+    .brand { display: inline-flex; align-items: center; min-height: 40px; font-size: 18px; font-weight: 600; letter-spacing: .08em; text-decoration: none; }
+    .wrap { display: flex; flex-direction: column; gap: 40px; padding-block: 28px 56px; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+    h2 { margin: 0 0 14px; font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+    p { margin: 0; }
+    .lead { max-width: 64ch; color: var(--muted); }
+    details { margin-top: 14px; border-top: 1px solid var(--line); }
+    summary { min-width: 40px; min-height: 44px; padding-block: 10px; cursor: pointer; color: var(--muted); font-size: 14px; }
+    .zh-body { font-size: 14px; line-height: 1.8; padding-bottom: 6px; }
+    .reading-order { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: lessons; }
+    .lesson-link { counter-increment: lessons; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 14px; background: var(--sheet); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 16px; text-decoration: none; min-height: 40px; min-width: 40px; }
+    .lesson-link::before { content: counter(lessons, decimal-leading-zero); grid-row: 1 / 3; font: 22px/1.25 var(--serif); color: var(--accent); }
+    .lesson-link.guide { border-top-color: var(--accent); }
+    .title { font: 600 22px/1.25 var(--serif); }
+    .meta { color: var(--muted); font-size: 14px; }
+    .shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .shelf-link { display: flex; flex-direction: column; gap: 8px; min-width: 40px; min-height: 40px; padding: 16px; border: 1px solid var(--line); border-top: 3px solid var(--ink); background: var(--sheet); text-decoration: none; }
+    .lesson-link:hover, .shelf-link:hover { background: #fffdf6; border-color: var(--muted); }
+    .send-steps { margin: 0; padding-left: 24px; display: grid; gap: 12px; }
+    .privacy { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 14px; }
+    .title, .meta { overflow-wrap: anywhere; }
+    @media (max-width: 720px) { .shelves { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="bar"><div class="bar-inner"><a class="brand" href="#start">Read the Research</a></div></header>
+  <main class="wrap">
+    <section aria-labelledby="pilot-title">
+      <h1 id="pilot-title">Read the text. Check what it says.</h1>
+      <p class="lead">Take about 15 minutes per lesson: read original texts, check common reading mistakes, then read a guide to a real bank report.</p>
+      <details><summary>Need Chinese?</summary><p class="zh-body" lang="zh-CN">每节约 15 分钟。读真实原文，练习辨别常见误读，再读真实投行研报的导读。</p></details>
+    </section>
+    <section id="start" aria-labelledby="start-title">
+      <h2 id="start-title">Start here</h2>
+      <ol class="reading-order">__START_LESSONS__</ol>
+      <details><summary>Need Chinese?</summary><p class="zh-body" lang="zh-CN">按顺序读：官方零售数据、美联储纪要中的基点，再读摩根士丹利的博通研报导读。基点是利率变化的单位：1 个基点等于 0.01 个百分点。</p></details>
+    </section>
+    <section aria-labelledby="shelves-title">
+      <h2 id="shelves-title">Browse the shelves</h2>
+      <div class="shelves">__SHELF_LINKS__</div>
+      <details><summary>Need Chinese?</summary><p class="zh-body" lang="zh-CN">三个书架：宏观与市场、科技与产业、公司与财报。卡片上的课数只计算当前可读课程。</p></details>
+    </section>
+    <section aria-labelledby="receipt-title">
+      <h2 id="receipt-title">How to send your receipt</h2>
+      <ol class="send-steps">
+        <li>Finish a lesson. Tap “Make my receipt”, then “Copy receipt” on the lesson page.</li>
+        <li>Send the receipt to the person who invited you.</li>
+        <li>Have a 5-minute chat about what was clear and what was hard to read.</li>
+      </ol>
+      <p class="privacy">This page collects no personal information. No sign-up is needed.</p>
+      <details><summary>Need Chinese?</summary><p class="zh-body" lang="zh-CN">完成一课后，在课程页生成并复制学习回执，发给邀请你的人，再聊 5 分钟哪些地方读懂了、哪些地方难读。入口页不收集个人信息，无需注册。</p></details>
+    </section>
+    <footer>English reading practice, not investment advice. AI-assisted.</footer>
+  </main>
+</body>
+</html>

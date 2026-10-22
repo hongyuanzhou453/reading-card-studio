@@ -1,0 +1,822 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Macro &amp; Markets Shelf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: one reading column on the product's paper ground. Shelf view = lesson cards in pairs; lesson view = six numbered steps; phrasebook view = saved phrases. */
+  /* Single light theme on purpose: it matches the Read the Research lesson pages. */
+  :root {
+    --paper: #f4f2ec;
+    --sheet: #fffefa;
+    --ink: #192a36;
+    --muted: #5f6a72;
+    --line: #d8dbd8;
+    --accent: #a64e30;
+    --accent-soft: #f3e6dc;
+    --green: #286249;
+    --green-soft: #e8f0ea;
+    --band: #1f3442;
+    --band-ink: #f5f3ee;
+    --hover: #ecebe4;
+    --focus: #d28b60;
+    --mark: #f1dccb;
+    --serif: "Iowan Old Style", "Source Serif 4", "Baskerville", Georgia, serif;
+    --sans: "Avenir Next", "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --doc: "Libre Franklin", "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; text-underline-offset: 3px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  .bar { border-bottom: 1px solid var(--ink); background: var(--paper); }
+  .bar-inner { max-width: 880px; margin: 0 auto; padding-block: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
+  .brand { font-size: 18px; font-weight: 600; letter-spacing: .08em; text-decoration: none; }
+  .nav { display: flex; gap: 16px; font-size: 13px; }
+  .nav a { color: var(--muted); }
+  .nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 40px; }
+  .eyebrow { margin: 0 0 10px; color: var(--muted); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { margin: 0 0 6px; font-size: 20px; font-weight: 500; letter-spacing: -.01em; display: flex; gap: 10px; align-items: baseline; }
+  h2 .step { font-family: var(--serif); color: var(--accent); font-size: 22px; }
+  h3 { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
+  .formula { margin: 0; font-family: var(--serif); font-size: clamp(18px, 2.6vw, 22px); line-height: 1.5; }
+  .formula-zh { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .lead { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 64ch; }
+  .points { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .points li { border-top: 2px solid var(--ink); padding-top: 10px; min-width: 0; }
+  .points b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .points span { font-size: 14px; line-height: 1.6; }
+  details.zh, details.more { margin-top: 14px; border-top: 1px solid var(--line); }
+  details summary { padding: 10px 0; color: var(--muted); font-size: 13px; cursor: pointer; }
+  .zh-body { padding: 0 0 6px; font-size: 14px; line-height: 1.8; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+  .primary { background: var(--ink); color: var(--sheet); border: 1px solid var(--ink); padding: 9px 18px; font-size: 13px; text-decoration: none; display: inline-block; }
+  .primary:hover { background: #2c4352; }
+  .ghost { background: transparent; border: 1px solid var(--ink); padding: 8px 14px; font-size: 13px; text-decoration: none; display: inline-block; }
+  .ghost:hover { background: var(--hover); }
+  .ghost[aria-pressed="true"] { background: var(--ink); color: var(--sheet); }
+  .hint { color: var(--muted); font-size: 12px; }
+
+  /* ---------- shelf ---------- */
+  .progress { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .chip { border: 1px solid var(--line); background: var(--sheet); padding: 6px 12px; font-size: 13px; }
+  .chip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--sheet); }
+  .pair { display: flex; flex-direction: column; gap: 10px; }
+  .pair-title { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .lgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .lcard { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--sheet); border: 1px solid var(--line); border-top: 3px solid var(--ink); text-decoration: none; min-width: 0; }
+  .lcard:hover { background: #fffdf6; border-color: var(--muted); border-top-color: var(--ink); }
+  .lcard.k-guide { border-top-color: var(--accent); }
+  .lcard .row { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .lcard .ltitle { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .lcard .lread { font-size: 14px; color: var(--ink); }
+  .lcard .phr { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lcard .phr span { font-size: 12px; padding: 2px 8px; background: var(--paper); border: 1px solid var(--line); }
+  .status-done { color: var(--green); font-weight: 600; }
+  .empty { padding: 16px; border: 1px dashed var(--muted); color: var(--muted); font-size: 14px; }
+  .planned { font-size: 13px; color: var(--muted); }
+
+  /* ---------- lesson: document ---------- */
+  .sheet { background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(25, 42, 54, .04), 0 12px 30px -18px rgba(25, 42, 54, .35); font-family: var(--doc); font-size: 14px; }
+  .sheet-band { background: var(--band); color: var(--band-ink); padding: 10px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .sheet-body { padding: 18px 18px 8px; display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 18px 24px; }
+  .sheet-body.single { grid-template-columns: minmax(0, 1fr); }
+  .sheet-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  .company { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .company small { font-weight: 500; font-size: 12px; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+  .sector { font-size: 12px; color: var(--muted); }
+  .doc-title { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .note-title { margin: 0 0 10px; font-size: 19px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+  .note-text { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .s { display: block; padding: 6px 8px 6px 10px; border-left: 3px solid transparent; line-height: 1.7; font-size: 15px; }
+  .statement .s { font-family: var(--serif); font-size: 17px; }
+  .s .sid { font-family: var(--doc); font-size: 10px; color: var(--muted); font-weight: 600; margin-right: 6px; letter-spacing: .04em; }
+  .s.is-evidence { background: var(--accent-soft); border-left-color: var(--accent); }
+  .ph { background: linear-gradient(transparent 62%, var(--mark) 62%); }
+  .term { border: 0; padding: 0; background: none; font: inherit; color: inherit; border-bottom: 1px dotted var(--accent); cursor: help; text-align: left; }
+  .term:hover, .term[aria-expanded="true"] { background: var(--accent-soft); }
+  .after { margin: 12px 0 0; padding: 10px 12px; background: var(--paper); font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+  .after b { font-weight: 600; }
+  .side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .rating { border: 2px solid var(--ink); padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; font-variant-numeric: tabular-nums; }
+  .rating .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; align-self: center; line-height: 1.35; }
+  .rating .v { font-weight: 700; text-align: right; }
+  .tbl-wrap { overflow-x: auto; }
+  table.changes { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  table.changes caption { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-bottom: 6px; }
+  table.changes th, table.changes td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  table.changes th:first-child, table.changes td:first-child { text-align: left; }
+  table.changes thead th { font-weight: 600; border-bottom: 1px solid var(--ink); }
+  .sheet-foot { border-top: 1px solid var(--line); padding: 10px 18px 14px; font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .popover { position: absolute; z-index: 5; max-width: min(320px, calc(100vw - 32px)); background: var(--ink); color: var(--band-ink); padding: 10px 12px; font-size: 13px; line-height: 1.55; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .5); }
+  .popover b { display: block; margin-bottom: 2px; }
+  .popover .zh { display: block; margin-top: 4px; opacity: .85; }
+
+  /* ---------- lesson: questions, phrases, sentence, say ---------- */
+  .q { display: flex; flex-direction: column; gap: 10px; padding-block: 18px; border-top: 1px solid var(--line); }
+  .q.first { border-top: 0; padding-top: 4px; }
+  .q-label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .q-prompt { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.45; }
+  .choices { display: flex; flex-direction: column; gap: 7px; }
+  .choice { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border: 1px solid var(--line); background: var(--sheet); font-size: 14px; line-height: 1.6; cursor: pointer; }
+  .choice:hover { background: var(--hover); }
+  .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .choice input { margin: 4px 0 0; accent-color: var(--accent); flex: none; width: 15px; height: 15px; }
+  .feedback { padding: 12px 14px; background: var(--accent-soft); border-left: 3px solid var(--accent); font-size: 14px; line-height: 1.7; }
+  .feedback[data-correct="true"] { background: var(--green-soft); border-left-color: var(--green); }
+  .feedback .trap { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .card { background: var(--sheet); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .card .num { font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .card .phrase { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.25; }
+  .card .mean { font-size: 14px; }
+  .card .zh { color: var(--muted); font-size: 13px; }
+  .card .from { font-size: 12.5px; color: var(--muted); border-left: 2px solid var(--line); padding-left: 8px; }
+  .card .use { font-family: var(--serif); font-size: 16px; font-style: italic; }
+  .card .watch { font-size: 12.5px; }
+  .card .watch b { color: var(--accent); font-weight: 600; }
+  .card .actions { margin-top: auto; padding-top: 6px; }
+  .cloze { background: var(--sheet); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .cloze ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.9; }
+  .cloze select { padding: 2px 6px; border: 1px solid var(--muted); background: var(--paper); font-size: 14px; max-width: 100%; }
+  .cloze select.ok { border-color: var(--green); background: var(--green-soft); }
+  .cloze select.no { border-color: var(--accent); background: var(--accent-soft); }
+  .cloze .why { display: block; font-size: 12.5px; color: var(--accent); line-height: 1.5; }
+  .chunks { display: flex; flex-wrap: wrap; gap: 8px 6px; padding: 16px; background: var(--sheet); border: 1px solid var(--line); }
+  .chunk { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-bottom: 2px solid var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.3; }
+  .chunk small { font-family: var(--sans); font-size: 10.5px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .chunk.num { border-bottom-color: var(--accent); }
+  .notes { margin: 12px 0 0; padding-left: 20px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .build { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .answer-line { min-height: 48px; padding: 10px 12px; border: 1px dashed var(--muted); background: var(--sheet); font-family: var(--serif); font-size: 17px; }
+  .answer-line:empty::before { content: "Tap the pieces in order."; color: var(--muted); font-family: var(--sans); font-size: 13px; }
+  .pieces { display: flex; flex-wrap: wrap; gap: 8px; }
+  .piece { padding: 7px 12px; border: 1px solid var(--ink); background: var(--sheet); font-family: var(--serif); font-size: 16px; }
+  .piece:disabled { opacity: .3; cursor: default; }
+  .meeting { display: flex; flex-direction: column; gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .field textarea { width: 100%; min-height: 62px; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); background: var(--sheet); font-size: 14px; line-height: 1.6; }
+  .model-answer { padding: 14px 16px; background: var(--sheet); border: 1px solid var(--line); font-family: var(--serif); font-size: 16px; line-height: 1.7; }
+  .model-answer p { margin: 0 0 8px; }
+  .model-answer p:last-child { margin: 0; }
+  .model-answer b { font-family: var(--sans); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 8px; }
+  .checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .checks label { display: flex; gap: 8px; align-items: flex-start; }
+  .checks input { margin-top: 5px; accent-color: var(--green); }
+  .book { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .book li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; background: var(--sheet); border: 1px solid var(--line); font-size: 14px; }
+  .book li b { font-family: var(--serif); font-size: 16px; }
+  .book li span { color: var(--muted); }
+  .book li .src { font-size: 12px; }
+  .receipt { width: 100%; min-height: 190px; padding: 12px; border: 1px solid var(--line); background: var(--sheet); font: 12.5px/1.7 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
+  .bg p { margin: 0 0 8px; font-size: 14px; max-width: 64ch; }
+  .lesson-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--ink); padding-top: 16px; }
+  .foot { border-top: 1px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 12px; line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
+  .foot p { margin: 0; }
+
+  .close-passage { margin: 18px 0; padding: 16px; border: 1px solid var(--line); background: var(--sheet); }
+  .close-passage.is-evidence { border-left: 4px solid var(--green); }
+  .original-text, .report-info, .focus, .card { overflow-wrap: anywhere; }
+  .cloze select { max-width: 100%; }
+  @media (max-width: 720px) {
+    .sheet-body { grid-template-columns: minmax(0, 1fr); }
+    .cards, .lgrid { grid-template-columns: minmax(0, 1fr); }
+    /* E-030: readable small text and touch targets on narrow screens. */
+    .nav, .eyebrow, .formula-zh, details summary, .primary, .ghost, .hint,
+    .progress, .chip, .pair-title, .planned, .sheet-band, .company small,
+    .sector, .s .sid, .after, .rating .k, table.changes, table.changes caption,
+    .sheet-foot, .popover, .q-label, .feedback .trap, .card .num, .card .zh,
+    .card .from, .card .watch, .cloze .why, .chunk small, .field label,
+    .model-answer b, .book li .src, .receipt, .foot, .lcard .row,
+    .lcard .phr span, .points b, .answer-line:empty::before { font-size: 14px; }
+    button, select, summary, .nav a, .brand, .primary, .ghost, .checks label {
+      min-width: 40px; min-height: 40px;
+    }
+    .nav a, .brand { display: inline-flex; align-items: center; }
+    .term { display: inline-block; padding: 4px 2px; }
+    .checks label { padding-block: 6px; }
+    .actions > *, .lesson-nav > * { max-width: 100%; overflow-wrap: anywhere; }
+    .sheet-body > *, .rating > * { min-width: 0; overflow-wrap: anywhere; }
+    table.changes th, table.changes td { white-space: normal; overflow-wrap: anywhere; }
+    .receipt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
+</style></head><body>
+
+
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="#shelf">Read the Research</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shelf" id="nav-shelf">All lessons</a>
+      <a href="#book" id="nav-book">My phrasebook</a>
+    </nav>
+  </div>
+</header>
+
+<p class="wrap hint" id="save-status" role="status" hidden></p>
+<main class="wrap" id="app"></main>
+<div class="popover" id="popover" role="tooltip" hidden></div>
+
+<script type="application/json" id="lesson-data">{"schema":"shelf/v1.1-en","meta":{"variant":"public","title":"Macro & Markets Shelf"},"shelf":{"id":"macro","title":"Macro & markets","zh":"宏观与市场","planned":20,"intro":"Each pair puts two original texts on the same event side by side, so you can see who says what.","intro_zh":"每两篇一组：同一件事的两份原文放在一起读，看清是谁在说什么。","next":"Coming next on this shelf: second texts on August inflation, second-quarter GDP and September retail sales, then the October Fed decision and the jobs report.","page_title":"Macro & Markets Shelf"},"trap_names":{"T01":"Slower growth is not a fall","T02":"Percentage points are not percent","T03":"A ratio change is not an amount change","T04":"Year on year, month on month, annualized","T05":"Nominal is not real","T06":"Wrong period or cut-off date","T07":"Basis points are not percent","T08":"A forecast is not a decision","T09":"Whose view is it?","T10":"A risk scenario is not the base case","T11":"The headline is not the conclusion","T12":"Hedging strength flattened","T13":"Beat whose expectations?","T14":"Spending is not GDP contribution","T15":"One indicator is not the whole picture","T16":"Revenue growth is not profit growth","T17":"Attributed to is not proven cause","T18":"A rate move is not an instant change in funding costs","T19":"A multiple change is not an earnings change","T20":"A rating is not a fact"},"lessons":[{"id":"m01-fomc","pair":"Fed decision, 16 Sep 2026","kind":"official","title":"Decided, or expected?","minutes":15,"points":{"read":"Read the Fed’s own statement and separate what it did from what it expects.","learn":"Six phrases: by and to, remain elevated, at a solid pace, owing to, keep pace with, change little.","say":"Tell a classmate what the Fed decided, in three sentences."},"zh_intro":"这一课读美联储 9 月 16 日议息声明的原文：分清它做了什么、预计什么；学 6 个央行声明里常见的表达；最后用三句英文讲给同学听。","doc":{"style":"statement","band":["Official text · public domain","Federal Reserve · FOMC statement"],"title":"Federal Reserve issues FOMC statement","meta":"16 Sep 2026 · approved by a 12–0 vote","sentences":[{"id":"S1","text":"The Committee decided to raise the [[range|target range]] for the [[ffr|federal funds rate]] {{by 1/4 percentage point to 3-3/4 to 4 percent}}, in support of the Federal Reserve's [[dual|dual mandate]]."},{"id":"S2","text":"The Committee is continuing its policy of maintaining [[reserves|ample reserves]] in the banking system."},{"id":"S3","text":"Economic activity is expanding {{at a solid pace}}."},{"id":"S4","text":"While uncertainty {{remains elevated}} {{owing, in part, to}} geopolitical developments, domestic spending has been [[resilient|resilient]]."},{"id":"S5","text":"Productivity growth is strong, and capital investment is robust."},{"id":"S6","text":"Job gains have {{kept pace with}} the workforce, and the unemployment rate has {{changed little}}."},{"id":"S7","text":"Inflation {{remains elevated}}."},{"id":"S8","text":"Today's policy action will support a [[timelier|timelier]] return to the Committee's 2 percent goal."},{"id":"S9","text":"The Committee will deliver price stability."}],"foot":"Source: Federal Reserve, “Federal Reserve issues FOMC statement”, 16 September 2026, federalreserve.gov. Public domain; the Federal Reserve Board is cited as the source. The opening line on the vote and the press contacts are left out."},"terms":{"range":["target range","The band the Fed sets for its main policy rate. After this decision: 3.75% to 4%.","目标区间"],"ffr":["federal funds rate","The overnight rate banks charge each other. It is the Fed’s main policy rate.","联邦基金利率"],"dual":["dual mandate","The Fed’s two goals: maximum employment and stable prices.","双重使命"],"reserves":["ample reserves","Plenty of money that banks hold at the Fed.","充足的准备金"],"resilient":["resilient","Strong even under pressure.","有韧性的"],"timelier":["timelier","Sooner than it would otherwise happen.","更及时的"]},"questions":[{"id":"q1","label":"Question 1","main":"T08","prompt":"The Fed raised rates. Will inflation now return to 2%?","options":["Yes. The Fed has decided that inflation will be back at 2% soon.","The decision is the rate increase. A quicker return to 2% is what the Committee expects.","The Fed raised its policy rate by 25%."],"answer":1,"traps":["T08",null,"T07"],"evidence":["S1","S8"],"feedback":["The Fed decided the rate move. “Will support a timelier return” is its expectation about the effect, not a decision about inflation or a result.","Yes. “Decided to raise” is the action (S1). “Will support” describes the effect the Committee expects (S8).","1/4 percentage point is 0.25 percentage point, or 25 basis points. It is not 25%."]},{"id":"q2","label":"Question 2","main":"T07","prompt":"How did the target range change?","options":["By 1/4 percentage point, to 3.75%–4%.","By 25%, to 3.75%–4%.","By 3-3/4 percentage points, to 4%."],"answer":0,"traps":[null,"T07","lang:by-to"],"evidence":["S1"],"feedback":["Yes. “By” gives the size of the change; “to” gives the new level. “3-3/4 to 4 percent” is a range: 3.75% to 4%.","1/4 percentage point is 0.25 percentage point. A 25% rise would be far bigger.","Read the two “to”s carefully. The first “to” introduces the new level, and “3-3/4 to 4 percent” is the range 3.75%–4%."]},{"id":"q3","label":"Question 3 · a small word","main":null,"prompt":"In S4, “While uncertainty remains elevated…, domestic spending has been resilient.” What does “while” mean here?","options":["although","during the time that","because"],"answer":0,"traps":[null,"lang:while=during","lang:while=because"],"evidence":["S4"],"feedback":["Yes. Here “while” sets up a contrast: uncertainty is high, but spending has held up.","“While” can mean “during”, but here the two halves contrast: high uncertainty against strong spending.","Nothing here gives a reason. The sentence contrasts two facts."]}],"phrases":[{"key":"byto","phrase":"by [size] to [level]","mean":"“By” gives the size of a change; “to” gives where it ends up.","zh":"by 表示变动幅度，to 表示变动后的水平","from":"S1: “by 1/4 percentage point to 3-3/4 to 4 percent”","use":"The bank raised its rate by 0.5 percentage point to 5%.","watch":"Mixing them up changes the meaning: “raised to 0.5%” is a level, not a change."},{"key":"elevated","phrase":"remain elevated","mean":"Stay high.","zh":"仍处于高位","from":"S4 and S7: “remains elevated”","use":"Inflation remains elevated at 3.9%.","watch":"“Elevated” is formal and a bit softer than “high”. It says nothing about direction."},{"key":"pace","phrase":"at a solid pace","mean":"At a good, steady speed.","zh":"以稳健的速度","from":"S3: “expanding at a solid pace”","use":"Hiring grew at a modest pace in the third quarter.","watch":"Use “at” with pace: at a slow, modest, solid or rapid pace."},{"key":"owing","phrase":"owing (in part) to","mean":"(Partly) because of.","zh":"（部分）由于","from":"S4: “owing, in part, to geopolitical developments”","use":"Costs rose, owing in part to higher freight rates.","watch":"Formal. In speech, “partly because of” sounds more natural."},{"key":"keeppace","phrase":"keep pace with","mean":"Grow as fast as something else.","zh":"跟上；与……同步","from":"S6: “Job gains have kept pace with the workforce”","use":"Wages have not kept pace with prices.","watch":"The past form is “kept pace”."},{"key":"little","phrase":"change little","mean":"Barely change.","zh":"变化不大；基本不变","from":"S6: “the unemployment rate has changed little”","use":"The rate has changed little since June.","watch":"“Changed little” means almost no change. “Changed a little” means a small change."}],"cloze":{"title":"Practice: the same phrases in new sentences","items":[{"before":"The bank raised its policy rate","after":"0.5 percentage point.","answer":"by","options":["by","to","remains","pace","at","little"],"why":"“By” gives the size of the change."},{"before":"It cut its rate by 0.25 percentage point","after":"3.5%.","answer":"to","options":["by","to","remains","pace","at","little"],"why":"“To” gives the new level."},{"before":"Inflation","after":"elevated at 4.2%.","answer":"remains","options":["by","to","remains","pace","at","little"],"why":"“Remains elevated” means it is still high."},{"before":"Wage gains have kept","after":"with prices.","answer":"pace","options":["by","to","remains","pace","at","little"],"why":"The phrase is “keep pace with”."},{"before":"The economy is growing","after":"a modest pace.","answer":"at","options":["by","to","remains","pace","at","little"],"why":"Use “at” with pace."},{"before":"Unemployment has changed","after":"this year.","answer":"little","options":["by","to","remains","pace","at","little"],"why":"“Changed little” means it barely moved."}]},"sentence":{"intro":"S1 carries the whole decision. Here it is in pieces.","chunks":[{"t":"The Committee","l":"who"},{"t":"decided to raise","l":"action"},{"t":"the target range for the federal funds rate","l":"what"},{"t":"by 1/4 percentage point","l":"by = how much","n":true},{"t":"to 3-3/4 to 4 percent,","l":"to = new level","n":true},{"t":"in support of the Federal Reserve's dual mandate.","l":"why"}],"notes":["“By” gives the size of the change; “to” gives the new level: raised by 0.25 point to 3.75–4%.","“3-3/4 to 4 percent” is itself a range, so the sentence has two “to”s with different jobs.","“In support of” gives the purpose: the move is meant to help the Fed meet its two goals."],"zh":"句型：谁 + 做了什么 + 对象 + by 幅度 + to 新水平 + 目的。注意两个 to：第一个 to 引出新水平，“3-3/4 to 4 percent” 本身是一个区间（3.75% 到 4%）。"},"build":{"prompt":"Say this in English: 央行把政策利率上调 0.5 个百分点，至 5%。","pieces":["The central bank","raised","its policy rate","by 0.5 percentage point","to 5%."],"order":[3,0,4,2,1],"accept":[[0,1,2,3,4]],"right":"Yes. “By” for the size, “to” for the new level.","wrong":"Not yet. Start with who and the action (The central bank raised its policy rate), then “by” the size, then “to” the new level."},"say":{"lead":"Your classmate missed the news. Tell them what the Fed decided on 16 September 2026 and what it only expects. Use at least two of today’s phrases.","frames":["On 16 September 2026, the Fed raised…","The Fed said the move will…","That is an expectation, not a result, so…"],"answer":["On 16 September 2026, the Fed raised the target range for the federal funds rate by a quarter point to 3.75–4%.","It said the move will support a quicker return to its 2% inflation goal, while inflation remains elevated.","That is an expectation, not an outcome, so I would watch the next inflation data."],"checks":["I used “by” for the size of the change and “to” for the new level.","I marked the expectation with “will” or “said”.","I used at least two of today’s phrases."],"zh":"同学没看新闻：用三句英文告诉他美联储 9 月 16 日决定了什么、只是预计什么。至少用上今天的两个表达。"},"background":{"title":"Optional · background: the decision in one minute","paras":["The Federal Open Market Committee sets the target range for the federal funds rate at eight meetings a year. On 16 September 2026 it raised the range to 3.75%–4%.","The same day, its Summary of Economic Projections showed a median projection of 4.1% for the federal funds rate at the end of 2026. The table notes: “Each participant's projections are based on his or her assessment of appropriate monetary policy.” A projection is not a decision.","The next meeting ends on 28 October 2026."]},"source":{"institution":"Federal Reserve","title":"FOMC statement","published":"2026-09-16","url":"https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm","tier":"R2","evidence":"EV-fomc-20260916-statement"},"traps":["T08","T07"]},{"id":"m02-sep","pair":"Fed decision, 16 Sep 2026","kind":"official","title":"Whose projection is it?","minutes":15,"points":{"read":"Read the notes under the Fed's projections table and find whose numbers they are and which period they cover.","learn":"Six phrases: based on… assessment of, would be expected to, in the absence of, from… to…, at the end of, the median is the middle…","say":"Tell a classmate what the September projections say about rates, in three sentences."},"zh_intro":"这一课读美联储 9 月《经济预测摘要》第 1 表的说明原文：分清这些数字是谁的预测、覆盖哪个期间；学 6 个预测说明里常见的表达；最后用三句英文讲给同学听。","doc":{"style":"statement","band":["Official text · public domain","Federal Reserve · Summary of Economic Projections"],"title":"Summary of Economic Projections, September 2026: Table 1 and its notes","meta":"Released 16 Sep 2026, with the FOMC statement","sentences":[{"id":"S1","text":"Table 1. Economic projections of Federal Reserve Board members and Federal Reserve Bank presidents, under their individual assumptions of projected [[appropriate|appropriate monetary policy]], September 2026"},{"id":"S2","text":"Projections of change in real gross domestic product (GDP) and projections for both measures of inflation are {{percent changes from}} the [[q4|fourth quarter]] of the previous year {{to}} the fourth quarter of the year indicated.","omit_before":true},{"id":"S3","text":"Projections for the unemployment rate are for the average civilian unemployment rate in the fourth quarter of the year indicated.","omit_before":true},{"id":"S4","text":"Each [[participant|participant's]] projections are {{based on his or her assessment of}} appropriate monetary policy."},{"id":"S5","text":"Longer-run projections represent each participant's assessment of the rate to which each variable {{would be expected to}} [[converge|converge]] under appropriate monetary policy and {{in the absence of}} further [[shocks|shocks]] to the economy."},{"id":"S6","text":"The projections for the federal funds rate are the value of the [[midpoint|midpoint]] of the projected appropriate target range for the federal funds rate or the projected appropriate target level for the federal funds rate {{at the end of}} the specified calendar year or over the longer run."},{"id":"S7","text":"Eighteen participants submitted information in conjunction with the September 15–16, 2026, meeting; one of these 18 participants did not submit projections for 2028 and 2029.","omit_before":true},{"id":"S8","text":"For each period, the [[median|median]] {{is the middle projection}} when the projections are arranged from lowest to highest."},{"id":"S9","text":"When the number of projections is even, the median is the average of the two middle projections."}],"side":[["Federal funds rate, end of 2026 (median)","4.1% (June: 3.8%)"],["Federal funds rate, end of 2027 (median)","4.1% (June: 3.6%)"],["PCE inflation, 2026, Q4 to Q4 (median)","3.7% (June: 3.6%)"],["Unemployment rate, Q4 2026 (median)","4.1% (June: 4.3%)"]],"foot":"Source: Federal Reserve, Summary of Economic Projections, Table 1 and notes, 16 September 2026, federalreserve.gov. Public domain; the Federal Reserve Board is cited as the source. S1 is the table title; the table itself and the notes on core inflation and the June meeting are left out. Key figures are medians from Table 1."},"terms":{"appropriate":["appropriate monetary policy","The policy path that each participant thinks is right. It is that person's own view, not a decision.","（各人认为）适当的货币政策"],"q4":["fourth quarter","October to December. Growth “from the fourth quarter of the previous year” compares the last three months of one year with the same months a year earlier.","第四季度"],"participant":["participants","The people at the FOMC meeting: Board members and Reserve Bank presidents. All of them submit projections; not all of them vote.","（会议）参与者"],"converge":["converge","Move toward one level and settle there.","收敛、趋于"],"shocks":["shocks","Sudden events that hit the economy, such as a jump in oil prices.","冲击"],"midpoint":["midpoint","The middle of a range. The midpoint of 4.00–4.25% is 4.125%.","区间中点"],"median":["median","The middle value when all the values are put in order.","中位数"]},"questions":[{"id":"q1","label":"Question 1","main":"T09","prompt":"Table 1 shows “economic projections of Federal Reserve Board members and Federal Reserve Bank presidents” (S1). Whose numbers are these?","options":["The Committee's agreed plan for interest rates over the next three years.","Each participant's own projection, based on his or her view of the right policy.","The Federal Reserve staff's official forecast for the economy."],"answer":1,"traps":["T08",null,"T09"],"evidence":["S1","S4"],"feedback":["S4 says each participant's projections rest on his or her own assessment. A projection is not a decision: the Committee's decision is in the statement.","Yes. S1 names the people, and S4 says each projection is based on that person's own assessment of appropriate policy.","S1 names Board members and Reserve Bank presidents. These are their projections, not a staff forecast."]},{"id":"q2","label":"Question 2","main":"T06","prompt":"The median projection for PCE inflation in 2026 is 3.7%. Which period does that number cover (S2)?","options":["Average inflation over the whole of 2026, compared with the whole of 2025.","The change from the fourth quarter of 2025 to the fourth quarter of 2026.","Inflation in September 2026, the month of the meeting."],"answer":1,"traps":["T06",null,"T08"],"evidence":["S2"],"feedback":["S2 says the inflation projections run from the fourth quarter of the previous year to the fourth quarter of the year indicated. That is not a yearly average.","Yes. S2: from the fourth quarter of the previous year (2025) to the fourth quarter of the year indicated (2026).","3.7% is a projection for the rest of the year, not a figure that has already been measured. S2 gives the period: fourth quarter to fourth quarter."]},{"id":"q3","label":"Question 3","main":null,"prompt":"S5: longer-run projections show where each variable “would be expected to converge … in the absence of further shocks”. What does “in the absence of” mean here?","options":["If no further shocks hit the economy.","Because there were no shocks this year.","Even when new shocks hit the economy."],"answer":0,"traps":[null,"T08","lang:in-the-absence-of=even-with"],"evidence":["S5"],"feedback":["Yes. “In the absence of” sets a condition: the projection assumes there are no further shocks.","S5 states a condition for the future, not a fact about this year. Read “in the absence of” as “if there is no…”.","It means the opposite: the projection assumes no further shocks."]}],"phrases":[{"key":"basedon","phrase":"based on [someone's] assessment of","mean":"Says the number comes from a person's own judgment.","zh":"基于（某人）对……的判断","from":"S4: “based on his or her assessment of appropriate monetary policy”","use":"Our forecast is based on our assessment of demand in China.","watch":"The assessment belongs to someone. Before you quote the number, ask whose judgment it is."},{"key":"expected","phrase":"would be expected to","mean":"A careful way to say what should happen if the assumptions hold.","zh":"（在假设成立时）预计会","from":"S5: “would be expected to converge”","use":"Prices would be expected to stabilize once supply recovers.","watch":"Official texts hedge like this. Research notes say the same thing more often with “we expect” or “is likely to”. Keep the hedge when you retell it."},{"key":"absence","phrase":"in the absence of","mean":"If there is no…; without….","zh":"在没有……的情况下","from":"S5: “in the absence of further shocks to the economy”","use":"In the absence of new tariffs, costs should ease next year.","watch":"It sets a condition. Do not read it as “because there was no…”."},{"key":"fromto","phrase":"percent changes from [start] to [end]","mean":"Growth measured from the first period to the second.","zh":"从……到……的百分比变化","from":"S2: “percent changes from the fourth quarter of the previous year to the fourth quarter of the year indicated”","use":"Prices rose 3% from the fourth quarter of 2025 to the fourth quarter of 2026.","watch":"Here “from” is the start and “to” is the end, in time order. Research notes often put the new number first: “to $42 from $45”."},{"key":"endof","phrase":"at the end of [period]","mean":"The level on the last day of the period.","zh":"在……末","from":"S6: “at the end of the specified calendar year”","use":"The rate stood at 4.1% at the end of the year.","watch":"A year-end level is not the average for the year."},{"key":"median","phrase":"the median is the middle [value]","mean":"Put all the values in order: the median is the one in the middle.","zh":"中位数是排在中间的那个值","from":"S8: “the median is the middle projection”","use":"The median forecast is 2.1%, but the forecasts range from 1.5% to 2.8%.","watch":"The median is not the average, and it is not what everyone thinks."}],"cloze":{"title":"Practice: the same phrases in new sentences","items":[{"before":"The forecast is","after":"our assessment of demand.","answer":"based on","why":"“Based on … assessment of” says whose judgment the number comes from.","options":["based on","expected","absence","from","end","median"]},{"before":"Prices would be","after":"to stabilize next year.","answer":"expected","why":"“Would be expected to” is a careful forecast, weaker than “will”.","options":["based on","expected","absence","from","end","median"]},{"before":"In the","after":"of new shocks, growth should hold up.","answer":"absence","why":"“In the absence of” sets a condition: if there are no new shocks.","options":["based on","expected","absence","from","end","median"]},{"before":"Output grew 2%","after":"the fourth quarter of 2025 to the fourth quarter of 2026.","answer":"from","why":"“From … to …” gives the start and the end of the period.","options":["based on","expected","absence","from","end","median"]},{"before":"The rate stood at 4% at the","after":"of the year.","answer":"end","why":"“At the end of” means the level on the last day, not the average.","options":["based on","expected","absence","from","end","median"]},{"before":"The","after":"forecast is the middle one when all the forecasts are put in order.","answer":"median","why":"The median is the middle value, not the average.","options":["based on","expected","absence","from","end","median"]}]},"sentence":{"intro":"S6 is long because it covers two cases: a target range and a target level. Here it is in pieces.","chunks":[{"t":"The projections for the federal funds rate","l":"subject"},{"t":"are the value of the midpoint","l":"verb + what"},{"t":"of the projected appropriate target range for the federal funds rate","l":"case 1: a range","n":true},{"t":"or the projected appropriate target level for the federal funds rate","l":"case 2: one level","n":true},{"t":"at the end of the specified calendar year","l":"when"},{"t":"or over the longer run.","l":"or: the longer run"}],"notes":["Read “the midpoint” first: one number stands for a whole range.","“Projected appropriate” means each participant's own idea of the right rate, not a decision.","“At the end of the year” is a level on one date, not an average."],"zh":"这句是说：联邦基金利率的预测值，是每位参与者认为合适的目标区间的中点（或目标水平），时点是每年年末或更长期。所以 2026 年的中位数 4.1%，代表年末的区间中点，例如 4.00%–4.25% 的中点约为 4.1%。"},"build":{"prompt":"Say this in English: 这些预测是从上一年第四季度到当年第四季度的百分比变化。","pieces":["These projections are","percent changes","from the fourth quarter","of the previous year","to the fourth quarter","of the year indicated."],"order":[4,0,3,1,5,2],"accept":[[0,1,2,3,4,5]],"right":"Yes. “From” gives the start of the period and “to” gives the end.","wrong":"Not yet. Start with the subject and verb, then “percent changes”, then the start (from…) and the end (to…)."},"say":{"lead":"A classmate asks what the Fed's September projections say about interest rates. Answer in three sentences. Use at least two of today's phrases.","frames":["In the September projections, the median…","These numbers are…","The median is only…"],"answer":["In the September 2026 projections, the median participant put the federal funds rate at 4.1% at the end of 2026, up from 3.8% in June.","These numbers are based on each participant's own assessment of appropriate policy, so they are projections, not decisions.","The median is only the middle of eighteen projections, so some participants expect a higher rate and some a lower one."],"checks":["I said whose projections they are.","I used “at the end of” for the year-end level.","I kept it a projection, not a decision."],"zh":"参考说法：9 月的预测中，参与者的中位数认为 2026 年末联邦基金利率在 4.1%，高于 6 月的 3.8%；这些数字基于每位参与者自己对适当政策的判断，是预测而不是决定；中位数只是 18 个预测里中间的那个，有人预计更高，有人预计更低。"},"background":{"title":"Optional · background: the projections and the dot plot","paras":["Four times a year, at the March, June, September and December meetings, each FOMC participant submits projections for growth, unemployment, inflation and the federal funds rate. The Fed publishes them as the Summary of Economic Projections.","The rate projections are also drawn as a chart of dots, one dot per participant. News reports usually quote the median. All participants submit projections, including those who do not vote that year."]},"source":{"institution":"Federal Reserve","title":"Summary of Economic Projections, Table 1 and notes, September 2026","published":"2026-09-16","url":"https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm","tier":"R2","evidence":"EV-fomc-20260916-sep"},"traps":["T09","T06","T08"]},{"id":"m03-retail","pair":"US retail sales, September 2026","kind":"official","title":"Sales still rising?","minutes":15,"points":{"read":"Read a government data release and find the level, the change and the base period.","learn":"Six phrases: adjusted for… but not for…, up X percent from, the previous month, revised from… to…, plus or minus, advance estimate.","say":"Explain the September sales numbers to an interviewer, in three sentences."},"zh_intro":"这一课读美国人口普查局的零售数据原文：找到总量、变化和比较基期；学 6 个统计发布里常见的表达和数字读法；最后用三句英文向面试官解释这组数据。","doc":{"style":"statement","band":["Official text · public domain","U.S. Census Bureau · release CB26-165"],"title":"Advance Monthly Sales for Retail and Food Services, September 2026","meta":"Released 15 Oct 2026, 8:30 a.m. EDT","sentences":[{"id":"S1","text":"[[advance|Advance estimates]] of U.S. retail and food services sales for September 2026, {{adjusted for}} [[seasonal|seasonal variation]] and holiday and [[tradingday|trading-day differences]], {{but not for}} price changes, were $745.0 billion, {{up 0.8 percent}} ([[pm|±0.4 percent]]) {{from the previous month}}, and up 6.3 percent (±0.5 percent) from September 2025."},{"id":"S2","text":"Total sales for the July 2026 through September 2026 period were up 5.5 percent (±0.5 percent) from {{the same period a year ago}}."},{"id":"S3","text":"The July 2026 to August 2026 percent change was {{revised from}} up 1.1 percent (±0.4 percent) {{to}} up 1.3 percent (±0.1 percent)."}],"foot":"Source: U.S. Census Bureau, Advance Monthly Sales for Retail and Food Services, September 2026 (CB26-165), released 15 October 2026. A work of the U.S. government, not protected by U.S. copyright; the Census Bureau is cited as the source."},"terms":{"advance":["advance estimates","Early estimates, published before all the data are in. They can be revised.","初步估计"],"seasonal":["seasonal variation","Regular ups and downs in every year, such as holiday shopping. Adjusting for it makes months comparable.","季节性波动"],"tradingday":["trading-day differences","Months have different numbers of shopping days. The figures adjust for this.","交易日差异"],"pm":["±0.4 percent","Read it as “plus or minus 0.4 percent”: the margin of error around the estimate.","正负 0.4%，误差范围"]},"questions":[{"id":"q1","label":"Question 1","main":"T01","prompt":"US retail sales grew 1.3% in August and 0.8% in September, each compared with the previous month. Did sales fall in September?","options":["Yes. Sales fell in September, because growth dropped from 1.3% to 0.8%.","No. Sales rose again in September, just by less than in August.","Shoppers bought 0.8% more goods in September than in August."],"answer":1,"traps":["T01",null,"T05"],"evidence":["S1","S3"],"feedback":["1.3% and 0.8% are growth rates. Both are above zero, so sales rose in both months, more slowly in September.","Yes. Growth slowed, but the level of sales still went up. These are dollar values, not adjusted for price changes.","The figures are in dollars and not adjusted for price changes. If prices rose, the amount of goods grew by less than 0.8%."]},{"id":"q2","label":"Question 2","main":"T04","prompt":"In S1, what does “up 6.3 percent (±0.5 percent) from September 2025” compare?","options":["September 2026 with September 2025: a year-on-year change.","September 2026 with August 2026.","July–September 2026 with July–September 2025."],"answer":0,"traps":[null,"T04","T04"],"evidence":["S1"],"feedback":["Yes. “From September 2025” names the base period: one year earlier.","That comparison is “from the previous month”: up 0.8 percent.","That is S2: July–September 2026 against the same period a year ago, up 5.5 percent."]},{"id":"q3","label":"Question 3 · a small phrase","main":"T05","prompt":"“…adjusted for seasonal variation… but not for price changes” means the figures…","options":["still include the effect of price changes.","show that prices did not change.","have had price changes removed."],"answer":0,"traps":[null,"lang:not-for=no-change","T05"],"evidence":["S1"],"feedback":["Yes. “But not for” names what was not adjusted. Part of any rise can come from higher prices.","The sentence is about how the figures were adjusted, not about whether prices moved.","That would be “adjusted for price changes”. Here it says the opposite: but not for price changes."]}],"phrases":[{"key":"adjfor","phrase":"adjusted for…, but not for…","mean":"Says which effects were taken out of the numbers, and which were not.","zh":"经过……调整，但未经……调整","from":"S1: “adjusted for seasonal variation… but not for price changes”","use":"The data are adjusted for seasonal effects but not for inflation.","watch":"Read the “but not for” part. It tells you what is still in the numbers."},{"key":"upfrom","phrase":"up X percent from…","mean":"A short way to say “X percent higher than…”.","zh":"比……增长 X%","from":"S1: “up 0.8 percent… from the previous month”","use":"Exports were up 3 percent from a year earlier.","watch":"After a comma, no new verb is needed: “…were $745.0 billion, up 0.8 percent from the previous month.”"},{"key":"timeref","phrase":"the previous month / a year ago","mean":"Names the base period of a comparison.","zh":"上月 / 去年同期（比较基期）","from":"S1: “from the previous month”; S2: “from the same period a year ago”","use":"Sales were up 2% from the previous month and 5% from a year ago.","watch":"Always check the base period. Month-on-month and year-on-year numbers can tell different stories."},{"key":"revised","phrase":"revised from [old] to [new]","mean":"An earlier figure has been changed.","zh":"从……修正为……","from":"S3: “revised from up 1.1 percent… to up 1.3 percent”","use":"Second-quarter growth was revised from 2.1% to 2.4%.","watch":"Here the old number comes first. Research notes also write “to [new] from [old]”. Follow the prepositions, not the order."},{"key":"plusminus","phrase":"± (plus or minus)","mean":"The margin of error around an estimate.","zh":"正负（误差范围）","from":"S1: “up 0.8 percent (±0.4 percent)”","use":"Say it aloud: “up zero point eight percent, plus or minus zero point four percent”.","watch":"Read $745.0 billion as “seven hundred forty-five billion dollars”."},{"key":"advance","phrase":"advance estimate","mean":"An early estimate that may be revised.","zh":"初步估计","from":"S1: “Advance estimates of U.S. retail and food services sales”","use":"The advance estimate showed growth of 1.1%.","watch":"“Advance” here means early. It has nothing to do with progress."}],"cloze":{"title":"Practice: the same phrases in new sentences","items":[{"before":"Sales were","after":"1.2% from the previous month.","answer":"up","options":["up","adjusted","not","revised","previous","plus or minus"],"why":"“Up 1.2% from…” means 1.2% higher than."},{"before":"The figures are","after":"for seasonal variation.","answer":"adjusted","options":["up","adjusted","not","revised","previous","plus or minus"],"why":"“Adjusted for” names what was taken out."},{"before":"They are adjusted for seasonal variation but","after":"for price changes.","answer":"not","options":["up","adjusted","not","revised","previous","plus or minus"],"why":"“But not for” names what is still in the numbers."},{"before":"August growth was","after":"from 0.4% to 0.6%.","answer":"revised","options":["up","adjusted","not","revised","previous","plus or minus"],"why":"An earlier figure that changed was revised."},{"before":"Sales rose 1.1% from the","after":"month.","answer":"previous","options":["up","adjusted","not","revised","previous","plus or minus"],"why":"“The previous month” is the month before."},{"before":"The margin of error is","after":"0.4 percentage point.","answer":"plus or minus","options":["up","adjusted","not","revised","previous","plus or minus"],"why":"± is read “plus or minus”."}]},"sentence":{"intro":"S1 is long because everything before the verb is the subject. Here it is in pieces.","chunks":[{"t":"Advance estimates of U.S. retail and food services sales for September 2026,","l":"subject"},{"t":"adjusted for seasonal variation and holiday and trading-day differences,","l":"what was adjusted"},{"t":"but not for price changes,","l":"what was not"},{"t":"were $745.0 billion,","l":"verb + level"},{"t":"up 0.8 percent (±0.4 percent) from the previous month,","l":"change 1","n":true},{"t":"and up 6.3 percent (±0.5 percent) from September 2025.","l":"change 2","n":true}],"notes":["Everything before “were” is the subject. On a first read, skip the two “adjusted” phrases and find “were $745.0 billion”.","After the level, “up… from…” adds two changes without a new verb.","Each change names its base period: the previous month, and September 2025."],"zh":"主语很长：were 之前都是主语。第一遍读可以先跳过两个 adjusted 短语，找到 were $745.0 billion。后面用 “up … from …” 补充两个变化，不需要再出现动词；每个变化都写明了比较基期。"},"build":{"prompt":"Say this in English: 9 月销售额比上月增长 0.8%，比去年同期增长 6.3%。","pieces":["Sales in September were","up 0.8%","from the previous month","and up 6.3%","from a year earlier."],"order":[3,0,4,1,2],"accept":[[0,1,2,3,4]],"right":"Yes. Each “up” comes with its own base period.","wrong":"Not yet. Start with the subject and verb (Sales in September were), then each change with its base period."},"say":{"lead":"An interviewer asks what happened to US retail sales in September 2026. Answer in three sentences.","frames":["The Census Bureau's advance estimate shows…","Growth slowed from August, but…","These figures are not adjusted for price changes, so…"],"answer":["According to the Census Bureau's advance estimate, US retail sales in September 2026 were up 0.8 percent from the previous month, after a revised 1.3% rise in August.","Growth slowed, but sales still increased.","Because the figures are not adjusted for price changes, I would check inflation before saying people bought more goods."],"checks":["I named the base period for each change.","I said the figures are not adjusted for price changes.","I said it is an advance estimate."],"zh":"面试官问：美国 9 月零售发生了什么？用三句英文回答。"},"background":{"title":"Optional · background: why the first estimate can change","paras":["The Census Bureau publishes this advance estimate about two weeks after the month ends. Later releases can revise it: in this release, August growth was revised from 1.1% to 1.3%.","The next release is due on 17 November 2026."]},"source":{"institution":"U.S. Census Bureau","title":"Advance Monthly Sales for Retail and Food Services, September 2026 (CB26-165)","published":"2026-10-15","url":"https://www.census.gov/retail/marts/www/marts_current.pdf","tier":"R2","evidence":"EV-census-marts-202609"},"traps":["T01","T04","T05"]},{"id":"m05-mpr-inflation","pair":"Monetary Policy Report, July 2026","kind":"official","title":"Which twelve months?","minutes":15,"points":{"read":"Read the inflation figures with their measure and twelve-month period.","learn":"Use six expressions for price changes, dates and comparisons.","say":"Explain the figures to a classmate in three sentences."},"zh_intro":"先找出 4.1% 和 3.4% 各是什么指标，再圈出共同期间。本课沿用第 01 期选段 A；这是 2026 年 7 月报告的历史材料，不是当前数据。","doc":{"style":"statement","band":["Official text · public domain","Federal Reserve · Monetary Policy Report"],"title":"Inflation: the measure and the period","meta":"10 Jul 2026 · Summary, Inflation · historical reading","sentences":[{"id":"S1","text":"Measures of consumer price changes began {{trending up}} last year and then stepped up further this spring."},{"id":"S2","text":"Over the 12 months {{ending in}} May, the price index for total [[pce|personal consumption expenditures (PCE)]] rose 4.1 percent."},{"id":"S3","text":"[[core|Core PCE]] prices—which exclude [[volatile|often-volatile]] food and energy prices and are {{generally considered}} {{a better guide to}} future inflation developments—rose 3.4 percent."},{"id":"S4","text":"Both measures were notably above their {{year-earlier readings}}."}],"side":[["Total PCE prices, 12 months ending May 2026","+4.1%"],["Core PCE prices, 12 months ending May 2026","+3.4%"]],"foot":"Source: Federal Reserve Board, Monetary Policy Report, 10 July 2026, Summary, Inflation, first four sentences; federalreserve.gov. Public domain. The rest of the paragraph is left out. Teaching notes and practice sentences are independently written."},"terms":{"pce":["personal consumption expenditures (PCE)","Spending on goods and services for people. The PCE price index measures changes in the prices of that spending.","个人消费支出；本句用其价格指数衡量价格变化"],"core":["Core PCE","The PCE price measure that leaves out food and energy prices.","核心 PCE，剔除食品和能源价格"],"volatile":["often-volatile","Often changing sharply, up or down.","经常大幅波动的"]},"questions":[{"id":"q1","label":"Question 1","main":"T06","prompt":"In the July 2026 report, what does the 4.1% figure in S2 measure?","options":["Total PCE price growth in May 2026 alone.","Total PCE price growth over the 12 months ending in May 2026.","Core PCE price growth over the 12 months ending in May 2026."],"answer":1,"traps":["T06",null,"lang:total-pce=core-pce"],"evidence":["S2","S3"],"feedback":["You read a twelve-month change as a one-month change. S2 says “Over the 12 months ending in May”.","Yes. S2 gives total PCE, a rise of 4.1 percent, and a twelve-month period ending in May 2026.","You switched the measure. S2 gives total PCE at 4.1 percent; S3 gives core PCE at 3.4 percent."]},{"id":"q2","label":"Question 2","main":"T08","prompt":"Which statement do S3 and S4 support?","options":["The next Fed rate increase is already certain.","Core PCE includes the same items as total PCE.","Both inflation readings were above their year-earlier readings."],"answer":2,"traps":["T08","lang:core-pce=total-pce",null],"evidence":["S3","S4"],"feedback":["You turned inflation data into a certain policy decision. S3 and S4 give price information, with no next-meeting decision.","You removed the difference between the measures. S3 says core PCE leaves out food and energy prices.","Yes. S4 says both readings were above their year-earlier readings; S3 explains what core PCE leaves out."]},{"id":"q3","label":"Question 3 · a small word","main":null,"prompt":"What does “Both” in S4 refer to?","options":["The total PCE and core PCE price measures.","Food prices and energy prices within core PCE.","The two periods: last year and this spring."],"answer":0,"traps":[null,"lang:both=food-and-energy","lang:both=time-periods"],"evidence":["S2","S3","S4"],"feedback":["Yes. “Both measures” points back to total PCE in S2 and core PCE in S3.","You read the excluded items as the two measures. S3 leaves food and energy out; S4 refers to total and core PCE.","You read two time periods as two measures. S4 says “Both measures”, referring to the indicators in S2 and S3."]}],"phrases":[{"key":"trendup","phrase":"trending up","cat":"Numbers and change","mean":"Moving higher over time.","zh":"呈上升趋势","from":"S1: “began trending up last year”","use":"Costs are trending up as demand grows.","watch":"A trend describes a direction over time, not one single rise."},{"key":"ending","phrase":"ending in","cat":"Numbers and change","mean":"Names the last month or year of a period.","zh":"截至；以某月或某年为终点","from":"S2: “Over the 12 months ending in May”","use":"The survey covers the six months ending in June.","watch":"The named month is the end of the whole period, not the only month measured."},{"key":"corepce","phrase":"Core PCE","cat":"Domain terms","mean":"A price measure that leaves out food and energy.","zh":"核心个人消费支出价格指标","from":"S3: “Core PCE prices”","use":"Core PCE leaves out food and energy prices.","watch":"Do not replace a total PCE figure with a core PCE figure."},{"key":"considered","phrase":"generally considered","cat":"Judgment and certainty","mean":"Usually seen or judged in this way.","zh":"通常被认为","from":"S3: “are generally considered a better guide”","use":"A longer sample is generally considered more useful.","watch":"This reports a common judgment; it does not mean everyone agrees."},{"key":"guide","phrase":"a better guide to","cat":"Comparisons and expectations","mean":"More useful for understanding or judging something.","zh":"对判断某事更有参考作用","from":"S3: “a better guide to future inflation developments”","use":"Several months of data may be a better guide to the trend.","watch":"A guide helps a judgment; it does not promise a future result."},{"key":"earlier","phrase":"year-earlier readings","cat":"Comparisons and expectations","mean":"The values of the same measure one year before.","zh":"上年同期的指标读数","from":"S4: “above their year-earlier readings”","use":"Compare this month's readings with their year-earlier readings.","watch":"Compare the same measure and period; an inflation reading is not a price level."}],"cloze":{"title":"Practice: the same expressions in new sentences","items":[{"before":"Sales are rising steadily; they are","after":".","answer":"trending up","options":["trending down","trending up","flat"],"why":"“Trending up” describes a rise. “Trending down” describes a fall. “Flat” means no change."},{"before":"Exports rose 5% over the six months","after":"June.","answer":"ending in","options":["starting in","during","ending in"],"why":"“Ending in” names the last month. “Starting in” names the first month. “During June” describes June alone and does not complete “the six months”."},{"before":"Because it leaves out food and energy,","after":"moves less from month to month.","answer":"Core PCE","options":["Total PCE","Core PCE","the policy rate"],"why":"“Core PCE” leaves out food and energy. “Total PCE” includes those items. “The policy rate” is an interest rate, not a price measure."},{"before":"A three-month average is","after":"more useful than a single month.","answer":"generally considered","options":["never considered","not considered","generally considered"],"why":"“Generally considered” reports a usual judgment. “Never considered” denies that judgment entirely. “Not considered” also denies it."},{"before":"Several months of data are","after":"the trend than one month.","answer":"a better guide to","options":["the cause of","a better guide to","a result of"],"why":"“A better guide to” means more useful for judging. “The cause of” claims the data create the trend. “A result of” describes an effect, not a useful guide."},{"before":"This year's inflation rates were above their","after":".","answer":"year-earlier readings","options":["next-year forecasts","monthly changes","year-earlier readings"],"why":"“Year-earlier readings” are the earlier values. “Next-year forecasts” are future estimates. “Monthly changes” describe a different comparison period."}]},"sentence":{"intro":"S3 puts an explanation between two dashes. Find the main statement first.","chunks":[{"t":"Core PCE","l":"measure"},{"t":"prices—which exclude","l":"start of added explanation","n":true},{"t":"often-volatile food and energy prices","l":"what is left out","n":true},{"t":"and are generally considered","l":"common judgment","n":true},{"t":"a better guide to future inflation developments—rose","l":"end of explanation + main verb"},{"t":"3.4 percent.","l":"size of the rise"}],"notes":["The main statement is “Core PCE prices … rose 3.4 percent”.","The words between the dashes explain the measure and why it is used.","The twelve-month period comes from S2; 3.4 percent is not a one-month change."],"zh":"先越过两条破折号，读出主干：核心 PCE 价格上涨 3.4%。中间补充剔除哪些项目，以及它为何常被用于判断后续通胀。期间沿用 S2 的截至 2026 年 5 月的 12 个月；不要拆成 5 月单月数据。"},"build":{"prompt":"Say this in English: 在截至六月的六个月里，成本一直呈上升趋势。","pieces":["Over the six months","ending in June,","costs","have been","trending up."],"order":[3,0,4,2,1],"accept":[[0,1,2,3,4]],"right":"Yes. “Ending in June” closes the period; “trending up” gives the direction.","wrong":"Keep “Over the six months ending in June” together, then add “costs have been trending up”."},"say":{"lead":"Explain the July 2026 report’s inflation figures to a classmate in three sentences. Use at least two expressions from this lesson.","frames":["The July 2026 report said total PCE prices…","Core PCE prices…","These figures cover…"],"answer":["The July 2026 report said total PCE prices rose 4.1 percent over the 12 months ending in May 2026.","Core PCE prices, which leave out food and energy, rose 3.4 percent over the same period.","These figures cover twelve months, so they do not show a rise of 4.1 percent in May alone."],"checks":["I named the measure beside each figure.","I used “ending in” to name the last month of the full period.","I used at least two expressions from this lesson."],"zh":"对同学说三句：第一句交代报告时间、整体指标和期间；第二句解释核心指标；第三句划出边界，说明这不是 5 月单月涨幅。先自己写，再看参考。"},"background":{"title":"Optional · background: rates and price levels","paras":["A price index tracks a price level. Its percentage change measures how fast that level changes over a stated period.","Total PCE and core PCE use different sets of prices. The report’s core measure leaves out food and energy, so keep the two labels beside their figures.","This is a historical reading from the July 2026 report. Its May figures are not October 2026 data."],"zh":"价格水平和价格变化率不是一回事。第 01 期的迁移题也在练这个区别：只要通胀仍为正，即使上涨速度减慢，价格水平仍可继续上升。"},"source":{"institution":"Federal Reserve","title":"Monetary Policy Report, July 2026: Summary","published":"2026-07-10","url":"https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-summary.htm","tier":"R2","evidence":"EV-fomc-202607-mpr"},"traps":["T06","T08"]},{"id":"m06-mpr-financial","pair":"Monetary Policy Report, July 2026","kind":"official","title":"Available to whom?","minutes":15,"points":{"read":"Read the overall credit statement and keep its limits.","learn":"Use six expressions for market moves and credit conditions.","say":"Explain the limits of the statement to a classmate in three sentences."},"zh_intro":"找出“总体仍可获得”后面的限制：谁仍面临较紧信贷条件？本课沿用第 01 期选段 B，不把市场收益率和信贷条件写成所有企业同步受到的影响。","doc":{"style":"statement","band":["Official text · public domain","Federal Reserve · Monetary Policy Report"],"title":"Financial conditions: the overall picture and its limits","meta":"10 Jul 2026 · Summary, Financial conditions · historical reading","sentences":[{"id":"S1","text":"Broad [[equity|equity price indexes]] {{moved up}}, while [[yields|yields on corporate bonds]] rose moderately."},{"id":"S2","text":"[[credit|Credit]] remained {{broadly available}} to most [[nonfinancial|nonfinancial firms]], households, and [[municipalities|municipalities]], {{although}} small businesses and households {{continued to face}} {{relatively tight}} credit conditions."}],"side":[["Equity indexes and corporate bond yields","Both rose in the July 2026 report’s account."],["Credit availability","Broadly available; small businesses and households still faced tight conditions."]],"foot":"Source: Federal Reserve Board, Monetary Policy Report, 10 July 2026, Summary, Financial conditions, the two sentences starting “Broad equity”; federalreserve.gov. Public domain. The earlier and later sentences of the paragraph are left out. Teaching notes and practice sentences are independently written."},"terms":{"equity":["equity price indexes","Measures of share prices across groups of companies.","股票价格指数"],"yields":["yields on corporate bonds","Market rates of return linked to corporate bond prices and payments; not company profit margins.","公司债收益率，不是企业利润率"],"credit":["Credit","Money lent to borrowers. Credit conditions include how easy it is to borrow and on what terms.","信贷；信贷条件涉及可得性与借款条款"],"nonfinancial":["nonfinancial firms","Businesses outside banking and other financial services.","非金融企业"],"municipalities":["municipalities","Local governments, such as cities and towns.","市镇等地方政府"]},"questions":[{"id":"q1","label":"Question 1","main":"T15","prompt":"Which summary keeps the meaning of S2?","options":["All borrowers could get credit on easy terms.","Credit was broadly available, but small businesses and households still faced tight conditions.","Only small businesses and households could get credit."],"answer":1,"traps":["T15",null,"lang:although=only"],"evidence":["S2"],"feedback":["You turned an overall statement into easy terms for everyone. S2 says small businesses and households still faced tight conditions.","Yes. S2 keeps both parts: overall availability and tighter conditions for small businesses and households.","You turned a limit into an exclusive group. S2 says credit was available to most firms, households and municipalities."]},{"id":"q2","label":"Question 2","main":"lang:bond-yield=profit-margin","prompt":"What rose moderately in S1?","options":["The profit margins of nonfinancial firms.","The cost of every household’s existing loan.","The market yields on corporate bonds."],"answer":2,"traps":["lang:bond-yield=profit-margin","T15",null],"evidence":["S1"],"feedback":["You read bond yields as company profit margins. S1 names “yields on corporate bonds”.","You applied a bond-market move to every household loan. S1 gives no household loan rate.","Yes. S1 says corporate bond yields rose moderately; it does not give company margins or individual loan rates."]},{"id":"q3","label":"Question 3 · a small word","main":null,"prompt":"What does “although” do in S2?","options":["Adds a limit to the overall credit statement.","Gives the reason credit was widely available.","Says credit became available after conditions eased."],"answer":0,"traps":[null,"lang:although=because","lang:although=after"],"evidence":["S2"],"feedback":["Yes. In S2, “although” keeps the overall statement but adds a limit: some borrowers still faced tight conditions.","You read a contrast as a cause. S2 does not say tight conditions caused wider access to credit.","You read a contrast as a time sequence. S2 says those borrowers continued to face tight conditions."]}],"phrases":[{"key":"moveup","phrase":"moved up","cat":"Numbers and change","mean":"Went higher.","zh":"上升","from":"S1: “Broad equity price indexes moved up”","use":"Market prices moved up during the week.","watch":"Name what moved; a rise in an index does not describe every price."},{"key":"bondyield","phrase":"yields on corporate bonds","cat":"Domain terms","mean":"Market rates of return linked to companies’ bonds.","zh":"公司债收益率","from":"S1: “yields on corporate bonds rose moderately”","use":"Compare yields on corporate bonds with other market rates.","watch":"These are bond yields, not company profit margins or every borrower’s interest cost."},{"key":"available","phrase":"broadly available","cat":"Judgment and certainty","mean":"Available to many, without saying everyone has easy access.","zh":"总体可获得","from":"S2: “Credit remained broadly available”","use":"Loans may be broadly available even when some borrowers face limits.","watch":"“Available” says something can be obtained; it does not mean cheap."},{"key":"although","phrase":"although","cat":"Cause and contrast","mean":"Adds a fact that limits or contrasts with the main point.","zh":"虽然；引出限制或转折","from":"S2: “although small businesses and households continued to face relatively tight credit conditions”","use":"Credit was available, although the terms were strict.","watch":"It introduces a contrast, not a cause or a later event."},{"key":"continued","phrase":"continued to face","cat":"Numbers and change","mean":"Still had to deal with a condition or problem.","zh":"仍面临","from":"S2: “continued to face relatively tight credit conditions”","use":"Borrowers continued to face strict lending terms.","watch":"“Continued” means the problem was already present, not that it just began."},{"key":"tight","phrase":"relatively tight","cat":"Comparisons and expectations","mean":"Rather strict or difficult in the comparison being made.","zh":"相对较紧的","from":"S2: “relatively tight credit conditions”","use":"Access improved, but lending terms remained relatively tight.","watch":"“Relatively” is a comparison; it does not mean credit is completely unavailable."}],"cloze":{"title":"Practice: the same expressions in new sentences","items":[{"before":"Share prices","after":"after the strong earnings reports.","answer":"moved up","options":["moved down","moved up","did not change"],"why":"“Moved up” means rose. “Moved down” means fell. “Did not change” means stayed at the same level."},{"before":"As investors asked for more to lend to companies,","after":"rose.","answer":"yields on corporate bonds","options":["company profit margins","household loan balances","yields on corporate bonds"],"why":"“Yields on corporate bonds” names those market rates. “Company profit margins” measures profit relative to sales. “Household loan balances” are amounts owed, not rates."},{"before":"Mortgages remained","after":", even though rates were high.","answer":"broadly available","options":["broadly available","unavailable to most","free of charge"],"why":"“Broadly available” means many can obtain them. “Unavailable to most” says the opposite. “Free of charge” removes cost, which availability does not establish."},{"before":"Credit was available,","after":"the terms were strict.","answer":"although","options":["because","after","although"],"why":"“Although” keeps both contrasting facts. “Because” gives a cause. “After” gives a time sequence."},{"before":"Small firms","after":"strict lending terms all year.","answer":"continued to face","options":["stopped facing","continued to face","had never faced"],"why":"“Continued to face” says the problem persisted. “Stopped facing” says it ended. “Had never faced” denies any earlier problem."},{"before":"Lending standards remained","after":"for first-time buyers.","answer":"relatively tight","options":["completely unavailable","relatively tight","fully relaxed"],"why":"“Relatively tight” describes strict conditions. “Completely unavailable” rules out access. “Fully relaxed” describes easy conditions, the opposite of tight ones."}]},"sentence":{"intro":"S2 has an overall statement followed by a limit. Keep both parts.","chunks":[{"t":"Credit remained broadly available","l":"overall statement"},{"t":"to most nonfinancial firms, households, and municipalities,","l":"who could get credit"},{"t":"although","l":"contrast"},{"t":"small businesses and households","l":"borrowers facing limits"},{"t":"continued to face","l":"ongoing situation"},{"t":"relatively tight credit conditions.","l":"the limit"}],"notes":["“Broadly” and “most” limit the overall statement; neither means every borrower.","“Although” adds the tighter conditions that small businesses and households still faced.","“Available” describes access to credit; it does not say the credit was cheap."],"zh":"主句说多数借款人总体上仍能获得信贷；although 后保留小企业和家庭面临较紧条件的限制。家庭同时出现在两部分并不矛盾：能借到钱与借款条款宽松是两回事。"},"build":{"prompt":"Say this in English: 信贷总体可获得，虽然小借款人仍面临相对较紧的条件。","pieces":["Credit was broadly available,","although","small borrowers","continued to face","relatively tight conditions."],"order":[2,4,0,3,1],"accept":[[0,1,2,3,4]],"right":"Yes. The overall statement comes first, and “although” adds its limit.","wrong":"Start with “Credit was broadly available”, then “although”, the borrowers and the conditions they still faced."},"say":{"lead":"A classmate says the report means borrowing was easy for everyone. Explain S2 in three sentences, using at least two expressions from this lesson.","frames":["In its July 2026 report, the Fed said…","Here, “available” means…","The passage does not show…"],"answer":["In its July 2026 report, the Fed said credit remained broadly available, although small businesses and households faced relatively tight credit conditions.","Here, available means borrowers could get credit; it does not mean credit was cheap.","The passage does not show the funding cost of any one firm."],"checks":["I kept “although” and the group it introduces.","I used “available” for access, without changing it to “cheap”.","I used at least two expressions from this lesson."],"zh":"沿用原体验册的“事实—解释—边界”：先复述信贷总体可得和借款人差异，再解释可得不等于便宜，最后说明个别企业的融资成本仍需另外核实。"},"background":{"title":"Optional · background: access and borrowing terms","paras":["A borrower can obtain credit and still face strict terms. Credit availability and easy borrowing conditions are different questions.","S1 describes share indexes and corporate bond yields. S2 describes credit access and conditions. Keep these measures separate when you summarize the passage.","For your own follow-up, ask when a firm’s debt is due and how it borrows before judging its funding costs. That is a question to investigate, not a result shown by these two sentences."],"zh":"第 01 期 Q4 和迁移题要求继续核实债务期限与融资渠道。本课把它们保留为后续问题，不把企业推断署名给美联储，也不把原文硬套成一次政策利率调整的即时传导。"},"source":{"institution":"Federal Reserve","title":"Monetary Policy Report, July 2026: Summary","published":"2026-07-10","url":"https://www.federalreserve.gov/monetarypolicy/2026-07-mpr-summary.htm","tier":"R2","evidence":"EV-fomc-202607-mpr"},"traps":["T15","lang:bond-yield=profit-margin"]},{"id":"m07-cpi","pair":"US inflation, August 2026","kind":"official","title":"Points, not percent","minutes":15,"points":{"read":"Read the BLS inflation release and tell a monthly change from a 12-month change.","learn":"Six phrases: on a seasonally adjusted basis, after rising, over the last 12 months, before seasonal adjustment, accounting for… of, following a X-percent increase.","say":"Explain the August inflation numbers to an interviewer, in three sentences."},"zh_intro":"这一课读美国劳工统计局 8 月 CPI 新闻稿原文：分清月度变化和 12 个月变化，学会把两个百分比之差说成“百分点”；最后用三句英文向面试官解释这组数据。","doc":{"style":"statement","band":["Official text · public domain","U.S. Bureau of Labor Statistics · USDL-26-1496"],"title":"Consumer Price Index, August 2026","meta":"Released 11 Sep 2026, 8:30 a.m. ET","sentences":[{"id":"S1","text":"The [[cpiu|Consumer Price Index for All Urban Consumers (CPI-U)]] increased 0.4 percent {{on a seasonally adjusted basis}} in August {{after rising 0.1 percent in July}}, the U.S. Bureau of Labor Statistics reported today."},{"id":"S2","text":"{{Over the last 12 months}}, the [[allitems|all items index]] increased 3.4 percent {{before seasonal adjustment}}."},{"id":"S3","text":"The index for gasoline rose 3.9 percent in August, {{accounting for over one third of}} the monthly all items increase."},{"id":"S4","omit_before":true,"text":"The all items index rose 3.4 percent for the 12 months ending August as it did for the 12 months ending July."},{"id":"S5","text":"The [[core|all items less food and energy index]] rose 2.4 percent over the year, {{following a 2.5-percent increase}} over the 12 months ending July."}],"foot":"Source: U.S. Bureau of Labor Statistics, Consumer Price Index - August 2026 (USDL-26-1496), released 11 September 2026. BLS publications are in the public domain; BLS is cited as the source. The paragraphs on energy, shelter, food and other component indexes are left out between S3 and S4."},"terms":{"cpiu":["CPI-U","The main US consumer price index: the price of a fixed basket of goods and services bought by urban households.","城市居民消费价格指数"],"allitems":["all items index","The headline CPI, covering every item in the basket.","CPI 总指数（整体通胀）"],"core":["all items less food and energy","Often called core CPI: the index without food and energy, whose prices swing a lot.","核心 CPI（剔除食品和能源）"]},"questions":[{"id":"q1","label":"Question 1","main":"T02","prompt":"In S5, core inflation over 12 months moved from 2.5% (July) to 2.4% (August). How should you describe the change?","options":["It eased by 0.1 percentage point.","It eased by 0.1 percent.","Core prices fell in August."],"answer":0,"traps":[null,"T02","T01"],"evidence":["S5"],"feedback":["Yes. 2.5 minus 2.4 is a gap between two rates, so it is 0.1 percentage point.","0.1 percent would be a relative change: the rate shrinking by a thousandth of itself. A gap between two rates is measured in percentage points.","Core prices still rose 2.4% over the year. Only the rate of increase eased a little."]},{"id":"q2","label":"Question 2","main":"T04","prompt":"S1 says 0.4 percent and S2 says 3.4 percent. What does each number compare?","options":["0.4% compares August with July, seasonally adjusted; 3.4% compares August 2026 with August 2025, before seasonal adjustment.","Both compare August with July; 3.4% is simply the unadjusted version of 0.4%.","0.4% is the change over 12 months; 3.4% is the change in August alone."],"answer":0,"traps":[null,"T04","T06"],"evidence":["S1","S2"],"feedback":["Yes. “After rising 0.1 percent in July” marks a month-on-month series; “over the last 12 months” marks the year-on-year one.","Seasonal adjustment does not turn a monthly change into a yearly one. S2 names its own period: over the last 12 months.","It is the other way round. The 12-month figure is 3.4%; the change in August alone is 0.4%."]},{"id":"q3","label":"Question 3 · a small phrase","main":null,"prompt":"S3: gasoline rose 3.9 percent, “accounting for over one third of the monthly all items increase”. What does “accounting for” tell you?","options":["More than a third of the 0.4 percent rise in the all items index came from gasoline.","Gasoline prices rose by over one third in August.","Gasoline added 3.9 percentage points to the all items index."],"answer":0,"traps":[null,"lang:account-for=size-of-rise","lang:item-change=contribution"],"evidence":["S3","S1"],"feedback":["Yes. “Accounting for” gives gasoline's share of the overall increase, not how much gasoline itself rose.","Gasoline rose 3.9 percent. “Over one third” describes its share of the all items increase.","A 3.9% rise in one item is not its contribution. Gasoline is only part of the basket, so it added far less: over a third of 0.4 percent."]}],"phrases":[{"key":"sabasis","phrase":"on a seasonally adjusted basis","mean":"Regular seasonal patterns have been removed, so months can be compared.","zh":"经季节调整后","from":"S1: “on a seasonally adjusted basis”","use":"Exports rose 1.2 percent on a seasonally adjusted basis.","watch":"The 12-month figure in S2 is before seasonal adjustment. Check which basis each number uses."},{"key":"afterrising","phrase":"after rising X percent in [month]","mean":"Gives the previous period's change for comparison.","zh":"此前一个月上涨 X%","from":"S1: “after rising 0.1 percent in July”","use":"Output grew 0.5 percent in March after rising 0.2 percent in February.","watch":"“After” here means “following”, not “because of”."},{"key":"last12","phrase":"over the last 12 months","mean":"Compared with the same month a year earlier.","zh":"过去 12 个月（同比）","from":"S2: “Over the last 12 months”","use":"Rents increased 4 percent over the last 12 months.","watch":"This is not the change in one month. Do not set it against a monthly figure."},{"key":"beforesa","phrase":"before seasonal adjustment","mean":"The raw figure, with seasonal patterns still in it.","zh":"未经季节调整","from":"S2: “before seasonal adjustment”","use":"The 12-month change is measured before seasonal adjustment.","watch":"Over a full year, seasonal effects mostly cancel out, so the 12-month rate is usually reported unadjusted."},{"key":"accountingfor","phrase":"accounting for [share] of","mean":"Says what part of a total change came from one item.","zh":"占……的份额","from":"S3: “accounting for over one third of the monthly all items increase”","use":"Energy accounted for about half of the rise in prices.","watch":"The share is of the total increase, not the size of the item's own rise."},{"key":"following","phrase":"following a X-percent increase","mean":"Gives the earlier figure that the new one follows.","zh":"继此前上涨 X% 之后","from":"S5: “following a 2.5-percent increase”","use":"Sales rose 3 percent this year, following a 4-percent increase last year.","watch":"Here the rate went from 2.5% to 2.4%. Say it eased by 0.1 percentage point, not 0.1 percent."}],"cloze":{"title":"Practice: the same phrases in new sentences","items":[{"before":"Core inflation slowed from 2.5% to 2.4%, a drop of 0.1","after":".","answer":"percentage point","options":["percentage point","percent","seasonally adjusted","12 months","accounting for","after rising"],"why":"The gap between two rates is measured in percentage points."},{"before":"The price of the item rose 3","after":"in August.","answer":"percent","options":["percentage point","percent","seasonally adjusted","12 months","accounting for","after rising"],"why":"A change in one price level is a percent change."},{"before":"The monthly figures are reported on a","after":"basis.","answer":"seasonally adjusted","options":["percentage point","percent","seasonally adjusted","12 months","accounting for","after rising"],"why":"Monthly changes are compared after seasonal patterns are removed."},{"before":"Over the last","after":", prices rose 3.4%.","answer":"12 months","options":["percentage point","percent","seasonally adjusted","12 months","accounting for","after rising"],"why":"“Over the last 12 months” marks a year-on-year change."},{"before":"Energy rose sharply,","after":"half of the overall increase.","answer":"accounting for","options":["percentage point","percent","seasonally adjusted","12 months","accounting for","after rising"],"why":"“Accounting for” gives a share of the total change."},{"before":"Prices increased 0.4% in August","after":"0.1% in July.","answer":"after rising","options":["percentage point","percent","seasonally adjusted","12 months","accounting for","after rising"],"why":"“After rising” introduces the previous month's change."}]},"sentence":{"intro":"S1 packs two monthly changes and a source into one sentence. Here it is in pieces.","chunks":[{"t":"The Consumer Price Index for All Urban Consumers (CPI-U)","l":"subject"},{"t":"increased 0.4 percent","l":"verb + change"},{"t":"on a seasonally adjusted basis","l":"basis"},{"t":"in August","l":"period"},{"t":"after rising 0.1 percent in July,","l":"previous month","n":true},{"t":"the U.S. Bureau of Labor Statistics reported today.","l":"who says so"}],"notes":["Find the verb first: “increased 0.4 percent”.","“After rising 0.1 percent in July” gives the comparison month. Both numbers are month-on-month.","The reporting clause at the end tells you whose figures these are."],"zh":"先找动词 increased 0.4 percent；after rising 0.1 percent in July 给出上个月的数字，两个都是环比；句末说明这是劳工统计局公布的数据。"},"build":{"prompt":"Say this in English: 核心通胀从 2.5% 降到 2.4%，下降了 0.1 个百分点。","pieces":["Core inflation","eased","from 2.5%","to 2.4%,","a fall of 0.1 percentage point."],"order":[2,4,0,3,1],"accept":[[0,1,2,3,4]],"right":"Yes. The change between two rates is 0.1 percentage point.","wrong":"Not yet. Start with the subject and verb (Core inflation eased), then from… to…, then the size in percentage points."},"say":{"lead":"An interviewer asks what the August 2026 CPI report showed. Answer in three sentences.","frames":["On a seasonally adjusted basis, consumer prices…","Over the last 12 months, …","Core inflation eased…, following…"],"answer":["On a seasonally adjusted basis, consumer prices rose 0.4 percent in August after rising 0.1 percent in July.","Over the last 12 months, the all items index increased 3.4 percent, the same as in July.","Core inflation eased to 2.4 percent, following a 2.5-percent increase over the 12 months ending July: a drop of 0.1 percentage point."],"checks":["I kept the monthly change and the 12-month change apart.","I described the change in core inflation in percentage points.","I said which figures were seasonally adjusted."],"zh":"面试官问：2026 年 8 月 CPI 报告说了什么？用三句英文回答。"},"background":{"title":"Optional · background: headline and core","paras":["The all items index is the headline inflation figure. The index without food and energy is often called core inflation, because food and energy prices move a lot from month to month.","The next report, for September 2026, was released on 14 October 2026."]},"source":{"institution":"U.S. Bureau of Labor Statistics","title":"Consumer Price Index - August 2026 (USDL-26-1496)","published":"2026-09-11","url":"https://www.bls.gov/news.release/archives/cpi_09112026.htm","tier":"R2","evidence":"EV-bls-cpi-202608"},"traps":["T02","T04","T06","T01"]},{"id":"m08-gdp","pair":"US GDP, 2nd quarter 2026","kind":"official","title":"Spending is not output","minutes":15,"points":{"read":"Read the BEA's GDP release and see why spending growth and GDP growth differ.","learn":"Six phrases: at an annual rate of, according to, revised up X percentage point from, primarily reflecting, contributors to the increase in, a subtraction in the calculation.","say":"Explain to an interviewer why spending grew faster than GDP, in three sentences."},"zh_intro":"这一课读美国经济分析局二季度 GDP 第三次估计原文：看懂年化增速、以百分点计的修正幅度，以及为什么美国家庭和企业的购买增长 4.6% 而 GDP 只增长 2.2%；最后用三句英文解释。","doc":{"style":"statement","band":["Official text · public domain","U.S. Bureau of Economic Analysis · BEA 26-42"],"title":"GDP (Third Estimate), 2nd Quarter 2026","meta":"Released 30 Sep 2026, 8:30 a.m. EDT","sentences":[{"id":"S1","text":"[[realgdp|Real gross domestic product (GDP)]] increased {{at an annual rate of}} 2.2 percent in the second quarter of 2026 (April, May, and June), {{according to}} the [[third|third estimate]] released today by the U.S. Bureau of Economic Analysis (BEA)."},{"id":"S2","text":"In the first quarter, real GDP increased 2.5 percent (revised)."},{"id":"S3","text":"Real GDP was {{revised up 0.7 percentage point from}} the second estimate, {{primarily reflecting}} upward revisions to investment, consumer spending, and government spending."},{"id":"S4","omit_before":true,"text":"The {{contributors to the increase in}} real GDP in the second quarter were consumer spending, investment, and exports."},{"id":"S5","text":"Imports, which are {{a subtraction in the calculation}} of GDP, increased."},{"id":"S6","omit_before":true,"text":"[[finalsales|Real final sales to private domestic purchasers]], the sum of consumer spending and [[fixedinv|gross private fixed investment]], increased 4.6 percent in the second quarter, revised up 0.4 percentage point from the previous estimate."}],"foot":"Source: U.S. Bureau of Economic Analysis, GDP (Third Estimate), 2nd Quarter 2026 (BEA 26-42), released 30 September 2026. A work of the U.S. government, not protected by U.S. copyright; BEA is cited as the source. A pointer to the technical notes and the paragraphs on GDP by industry are left out."},"terms":{"realgdp":["real GDP","The value of everything produced in the country, adjusted for price changes.","实际国内生产总值"],"third":["third estimate","The third published estimate of the same quarter, based on more complete data.","第三次估计"],"finalsales":["real final sales to private domestic purchasers","Consumer spending plus business and housing fixed investment: what US households and firms bought, including imported goods.","对私人国内购买者的实际最终销售"],"fixedinv":["gross private fixed investment","Business and housing investment in buildings, equipment and software.","私人固定资产投资总额"]},"questions":[{"id":"q1","label":"Question 1","main":"T14","prompt":"S6: what households and firms bought grew 4.6%. S1: GDP grew 2.2%. Which reading fits the release?","options":["Part of what was bought was produced abroad. Imports rose, and imports are subtracted when GDP is calculated.","Spending grew 4.6%, so it added 4.6 percentage points to GDP growth.","The 4.6% compares with a year earlier, while 2.2% compares with the previous quarter."],"answer":0,"traps":[null,"T14","T04"],"evidence":["S5","S6"],"feedback":["Yes. GDP counts what is produced in the US. Spending on imported goods is taken back out, so spending can grow faster than GDP. Other parts, such as inventories, also play a role.","Spending growth is not a contribution to GDP. Some of the spending went on imports, and a part of GDP adds to growth only in proportion to its size.","Both are second-quarter changes at an annual rate. S6 says “in the second quarter”, the same period as S1."]},{"id":"q2","label":"Question 2","main":"T02","prompt":"S3 says real GDP was “revised up 0.7 percentage point from the second estimate”. What was the second estimate?","options":["1.5 percent at an annual rate: 2.2 minus 0.7.","Just under 2.2 percent: the new figure is 0.7 percent higher than the old one.","1.8 percent: the first quarter's 2.5 percent minus 0.7."],"answer":0,"traps":[null,"T02","T04"],"evidence":["S3","S1"],"feedback":["Yes. A revision in percentage points is a simple difference between two rates. The table in the release confirms 1.5 for the second estimate.","That reads percentage points as percent. 0.7 percentage point is a gap between two growth rates, not 0.7 percent of the old rate.","“From the second estimate” names an earlier estimate of the same quarter, not the previous quarter."]},{"id":"q3","label":"Question 3 · a small phrase","main":"T14","prompt":"In S5, “Imports, which are a subtraction in the calculation of GDP, increased.” What does the which-clause tell you?","options":["How imports enter the GDP sum: they are taken away, because they are already inside spending.","That imports fell in the second quarter.","That higher imports made the US economy shrink."],"answer":0,"traps":[null,"lang:subtraction=decrease","lang:accounting=outcome"],"evidence":["S5"],"feedback":["Yes. The clause explains the accounting. Imports are counted inside consumer spending and investment, so they are subtracted to leave only what was produced at home.","The main verb is “increased”. The which-clause only explains how imports are treated in the sum.","GDP still grew 2.2 percent (S1). The clause describes the calculation, not whether the economy grew."]}],"phrases":[{"key":"annualrate","phrase":"at an annual rate of","mean":"A quarterly change scaled up to a yearly pace.","zh":"按年率计算","from":"S1: “at an annual rate of 2.2 percent”","use":"Output grew at an annual rate of 3 percent in the third quarter.","watch":"A 2.2% annual rate means growth of roughly 0.5% within the quarter itself."},{"key":"accordingto","phrase":"according to","mean":"Names the source of a figure or claim.","zh":"根据","from":"S1: “according to the third estimate”","use":"According to the latest estimate, exports rose 2 percent.","watch":"Note which estimate it is: advance, second or third. Each can differ."},{"key":"revisedup","phrase":"revised up X percentage point from","mean":"An earlier estimate has been raised by this many points.","zh":"较……上修 X 个百分点","from":"S3: “revised up 0.7 percentage point from the second estimate”","use":"Growth was revised up 0.3 percentage point from the earlier estimate.","watch":"Percentage point: subtract one rate from the other. It is not a percent of the old rate."},{"key":"primarily","phrase":"primarily reflecting","mean":"Gives the main reason for a change.","zh":"主要反映了","from":"S3: “primarily reflecting upward revisions”","use":"Costs rose, primarily reflecting higher wages.","watch":"“Primarily” means mainly, not only. Other factors may also play a part."},{"key":"contributors","phrase":"contributors to the increase in","mean":"The parts that pushed a total up.","zh":"推动……增长的因素","from":"S4: “The contributors to the increase in real GDP”","use":"Services were the main contributors to the increase in output.","watch":"A contributor adds to total growth. Its own growth rate is a different number."},{"key":"subtraction","phrase":"a subtraction in the calculation","mean":"Something taken away when a total is worked out.","zh":"计算时要减去的项","from":"S5: “a subtraction in the calculation of GDP”","use":"Refunds are a subtraction in the calculation of net sales.","watch":"It describes the accounting, not whether something is good or bad for the economy."}],"cloze":{"title":"Practice: the same phrases in new sentences","items":[{"before":"Output grew at an","after":"of 3 percent in the quarter.","answer":"annual rate","options":["annual rate","percentage point","according to","primarily","contributors","subtraction"],"why":"“At an annual rate of” scales a quarterly change to a yearly pace."},{"before":"Growth was revised down 0.2","after":"from the earlier estimate.","answer":"percentage point","options":["annual rate","percentage point","according to","primarily","contributors","subtraction"],"why":"A revision to a growth rate is a difference between two rates: percentage points."},{"before":"Exports rose 2 percent,","after":"the latest estimate.","answer":"according to","options":["annual rate","percentage point","according to","primarily","contributors","subtraction"],"why":"“According to” names the source of the figure."},{"before":"Costs rose,","after":"reflecting higher wages.","answer":"primarily","options":["annual rate","percentage point","according to","primarily","contributors","subtraction"],"why":"“Primarily reflecting” gives the main reason."},{"before":"Services and exports were the main","after":"to the increase in output.","answer":"contributors","options":["annual rate","percentage point","according to","primarily","contributors","subtraction"],"why":"Contributors are the parts that pushed the total up."},{"before":"Imports are a","after":"in the calculation of GDP.","answer":"subtraction","options":["annual rate","percentage point","according to","primarily","contributors","subtraction"],"why":"Imports are taken away because they are already counted in spending."}]},"sentence":{"intro":"S6 defines a measure inside the sentence. Here it is in pieces.","chunks":[{"t":"Real final sales to private domestic purchasers,","l":"subject"},{"t":"the sum of consumer spending and gross private fixed investment,","l":"definition"},{"t":"increased 4.6 percent in the second quarter,","l":"verb + change"},{"t":"revised up 0.4 percentage point from the previous estimate.","l":"revision","n":true}],"notes":["The part between the commas defines the subject. Skip it on a first read.","This measure is spending by US households and businesses. It includes spending on imported goods.","The revision is in percentage points: 4.2 became 4.6."],"zh":"两个逗号之间是对主语的定义；这个指标是美国家庭和企业的购买，包含进口商品；修正幅度用百分点表示：4.2 修正为 4.6。"},"build":{"prompt":"Say this in English: 国内购买增长 4.6%，但其中一部分由进口满足，所以 GDP 只增长 2.2%。","pieces":["Domestic demand grew 4.6%,","but part of it","was met by imports,","so GDP grew","only 2.2%."],"order":[2,0,4,1,3],"accept":[[0,1,2,3,4]],"right":"Yes. Spending and output are different numbers; imports sit between them.","wrong":"Not yet. Start with demand, then the imports, then GDP."},"say":{"lead":"An interviewer asks why GDP grew less than spending in the second quarter of 2026. Answer in three sentences.","frames":["According to the BEA's third estimate, real GDP grew…","Spending by households and businesses…","Imports are a subtraction in the calculation of GDP, so…"],"answer":["According to the BEA's third estimate, real GDP grew at an annual rate of 2.2 percent in the second quarter, revised up 0.7 percentage point from the second estimate.","Spending by households and businesses grew faster, by 4.6 percent.","Imports also increased, and they are a subtraction in the calculation of GDP, so not all of that spending became US output."],"checks":["I named the estimate and said the rate is annual.","I gave the revision in percentage points.","I explained why spending is not the same as GDP."],"zh":"面试官问：为什么二季度 GDP 增速低于支出增速？用三句英文回答。"},"background":{"title":"Optional · background: three estimates of one quarter","paras":["The BEA publishes an advance, a second and a third estimate for each quarter. In this release, second-quarter growth was 1.5% in the first two estimates and 2.2% in the third.","Imports are not subtracted because they are bad for the economy. They are subtracted because they were already counted inside consumer spending and investment."]},"source":{"institution":"U.S. Bureau of Economic Analysis","title":"GDP (Third Estimate), 2nd Quarter 2026 (BEA 26-42)","published":"2026-09-30","url":"https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-2nd","tier":"R2","evidence":"EV-bea-gdp-2026q2-third"},"traps":["T14","T02","T04"]},{"id":"m09-minutes","pair":"Fed decision, 16 Sep 2026","kind":"official","title":"25 basis points, not 25 percent","minutes":15,"points":{"read":"Read the Fed's minutes and turn basis points into percentage points.","learn":"Six phrases: placed high odds on, a 25 basis point increase, around 35 basis points, 1/4 percentage point to, with regard to, would likely be appropriate.","say":"Tell a classmate what the minutes say about rates, in three sentences."},"zh_intro":"这一课读美联储 9 月议息会议纪要原文：把基点换算成百分点，分清市场预期、会议决定和与会者对年底的判断；最后用三句英文复述。","doc":{"style":"statement","band":["Official text · public domain","Federal Reserve · FOMC minutes"],"title":"Minutes of the Federal Open Market Committee, September 15–16, 2026","meta":"Released 7 Oct 2026","sentences":[{"id":"S1","text":"Regarding expectations for U.S. monetary policy, the manager noted that the market-implied path for monetary policy had risen notably over the intermeeting period and that both market prices and market outreach indicated that investors {{placed high odds on}} {{a 25 basis point increase}} in the [[range|target range]] for the [[ffr|federal funds rate]] at the September meeting."},{"id":"S2","text":"Responses to the Open Market Desk Survey of Market Expectations (Desk survey) also indicated that a considerable probability was placed on at least 25 basis points of [[firming|policy firming]] by the end of the year."},{"id":"S3","omit_before":true,"text":"[[nominal|Nominal yields]] increased {{around 35 basis points}} across the 2- to 10-year segment of the yield curve."},{"id":"S4","omit_before":true,"text":"In their consideration of monetary policy at this meeting, all participants supported raising the target range for the federal funds rate {{1/4 percentage point to}} 3-3/4 to 4 percent."},{"id":"S5","omit_before":true,"text":"{{With regard to}} the outlook for monetary policy beyond the current meeting, most participants assessed that another increase in the target range for the federal funds rate {{would likely be appropriate}} by year end."},{"id":"S6","text":"Participants emphasized, however, that they approached each meeting with an open mind and decisions at future meetings would depend on incoming information and its implications for the outlook and the balance of risks."}],"foot":"Source: Federal Reserve, Minutes of the Federal Open Market Committee, September 15–16, 2026, released 7 October 2026, federalreserve.gov. Public domain; the Federal Reserve Board is cited as the source. Other sentences before S3, S4 and S5 are left out."},"terms":{"range":["target range","The band the Fed sets for the federal funds rate.","目标区间"],"ffr":["federal funds rate","The overnight rate at which banks lend reserves to each other.","联邦基金利率"],"firming":["policy firming","Tighter monetary policy, usually higher interest rates.","货币政策收紧"],"nominal":["nominal yields","Bond yields as quoted, before adjusting for inflation.","名义收益率"]},"questions":[{"id":"q1","label":"Question 1","main":"T07","prompt":"S1: investors expected “a 25 basis point increase”. S4: participants supported raising the range “1/4 percentage point”. Are these the same size of move?","options":["Yes. 25 basis points is 0.25 percentage point, the same as 1/4 percentage point.","No. 25 basis points means the rate rises by 25 percent.","No. 1/4 percentage point means the rate rises by a quarter of its old level."],"answer":0,"traps":[null,"T07","T02"],"evidence":["S1","S4"],"feedback":["Yes. One basis point is 0.01 percentage point, so 25 basis points is 0.25 point: the range moved from 3.5–3.75% to 3.75–4%.","A basis point is one hundredth of a percentage point, not one percent. A 25 percent rise in a 3.5% rate would be close to 0.9 point.","A quarter of the old level would also be close to 0.9 point. “1/4 percentage point” adds 0.25 to the rate itself."]},{"id":"q2","label":"Question 2","main":"T07","prompt":"S3: nominal yields rose “around 35 basis points”. A 2-year yield that started at 3.50 percent would end near…","options":["3.85 percent.","4.73 percent.","3.535 percent."],"answer":0,"traps":[null,"T07","T07"],"evidence":["S3"],"feedback":["Yes. 35 basis points is 0.35 percentage point: 3.50 + 0.35 = 3.85.","That adds 35 percent of 3.50. Basis points are added to the rate, in hundredths of a point.","That treats 35 basis points as 0.035 point. One basis point is 0.01 point, so 35 of them make 0.35."]},{"id":"q3","label":"Question 3 · a small phrase","main":"T12","prompt":"S5: most participants assessed that another increase “would likely be appropriate by year end”. What does this tell you?","options":["Most participants thought another increase was probably right by year end; nothing was decided, and S6 says it depends on new data.","The Committee decided to raise rates again before the end of the year.","All participants were sure another increase would come."],"answer":0,"traps":[null,"T08","T12"],"evidence":["S5","S6"],"feedback":["Yes. “Most”, “assessed” and “would likely” all soften the claim. S6 adds that future decisions depend on incoming information.","The only decision at this meeting is in S4. S5 is a view about the future, not a decision.","“Most participants”, not all, and “would likely”, not will. Keep the hedge when you retell it."]}],"phrases":[{"key":"highodds","phrase":"placed high odds on","mean":"Thought something was very likely.","zh":"认为……的可能性很高","from":"S1: “placed high odds on a 25 basis point increase”","use":"Traders placed high odds on a rate cut in December.","watch":"It reports what investors expected, not what the Fed decided."},{"key":"bpincrease","phrase":"a [size] basis point increase","mean":"A rise measured in hundredths of a percentage point.","zh":"上调 X 个基点","from":"S1: “a 25 basis point increase”","use":"The central bank announced a 50 basis point increase in its policy rate.","watch":"25 basis points means 0.25 percentage point, not 25 percent."},{"key":"around","phrase":"around [size] basis points","mean":"Approximately this many hundredths of a point.","zh":"约 X 个基点","from":"S3: “around 35 basis points”","use":"Mortgage rates rose around 20 basis points this week.","watch":"Add it to the rate: 35 basis points on 3.50% gives 3.85%."},{"key":"ppto","phrase":"[size] percentage point to [level]","mean":"The size of a change, then the new level.","zh":"上调 X 个百分点至……","from":"S4: “1/4 percentage point to 3-3/4 to 4 percent”","use":"The bank raised its rate 1/2 percentage point to 5 percent.","watch":"“To” gives the new level, not the size of the change."},{"key":"withregard","phrase":"with regard to","mean":"About; on the subject of.","zh":"关于","from":"S5: “With regard to the outlook”","use":"With regard to costs, the company expects little change.","watch":"It only sets the topic. The main claim comes after it."},{"key":"likely","phrase":"would likely be appropriate","mean":"A careful judgment that something is probably the right step.","zh":"很可能是合适的","from":"S5: “would likely be appropriate by year end”","use":"A further cut would likely be appropriate if inflation keeps falling.","watch":"“Likely” is not certain, and “would” keeps it conditional. Do not read it as a decision."}],"cloze":{"title":"Practice: the same phrases in new sentences","items":[{"before":"A move of 25","after":"equals 0.25 percentage point.","answer":"basis points","options":["basis points","percentage point","high odds","regard","likely","to"],"why":"One basis point is 0.01 percentage point."},{"before":"The bank raised its rate by half a","after":"to 5 percent.","answer":"percentage point","options":["basis points","percentage point","high odds","regard","likely","to"],"why":"The size of a rate move is given in percentage points."},{"before":"Investors placed","after":"on a rate increase.","answer":"high odds","options":["basis points","percentage point","high odds","regard","likely","to"],"why":"“Placed high odds on” means thought it very likely."},{"before":"With","after":"to the outlook, most members expected another increase.","answer":"regard","options":["basis points","percentage point","high odds","regard","likely","to"],"why":"“With regard to” sets the topic of the sentence."},{"before":"Another increase would","after":"be appropriate by year end.","answer":"likely","options":["basis points","percentage point","high odds","regard","likely","to"],"why":"“Would likely” is a hedged judgment, not a decision."},{"before":"The range was raised by a quarter point","after":"3.75–4 percent.","answer":"to","options":["basis points","percentage point","high odds","regard","likely","to"],"why":"“To” introduces the new level after the size of the move."}]},"sentence":{"intro":"S4 gives the decision: who, what, by how much, and to what level.","chunks":[{"t":"In their consideration of monetary policy at this meeting,","l":"setting"},{"t":"all participants","l":"who"},{"t":"supported raising","l":"verb"},{"t":"the target range for the federal funds rate","l":"what"},{"t":"1/4 percentage point","l":"size of move","n":true},{"t":"to 3-3/4 to 4 percent.","l":"new level","n":true}],"notes":["“1/4 percentage point” is the size of the move: 0.25 point, or 25 basis points.","“To 3-3/4 to 4 percent” is the new range: 3.75% to 4%.","Minutes report what participants said. The formal decision is the Committee's vote."],"zh":"1/4 percentage point 是调整幅度（0.25 个百分点，即 25 个基点）；to 3-3/4 to 4 percent 是新的区间（3.75%–4%）。"},"build":{"prompt":"Say this in English: 美联储把目标区间上调 25 个基点，至 3.75%–4%。","pieces":["The Fed raised","its target range","by 25 basis points","to 3.75–4 percent."],"order":[2,0,3,1],"accept":[[0,1,2,3]],"right":"Yes. The size of the move first, then the new level.","wrong":"Not yet. Start with who acted (The Fed raised its target range), then by how much, then to what level."},"say":{"lead":"A classmate asks what the September minutes say about interest rates. Answer in three sentences.","frames":["Before the meeting, investors placed high odds on…","All participants supported raising the target range…","With regard to the rest of the year, most participants…"],"answer":["Before the meeting, investors placed high odds on a 25 basis point increase.","All participants supported raising the target range 1/4 percentage point to 3-3/4 to 4 percent, the same 0.25-point move.","With regard to the rest of the year, most participants thought another increase would likely be appropriate, but nothing has been decided."],"checks":["I turned basis points into percentage points correctly.","I kept market expectations, the decision and participants' views apart.","I kept the hedge in “would likely”."],"zh":"同学问：9 月会议纪要对利率说了什么？用三句英文回答。"},"background":{"title":"Optional · background: what the minutes add","paras":["The FOMC statement on 16 September gave the decision. The minutes, released three weeks later on 7 October 2026, describe the discussion behind it.","Minutes say “all”, “most”, “many” or “a couple of” participants. These words tell you how widely a view was held."]},"source":{"institution":"Federal Reserve","title":"Minutes of the Federal Open Market Committee, September 15-16, 2026","published":"2026-10-07","url":"https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm","tier":"R2","evidence":"EV-fomc-20260916-minutes"},"traps":["T07","T12","T08"]}]}</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("lesson-data").textContent);
+  var LESSONS = DATA.lessons;
+  var CLOSE = DATA.close_readings || [];
+  var ALL = [];
+  LESSONS.forEach(function (l) { ALL.push(l); CLOSE.filter(function (c) { return c.pair_guide === l.id; }).forEach(function (c) { ALL.push(c); }); });
+  function isClose(l) { return CLOSE.indexOf(l) >= 0; }
+  function lessonTraps(l) { return Array.isArray(l.traps) ? l.traps : [l.traps.primary].concat(l.traps.secondary || []); }
+  function mainTrap(l, q) { return typeof q.main === "string" ? q.main : q.main === true ? lessonTraps(l)[0] : null; }
+  function trapName(t) {
+    if (TRAPS[t]) return TRAPS[t];
+    if (t === "lang:by-to") return "Mixing up by and to";
+    if (String(t).indexOf("lang:") === 0) return "Reading " + t.slice(5).replace(/=/g, " as ").replace(/-/g, " ");
+    return t;
+  }
+  var TRAPS = DATA.trap_names || {
+    T01: "Slower growth is not a fall", T04: "Year on year, month on month, annualized", T05: "Nominal is not real",
+    T07: "Basis points are not percent", T08: "A forecast is not a decision", T09: "Whose view is it?",
+    T12: "Hedging strength flattened", T13: "Beat whose expectations?", T16: "Revenue growth is not profit growth",
+    T19: "A multiple change is not an earnings change", T20: "A rating is not a fact"
+  };
+  /* Rules v1.1: official texts (R2), company texts (R1) and research guides (R0d, our paraphrase of a real bank note). No fictional companies or desks. */
+  var KIND = { official: "Official text", company: "Company text", guide: "Research guide" };
+  var KIND_PLURAL = { official: "Official texts", company: "Company texts", guide: "Research guides" };
+  var app = document.getElementById("app");
+
+  /* ---------- helpers ---------- */
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] !== null && attrs[k] !== undefined) node.setAttribute(k, attrs[k]); });
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  var storageUnavailable = false;
+  function warnStorage() {
+    storageUnavailable = true;
+    var node = document.getElementById("save-status");
+    if (node) { node.hidden = false; node.textContent = "Saving is unavailable in this browser. Keep this page open and copy your receipt."; }
+  }
+  var store = {
+    get: function (k, d) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { warnStorage(); return d; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { warnStorage(); return false; } }
+  };
+  var namespace = "read-the-research.shelf." + DATA.meta.variant + ".", PKEY = namespace + "progress.v1", BKEY = namespace + "phrasebook.v1", MKEY = namespace + DATA.shelf.id + ".notes.v1";
+  var progress = store.get(PKEY, {}); if (!progress || typeof progress !== "object") progress = {};
+  var book = store.get(BKEY, []); if (!Array.isArray(book)) book = [];
+  function setProgress(id, status) { if (progress[id] === "done" && status === "started") return; progress[id] = status; store.set(PKEY, progress); }
+  var MARK = /\[\[([a-z0-9]+)\|([^\]]+)\]\]|\{\{([^}]+)\}\}/g;
+  function plain(s) { return s.replace(MARK, function (m, k, t, p) { return t || p; }); }
+  function rich(parent, s) {
+    var last = 0, m;
+    MARK.lastIndex = 0;
+    while ((m = MARK.exec(s))) {
+      if (m.index > last) parent.appendChild(document.createTextNode(s.slice(last, m.index)));
+      if (m[1]) parent.appendChild(el("button", { "class": "term", type: "button", "data-term": m[1], "aria-expanded": "false" }, m[2]));
+      else parent.appendChild(el("span", { "class": "ph" }, m[3]));
+      last = MARK.lastIndex;
+    }
+    if (last < s.length) parent.appendChild(document.createTextNode(s.slice(last)));
+    return parent;
+  }
+  function details(summary, body) { var d = el("details", { "class": "zh" }); add(d, el("summary", {}, summary), body); return d; }
+  function zh(text) { return details("Need Chinese?", el("div", { "class": "zh-body" }, text)); }
+  function copyText(text, statusNode, fallbackBox) {
+    function fallback() {
+      if (fallbackBox) { fallbackBox.value = text; fallbackBox.focus(); fallbackBox.select(); }
+      statusNode.textContent = "Copy is blocked here. The text is selected in the box below: press Ctrl+C or Cmd+C.";
+    }
+    try { navigator.clipboard.writeText(text).then(function () { statusNode.textContent = "Copied."; }, fallback); } catch (e) { fallback(); }
+  }
+
+  /* ---------- glossary popover ---------- */
+  var pop = document.getElementById("popover"), openTerm = null, currentTerms = {};
+  function closePop() { pop.hidden = true; if (openTerm) openTerm.setAttribute("aria-expanded", "false"); openTerm = null; }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".term") : null;
+    if (!btn) { if (!pop.contains(e.target)) closePop(); return; }
+    e.stopPropagation();
+    if (openTerm === btn) { closePop(); return; }
+    var t = currentTerms[btn.getAttribute("data-term")];
+    if (!t) return;
+    pop.innerHTML = "";
+    add(pop, el("b", {}, t[0]), document.createTextNode(t[1]), zh(t[2]));
+    pop.hidden = false;
+    var r = btn.getBoundingClientRect();
+    var left = Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - pop.offsetWidth - 16);
+    pop.style.left = Math.max(16, left) + "px";
+    pop.style.top = (r.bottom + window.scrollY + 6) + "px";
+    if (openTerm) openTerm.setAttribute("aria-expanded", "false");
+    openTerm = btn; btn.setAttribute("aria-expanded", "true");
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+  window.addEventListener("resize", closePop);
+
+  /* ---------- listening (built into the browser, no AI) ---------- */
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  var speakingBtn = null;
+  function stopSpeaking() { if (synth) synth.cancel(); if (speakingBtn) speakingBtn.textContent = speakingBtn.getAttribute("data-label"); speakingBtn = null; }
+  function listenButton(label, getText, statusNode) {
+    var btn = el("button", { "class": "ghost", type: "button", "data-label": label }, label);
+    if (!synth || typeof window.SpeechSynthesisUtterance !== "function") { btn.disabled = true; statusNode.textContent = "Listening is not available in this browser."; return btn; }
+    btn.addEventListener("click", function () {
+      if (speakingBtn === btn) { stopSpeaking(); return; }
+      stopSpeaking();
+      var u = new window.SpeechSynthesisUtterance(getText());
+      u.lang = "en-US"; u.rate = 0.92;
+      var v = (synth.getVoices ? synth.getVoices() : []).filter(function (x) { return /^en(-|_)/i.test(x.lang); })[0];
+      if (v) u.voice = v;
+      u.onend = function () { if (speakingBtn === btn) stopSpeaking(); };
+      u.onerror = function () { if (speakingBtn === btn) stopSpeaking(); statusNode.textContent = "This browser could not play the audio."; };
+      speakingBtn = btn; btn.textContent = "Stop";
+      try { synth.speak(u); } catch (e) { stopSpeaking(); statusNode.textContent = "This browser could not play the audio."; }
+    });
+    return btn;
+  }
+
+  /* ---------- shelf view ---------- */
+  var filter = "all";
+  function statusOf(id) {
+    var c = CLOSE.filter(function (l) { return l.id === id; })[0];
+    if (c && progress[id] === "done" && !closeDone(c, closeState(id))) return "started";
+    return progress[id] || "new";
+  }
+  function renderShelf() {
+    var s = DATA.shelf;
+    var done = ALL.filter(function (l) { return statusOf(l.id) === "done"; }).length;
+    var head = el("section", { "aria-labelledby": "shelf-title" });
+    add(head,
+      el("p", { "class": "eyebrow" }, "Research English · shelf"),
+      el("h1", { id: "shelf-title" }, s.title),
+      el("p", { "class": "formula" }, s.intro),
+      (s.zh || s.intro_zh) ? zh([s.zh, s.intro_zh].filter(Boolean).join(" · ")) : null,
+      el("p", { "class": "progress", id: "shelf-progress" }, done + " of " + ALL.length + " lessons done" + (s.planned ? " · " + ALL.length + " of " + s.planned + " planned lessons are ready" : "")));
+    var f = el("div", { "class": "filters", role: "group", "aria-label": "Show" });
+    var filters = [["all", "All lessons"]];
+    Object.keys(KIND).forEach(function (k) { if (LESSONS.some(function (l) { return l.kind === k; })) filters.push([k, KIND_PLURAL[k]]); });
+    if (CLOSE.length) filters.push(["close", "Close readings"]);
+    filters.push(["todo", "Not done yet"]);
+    filters.forEach(function (x) {
+      var b = el("button", { "class": "chip", type: "button", "data-filter": x[0], "aria-pressed": String(filter === x[0]) }, x[1]);
+      b.addEventListener("click", function () { filter = x[0]; render(); });
+      f.appendChild(b);
+    });
+    head.appendChild(f);
+    app.appendChild(head);
+
+    var shown = ALL.filter(function (l) {
+      if (filter === "close") return isClose(l);
+      if (KIND[filter]) return l.kind === filter;
+      if (filter === "todo") return statusOf(l.id) !== "done";
+      return true;
+    });
+    if (!shown.length) { app.appendChild(el("p", { "class": "empty" }, "Every lesson here is done. Switch to All lessons to review one.")); }
+    var pairs = [];
+    shown.forEach(function (l) { var p = pairs.filter(function (x) { return x.name === l.pair; })[0]; if (!p) { p = { name: l.pair, items: [] }; pairs.push(p); } p.items.push(l); });
+    pairs.forEach(function (p) {
+      var sec = el("section", { "class": "pair" });
+      sec.appendChild(el("span", { "class": "pair-title" }, p.name));
+      var grid = el("div", { "class": "lgrid" });
+      p.items.forEach(function (l) {
+        var n = ALL.indexOf(l) + 1;
+        var a = el("a", { "class": "lcard k-" + (isClose(l) ? "close" : l.kind), href: "#" + l.id, "data-lesson": l.id });
+        var st = statusOf(l.id);
+        var row = el("span", { "class": "row" });
+        add(row, el("span", {}, isClose(l) ? "Close reading · private" : "Lesson " + n + " · " + KIND[l.kind]), el("span", { "class": st === "done" ? "status-done" : "" }, st === "done" ? "Done" : st === "started" ? "Started" : l.minutes + " min"));
+        var chips = el("span", { "class": "phr" });
+        (l.phrases || []).slice(0, 3).forEach(function (p2) { chips.appendChild(el("span", {}, p2.phrase)); });
+        if ((l.phrases || []).length > 3) chips.appendChild(el("span", {}, "+" + (l.phrases.length - 3) + " more"));
+        add(a, row, el("span", { "class": "ltitle" }, l.title), el("span", { "class": "lread" }, isClose(l) ? l.passages.length + " passages · " + (l.questions.length ? l.questions.length + " questions" : "questions coming") + " · " + l.minutes + " min" : l.points.read), chips);
+        grid.appendChild(a);
+      });
+      sec.appendChild(grid);
+      app.appendChild(sec);
+    });
+    app.appendChild(el("p", { "class": "planned" }, s.next || "More lessons are on the way."));
+  }
+
+  /* ---------- lesson view ---------- */
+  var mem = store.get(MKEY, {}); if (!mem || typeof mem !== "object" || Array.isArray(mem)) mem = {};
+  function saveMem() { store.set(MKEY, mem); }
+  function lessonState(id) { if (!mem[id]) mem[id] = { first: {}, cloze: null, build: null, notes: ["", "", ""], checks: [false, false, false] }; return mem[id]; }
+
+  function renderDoc(l) {
+    var d = l.doc;
+    var art = el("article", { "class": "sheet" + (d.style === "statement" ? " statement" : ""), "aria-label": l.kind === "guide" ? "Research guide, in our own words" : KIND[l.kind] });
+    var band = el("div", { "class": "sheet-band" }); (Array.isArray(d.band) ? d.band : [d.band]).forEach(function (b) { band.appendChild(el("span", {}, b)); });
+    art.appendChild(band);
+    var body = el("div", { "class": "sheet-body" + (d.side ? "" : " single") });
+    var head = el("div", { "class": "sheet-head" });
+    if (d.style === "statement") {
+      add(head, el("h3", { "class": "doc-title" }, d.title), el("span", { "class": "sector" }, d.meta));
+    } else {
+      var c = el("span", { "class": "company" }, d.company); c.appendChild(el("small", {}, d.company_small));
+      add(head, c, el("span", { "class": "sector" }, d.dateline));
+    }
+    body.appendChild(head);
+    var main = el("div");
+    if (d.headline) main.appendChild(rich(el("h3", { "class": "note-title" }), d.headline));
+    var ol = el("ol", { "class": "note-text" });
+    d.sentences.forEach(function (s) {
+      var li = el("li", { "class": "s", id: l.id + "-" + s.id, "data-sid": s.id });
+      if (s.omit_before) li.appendChild(el("span", { "class": "omission", "aria-label": "Text omitted" }, "… "));
+      li.appendChild(el("span", { "class": "sid" }, s.id));
+      rich(li, s.text);
+      ol.appendChild(li);
+    });
+    main.appendChild(ol);
+    if (d.after) {
+      var af = el("div", { "class": "after" });
+      d.after.forEach(function (x) { var p = el("span"); add(p, el("b", {}, x[0] + " "), document.createTextNode(x[1])); af.appendChild(p); });
+      main.appendChild(af);
+    }
+    body.appendChild(main);
+    if (typeof d.side === "string") body.appendChild(el("aside", { "class": "side" }, d.side));
+    if (Array.isArray(d.side)) {
+      var side = el("aside", { "class": "side", "aria-label": "Key figures" });
+      var r = el("div", { "class": "rating" });
+      d.side.forEach(function (x) { add(r, el("span", { "class": "k" }, x[0]), el("span", { "class": "v" }, x[1])); });
+      side.appendChild(r);
+      if (d.table) {
+        var w = el("div", { "class": "tbl-wrap" }), t = el("table", { "class": "changes" });
+        t.appendChild(el("caption", {}, d.table.caption));
+        var th = el("thead"), tr = el("tr"); d.table.head.forEach(function (h) { tr.appendChild(el("th", { scope: "col" }, h)); }); th.appendChild(tr); t.appendChild(th);
+        var tb = el("tbody"); d.table.rows.forEach(function (row) { var r2 = el("tr"); row.forEach(function (cell) { r2.appendChild(el("td", {}, cell)); }); tb.appendChild(r2); });
+        t.appendChild(tb); w.appendChild(t); side.appendChild(w);
+      }
+      body.appendChild(side);
+    }
+    art.appendChild(body);
+    art.appendChild(el("div", { "class": "sheet-foot" }, d.foot));
+    return art;
+  }
+
+  function stepHead(n, title, id) { var h = el("h2", { id: id }); add(h, el("span", { "class": "step" }, String(n)), document.createTextNode(title)); return h; }
+
+  // Original expressions and answers never enter the shared phrasebook/receipt export.
+  var CBKEY = namespace + "close.phrasebook.v1", CMKEY = namespace + DATA.shelf.id + ".close.answers.v1";
+  var closeBook = store.get(CBKEY, []); if (!Array.isArray(closeBook)) closeBook = [];
+  var closeMem = store.get(CMKEY, {}); if (!closeMem || typeof closeMem !== "object" || Array.isArray(closeMem)) closeMem = {};
+  function closeState(id) {
+    if (!Object.prototype.hasOwnProperty.call(closeMem, id)) closeMem[id] = { clozeAnswers: [], cloze: null };
+    var st = closeMem[id];
+    ["first", "answers", "passed", "gaps"].forEach(function (k) { st[k] = Object.assign(Object.create(null), st[k] || {}); });
+    if (!Array.isArray(st.clozeAnswers)) st.clozeAnswers = [];
+    return st;
+  }
+  function saveClose() { store.set(CMKEY, closeMem); }
+  function closeDone(l, st) {
+    return l.questions.length === 3 && l.phrases.length === 6 && l.cloze && l.cloze.items.length === 6 &&
+      l.questions.every(function (q) { return st.passed[q.id] === true; }) && l.cloze.items.every(function (c) { return st.gaps[c.phrase_key] === true; });
+  }
+  function updateCloseProgress(l, st) {
+    progress[l.id] = closeDone(l, st) ? "done" : "started"; store.set(PKEY, progress);
+    var node = document.getElementById("close-progress");
+    if (node) node.textContent = closeDone(l, st) ? "Done. All reading questions and blanks passed." : "Answer all 3 reading questions and all 6 blanks correctly to finish.";
+  }
+  function renderQuestions(target, l, st, privateReading) {
+    l.questions.forEach(function (q, qi) {
+      var box = el("div", { "class": "q" + (qi === 0 ? " first" : ""), "data-q": q.id });
+      var list = el("div", { "class": "choices", role: "radiogroup", "aria-label": q.label + " choices" });
+      q.options.forEach(function (opt, i) {
+        var lab = el("label", { "class": "choice" });
+        add(lab, el("input", { type: "radio", name: l.id + "-" + q.id, value: String(i) }), el("span", {}, "ABC".charAt(i) + ". " + opt));
+        list.appendChild(lab);
+      });
+      var hint = el("span", { "class": "hint" }), fb = el("div", { "class": "feedback", hidden: "", "aria-live": "polite" });
+      var btn = el("button", { "class": "primary", type: "button" }, "Check");
+      btn.addEventListener("click", function () {
+        var picked = list.querySelector("input:checked");
+        if (!picked) { hint.textContent = "Pick an answer first."; return; }
+        hint.textContent = "";
+        var i = Number(picked.value);
+        if (st.first[q.id] === undefined) st.first[q.id] = i;
+        if (!privateReading) saveMem();
+        setProgress(l.id, "started");
+        var ok = i === q.answer;
+        if (privateReading) { st.answers[q.id] = i; if (ok) st.passed[q.id] = true; saveClose(); updateCloseProgress(l, st); }
+        fb.hidden = false; fb.setAttribute("data-correct", String(ok)); fb.textContent = q.feedback[i];
+        var trap = q.traps[i];
+        var main = mainTrap(l, q);
+        if (trap || main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + trapName(trap) + ". " : "") + (main ? "This question trains " + main + " · " + trapName(main) + "." : "")));
+        app.querySelectorAll(".s").forEach(function (s) { s.classList.remove("is-evidence"); });
+        if (ok) (q.evidence || []).forEach(function (sid) { var n = document.getElementById(l.id + "-" + sid); if (n) n.classList.add("is-evidence"); });
+      });
+      var act = el("div", { "class": "actions" }); add(act, btn, hint);
+      add(box, el("span", { "class": "q-label" }, q.label + (privateReading ? " · " + q.passage : "")), el("p", { "class": "q-prompt" }, q.prompt), list, act, fb);
+      if (privateReading && q.zh) box.appendChild(zh(q.zh));
+      target.appendChild(box);
+      if (privateReading && st.answers[q.id] !== undefined) { var input = list.querySelectorAll("input")[st.answers[q.id]]; if (input) { input.checked = true; btn.click(); } }
+    });
+  }
+  function phraseCard(l, p, i, privateReading) {
+    var savedBook = privateReading ? closeBook : book;
+    var key = l.id + ":" + p.key;
+    var li = el("li", { "class": "card" });
+    var w = el("span", { "class": "watch" }); add(w, el("b", {}, "Watch out: "), document.createTextNode(p.watch));
+    var saved = savedBook.indexOf(key) >= 0;
+    var b = el("button", { "class": "ghost", type: "button", "data-save": key, "aria-pressed": String(saved) }, saved ? "Saved" : "Save to my phrasebook");
+    b.addEventListener("click", function () {
+      var at = savedBook.indexOf(key);
+      if (at >= 0) savedBook.splice(at, 1); else savedBook.push(key);
+      store.set(privateReading ? CBKEY : BKEY, savedBook);
+      b.setAttribute("aria-pressed", String(at < 0)); b.textContent = at < 0 ? "Saved" : "Save to my phrasebook";
+      updateBookLink();
+    });
+    var row = el("div", { "class": "actions" }); row.appendChild(b);
+    add(li, el("span", { "class": "num" }, "Phrase " + (i + 1) + " of " + l.phrases.length), el("span", { "class": "phrase" }, p.phrase), el("span", { "class": "mean" }, p.mean), privateReading ? (p.zh ? zh(p.zh) : null) : el("span", { "class": "zh" }, p.zh), el("span", { "class": "from" }, "In the text · " + p.from), el("span", { "class": "use" }, p.use), w, row);
+    return li;
+  }
+  function renderCloze(l, st, privateReading) {
+    var cz = el("div", { "class": "cloze" });
+    cz.appendChild(el("h3", {}, l.cloze.title));
+    var col = el("ol");
+    l.cloze.items.forEach(function (c, i) {
+      var li = el("li");
+      li.appendChild(document.createTextNode(c.before + " "));
+      var sel = el("select", { id: l.id + "-cz-" + i, "aria-label": "Blank " + (i + 1) });
+      sel.appendChild(el("option", { value: "" }, "choose…"));
+      c.options.forEach(function (o) { sel.appendChild(el("option", { value: o }, o)); });
+      li.appendChild(sel);
+      li.appendChild(document.createTextNode(/^[.,:;]/.test(c.after) ? c.after : " " + c.after));
+      li.appendChild(el("span", { "class": "why", hidden: "", "aria-live": "polite" }));
+      if (privateReading && c.zh) li.appendChild(zh(c.zh));
+      if (privateReading && st.clozeAnswers[i]) sel.value = st.clozeAnswers[i];
+      col.appendChild(li);
+    });
+    var res = el("span", { "class": "hint", "aria-live": "polite" });
+    var cb = el("button", { "class": "primary", type: "button" }, "Check");
+    cb.addEventListener("click", function () {
+      var right = 0, blank = 0;
+      l.cloze.items.forEach(function (c, i) {
+        var sel = document.getElementById(l.id + "-cz-" + i), why = sel.parentNode.querySelector(".why");
+        sel.classList.remove("ok", "no"); why.hidden = true;
+        if (privateReading) st.clozeAnswers[i] = sel.value;
+        if (!sel.value) { blank++; return; }
+        if (sel.value === c.answer) { right++; sel.classList.add("ok"); if (privateReading) st.gaps[c.phrase_key] = true; } else { sel.classList.add("no"); }
+        if (privateReading) { why.textContent = (sel.value === c.answer ? "Correct. " : "Try again. ") + c.why; why.hidden = false; why.setAttribute("data-correct", String(sel.value === c.answer)); }
+        else if (sel.value !== c.answer) { why.textContent = c.why; why.hidden = false; }
+      });
+      if (privateReading) { saveClose(); updateCloseProgress(l, st); }
+      if (blank) { res.textContent = "Fill every blank first (" + blank + " left)."; return; }
+      if (st.cloze === null) st.cloze = right;
+      if (privateReading) saveClose(); else saveMem();
+      setProgress(l.id, "started");
+      res.textContent = right + " of " + l.cloze.items.length + " right" + (right === l.cloze.items.length ? ". Well done." : ". Fix the red ones and check again.");
+    });
+    var ca = el("div", { "class": "actions" }); add(ca, cb, res);
+    add(cz, col, ca);
+    if (privateReading && l.cloze.zh) cz.appendChild(zh(l.cloze.zh));
+    return cz;
+  }
+  function renderClose(l) {
+    var st = closeState(l.id); currentTerms = {};
+    var hero = el("section");
+    add(hero, el("p", { "class": "eyebrow" }, "Close reading · private · " + l.pair + " · about " + l.minutes + " minutes"),
+      el("h1", { id: "lesson-title" }, l.title), el("p", { "class": "lead" }, "Original text from your own copy of the report. Private: do not share."),
+      el("p", { "class": "report-info" }, l.report.institution + " · " + l.report.title + " · " + l.report.published + " · " + l.report.page_count + " PDF pages"),
+      el("p", { id: "close-progress", "class": "hint", "aria-live": "polite" }));
+    app.appendChild(hero); updateCloseProgress(l, st);
+    var read = el("section"); read.appendChild(stepHead(1, "Read the original text", "h-read"));
+    l.passages.forEach(function (p) {
+      var passage = el("article", { "class": "s close-passage", id: l.id + "-" + p.id, "data-passage": p.id });
+      add(passage, el("h3", {}, p.id + " · page " + p.page), el("p", { "class": "focus" }, p.focus), el("p", { "class": "original-text" }, p.text)); read.appendChild(passage);
+    }); app.appendChild(read);
+    var questions = el("section"); questions.appendChild(stepHead(2, "Check your reading", "h-check"));
+    if (!l.questions.length) questions.appendChild(el("p", { "class": "pending" }, "Questions for this text are being written."));
+    else renderQuestions(questions, l, st, true);
+    app.appendChild(questions);
+    var phrases = el("section"); phrases.appendChild(stepHead(3, "Six phrases", "h-phrases"));
+    if (!l.phrases.length) phrases.appendChild(el("p", { "class": "pending" }, "Phrases for this text are being written."));
+    else { var cards = el("ul", { "class": "cards" }); l.phrases.forEach(function (p, i) { cards.appendChild(phraseCard(l, p, i, true)); }); phrases.appendChild(cards); }
+    if (l.cloze) phrases.appendChild(renderCloze(l, st, true));
+    else phrases.appendChild(el("p", { "class": "pending" }, "Blank practice for this text is being written."));
+    app.appendChild(phrases);
+    if (l.cloze && st.clozeAnswers.some(Boolean)) phrases.querySelector(".cloze button.primary").click();
+    var nav = el("nav", { "class": "lesson-nav" });
+    add(nav, el("a", { "class": "ghost", href: "#shelf" }, "← All lessons"), el("a", { "class": "primary", href: "#" + l.pair_guide }, "Read the paired guide"), el("a", { "class": "ghost", href: "#private-book" }, "Saved private phrases")); app.appendChild(nav);
+  }
+  function renderPrivateBook() {
+    var sec = el("section"); add(sec, el("h1", { id: "private-book-title" }, "Saved private phrases"), el("p", { "class": "lead" }, "Private: do not share. Saved in this browser."));
+    var cards = el("ul", { "class": "cards" });
+    CLOSE.forEach(function (l) { l.phrases.forEach(function (p, i) { if (closeBook.indexOf(l.id + ":" + p.key) >= 0) cards.appendChild(phraseCard(l, p, i, true)); }); });
+    add(sec, cards, el("a", { "class": "ghost", href: "#shelf" }, "← All lessons")); app.appendChild(sec);
+  }
+
+  function renderLesson(l) {
+    var st = lessonState(l.id);
+    currentTerms = l.terms || {};
+    var idx = LESSONS.indexOf(l);
+
+    var hero = el("section", { "aria-labelledby": "lesson-title" });
+    add(hero,
+      el("p", { "class": "eyebrow" }, "Lesson " + (idx + 1) + " · " + KIND[l.kind] + " · " + (l.pair || DATA.shelf.title) + " · about " + l.minutes + " minutes"),
+      el("h1", { id: "lesson-title" }, l.title),
+      el("p", { "class": "formula" }, ({ official: "One official text.", company: "One company text.", guide: "One research note, in our words." })[l.kind] + " Six phrases. Three sentences."),
+      el("p", { "class": "formula-zh" }, ({ official: "一篇官方原文", company: "一篇公司原文", guide: "一份研报导读" })[l.kind] + " · 六个表达 · 三句英文"));
+    var pts = el("ul", { "class": "points", "aria-label": "What this lesson practises" });
+    [["Read", l.points.read], ["Learn", l.points.learn], ["Say", l.points.say]].forEach(function (p) { var li = el("li"); add(li, el("b", {}, p[0]), el("span", {}, p[1])); pts.appendChild(li); });
+    add(hero, pts, zh(l.zh_intro));
+    app.appendChild(hero);
+
+    /* 1 read */
+    var s1 = el("section", { "aria-labelledby": "h-read" });
+    var listenStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var docText = function () { return [l.doc.headline ? plain(l.doc.headline) : l.doc.title].concat(l.doc.sentences.map(function (s) { return plain(s.text); })).join(" "); };
+    var lr = el("div", { "class": "actions", style: "margin-top: 12px" });
+    add(lr, listenButton(l.kind === "guide" ? "Listen to the guide" : "Listen to the text", docText, listenStatus), listenStatus);
+    add(s1, stepHead(1, "Read", "h-read"), el("p", { "class": "lead" }, "Read it once at your own pace. Tap a dotted word for its meaning. Today’s six phrases are highlighted."), renderDoc(l), lr);
+    app.appendChild(s1);
+
+    /* 2 check */
+    var s2 = el("section", { "aria-labelledby": "h-check" });
+    add(s2, stepHead(2, "Check your reading", "h-check"), el("p", { "class": "lead" }, "Answer first, then look back at the text. Your first answer is the one the receipt keeps."));
+    renderQuestions(s2, l, st, false);
+    app.appendChild(s2);
+
+    /* 3 phrases */
+    var s3 = el("section", { "aria-labelledby": "h-phrases" });
+    add(s3, stepHead(3, "Six phrases", "h-phrases"), el("p", { "class": "lead" }, "Each card shows the phrase in the text, how to use it, and a mistake to avoid. Save the ones you want to keep."));
+    var cards = el("ul", { "class": "cards" });
+    l.phrases.forEach(function (p, i) { cards.appendChild(phraseCard(l, p, i, false)); });
+    s3.appendChild(cards);
+    var cz = renderCloze(l, st, false);
+    add(s3, cz, zh(l.phrases.map(function (p) { return p.phrase + "：" + p.zh; }).join("；") + "。"));
+    app.appendChild(s3);
+
+    /* 4 sentence */
+    var s4 = el("section", { "aria-labelledby": "h-sentence" });
+    add(s4, stepHead(4, "One long sentence", "h-sentence"), el("p", { "class": "lead" }, l.sentence.intro));
+    var ch = el("div", { "class": "chunks", "aria-label": "The sentence in pieces" });
+    l.sentence.chunks.forEach(function (c) { var s = el("span", { "class": "chunk" + (c.n ? " num" : "") }, c.t); s.appendChild(el("small", {}, c.l)); ch.appendChild(s); });
+    var notes = el("ul", { "class": "notes" }); l.sentence.notes.forEach(function (n) { notes.appendChild(el("li", {}, n)); });
+    add(s4, ch, notes);
+    var bd = el("div", { "class": "build" });
+    var built = el("div", { "class": "answer-line", "aria-live": "polite" });
+    var pieces = el("div", { "class": "pieces" });
+    var picked = [];
+    function renderBuilt() { var t = ""; picked.forEach(function (i) { var s = l.build.pieces[i]; t += (t && !/^[,.;:]/.test(s) ? " " : "") + s; }); built.textContent = t; }
+    l.build.order.forEach(function (i) {
+      var b = el("button", { "class": "piece", type: "button", "data-piece": String(i) }, l.build.pieces[i]);
+      b.addEventListener("click", function () { picked.push(i); b.disabled = true; renderBuilt(); });
+      pieces.appendChild(b);
+    });
+    var bh = el("span", { "class": "hint" }), bf = el("div", { "class": "feedback", hidden: "", "aria-live": "polite" });
+    var bcheck = el("button", { "class": "primary", type: "button" }, "Check");
+    bcheck.addEventListener("click", function () {
+      if (picked.length < l.build.pieces.length) { bh.textContent = "Use all the pieces first."; return; }
+      bh.textContent = "";
+      var ok = l.build.accept.some(function (a) { return a.map(function (x) { return typeof x === "number" ? l.build.pieces[x] : x; }).join("\u0000") === picked.map(function (i) { return l.build.pieces[i]; }).join("\u0000"); });
+      if (st.build === null) st.build = ok;
+      saveMem();
+      setProgress(l.id, "started");
+      bf.hidden = false; bf.setAttribute("data-correct", String(ok)); bf.textContent = ok ? l.build.right : l.build.wrong;
+    });
+    var bundo = el("button", { "class": "ghost", type: "button" }, "Undo");
+    bundo.addEventListener("click", function () { var i = picked.pop(); if (i != null) pieces.querySelector('[data-piece="' + i + '"]').disabled = false; renderBuilt(); });
+    var bclear = el("button", { "class": "ghost", type: "button" }, "Start again");
+    bclear.addEventListener("click", function () { picked = []; pieces.querySelectorAll(".piece").forEach(function (b) { b.disabled = false; }); renderBuilt(); });
+    var ba = el("div", { "class": "actions" }); add(ba, bcheck, bundo, bclear, bh);
+    add(bd, el("h3", {}, "Build the sentence"), el("p", { "class": "q-prompt", style: "font-size: 15px" }, l.build.prompt), built, pieces, ba, bf);
+    add(s4, bd, zh(l.sentence.zh));
+    app.appendChild(s4);
+
+    /* 5 say */
+    var s5 = el("section", { "aria-labelledby": "h-say" });
+    add(s5, stepHead(5, "Say it in three sentences", "h-say"), el("p", { "class": "lead" }, l.say.lead));
+    var mt = el("div", { "class": "meeting" });
+    var names = ["Fact", "Interpretation", "Limit"], fields = [];
+    names.forEach(function (n, i) {
+      var f = el("div", { "class": "field" }), id = l.id + "-say-" + i;
+      var ta = el("textarea", { id: id, placeholder: l.say.frames[i] });
+      ta.value = (st.notes || [])[i] || "";
+      ta.addEventListener("input", function () { if (!st.notes) st.notes = ["", "", ""]; st.notes[i] = ta.value; saveMem(); });
+      add(f, el("label", { "for": id }, n), ta); fields.push(ta); mt.appendChild(f);
+    });
+    var ans = el("div", { "class": "model-answer", hidden: "" });
+    l.say.answer.forEach(function (a, i) { var p = el("p"); add(p, el("b", {}, names[i]), document.createTextNode(a)); ans.appendChild(p); });
+    var sStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var show = el("button", { "class": "primary", type: "button", "aria-expanded": "false" }, "Show a model answer");
+    show.addEventListener("click", function () { ans.hidden = !ans.hidden; show.setAttribute("aria-expanded", String(!ans.hidden)); show.textContent = ans.hidden ? "Show a model answer" : "Hide the model answer"; });
+    var receiptBox = el("textarea", { "class": "receipt", readonly: "", "aria-label": "Learning receipt" });
+    receiptBox.value = "Answer the questions above, then make your receipt.";
+    var copyMine = el("button", { "class": "ghost", type: "button" }, "Copy my three sentences");
+    copyMine.addEventListener("click", function () { copyText(names.map(function (n, i) { return n + ": " + fields[i].value.trim(); }).join("\n"), sStatus, receiptBox); });
+    var sa = el("div", { "class": "actions" });
+    add(sa, show, listenButton("Listen to the model answer", function () { return l.say.answer.join(" "); }, sStatus), copyMine, sStatus);
+    var checks = el("ul", { "class": "checks", "aria-label": "Self-check" }), boxes = [];
+    l.say.checks.forEach(function (c, i) { var li = el("li"), lab = el("label"), cbx = el("input", { type: "checkbox" }); cbx.checked = !!(st.checks || [])[i]; cbx.addEventListener("change", function () { if (!st.checks) st.checks = [false, false, false]; st.checks[i] = cbx.checked; saveMem(); }); boxes.push(cbx); add(lab, cbx, document.createTextNode(" " + c)); li.appendChild(lab); checks.appendChild(li); });
+    add(mt, sa, ans, checks);
+    add(s5, mt, zh(l.say.zh));
+    app.appendChild(s5);
+
+    /* 6 keep */
+    var s6 = el("section", { "aria-labelledby": "h-keep" });
+    add(s6, stepHead(6, "Keep what you learned", "h-keep"), el("p", { "class": "lead" }, "Saved phrases go to My phrasebook, across all lessons. Make a receipt if you want feedback on this lesson."));
+    var rStatus = el("span", { "class": "hint", "aria-live": "polite" });
+    var mk = el("button", { "class": "primary", type: "button" }, "Make my receipt");
+    mk.addEventListener("click", function () {
+      var lines = ["Receipt · " + l.id + " · " + l.title];
+      l.questions.forEach(function (q, i) {
+        var f = st.first[q.id];
+        if (f === undefined) { lines.push("Q" + (i + 1) + ": not answered"); return; }
+        var ok = f === q.answer, trap = q.traps[f];
+        lines.push("Q" + (i + 1) + ": first choice " + "ABC".charAt(f) + " (" + (ok ? "correct" : "not correct" + (trap ? ", " + trap : "")) + ")");
+      });
+      lines.push("Phrase practice: " + (st.cloze === null ? "not checked" : st.cloze + "/" + l.cloze.items.length + " on the first check"));
+      lines.push("Build the sentence: " + (st.build === null ? "not checked" : st.build ? "right first time" : "needed a second try"));
+      lines.push("Phrases saved from this lesson: " + l.phrases.filter(function (p) { return book.indexOf(l.id + ":" + p.key) >= 0; }).length + "/" + l.phrases.length);
+      var written = fields.filter(function (f) { return f.value.trim(); }).length, ticked = boxes.filter(function (b) { return b.checked; }).length;
+      lines.push("Three sentences: " + written + "/3 written · self-check " + ticked + "/3");
+      fields.forEach(function (f, i) { if (f.value.trim()) lines.push(names[i] + ": " + f.value.trim()); });
+      receiptBox.value = lines.join("\n");
+      setProgress(l.id, "done");
+      rStatus.textContent = "Receipt ready. This lesson is marked as done.";
+    });
+    var cr = el("button", { "class": "ghost", type: "button" }, "Copy receipt");
+    cr.addEventListener("click", function () { copyText(receiptBox.value, rStatus, receiptBox); });
+    var ra = el("div", { "class": "actions", style: "margin-bottom: 10px" }); add(ra, mk, cr, el("a", { "class": "ghost", href: "#book" }, "Open my phrasebook"), rStatus);
+    add(s6, ra, receiptBox);
+    app.appendChild(s6);
+
+    /* optional background */
+    if (l.background) {
+      var bg = el("details", { "class": "more bg" });
+      bg.appendChild(el("summary", {}, l.background.title));
+      l.background.paras.forEach(function (p) { bg.appendChild(el("p", {}, p)); });
+      app.appendChild(bg);
+    }
+
+    var nav = el("nav", { "class": "lesson-nav", "aria-label": "Lessons" });
+    nav.appendChild(el("a", { "class": "ghost", href: "#shelf" }, "← All lessons"));
+    if (LESSONS[idx + 1]) nav.appendChild(el("a", { "class": "primary", href: "#" + LESSONS[idx + 1].id }, "Next: " + LESSONS[idx + 1].title + " →"));
+    app.appendChild(nav);
+
+    var foot = el("footer", { "class": "foot" });
+    var src = l.source;
+    add(foot,
+      el("p", {}, l.kind === "guide"
+        ? "Our paraphrase of " + src.institution + "’s research note “" + src.title + "”, " + src.published + ". The views are the bank’s; the note itself is not reproduced here."
+        : "Text: " + src.institution + ", " + src.title + ", " + src.published + ". Quoted word for word; the dotted words and highlights are ours."),
+      (src.public_reports && src.public_reports.length) ? el("p", {}, "Publicly reported: " + src.public_reports.map(function (r) { return r.outlet + ", " + r.date; }).join(" · ") + ".") : null,
+      el("p", {}, "Reading traps: " + lessonTraps(l).map(function (t) { return t + " " + trapName(t); }).join(" · ") + "."),
+      el("p", {}, "English reading practice, not investment advice. Prepared with AI assistance; quotations and figures were checked."));
+    app.appendChild(foot);
+  }
+
+  /* ---------- phrasebook view ---------- */
+  function renderBook() {
+    var sec = el("section", { "aria-labelledby": "book-title" });
+    add(sec, el("p", { "class": "eyebrow" }, "Saved in this browser"), el("h1", { id: "book-title" }, "My phrasebook"));
+    var list = el("ul", { "class": "book", id: "book-list" }), count = 0, lines = [];
+    LESSONS.forEach(function (l) {
+      l.phrases.forEach(function (p) {
+        if (book.indexOf(l.id + ":" + p.key) < 0) return;
+        count++;
+        var li = el("li");
+        add(li, el("b", {}, p.phrase), el("span", {}, p.zh), el("span", {}, p.use), el("span", { "class": "src" }, "from “" + l.title + "”"));
+        list.appendChild(li);
+        lines.push(p.phrase + " — " + p.zh + " — " + p.use);
+      });
+    });
+    sec.appendChild(el("p", { "class": "lead", id: "book-count" }, count ? count + " phrases saved. Copy them into your own notes." : "Nothing saved yet. Open a lesson and use “Save to my phrasebook” on the phrase cards."));
+    if (count) sec.appendChild(list);
+    var st = el("span", { "class": "hint", "aria-live": "polite" });
+    var box = el("textarea", { "class": "receipt", readonly: "", "aria-label": "Phrasebook text", style: "min-height: 120px" });
+    box.value = lines.join("\n");
+    var b = el("button", { "class": "ghost", type: "button" }, "Copy my phrasebook");
+    b.addEventListener("click", function () { copyText(box.value || "No phrases saved yet.", st, box); });
+    var a = el("div", { "class": "actions", style: "margin: 14px 0 10px" }); add(a, b, el("a", { "class": "ghost", href: "#shelf" }, "← All lessons"), st);
+    add(sec, a, box);
+    app.appendChild(sec);
+  }
+  function updateBookLink() { document.getElementById("nav-book").textContent = "My phrasebook (" + book.length + ")"; }
+
+  /* ---------- router ---------- */
+  function render() {
+    stopSpeaking(); closePop();
+    var h = (location.hash || "").replace(/^#/, "");
+    app.innerHTML = "";
+    var lesson = ALL.filter(function (l) { return l.id === h; })[0];
+    document.getElementById("nav-shelf").setAttribute("aria-current", !lesson && h !== "book" ? "page" : "false");
+    document.getElementById("nav-book").setAttribute("aria-current", h === "book" ? "page" : "false");
+    if (lesson) { if (isClose(lesson)) renderClose(lesson); else renderLesson(lesson); } else if (h === "private-book" && CLOSE.length) renderPrivateBook(); else if (h === "book") renderBook(); else renderShelf();
+    updateBookLink();
+  }
+  if (CLOSE.length) document.querySelector(".nav").appendChild(el("a", { href: "#private-book" }, "Private phrases"));
+  var lastHash = null;
+  window.addEventListener("hashchange", function () { if (location.hash !== lastHash) { lastHash = location.hash; render(); window.scrollTo(0, 0); } });
+  lastHash = location.hash;
+  render();
+})();
+</script>
+</body></html>
