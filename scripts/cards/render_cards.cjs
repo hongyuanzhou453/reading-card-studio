@@ -13,8 +13,14 @@ const DISCLAIMER = 'English reading practice, not investment advice. AI-assisted
 const PENDING = '内部样片 · 未发布';
 const DIRECTIONS = { tailwind: '↑ Tailwind', headwind: '↓ Headwind', manageable: '→ Manageable', easing: '↘ Easing', neutral: '· Neutral' };
 const CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";
+function readBrand() { return checkBrand(JSON.parse(fs.readFileSync(path.join(__dirname, 'brand.json'), 'utf8'))); }
+function checkBrand(brand) {
+  if (!brand || typeof brand !== 'object' || Array.isArray(brand) || typeof brand.handle !== 'string') throw Error('brand.json：handle 必须为字符串（允许为空）');
+  return { ...brand, handle: brand.handle.trim() };
+}
 function escape(value) { return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function field(name, value, tag = 'p', cls = '') { return `<${tag} class="${cls}" data-field="${escape(name)}">${escape(value)}</${tag}>`; }
+function brandHtml(brand) { const { handle } = checkBrand(brand); return handle ? field('brand.handle', handle, 'span', 'brand-handle') : ''; }
 // R023 (Claude): the answer chip shows the trap's Chinese name from docs/curriculum/traps.md, e.g. "T17 · 归因于不等于已证实的因果".
 function trapLabel(code) {
   const md = fs.readFileSync(path.join(C.ROOT, 'docs/curriculum/traps.md'), 'utf8');
@@ -45,6 +51,8 @@ p, h1, h2, ol { margin: 0; padding: 0; }
 .shelf { display: flex; align-items: baseline; gap: 20px; min-width: 0; }
 .shelf-code { font: 600 30px/1.3 var(--card-mono); }
 .shelf-name { font-size: 27px; line-height: 1.35; }
+.band-meta { display: flex; align-items: center; gap: 24px; min-width: 0; }
+.brand-handle { font: 400 22px/1.4 var(--card-ui); }
 .pending { font-size: 23px; line-height: 1.4; padding: 9px 14px; border: 1px solid currentColor; flex-shrink: 0; }
 .content { padding: 58px 76px; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 34px; }
 .kicker { display: flex; align-items: baseline; gap: 22px; color: var(--ink-muted); font-size: 27px; line-height: 1.5; }
@@ -99,16 +107,17 @@ function cardBody(data, i) {
     case 'entry': return field(`${f}.text`, card.text, 'h1', 'entry-text') + field('fixed.entry_action', '3 道题 · 15 分钟', 'p', 'entry-action');
   }
 }
-function buildHtml(data) {
+function buildHtml(data, brand = readBrand()) {
   const result = C.checkCards(data);
   if (!result.ok) throw Error(C.formatErrors(result.errors));
+  const handle = brandHtml(brand);
   return data.cards.map((card, i) => ({
     html_file: `${String(i + 1).padStart(2, '0')}-${card.type}.html`,
     png_file: `${String(i + 1).padStart(2, '0')}-${card.type}.png`,
     html: `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=${WIDTH}, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${escape(CSP)}"><title>${escape(data.issue)} · ${i + 1}</title><style>${css()}</style></head>
 <body data-family="${data.family}"><article class="card" data-card="${i + 1}">
-<header class="band"><div class="shelf">${field('shelf_code', data.shelf_code, 'span', 'shelf-code')}${field('shelf_name', data.shelf_name, 'span', 'shelf-name')}</div>${data.approval === 'pending' ? field('approval', PENDING, 'span', 'pending') : ''}</header>
+<header class="band"><div class="shelf">${field('shelf_code', data.shelf_code, 'span', 'shelf-code')}${field('shelf_name', data.shelf_name, 'span', 'shelf-name')}</div><div class="band-meta">${data.approval === 'pending' ? field('approval', PENDING, 'span', 'pending') : ''}${handle}</div></header>
 <main class="content"><div class="kicker">${field('series', data.series, 'span')}${field('issue', `${data.issue} / ${String(i + 1).padStart(2, '0')}`, 'span', 'issue')}</div><section class="body ${card.type}">${cardBody(data, i)}</section></main>
 <footer>${field('source_line', data.source_line, 'p', 'source')}${field('fixed.disclaimer', DISCLAIMER, 'p', 'disclaimer')}</footer>
 </article></body></html>`
@@ -185,11 +194,11 @@ function options(argv) {
 async function render(argv = process.argv.slice(2)) {
   const opt = options(argv);
   // No output directory or browser is touched until both validation gates pass.
-  const data = C.readChecked(opt.input), files = buildHtml(data);
+  const data = C.readChecked(opt.input), brand = readBrand(), files = buildHtml(data, brand);
   fs.mkdirSync(opt.out, { recursive: true });
   const report = {
     schema: 'cards-render/v1', generated_at: new Date().toISOString(), input: opt.input,
-    status: 'awaiting_browser', stage: 'html', token_source: SNAPSHOT.source, token_date: SNAPSHOT.copied_at,
+    status: 'awaiting_browser', stage: 'html', token_source: SNAPSHOT.source, token_date: SNAPSHOT.copied_at, brand,
     expected_dimensions: { width: WIDTH, height: HEIGHT }, chrome_path: CHROME,
     cards: files.map((file, i) => ({ card: i + 1, type: data.cards[i].type, html_file: file.html_file, png_file: file.png_file, png_written: false, dimensions: null, overflow: null, overflow_fields: [], fonts: null })),
     contact_sheet: { file: 'contact_sheet.png', written: false, dimensions: null }, errors: []
@@ -244,5 +253,5 @@ async function render(argv = process.argv.slice(2)) {
   console.log(`PASS：6张 ${WIDTH}×${HEIGHT} PNG + contact_sheet.png；${opt.out}`);
   return report;
 }
-module.exports = { WIDTH, HEIGHT, CHROME, DISCLAIMER, PENDING, DIRECTIONS, escape, withChinese, css, buildHtml, inspectLayout, platformFonts, playwright, pngSize, contactHtml, options, render };
+module.exports = { WIDTH, HEIGHT, CHROME, DISCLAIMER, PENDING, DIRECTIONS, CSP, readBrand, checkBrand, brandHtml, field, escape, withChinese, css, buildHtml, inspectLayout, platformFonts, playwright, pngSize, contactHtml, options, render };
 if (require.main === module) render().catch(error => { console.error(error.message); process.exitCode = 1; });

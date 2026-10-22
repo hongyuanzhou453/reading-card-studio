@@ -1,6 +1,6 @@
 # 投行变脸卡片工具（cards/v1）
 
-本目录先定结构：`check_cards.cjs` 校验文案，`render_cards.cjs` 生成 HTML 与 PNG，`tokens.json` 保存设计令牌快照，`test_check_cards.cjs` 做无浏览器测试；`fixtures/valid.json` 是完整虚构样例，`fixtures/invalid_cases.json` 按 JSON 路径修改它，形成可独立执行的反例。除 Node 内置模块外，只复用本机已有 Playwright 与 Chrome，不安装依赖。
+本目录结构：`check_cards.cjs` 校验文案，`render_cards.cjs` 生成卡片 HTML 与 PNG，`render_poster.cjs` 从误读目录生成海报，`brand.json` 保存账号名，`tokens.json` 保存设计令牌快照，`test_check_cards.cjs` 做无浏览器测试；`fixtures/valid.json` 是完整虚构样例，`fixtures/invalid_cases.json` 按 JSON 路径修改它，形成可独立执行的反例。除 Node 内置模块外，只复用本机已有 Playwright 与 Chrome，不安装依赖。
 
 输入、规则、完整样例和验证方法见下文。产物默认写到输入文件同级 `cards/`，指定 `--out` 时写到该目录。工具不代表批准发布。
 
@@ -12,11 +12,25 @@
 node scripts/cards/test_check_cards.cjs
 node scripts/cards/check_cards.cjs scripts/cards/fixtures/valid.json
 node scripts/cards/render_cards.cjs scripts/cards/fixtures/valid.json --out tmp/codex_runs/E-010/out
+node scripts/cards/render_cards.cjs content/private/series/投行变脸/BL-01/cards.json
+node scripts/cards/render_poster.cjs
 ```
 
 检查失败会打印 `卡片序号 + JSON字段路径 + 规则代码 + 原因` 并退出 1，顶层字段标为“顶层”。渲染器先调用同一个检查器；失败时不创建输出目录、不启动浏览器。HTML 生成函数 `buildHtml(data)` 可直接导入，也会先检查。
 
 渲染器只尝试一次 `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`。Playwright 查找顺序沿用 `../check_shelf_browser.cjs`：现有模块、`tmp/browser_check_web/node_modules/playwright`、`/private/tmp/node_modules/playwright`、用户 `.npm/_npx/` 缓存。Chrome 路径沿用 `../promo/record_demo.cjs` 的默认值。缺依赖或启动失败时记录报告、退出 1，不安装、不换浏览器、不调整沙箱参数。
+
+## 账号名与误读图谱
+
+改名只需修改 [brand.json](./brand.json) 的 `handle`，再重新运行渲染命令，不需改卡片数据或脚本。当前为“读对原文”，`status: pending`、`note` 记录账号名待用户定（P-014）；两者不显示在图上，也不代替卡片的 `approval`。`handle` 必须是字符串，空字符串或只有空白时不显示。水印文本经过 HTML 转义。
+
+六张卡的水印位于顶部色带最右侧，22px 小字，内部样片角标保留在它左侧。海报的水印位于底部免责句上方、靠右，同样使用22px本地字体。
+
+海报固定从 [traps.md](../../docs/curriculum/traps.md) 的四张表逐行读取编号、英文名、中文名、检查问题、常见信号词，不读取 `traps.json` 或复制一份目录。表头、分隔行、列数、五个字段非空及 T01–T20 唯一连续升序均需通过；不是恰好20条就报错退出，在失败时不写输出、不启动浏览器。表格中的文字原样转义显示；支持 CRLF 与转义竖线。
+
+默认输出目录 `content/private/posters/traps/`；可用 `node scripts/cards/render_poster.cjs --out tmp/codex_runs/E-047/posters` 指定其他目录。目录结构固定为 `traps-T01-T10.html/.png`、`traps-T11-T20.html/.png`、`contact_sheet.png`、`render_report.json`。每张海报1242×1656，2列×5行；顶部写“20 种误读 · 1/2”或“20 种误读 · 2/2”，底部固定免责句和账号名。拼图为2列×1行、1242×828。
+
+海报直接复用卡片的令牌、字体栈、`inspectLayout` 溢出算法和 CDP 实际字体采集，离线渲染；两页均通过后才写 PNG。报告含解析条数、全部编号、分组、品牌配置、尺寸、溢出字段、字体及 `png_written`。浏览器未启动时几何与字体均为 `null`，不能把 HTML 或旧 PNG 当成本次出图成功。启动失败即停止，交由 Claude 在沙箱外运行上述 BL-01 与海报命令并目视检查。
 
 ## 数据格式
 
@@ -74,7 +88,7 @@ L1/L2/L3 必须同时有 headwind 和 tailwind/manageable/easing 中至少一个
 
 ## 反例与验证对应表
 
-`fixtures/invalid_cases.json` 有131个具名反例：以 `valid.json` 为基底，按 `patches` 中的路径设置/移除内存字段；`expected` 指定必须命中的规则与字段。测试逐一生成完整 JSON 到 `tmp/codex_runs/E-010/test-artifacts/run-*/`，分别验证 API 结果、CLI exit 1、卡片序号和字段。不会删除测试目录或修改基底。
+`fixtures/invalid_cases.json` 有131个具名反例：以 `valid.json` 为基底，按 `patches` 中的路径设置/移除内存字段；`expected` 指定必须命中的规则与字段。测试逐一生成完整 JSON 到 `tmp/codex_runs/E-047/test-artifacts/run-*/`，分别验证 API 结果、CLI exit 1、卡片序号和字段。不会删除测试目录或修改基底。
 
 | 规则 | 具名反例（同前缀的一组均执行） |
 |---|---|
@@ -92,7 +106,7 @@ L1/L2/L3 必须同时有 headwind 和 tailwind/manageable/easing 中至少一个
 | 6种投资建议说法 | `advice-*` |
 | 表情范围边界与变体选择符 | `emoji-supplement-start/end`、`emoji-symbol-start/end`、`emoji-variation-selector` |
 
-此外无浏览器测试验证：字数恰好到上限、所有等级和误读点、正向 stance、5节点、混合月/日排序、正确归属、英文单词边界、每张 HTML 的来源/免责/角标/尺寸/令牌、approved 与 macro、答案不泄漏、reason 高亮、入口固定文字、HTML 转义、无网络与字体下载、溢出几何算法、CDP 字体报告和拼图结构。测试报告写到 `tmp/codex_runs/E-010/test_results.json`。这些测试不代替 Chrome 的实际排版、字体与截图验收。
+此外无浏览器测试验证：字数恰好到上限、所有等级和误读点、正向 stance、5节点、混合月/日排序、正确归属、英文单词边界、每张 HTML 的来源/免责/角标/尺寸/令牌、approved 与 macro、答案不泄漏、reason 高亮、入口固定文字、HTML 转义、无网络与字体下载、溢出几何算法、CDP 字体报告和拼图结构；E-047 增加品牌空值/转义/审批隔离、海报20条解析、错误表格提前退出、两页分组和拼图测试。测试报告写到 `tmp/codex_runs/E-047/test_results.json`。这些测试不代替 Chrome 的实际排版、字体与截图验收。
 
 ## 人工核查边界
 

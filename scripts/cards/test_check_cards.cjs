@@ -8,6 +8,7 @@ const vm = require('vm');
 const { spawnSync } = require('child_process');
 const C = require('./check_cards.cjs');
 const R = require('./render_cards.cjs');
+const P = require('./render_poster.cjs');
 const snapshot = require('./tokens.json');
 const valid = require('./fixtures/valid.json');
 const negative = require('./fixtures/invalid_cases.json');
@@ -15,7 +16,8 @@ const clone = value => JSON.parse(JSON.stringify(value));
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 const accepted = data => assert.deepEqual(C.checkCards(data), { ok: true, errors: [] });
-const artifacts = path.join(C.ROOT, 'tmp/codex_runs/E-010/test-artifacts');
+const reportDir = path.join(C.ROOT, 'tmp/codex_runs/E-047');
+const artifacts = path.join(reportDir, 'test-artifacts');
 fs.mkdirSync(artifacts, { recursive: true });
 const runDir = fs.mkdtempSync(path.join(artifacts, 'run-'));
 function patched(base, patches) {
@@ -29,7 +31,7 @@ function patched(base, patches) {
   return data;
 }
 function cli(script, args) {
-  const result = spawnSync(process.execPath, [path.join(__dirname, script), ...args], { cwd: C.ROOT, encoding: 'utf8', timeout: 10000 });
+  const result = spawnSync(process.execPath, [path.resolve(__dirname, script), ...args], { cwd: C.ROOT, encoding: 'utf8', timeout: 10000 });
   if (result.error) throw result.error;
   return result;
 }
@@ -223,6 +225,124 @@ test('所有数据转义，不能注入HTML或替换固定免责句', () => {
   for (const f of files) { assert.ok(f.html.includes(R.DISCLAIMER)); assert.equal(f.html.includes('Other text'), false); }
 });
 test('buildHtml 自己也拦截非法文案', () => { assert.throws(() => R.buildHtml({ ...valid, grade: 'D' }), /grade/); });
+test('品牌配置只有一处入口，六张卡顶部显示同一账号名', () => {
+  const brand = R.readBrand();
+  assert.equal(typeof brand.handle, 'string'); assert.equal(typeof brand.status, 'string'); assert.equal(typeof brand.note, 'string');
+  for (const file of R.buildHtml(valid)) {
+    const header = file.html.match(/<header[\s\S]*?<\/header>/)[0];
+    assert.equal(header.includes('data-field="brand.handle"'), Boolean(brand.handle));
+    if (brand.handle) assert.ok(header.includes(`>${R.escape(brand.handle)}</span>`));
+    assert.ok(header.includes(R.PENDING));
+  }
+});
+test('账号名为空或只有空白时完全不输出水印节点', () => {
+  for (const handle of ['', ' \n\t']) for (const file of R.buildHtml(valid, { handle })) {
+    assert.equal(file.html.includes('data-field="brand.handle"'), false);
+    assert.ok(file.html.includes(R.PENDING));
+  }
+});
+test('品牌文字转义，品牌待定状态不改变卡片的审批角标', () => {
+  const brand = { handle: '<b> A & "B" </b>', status: 'pending', note: '仅供配置，不显示' };
+  for (const file of R.buildHtml({ ...valid, approval: 'approved' }, brand)) {
+    assert.ok(file.html.includes(R.escape(brand.handle))); assert.doesNotMatch(file.html, /<b>/);
+    assert.equal(file.html.includes(brand.note), false); assert.equal(file.html.includes(R.PENDING), false);
+  }
+});
+test('品牌handle类型错误直接报错，不静默变成对象或数字', () => {
+  for (const brand of [null, [], {}, { handle: 0 }, { handle: false }]) {
+    assert.throws(() => R.buildHtml(valid, brand), /brand.json/);
+    assert.throws(() => P.buildHtml(fs.readFileSync(P.INPUT, 'utf8'), brand), /brand.json/);
+  }
+});
+const trapsMarkdown = fs.readFileSync(P.INPUT, 'utf8');
+test('海报从四张Markdown表准确读出20条和五个字段', () => {
+  const rows = P.parseTraps(trapsMarkdown);
+  assert.equal(rows.length, 20); assert.deepEqual(rows.map(row => row.id), Array.from(C.trapCodes()));
+  for (const row of rows) { assert.deepEqual(Object.keys(row), P.KEYS); for (const key of P.KEYS) assert.ok(row[key].trim()); }
+  assert.deepEqual(rows[0], { id: 'T01', en: 'Slower growth is not a fall', zh: '增速放缓不等于下降', question: '这是增速还是总量？是否仍大于零？', signals: 'slowed, slipped, eased' });
+  assert.equal(rows[19].id, 'T20'); assert.equal(rows[19].zh, '评级、目标价不等于事实');
+});
+test('海报解析支持CRLF、对齐分隔符和转义竖线', () => {
+  const markdown = trapsMarkdown.replace(/\|---\|/g, '|:---:|').replace('slowed, slipped, eased', 'slowed \\| eased').replace(/\n/g, '\r\n');
+  const rows = P.parseTraps(markdown); assert.equal(rows.length, 20); assert.equal(rows[0].signals, 'slowed | eased');
+});
+test('海报表头损坏、分隔符缺失、行列损坏必须报错', () => {
+  const first = trapsMarkdown.split('\n').find(line => line.startsWith('| T01 |'));
+  for (const markdown of [
+    trapsMarkdown.replace('| 英文名 |', '| 英文名称 |'),
+    trapsMarkdown.replace('|---|---|---|---|---|---|', '|---|---|'),
+    trapsMarkdown.replace('|---|---|---|---|---|---|\n', ''),
+    trapsMarkdown.replace(first, first.slice(0, -1)),
+    trapsMarkdown.replace(first, `${first} 多一列 |`),
+    trapsMarkdown.replace(first, '| T01 | 名称 |'),
+    first,
+    '| 编号 | 英文名 | 中文名 | 检查问题 | 常见信号词 | 现有课程 |'
+  ]) assert.throws(() => P.parseTraps(markdown), /误读表解析失败/);
+});
+test('海报19或21条、编号重复、越界、错序全部拒绝', () => {
+  const lines = trapsMarkdown.split('\n'), first = lines.find(line => line.startsWith('| T01 |'));
+  for (const markdown of [
+    lines.filter(line => !line.startsWith('| T20 |')).join('\n'),
+    trapsMarkdown.replace(first, `${first}\n${first}`),
+    trapsMarkdown.replace('| T02 |', '| T01 |'),
+    trapsMarkdown.replace('| T20 |', '| T21 |'),
+    trapsMarkdown.replace('| T01 |', '| T02 |').replace('| T02 | Percentage', '| T01 | Percentage')
+  ]) assert.throws(() => P.parseTraps(markdown), /误读表解析失败/);
+});
+test('海报五个必填字段任意为空均报错', () => {
+  const first = trapsMarkdown.split('\n').find(line => line.startsWith('| T01 |'));
+  const cells = first.split('|');
+  for (let i = 1; i <= 5; i++) {
+    const broken = [...cells]; broken[i] = ' ';
+    assert.throws(() => P.parseTraps(trapsMarkdown.replace(first, broken.join('|'))), /误读表解析失败/);
+  }
+  for (const value of ['', null, {}, '不是表格']) assert.throws(() => P.parseTraps(value), /误读表解析失败/);
+});
+test('坏表的海报CLI退出1，且不创建目录、不寻找浏览器', () => {
+  const source = fs.readFileSync(path.join(__dirname, 'render_poster.cjs'), 'utf8');
+  const script = path.join(runDir, 'invalid-poster.cjs'), out = path.join(runDir, 'invalid-poster-out');
+  fs.writeFileSync(script, source.replace("const C = require('./check_cards.cjs');", `const C = require(${JSON.stringify(path.join(__dirname, 'check_cards.cjs'))});`)
+    .replace("const R = require('./render_cards.cjs');", `const R = require(${JSON.stringify(path.join(__dirname, 'render_cards.cjs'))}); R.playwright = () => { throw Error('不应寻找浏览器'); };`)
+    .replace("const SNAPSHOT = require('./tokens.json');", `const SNAPSHOT = require(${JSON.stringify(path.join(__dirname, 'tokens.json'))});`)
+    .replace("fs.readFileSync(opt.input, 'utf8')", "'不是表格'"));
+  const result = cli(script, ['--out', out]);
+  assert.equal(result.status, 1); assert.match(result.stderr, /误读表解析失败/);
+  assert.doesNotMatch(result.stderr, /不应寻找浏览器/); assert.equal(fs.existsSync(out), false);
+});
+const posterFiles = P.buildHtml(trapsMarkdown);
+test('两张海报固定分组、尺寸、标题、五个原文字段与免责', () => {
+  assert.deepEqual(posterFiles.map(file => file.png_file), ['traps-T01-T10.png', 'traps-T11-T20.png']);
+  const rows = P.parseTraps(trapsMarkdown);
+  for (const [i, file] of posterFiles.entries()) {
+    assert.equal(file.ids.length, 10); assert.equal((file.html.match(/class="trap-entry"/g) || []).length, 10);
+    assert.match(file.html, /width: 1242px; height: 1656px/); assert.ok(file.html.includes(`20 种误读 · ${i + 1}/2`));
+    assert.ok(file.html.includes(R.DISCLAIMER));
+    for (const row of rows.slice(i * 10, (i + 1) * 10)) for (const value of Object.values(row)) assert.ok(file.html.includes(R.escape(value)), `${row.id}: ${value}`);
+    for (const row of rows.slice((1 - i) * 10, (2 - i) * 10)) assert.equal(file.html.includes(`data-field="traps.${row.id}"`), false);
+    fs.writeFileSync(path.join(runDir, file.html_file), file.html);
+  }
+});
+test('海报账号名在底部，空值隐藏；数据转义且不加载外部资源', () => {
+  const brand = { handle: '<script> & "账号"' };
+  for (const file of P.buildHtml(trapsMarkdown.replace('Slower growth is not a fall', '<b>fall</b>'), brand)) {
+    assert.match(file.html, /<footer[^>]*>[\s\S]*data-field="brand.handle"/);
+    assert.ok(file.html.includes(R.escape(brand.handle))); assert.doesNotMatch(file.html, /<script|<b>|<img|<link|@font-face|@import|(?:src|href)=["']https?:/i);
+    for (const [key, value] of Object.entries(snapshot.tokens)) assert.ok(file.html.includes(`${key}: ${value};`));
+  }
+  assert.ok(P.buildHtml(trapsMarkdown.replace('Slower growth is not a fall', '<b>fall</b>'))[0].html.includes('&lt;b&gt;fall&lt;/b&gt;'));
+  for (const handle of ['', ' \t\n']) for (const file of P.buildHtml(trapsMarkdown, { handle })) assert.equal(file.html.includes('data-field="brand.handle"'), false);
+});
+test('海报参数固定源文件，默认私有输出，拒绝额外参数', () => {
+  assert.equal(P.options([]).input, P.INPUT); assert.equal(P.options([]).out, P.OUTPUT);
+  assert.equal(P.options(['--out', runDir]).out, runDir);
+  for (const args of [['bad.md'], ['--out'], ['--out', '--bad'], ['--bad', runDir], ['--out', runDir, 'extra']]) assert.throws(() => P.options(args), /用法/);
+});
+test('海报拼图为离线2×1，尺寸1242×828', () => {
+  const html = P.contactHtml([Buffer.from('first'), Buffer.from('second')]);
+  assert.equal((html.match(/<img /g) || []).length, 2); assert.match(html, /repeat\(2,621px\)/);
+  assert.match(html, /width:1242px;height:828px/); assert.match(html, /data:image\/png;base64,/);
+  assert.throws(() => P.contactHtml([]), /恰好 2 张/);
+});
 function measure({ rect, scrollHeight = 100, clientHeight = 100, scrollWidth = 100, clientWidth = 100, textRect } = {}) {
   const box = (left, top, width, height) => ({ left, top, right: left + width, bottom: top + height, width, height });
   const frame = box(0, 0, 1242, 1656), inside = box(10, 10, 100, 100);
@@ -257,7 +377,7 @@ async function main() {
   }
   const passed = results.filter(r => r.ok).length;
   const report = { generated_at: new Date().toISOString(), passed, total: results.length, negative_fixtures: negative.cases.length, browser_started: false, artifacts: runDir, tests: results };
-  fs.writeFileSync(path.join(C.ROOT, 'tmp/codex_runs/E-010/test_results.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(reportDir, 'test_results.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(`${passed}/${results.length} passed；${negative.cases.length} 个反例；未启动浏览器`);
   process.exitCode = passed === results.length ? 0 : 1;
 }
