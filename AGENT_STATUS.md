@@ -45,6 +45,7 @@
 | BL-01 | 投行变脸第 1 期：导读＋精读（私有）、6 张卡片已出图 | Claude | REVIEW | G-011 质检 → 你批准，封面三选一 |
 | E-045 | 目录 v1.1：可读性分级、发布日期、首页评级与目标价、多版本归并、覆盖报告（L-08） | Codex CLI | IN_PROGRESS（19:51 起） | Claude 验收 |
 | L-09–L-11 | 正文层：图片版识别、页级全文检索、因素—极性表 | Codex / Claude | 待你定 | 见“等你决定”第 5 项 |
+| G-013 | 大规模：覆盖名单＋因素—极性表 v0（用研报库现有大模型摘要，10 个板块） | Gemini（用户转交） | READY | 输出 content/private/library/factor_table_v0/；可中断续跑 |
 | G-011 / G-012 | BL-01 课程与卡片质检；备料时间线对页核查（现有 13 个目录） | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/；G-010 巡检也请重跑 |
 | BL-02 / BL-03 | 第 2 期腾讯 · 游戏、第 3 期德银 · 泡泡玛特；第 4 期候选美团到店竞争（瑞银） | Claude | 待定题 | 写课需读原文段落（“等你决定”第 4 项） |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色、回执卡；卡片版式留白 | Claude | 待做 | docs/specs/前端视觉_C-012_2026-10-22.md |
@@ -60,7 +61,7 @@
 |---|---|---|---|
 | Codex CLI | E-045 | scripts/library/build_catalog_v1_1.py、test_build_catalog_v1_1.py、fixtures_v1_1/；content/private/library/catalog_v1_1/；tmp/codex_runs/E-045/ | Claude 验收后 |
 | Claude | C-012 下一批 | scripts/templates/、scripts/build_pilot.cjs、重建页面 | 下一批完成后释放 |
-| Gemini | G-011 / G-012 | 只写 tmp/gemini/G-011/、G-012/ | 交回后 Claude 验收 |
+| Gemini | G-011 / G-012 / G-013 | 只写 tmp/gemini/、content/private/library/factor_table_v0/ | 交回后 Claude 验收 |
 
 ## 等你决定
 
