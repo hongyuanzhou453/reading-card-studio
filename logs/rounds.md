@@ -305,3 +305,11 @@
 - 做了：c03/c04 approval 改 approved 并移入公开 `content/shelf/companies_lessons.json`，新公开页 `shelf_companies_v0_1.html`，博通证据复制到 `content/evidence/`；`check_shelf_browser.cjs` 允许已批准导读并纳入新公开页。研报库只读调研，写成[架构方案 v0.1](../docs/library/研报库架构方案_2026-10-22.md)；Gemini prompt G-002–G-004；派 Codex E-027 catalog v1。
 - 验证：check_shelf 15 课 0 error；check_close_reading --require-complete 3 课 0 error；test_check_shelf 100/100；test_check_close_reading 91/91；浏览器 380/380；学习流程 482 项 ok。
 - 如实记录：调研时用 sqlite3 只读打开过一次 reports.db，db 与 -wal 不变，-shm 修改时间变为 10:34（SQLite 读者正常行为）。学员读原文的学员区未实施；转发风险已告知用户。
+
+## R019 · 研报库架构：验收 E-027 与 Gemini G-002–G-004，派 E-028/E-029（2026-10-22 11:00–11:20，Asia/Seoul）
+
+- 用户：固态硬盘下周到、迁移约两周，“我们先处理其他任务”。L-01 迁库记 BLOCKED。
+- E-027 catalog v1 验收通过：34,229 条；date_status agree 31,484 / filename_vs_meta 481 / folder_far 100 / unparsable 2,164；text_layer en 33,976 / zh 168 / none 35 / error 50；重复组 1,057。Claude 复跑 test_build_catalog OK，随机 3 篇 sha256 与页数独立复核一致，最长字符串字段 257 字符（无正文）。
+- Gemini G-002–G-004 验收：行数与回报一致（83 / 3,861 / 33）；G-003 日期文件夹相差 >7 天 253 条与 catalog 独立统计一致。PDF 实测约 85 GiB（文档写 54 GB）。
+- 新派：Codex E-028 逐篇条款标记、E-029 事件索引与 find_reports 查询工具（并行，文件互不重叠）；Gemini G-005 全盘校验清单 prompt（迁移前后比对用）。
+- 前一记录更正：R018 时间写成 09:37–10:50，实际 E-027 于 10:37 启动；以本条为准。

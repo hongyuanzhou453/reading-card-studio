@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 10:50（Asia/Seoul）
+更新时间：2026-10-22 11:20（Asia/Seoul）
 
-当前轮次：R018（博通两篇公开；只用研报库；研报库架构工作线启动）
+当前轮次：R019（研报库架构：E-027 catalog 验收、G-002–G-004 验收；E-028 条款、E-029 事件索引进行中；迁库推迟）
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R017 协调兼 C-010
 
-当前状态：D-017 博通 c03/c04 进公开版书架（本地，未部署），学员可读所有原文（学员区未实施，有转发风险）；D-018 只用研报库、恢复 Gemini 做简单任务。[研报库架构方案](./docs/library/研报库架构方案_2026-10-22.md) v0.1 待你确认；Codex E-027 catalog 进行中。
+当前状态：用户下周用固态硬盘整盘迁移，约需两周；迁库（L-01）前先做其他工作。E-027 catalog 34,229 篇已验收；Gemini G-002–G-004 已验收；G-005 全盘校验清单 prompt 待转交。[架构方案](./docs/library/研报库架构方案_2026-10-22.md)。
 
-状态文件写入者：Claude R018
+状态文件写入者：Claude R019
 
 当前分支：`codex/r011-shelf-landing`（R011 工程成果，R012–R016 整理/决定/排期/夜间批次；未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
@@ -54,11 +54,11 @@
 | E-009 | 3 位目标学生试学公开版书架，收回学习回执 | 用户 | READY | 每人约 15 分钟加 5 分钟访谈 |
 | E-010 | 从课程数据生成小红书卡片和网盘 PDF | Codex | BACKLOG | 等 P-003、P-014–P-017 |
 | E-011 | 真机核查：iPhone Safari、微信内置浏览器 | Codex 或用户 | BACKLOG | 用公开版书架页走一遍 |
-| C-005 | 3 课 R2：m07 CPI（T02）、m08 GDP（T14）、m09 纪要（T07） | Claude R016 | DONE | 本地公开版书架；部署/发帖需用户确认 |
 | C-010 | 半导体组三篇：c03、c04 已公开（D-017），p-c04 精读 3/6/6 内部 | Claude R017 | DONE | 学员区随 P-028 后续工程 |
-| E-027 | 研报库 catalog v1（L-02，只读原文） | Codex CLI | IN_PROGRESS | Claude 验收 |
-| G-002–G-004 | 脚本清单、元数据异常、文档数字核对（只读） | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/ |
-| C-002 | 第 01 期官方材料专业核查 | Claude | READY | — |
+| E-027 | 研报库 catalog v1（L-02） | Codex CLI | DONE（R019 验收） | content/private/library/catalog_v1/ |
+| E-028 / E-029 | 逐篇条款标记 terms v1（L-06）／事件索引 events v1 与查询工具（L-05） | Codex CLI | IN_PROGRESS | Claude 验收 |
+| L-01 | reports.db 迁出 FAT32（整盘复制到固态硬盘） | 用户 + Codex + Claude | BLOCKED | 等用户下周的固态硬盘，约两周 |
+| G-002–G-005 | G-002–G-004 只读盘点已验收；G-005 全盘校验清单（迁移准备） | Gemini（用户转交） | G-005 READY | prompt 在 docs/library/gemini/ |
 | E-004 | 学生端实现范围 | Codex + Claude | BACKLOG | 等 E-009 结果 |
 
 E-012–E-016、E-019、E-020–E-025、C-008、C-009、C-005 已完成，见 [logs/rounds.md](./logs/rounds.md)。C-001、G-001 储备（G-001 因 D-011 暂停）。
@@ -67,7 +67,7 @@ E-012–E-016、E-019、E-020–E-025、C-008、C-009、C-005 已完成，见 [l
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| Codex CLI | E-027 | scripts/library/build_catalog.py、test_build_catalog.py、content/private/library/catalog_v1/、tmp/codex_runs/E-027/ | 交付并验收 |
+| Codex CLI | E-028、E-029 | scripts/library/build_terms.py、build_events.py、find_reports.py 及测试；content/private/library/terms_v1/、events_v1/；tmp/codex_runs/E-028、E-029 | 交付并验收 |
 
 ## 等你决定
 
