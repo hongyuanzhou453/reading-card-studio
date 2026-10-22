@@ -346,7 +346,7 @@
         "zh": "这句话的骨架是“团队将……以检验……能否……”。重点在 will 和 whether：检验还没开始，结果也还没有。"
       },
       "build": {
-        "prompt": "DARPA 将检验这些系统能否按设计运行。",
+        "prompt": "Say this in English: DARPA 将检验这些系统能否按设计运行。",
         "pieces": [
           "as designed.",
           "whether",
