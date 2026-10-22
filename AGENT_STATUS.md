@@ -4,7 +4,7 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 15:00（Asia/Seoul）
+更新时间：2026-10-22 15:40（Asia/Seoul）
 
 当前轮次：R021（同步：Codex E-037 BL-01 摩根士丹利·小米备料；Claude 前端视觉与学员体验）
 
@@ -55,7 +55,7 @@
 | C-010 | 半导体组三篇：c03、c04 已公开（D-017），p-c04 精读 3/6/6 内部 | Claude R017 | DONE | 学员区随 P-028 后续工程 |
 | E-030 | 试学入口页 `deliverables/pilot/`、手机端检查、静态包 | Codex CLI | DONE（R020 验收） | 可开始 E-009 试学；真机未测 |
 | E-037 / C-011 | 投行变脸 BL-01 摩根士丹利·小米：备料（Codex）→ 课与卡片（Claude）；黄金改为后续期 | Codex / Claude | E-037 IN_PROGRESS | 见题材库 |
-| C-012 | 前端视觉与学员体验：书架、课程页、试学首页、变脸时间线组件 | Claude R021 | IN_PROGRESS | 按设计语言与钩子层 |
+| C-012 | 前端视觉：第一批（设计语言落地、试学首页）已完成；下一批时间线组件、数字条/声音条、深色、回执卡 | Claude R021 | 第一批 DONE | 见 docs/specs/前端视觉_C-012_2026-10-22.md |
 | E-034–E-036 | 变脸探测 v1/v2、检查器按 D-020 放宽 | Codex CLI | DONE（R020 验收） | flips_v2/report.md；docs/specs/rating_basis_D-020.md |
 | L-01 | reports.db 迁出 FAT32（整盘复制到固态硬盘） | 用户 + Codex + Claude | BLOCKED | 等用户下周的固态硬盘，约两周 |
 | G-005–G-010 | G-005–G-008 已验收；G-009 公司代码补全建议、G-010 例行巡检 | Gemini（用户转交） | G-009/G-010 READY | prompt 在 docs/library/gemini/ |
@@ -67,7 +67,7 @@ E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [lo
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
 | Codex CLI | E-037 | content/private/reports/（只新增）、content/private/series/投行变脸/BL-01/、tmp/codex_runs/E-037/ | 验收 |
-| Claude R021 | C-012 | scripts/templates/shelf_page.html、pilot_index.html、重建页面、check 脚本中与新组件相关的断言 | 完成后释放 |
+| Claude R021 | C-012 下一批 | scripts/templates/、build_pilot.cjs、重建页面 | 下一批完成后释放 |
 
 ## 等你决定
 

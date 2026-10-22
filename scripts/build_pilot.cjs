@@ -35,7 +35,7 @@ function prepare() {
     }[id];
     return `<li><a class="lesson-link${lesson.kind === 'guide' ? ' guide' : ''}" data-start="${escape(id)}" href="${page.file}#${id}"><span class="title">${escape(lesson.title)}</span><span class="meta">${lesson.minutes} min · ${escape(context)}</span></a></li>`;
   }).join('\n');
-  const shelves = pages.map(p => `<a class="shelf-link" data-shelf="${escape(p.data.shelf.id)}" href="${p.file}#shelf"><span class="title">${escape(p.data.shelf.title)}</span><span class="meta">${p.data.lessons.length} ${p.data.lessons.length === 1 ? 'lesson' : 'lessons'} · Open shelf →</span></a>`).join('\n');
+  const shelves = pages.map(p => `<a class="shelf-link" data-shelf="${escape(p.data.shelf.id)}" href="${p.file}#shelf"><span class="code">${({macro:"M1",companies:"C1","tech-industry":"C2"})[p.data.shelf.id] || ""}</span><span class="title">${escape(p.data.shelf.title)}</span><span class="meta">${p.data.lessons.length} ${p.data.lessons.length === 1 ? 'lesson' : 'lessons'} · Open shelf →</span></a>`).join('\n');
   let index = fs.readFileSync(path.join(ROOT, 'scripts/templates/pilot_index.html'), 'utf8');
   for (const key of ['__START_LESSONS__', '__SHELF_LINKS__']) if (index.split(key).length !== 2) throw Error('Expected one template placeholder: ' + key);
   index = index.replace('__START_LESSONS__', () => starts).replace('__SHELF_LINKS__', () => shelves);

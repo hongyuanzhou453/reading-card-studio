@@ -184,6 +184,99 @@
   .close-passage.is-evidence { border-left: 4px solid var(--green); }
   .original-text, .report-info, .focus, .card { overflow-wrap: anywhere; }
   .cloze select { max-width: 100%; }
+
+  /* ---------- C-012 · design system v1 (Read the Research): tokens, families, source formats ---------- */
+  :root {
+    --surface: #f3f5f7; --surface-raised: #ffffff; --ink-ds: #17202a; --ink-muted: #5a6673;
+    --hairline: #d5dbe1; --control-line: #7d8a97;
+    --macro: #1d4f7a; --macro-tint: #e3edf6; --on-macro: #ffffff;
+    --company: #6b2d5c; --company-tint: #f3e6ef; --on-company: #ffffff;
+    --mark-ds: #fbefc7; --mark-line: #a27a0e;
+    --correct: #1f7a4a; --correct-tint: #e2f3e9; --wrong: #a83b2e; --wrong-tint: #f8e6e3;
+    --radius-sheet: 4px; --radius-control: 8px; --radius-pill: 999px;
+    --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-serif: Literata, "Iowan Old Style", Georgia, "Songti SC", serif;
+    --font-note: "IBM Plex Sans", system-ui, -apple-system, "PingFang SC", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    /* old names now point at the system */
+    --paper: var(--surface); --sheet: var(--surface-raised); --ink: var(--ink-ds); --muted: var(--ink-muted);
+    --line: var(--hairline); --green: var(--correct); --green-soft: var(--correct-tint); --mark: var(--mark-ds);
+    --hover: #e9edf1; --focus: #c58a1a;
+    --fam: var(--macro); --fam-tint: var(--macro-tint); --on-fam: var(--on-macro);
+    --accent: var(--fam); --accent-soft: var(--fam-tint);
+    --sans: var(--font-ui); --serif: var(--font-serif); --doc: var(--font-ui);
+  }
+  [hidden] { display: none !important; }
+  body[data-family="company"] { --fam: var(--company); --fam-tint: var(--company-tint); --on-fam: var(--on-company); }
+  body { font-size: 16px; line-height: 1.6; }
+  .bar { border-bottom-color: var(--hairline); background: var(--surface-raised); }
+  .brand { font-weight: 700; letter-spacing: .02em; }
+  .eyebrow, .pair-title, .q-label, .lcard .row, .field label, .points b, .sheet-band, .card .num { font-family: var(--font-mono); font-weight: 500; letter-spacing: .04em; }
+  .shelf-code { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; padding: 2px 10px 2px 6px; border-radius: var(--radius-pill); background: var(--fam); color: var(--on-fam); font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; vertical-align: 1px; }
+  .shelf-code::before { content: ""; width: 9px; height: 9px; background: var(--on-fam); border-radius: 50%; }
+  body[data-family="company"] .shelf-code::before { border-radius: 1px; }
+  h1 { font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.22; }
+  h2 { font-size: 18px; font-weight: 700; letter-spacing: 0; }
+  h2 .step { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fam); color: var(--on-fam); font-family: var(--font-mono); font-size: 14px; font-weight: 500; }
+  body[data-family="company"] h2 .step { border-radius: var(--radius-sheet); }
+  .formula { font-family: var(--font-serif); }
+  .points li { border-top: 2px solid var(--fam); }
+  .points b { color: var(--fam); }
+  .primary { background: var(--fam); border-color: var(--fam); color: var(--on-fam); border-radius: var(--radius-control); font-weight: 600; }
+  .primary:hover { background: var(--fam); filter: brightness(1.12); }
+  .ghost { border-color: var(--control-line); border-radius: var(--radius-control); background: var(--surface-raised); }
+  .ghost[aria-pressed="true"] { background: var(--fam); border-color: var(--fam); color: var(--on-fam); }
+  .chip { border-color: var(--control-line); border-radius: var(--radius-pill); }
+  .chip[aria-pressed="true"] { background: var(--fam); border-color: var(--fam); color: var(--on-fam); }
+  .lcard { border-radius: var(--radius-control); border-color: var(--hairline); border-top: 3px solid var(--fam); transition: transform .12s ease, box-shadow .12s ease; }
+  .lcard:hover { background: var(--surface-raised); border-color: var(--control-line); border-top-color: var(--fam); transform: translateY(-1px); box-shadow: 0 10px 24px -18px rgba(23, 32, 42, .55); }
+  .lcard.k-guide { border-top-style: dashed; border-top-color: var(--fam); }
+  .lcard .ltitle { font-family: var(--font-ui); font-weight: 700; font-size: 20px; }
+  .lcard .phr span { border-radius: var(--radius-pill); background: var(--mark-ds); border-color: transparent; }
+  .status-done { color: var(--correct); }
+  /* source sheets: solid = verbatim, dashed = our words; a 3px family line, no colour block */
+  .sheet { border-radius: var(--radius-sheet); border: 1px solid var(--hairline); border-top: 3px solid var(--fam); box-shadow: 0 14px 32px -24px rgba(23, 32, 42, .45); }
+  .sheet.k-guide { border: 1.5px dashed var(--control-line); border-top: 3px solid var(--fam); font-family: var(--font-note); }
+  .sheet.k-company .note-text .s, .sheet.k-company .s { font-family: var(--font-serif); }
+  .sheet.k-guide .s { font-family: var(--font-note); }
+  .sheet-band { background: transparent; color: var(--ink-muted); border-bottom: 1px solid var(--hairline); padding: 9px 18px; font-size: 12px; }
+  .sheet-band .src-label { color: var(--fam); font-weight: 600; }
+  .sheet-foot { font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; }
+  .statement .s { font-family: var(--font-ui); font-size: 17px; }
+  .s { border-radius: var(--radius-sheet); }
+  .s.is-evidence { background: var(--fam-tint); border-left-color: var(--fam); }
+  .ph { background: var(--mark-ds); box-shadow: inset 0 -2px 0 var(--mark-line); }
+  .term { border-bottom-color: var(--fam); }
+  .term:hover, .term[aria-expanded="true"] { background: var(--fam-tint); }
+  .rating { border: 1px solid var(--hairline); border-top: 3px solid var(--fam); border-radius: var(--radius-sheet); background: var(--fam-tint); }
+  .rating { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 14px; }
+  .rating .k { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; margin-top: 8px; }
+  .rating .k:first-child { margin-top: 0; }
+  .rating .v { font-family: var(--font-mono); text-align: left; font-size: 15px; line-height: 1.4; }
+  .choice { border-radius: var(--radius-control); border-color: var(--control-line); }
+  .choice:has(input:checked) { border-color: var(--fam); background: var(--fam-tint); }
+  .choice input { accent-color: var(--fam); }
+  .feedback { border-radius: var(--radius-control); background: var(--wrong-tint); border-left: 4px solid var(--wrong); }
+  .feedback::before { content: "Not quite"; display: block; margin-bottom: 2px; color: var(--wrong); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .feedback[data-correct="true"] { background: var(--correct-tint); border-left-color: var(--correct); }
+  .feedback[data-correct="true"]::before { content: "Right"; color: var(--correct); }
+  .feedback .trap { font-family: var(--font-mono); }
+  .card { border-radius: var(--radius-control); border-top: 3px solid var(--fam); }
+  .card .phrase { font-family: var(--font-ui); font-weight: 700; font-size: 20px; }
+  .card .watch b { color: var(--wrong); }
+  .cloze, .chunks, .model-answer, .answer-line, .book li, .field textarea, .receipt { border-radius: var(--radius-control); }
+  .cloze select { border-radius: var(--radius-pill); border-color: var(--control-line); padding: 4px 10px; }
+  .cloze select.ok { border-color: var(--correct); background: var(--correct-tint); }
+  .cloze select.no { border-color: var(--wrong); background: var(--wrong-tint); }
+  .cloze .why { color: var(--wrong); }
+  .chunk { border-bottom-color: var(--ink-ds); font-family: var(--font-ui); }
+  .chunk.num { border-bottom-color: var(--fam); }
+  .piece { border-radius: var(--radius-pill); border-color: var(--control-line); font-family: var(--font-ui); }
+  .lesson-nav, .foot { border-top-color: var(--hairline); }
+  .close-passage { border-radius: var(--radius-sheet); border-top: 3px solid var(--fam); }
+  .close-passage .src-label { font-family: var(--font-mono); font-size: 12px; color: var(--fam); letter-spacing: .04em; }
+  .popover { border-radius: var(--radius-control); }
+  @media (max-width: 720px) { .eyebrow { letter-spacing: 0; line-height: 1.5; } .wrap { padding-block: 20px 48px; gap: 32px; } .shelf-code, .close-passage .src-label, .rating .k { font-size: 14px; } }
   @media (max-width: 720px) {
     .sheet-body { grid-template-columns: minmax(0, 1fr); }
     .cards, .lgrid { grid-template-columns: minmax(0, 1fr); }
@@ -251,6 +344,12 @@
   var KIND = { official: "Official text", company: "Company text", guide: "Research guide" };
   var KIND_PLURAL = { official: "Official texts", company: "Company texts", guide: "Research guides" };
   var app = document.getElementById("app");
+  /* C-012: design-system family (macro = Economy & policy, company = Companies & deals) and shelf code. */
+  var SHELF_CODE = { macro: ["M1", "macro"], companies: ["C1", "company"], "tech-industry": ["C2", "company"] };
+  var SRC_LABEL = { official: "Official text", company: "Company text", guide: "Our summary of a bank note" };
+  var FAM = (SHELF_CODE[DATA.shelf.id] || ["", "macro"])[1];
+  document.body.setAttribute("data-family", FAM);
+  function shelfCode() { var c = (SHELF_CODE[DATA.shelf.id] || [""])[0]; return c ? el("span", { "class": "shelf-code" }, c) : null; }
 
   /* ---------- helpers ---------- */
   function el(tag, attrs, text) {
@@ -355,7 +454,7 @@
     var done = ALL.filter(function (l) { return statusOf(l.id) === "done"; }).length;
     var head = el("section", { "aria-labelledby": "shelf-title" });
     add(head,
-      el("p", { "class": "eyebrow" }, "Research English · shelf"),
+      add(el("p", { "class": "eyebrow" }), shelfCode(), document.createTextNode("Research English · shelf")),
       el("h1", { id: "shelf-title" }, s.title),
       el("p", { "class": "formula" }, s.intro),
       (s.zh || s.intro_zh) ? zh([s.zh, s.intro_zh].filter(Boolean).join(" · ")) : null,
@@ -411,8 +510,8 @@
 
   function renderDoc(l) {
     var d = l.doc;
-    var art = el("article", { "class": "sheet" + (d.style === "statement" ? " statement" : ""), "aria-label": l.kind === "guide" ? "Research guide, in our own words" : KIND[l.kind] });
-    var band = el("div", { "class": "sheet-band" }); (Array.isArray(d.band) ? d.band : [d.band]).forEach(function (b) { band.appendChild(el("span", {}, b)); });
+    var art = el("article", { "class": "sheet k-" + l.kind + (d.style === "statement" ? " statement" : ""), "aria-label": l.kind === "guide" ? "Research guide, in our own words" : KIND[l.kind] });
+    var band = el("div", { "class": "sheet-band" }); band.appendChild(el("span", { "class": "src-label" }, SRC_LABEL[l.kind] || "")); (Array.isArray(d.band) ? d.band : [d.band]).forEach(function (b) { band.appendChild(el("span", {}, b)); });
     art.appendChild(band);
     var body = el("div", { "class": "sheet-body" + (d.side ? "" : " single") });
     var head = el("div", { "class": "sheet-head" });
@@ -589,7 +688,7 @@
     var read = el("section"); read.appendChild(stepHead(1, "Read the original text", "h-read"));
     l.passages.forEach(function (p) {
       var passage = el("article", { "class": "s close-passage", id: l.id + "-" + p.id, "data-passage": p.id });
-      add(passage, el("h3", {}, p.id + " · page " + p.page), el("p", { "class": "focus" }, p.focus), el("p", { "class": "original-text" }, p.text)); read.appendChild(passage);
+      add(passage, el("span", { "class": "src-label" }, "Private · not for sharing"), el("h3", {}, p.id + " · page " + p.page), el("p", { "class": "focus" }, p.focus), el("p", { "class": "original-text" }, p.text)); read.appendChild(passage);
     }); app.appendChild(read);
     var questions = el("section"); questions.appendChild(stepHead(2, "Check your reading", "h-check"));
     if (!l.questions.length) questions.appendChild(el("p", { "class": "pending" }, "Questions for this text are being written."));
@@ -619,7 +718,7 @@
 
     var hero = el("section", { "aria-labelledby": "lesson-title" });
     add(hero,
-      el("p", { "class": "eyebrow" }, "Lesson " + (idx + 1) + " · " + KIND[l.kind] + " · " + (l.pair || DATA.shelf.title) + " · about " + l.minutes + " minutes"),
+      add(el("p", { "class": "eyebrow" }), shelfCode(), document.createTextNode("Lesson " + (idx + 1) + " · " + KIND[l.kind] + " · " + (l.pair || DATA.shelf.title) + " · about " + l.minutes + " minutes")),
       el("h1", { id: "lesson-title" }, l.title),
       el("p", { "class": "formula" }, ({ official: "One official text.", company: "One company text.", guide: "One research note, in our words." })[l.kind] + " Six phrases. Three sentences."),
       el("p", { "class": "formula-zh" }, ({ official: "一篇官方原文", company: "一篇公司原文", guide: "一份研报导读" })[l.kind] + " · 六个表达 · 三句英文"));
