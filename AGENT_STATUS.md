@@ -4,13 +4,13 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-22 14:05（Asia/Seoul）
+更新时间：2026-10-22 14:25（Asia/Seoul）
 
 当前轮次：R020（先把试验跑通：试学入口与手机检查、“投行变脸”第一期备料、社媒框架讨论稿）
 
 本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R017 协调兼 C-010
 
-当前状态：D-019 先跑通试验。“投行变脸”系列 [SOP v1.0](./docs/series/投行变脸/SOP.md) 与[题材库](./docs/series/投行变脸/题材库.md)已建；BL-01 高盛与黄金经 E-033 核实为 B 级（修正，非多次转向）。E-030、E-033 交付待验收；E-034 变脸探测进行中。Gemini G-005–G-007 待转交。迁库等硬盘。
+当前状态：D-019 先跑通试验。D-020：“投行变脸”覆盖所有投行与个股，个股评级/目标价课里写、封面不写数字；[SOP v1.1](./docs/series/投行变脸/SOP.md)。Codex E-035 探测 v2、E-036 检查器放宽进行中。第一期题目待 v2 排名后定。Gemini G-008–G-010 待转交。迁库等硬盘。
 
 状态文件写入者：Claude R020
 
@@ -57,7 +57,7 @@
 | L-07 | 课程使用登记 usage v1（`scripts/library/build_usage.py`） | Claude R019 | DONE | 新课落地后重跑 |
 | E-030 | 试学入口页 `deliverables/pilot/`、手机端检查、静态包 | Codex CLI | DONE（R020 验收） | 可开始 E-009 试学；真机未测 |
 | E-033 / C-011 | 投行变脸 BL-01 高盛与黄金：备料已验收（B 级）→ 课与卡片 | Codex / Claude | 备料 DONE；写课待你确认首期方向 | 见题材库 |
-| E-034 | 变脸探测 find_flips | Codex CLI | DONE（R020 验收） | 54 候选（A 35、B 19）；见 flips_v1/report.md |
+| E-034–E-036 | 变脸探测 v1（DONE）；v2 各家投行与个股（E-035）；检查器按 D-020 放宽（E-036） | Codex CLI | E-035/E-036 IN_PROGRESS | Claude 验收 |
 | L-01 | reports.db 迁出 FAT32（整盘复制到固态硬盘） | 用户 + Codex + Claude | BLOCKED | 等用户下周的固态硬盘，约两周 |
 | G-005–G-010 | G-005–G-007 已交回并验收；G-008 文案小修、G-009 公司代码补全建议、G-010 例行巡检（可重复） | Gemini（用户转交） | G-008–G-010 READY | prompt 在 docs/library/gemini/ |
 
@@ -67,7 +67,7 @@ E-012–E-016、E-019–E-029、C-005、C-008–C-010、L-07 已完成，见 [lo
 
 | 执行者 | 任务 | 允许修改的文件 | 释放条件 |
 |---|---|---|---|
-| 无 | — | Codex 当前无运行任务 | 下次派单时登记 |
+| Codex CLI | E-035、E-036 | find_flips.py、test_find_flips.py、flips_v2/；check_shelf.cjs、test_check_shelf.cjs、docs/specs/rating_basis_D-020.md；各自 tmp 目录 | 验收 |
 
 ## 等你决定
 
