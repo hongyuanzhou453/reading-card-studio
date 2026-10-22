@@ -343,7 +343,8 @@
       min-width: 40px; min-height: 40px;
     }
     .nav a, .brand { display: inline-flex; align-items: center; }
-    .term { display: inline-block; padding: 4px 2px; }
+    /* R022: stay inline so a term never breaks its line; vertical padding widens the tap area without moving text. */
+    .term { display: inline; padding: 11px 2px; background-clip: content-box; }
     .checks label { padding-block: 6px; }
     .actions > *, .lesson-nav > * { max-width: 100%; overflow-wrap: anywhere; }
     .sheet-body > *, .rating > * { min-width: 0; overflow-wrap: anywhere; }
@@ -683,7 +684,8 @@
         fb.hidden = false; fb.setAttribute("data-correct", String(ok)); fb.textContent = q.feedback[i];
         var trap = q.traps[i];
         var main = mainTrap(l, q);
-        if (trap || main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + trapName(trap) + ". " : "") + (main ? "This question trains " + main + " · " + trapName(main) + "." : "")));
+        var stop = function (s) { s = String(s); return /[.?!]$/.test(s) ? s : s + "."; }; // R022: trap names may end in "?"
+        if (trap || main) fb.appendChild(el("span", { "class": "trap" }, (trap ? "This choice falls into " + trap + " · " + stop(trapName(trap)) + " " : "") + (main ? "This question trains " + main + " · " + stop(trapName(main)) : "")));
         app.querySelectorAll(".s").forEach(function (s) { s.classList.remove("is-evidence"); });
         if (ok) (q.evidence || []).forEach(function (sid) { var n = document.getElementById(l.id + "-" + sid); if (n) n.classList.add("is-evidence"); });
       });

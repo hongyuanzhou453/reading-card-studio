@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>Promo stage</title>
+<style>
+/* R022 promo stage: a framed lesson window, a virtual cursor, a camera that zooms, captions and title cards.
+   Driven from scripts/promo/record_demo.cjs through window.S. Tokens follow the design system artifact. */
+:root{--surface:#f3f5f7;--raised:#fff;--ink:#17202a;--muted:#5a6673;--company:#6b2d5c;--macro:#1d4f7a;--line:#dfe4ea;
+  --ui:"Avenir Next","PingFang SC","Hiragino Sans GB",sans-serif;--serif:"Iowan Old Style","Songti SC",Georgia,serif;
+  --ease:cubic-bezier(.65,0,.35,1)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);font-family:var(--ui);color:var(--ink)}
+body{background:radial-gradient(1200px 700px at 15% 0%,#fff 0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#ece4ee 0,transparent 55%),var(--surface)}
+#cam{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;transition:transform var(--zd,1s) var(--ease);will-change:transform}
+#win{position:absolute;background:var(--raised);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(23,32,42,.06),0 18px 50px -12px rgba(23,32,42,.28);border:1px solid var(--line)}
+#bar{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:#fafbfc}
+#bar i{width:11px;height:11px;border-radius:50%;background:#d9dde2;display:block}
+#bar .url{margin:0 auto;font-size:12.5px;color:var(--muted);background:#eef1f4;border-radius:999px;padding:4px 16px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frame{display:block;border:0;width:100%;background:var(--surface)}
+#cur{position:absolute;left:0;top:0;width:30px;height:30px;pointer-events:none;z-index:5;transform-origin:3px 2px;will-change:transform}
+#cur svg{position:relative;display:block;width:30px;height:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));transition:transform .12s;transform-origin:3px 2px}
+/* soft focus halo behind the arrow so the eye follows the cursor */
+#cur .halo{position:absolute;left:3px;top:2px;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle,rgba(107,45,92,.22) 0,rgba(107,45,92,.10) 45%,rgba(107,45,92,0) 70%);transition:transform .25s}
+#cur.down .halo{transform:scale(.75)}
+#cur.down svg{transform:scale(.82)}
+.ring{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2.5px solid var(--company);pointer-events:none;z-index:4;animation:ring .55s ease-out forwards}
+@keyframes ring{from{transform:scale(.25);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.spot{position:absolute;pointer-events:none;z-index:3;border-radius:10px;box-shadow:0 0 0 3px rgba(107,45,92,.55),0 0 0 9999px rgba(23,32,42,.0);transition:all .5s var(--ease);opacity:0}
+.spot.on{opacity:1;box-shadow:0 0 0 3px rgba(107,45,92,.55),0 0 0 9999px rgba(23,32,42,.10)}
+#cap{position:absolute;left:50%;bottom:var(--capb,44px);transform:translate(-50%,14px);opacity:0;z-index:20;transition:opacity .35s,transform .45s var(--ease);
+  background:rgba(23,32,42,.92);color:#fff;font-size:var(--capf,24px);font-weight:600;letter-spacing:.02em;padding:12px 26px;border-radius:999px;white-space:nowrap;max-width:92%;text-align:center}
+#cap,#tag,.ring,.spot{pointer-events:none}
+#cap.on{opacity:1;transform:translate(-50%,0)}
+#cap b{color:#f2c9e6;font-weight:700}
+#card{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:var(--surface);opacity:0;pointer-events:none;transition:opacity .6s}
+#card.on{opacity:1}
+#card .in{text-align:center;padding:0 8%}
+#card .k{font-size:var(--ck,18px);letter-spacing:.24em;color:var(--company);font-weight:700}
+#card .k::before{content:"";display:inline-block;width:12px;height:12px;background:var(--company);margin-right:10px;vertical-align:1px}
+#card h1{font-size:var(--ch,72px);margin:.32em 0 .22em;line-height:1.15;font-weight:700;letter-spacing:.02em}
+#card p{font-size:var(--cp,24px);color:var(--muted);margin:0;line-height:1.6}
+#card .line{display:block;width:0;height:3px;background:var(--company);margin:26px auto 0;transition:width .9s var(--ease) .25s}
+#card.on .line{width:120px}
+#card .k,#card h1,#card p{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .7s var(--ease)}
+#card.on .k{opacity:1;transform:none;transition-delay:.1s}#card.on h1{opacity:1;transform:none;transition-delay:.22s}#card.on p{opacity:1;transform:none;transition-delay:.4s}
+#tag{position:absolute;right:18px;top:14px;z-index:40;font-size:12px;color:var(--muted);background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+</style></head>
+<body>
+<div id="cam">
+  <div id="win"><div id="bar"><i></i><i></i><i></i><span class="url" id="url"></span></div><iframe id="frame"></iframe></div>
+  <div id="cur"><svg viewBox="0 0 26 26"><path d="M3 2 L3 21 L8.2 16.4 L11.6 24 L15 22.5 L11.7 15 L18.6 15 Z" fill="#17202a" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+</div>
+<div id="cap"></div>
+<div id="card"><div class="in"><div class="k" id="ck"></div><h1 id="ch"></h1><p id="cp"></p><span class="line"></span></div></div>
+<div id="tag" hidden></div>
+<script src="stage.js"></script>
+</body></html>
