@@ -50,11 +50,10 @@
 | G-013b / G-011 / G-012 | 因素表逐条阅读重做；BL-01 质检；备料对页核查 | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/ |
 | E-009 | 3–5 位目标学生试学 | 你 | READY | 按试学包发邀请；分发方式见上一行 |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色（回执卡已转给 E-046） | Claude | 待做 | docs/specs/前端视觉_C-012_2026-10-22.md |
-| C-013 | 前端动效 v1：按压与波纹、答题对错、证据扫亮、填空逐个、拼句与收藏飞行、展开、回执扫光（[规范](./docs/specs/动效规范_C-013_2026-10-23.md)、[记录](./docs/reviews/C-013_动效v1记录_2026-10-23.md)） | Claude（并行会话） | REVIEW | 你在真机（iPhone、微信）看一遍；演示视频 tmp/codex_runs/C-013/demo/motion_v1_tall.mp4 |
 | C-007 | 两篇导读 m04、c02（R0d，私有） | Claude | REVIEW | 等你批准（D-014） |
 | E-022 | 事件导读备料（德银 CPI / 花旗杰克逊霍尔 / 大摩 Salesforce） | Codex CLI | DONE | 等你选组，或交 Claude 按热度选 |
 
-已完成项（E-010、E-012–E-052、C-005、C-008–C-010、G-002–G-010 等）见 [logs/rounds.md](./logs/rounds.md)；迁库工具 `scripts/library/migrate/`，入库诊断 [E-049](./docs/library/E-049_入库流程诊断/README.md)。条款工作按 D-019 暂停。
+已完成项（E-010、E-012–E-052、C-005、C-008–C-010、C-013、G-002–G-010 等）见 [logs/rounds.md](./logs/rounds.md)；迁库工具 `scripts/library/migrate/`，入库诊断 [E-049](./docs/library/E-049_入库流程诊断/README.md)。条款工作按 D-019 暂停。
 
 ### 当前文件占用
 
@@ -65,7 +64,6 @@
 | Codex CLI | E-054 / E-055 | 投行变脸/ 下 catl/、laopu-gold/、moutai/、hengrui/、baidu/、sk-hynix/、samsung/、micron/、msft/（新建）；content/private/reports/（只新增）；各自 tmp 目录 | Claude 验收后 |
 | Codex CLI（排队） | E-056 | close_reading/ 下 p-r0d-* 三个新定位文件与其 build；tencent/、meituan/、nvda/ 下新建 lesson_prep_r0d.*；tmp/codex_runs/E-056/ | Claude 验收后 |
 | Claude | C-012 下一批 | scripts/templates/（回执部分除外）、scripts/build_pilot.cjs | 下一批完成后释放 |
-| Claude（并行会话） | C-013 动效 v1 | scripts/templates/shelf_page.html、pilot_index.html 的动效段与 rr-motion 脚本；scripts/promo/scenes/motion.cjs | 已提交（主仓库 a6216de、私有 1d7f844）；真机看过后释放 |
 | Gemini | G-011 / G-012 / G-013b | 只写 tmp/gemini/、content/private/library/factor_table_v1/ | 交回后 Claude 验收 |
 
 ## 等你决定
