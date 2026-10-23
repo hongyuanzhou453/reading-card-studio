@@ -51,6 +51,7 @@
 | G-013b / G-011 / G-012 | 因素表逐条阅读重做；BL-01 质检；备料对页核查 | Gemini（用户转交） | READY | prompt 在 docs/library/gemini/ |
 | E-009 | 3–5 位目标学生试学 | 你 | READY | 按试学包发邀请；分发方式见上一行 |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色（回执卡已转给 E-046） | Claude | 待做 | docs/specs/前端视觉_C-012_2026-10-22.md |
+| C-014 | 读图组件：柱线图重绘（窄屏改横排）、表格视图、先读框架、点柱读数、找图、答对后在图上标证据；示例课 x01 用伯恩斯坦 2026-09-08 图表 3、4（研报库 18f40faa，私有 R0d） | Claude（并行会话） | IN_PROGRESS | 做完给你看内部页 |
 | C-007 | 两篇导读 m04、c02（R0d，私有） | Claude | REVIEW | 等你批准（D-014） |
 | E-022 | 事件导读备料（德银 CPI / 花旗杰克逊霍尔 / 大摩 Salesforce） | Codex CLI | DONE | 等你选组，或交 Claude 按热度选 |
 
@@ -64,6 +65,7 @@
 | Codex CLI | E-054 | 投行变脸/ 下 catl/、laopu-gold/、moutai/、hengrui/、baidu/；content/private/reports/（只新增）；tmp/codex_runs/E-054/ | Claude 验收后 |
 | Codex CLI | E-057 | close_reading/drafts/p-bl03-ubs-micron.json 与其 build；micron/lesson_prep.*；samsung、msft 的 factors.json 各一行锚点；tmp/codex_runs/E-057/ | Claude 验收后 |
 | Claude | C-012 下一批 | scripts/templates/（回执部分除外）、scripts/build_pilot.cjs | 下一批完成后释放 |
+| Claude（并行会话） | C-014 | scripts/templates/shelf_page.html 的读图部分；scripts/check_shelf.cjs、test_check_shelf.cjs 的 exhibits 校验；content/private/shelf/exhibits_tech.json（新）；content/private/reports/20260908-bernstein-dc-pipeline-18f40faa.*（新）；scripts/promo/scenes/ | 完成并提交后释放 |
 | Gemini | G-011 / G-012 / G-013b | 只写 tmp/gemini/、content/private/library/factor_table_v1/ | 交回后 Claude 验收 |
 
 ## 等你决定
