@@ -180,6 +180,15 @@ for(const stances of [['tailwind','manageable','easing'],['headwind','neutral','
 test('timeline no-turn error names the logical problem',()=>{const l=timelineLesson();l.doc.timeline.points.forEach(p=>p.stance='neutral');assert(errors(l).some(i=>i.code==='timeline.flip'&&i.msg==='时间线没有逻辑转向'));});
 timelineReject('question needs a question mark','timeline.question',t=>t.question='What changed');
 for(const k of ['who','question','zh'])timelineReject('non-string '+k,'timeline.field',t=>t[k]=42);
+// R024: L3 (a condition stated inside one report) instead of a turn across dates.
+function l3(t){t.level='L3';['headwind','neutral','headwind'].forEach((s,i)=>t.points[i].stance=s);t.points[1].condition='More supply could lift revenue soon but hurt scarcity over time';}
+test('timeline L3 with a two-sided neutral point passes',()=>{const l=timelineLesson();l3(l.doc.timeline);assert.deepEqual(errors(l),[]);});
+for(const level of ['L1','L2'])test('timeline '+level+' still needs a turn across dates',()=>{const l=timelineLesson();l3(l.doc.timeline);l.doc.timeline.level=level;assert(errors(l).some(i=>i.code==='timeline.flip'));});
+timelineReject('L3 without condition','timeline.l3',t=>{l3(t);delete t.points[1].condition;});
+timelineReject('L3 with only neutral points','timeline.l3',t=>{l3(t);t.points[0].stance='neutral';t.points[2].stance='neutral';});
+timelineReject('condition on a non-neutral point','timeline.condition',t=>{l3(t);t.points[0].condition='Both edges';});
+timelineReject('blank condition','timeline.field',t=>{l3(t);t.points[1].condition=' ';});
+timelineReject('unknown level','timeline.level',t=>t.level='L4');
 timelineReject('non-string label','timeline.field',t=>t.points[0].label=42);
 timelineReject('non-string figure','timeline.field',t=>t.points[0].figure=42);
 for(const [name,mutate] of [

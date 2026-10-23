@@ -89,12 +89,14 @@ function checkTimeline(t,err) {
   field(t,'who','doc.timeline.who');
   field(t,'question','doc.timeline.question');
   if(typeof t.question==='string'&&!t.question.trim().endsWith('?'))err('timeline.question','doc.timeline.question must end with ?');
+  // SOP v1.2: L1/L2 need a turn across dates; L3 is a condition stated inside one report (R024).
+  if(Object.hasOwn(t,'level')&&!['L1','L2','L3'].includes(t.level))err('timeline.level','doc.timeline.level must be L1, L2 or L3');
   if(Object.hasOwn(t,'zh')&&typeof t.zh!=='string')err('timeline.field','doc.timeline.zh must be a string');
   if(!Array.isArray(t.points)){err('timeline.points','doc.timeline.points must contain 3–6 points');return;}
   if(t.points.length<3||t.points.length>6)err('timeline.points','doc.timeline.points must contain 3–6 points');
   const stances=new Set(['tailwind','headwind','manageable','easing','neutral']);
   const positive=new Set(['tailwind','manageable','easing']);
-  let previous='',hasPositive=false,hasHeadwind=false;
+  let previous='',hasPositive=false,hasHeadwind=false,hasCondition=false;
   for(const [i,p] of t.points.entries()){
     const name='doc.timeline.points.'+i;
     if(!p||typeof p!=='object'||Array.isArray(p)){err('timeline.point',name+' must be an object');continue;}
@@ -106,9 +108,16 @@ function checkTimeline(t,err) {
     field(p,'label',name+'.label',true);
     if(typeof p.label==='string'&&reportWords(clean(p.label)).length>14)err('timeline.label',name+'.label exceeds 14 words');
     field(p,'figure',name+'.figure');
+    if(Object.hasOwn(p,'condition')){
+      field(p,'condition',name+'.condition');
+      if(p.stance!=='neutral')err('timeline.condition',name+'.condition belongs on a neutral (two-sided) point');
+      else if(typeof p.condition==='string'&&p.condition.trim())hasCondition=true;
+    }
   }
   // Neutral does not establish a turn; positive stances and headwind must both occur.
-  if(!hasPositive||!hasHeadwind)err('timeline.flip','时间线没有逻辑转向');
+  // L3: one neutral point must state both edges in `condition`, and at least one dated point must take a side.
+  if(t.level==='L3'){if(!hasCondition||!(hasPositive||hasHeadwind))err('timeline.l3','L3 时间线需要一个写明两端条件的中性节点（condition），且至少一个有方向的节点');}
+  else if(!hasPositive||!hasHeadwind)err('timeline.flip','时间线没有逻辑转向');
 }
 function evidenceFor(l,file,opts) {
   if(opts.evidence)return opts.evidence;

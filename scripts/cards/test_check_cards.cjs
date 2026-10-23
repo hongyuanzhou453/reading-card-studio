@@ -109,6 +109,14 @@ for (const grade of C.GRADES) test(`等级 ${grade} 的逻辑转向门槛`, () =
   if (grade.startsWith('L')) assert.ok(result.errors.some(e => e.code === 'turn' && e.message === '时间线没有逻辑转向'));
   else accepted(data);
 });
+// R024: L3 two-sided node.
+const twoSided = (data, grade) => { data.grade = grade; data.cards[1].nodes.forEach(n => { n.stance = 'headwind'; }); data.cards[1].nodes[1].stance = 'neutral'; data.cards[1].nodes[1].condition = '短期可能增收，长期或伤稀缺'; return data; };
+test('L3 两面节点（condition）成立', () => accepted(twoSided(clone(valid), 'L3')));
+for (const grade of ['L1', 'L2']) test(`${grade} 不接受两面节点代替转向`, () => assert.ok(C.checkCards(twoSided(clone(valid), grade)).errors.some(e => e.code === 'turn')));
+test('L3 只有两面节点、没有表态节点不成立', () => { const data = twoSided(clone(valid), 'L3'); data.cards[1].nodes.forEach(n => { n.stance = 'neutral'; }); assert.ok(C.checkCards(data).errors.some(e => e.code === 'turn')); });
+test('condition 只能在 neutral 节点', () => { const data = clone(valid); data.cards[1].nodes[0].stance = 'headwind'; data.cards[1].nodes[0].condition = '两面'; assert.ok(C.checkCards(data).errors.some(e => e.code === 'condition')); });
+test('condition 超过30字报错', () => { const data = twoSided(clone(valid), 'L3'); data.cards[1].nodes[1].condition = '长'.repeat(31); assert.ok(C.checkCards(data).errors.some(e => e.code === 'length')); });
+test('渲染两面节点显示 Two edges', () => { const timelineHtml = data => R.buildHtml(data)[1].html; assert.ok(timelineHtml(twoSided(clone(valid), 'L3')).includes('↕ Two edges')); assert.ok(!timelineHtml(clone(valid)).includes('↕ Two edges')); });
 for (const stance of ['tailwind', 'manageable', 'easing']) test(`${stance} + headwind 构成转向`, () => {
   const data = clone(valid); data.cards[1].nodes[0].stance = stance; data.cards[1].nodes[2].stance = 'neutral'; accepted(data);
 });

@@ -82,7 +82,7 @@ function checkCards(data) {
         break;
       case 'timeline': {
         if (!Array.isArray(card.nodes) || card.nodes.length < 3 || card.nodes.length > 5) fail(`${field}.nodes`, 'timeline_count', '必须为3–5个节点');
-        let previous = null;
+        let previous = null, twoSided = false;
         if (Array.isArray(card.nodes)) card.nodes.forEach((node, j) => {
           const nf = `${field}.nodes[${j}]`;
           if (!isObject(node)) { fail(nf, 'object', '节点必须为对象'); return; }
@@ -97,11 +97,19 @@ function checkCards(data) {
           const hasReason = text(node, 'reason', `${nf}.reason`);
           if (hasText && hasReason && !node.text.includes(node.reason)) fail(`${nf}.reason`, 'reason', 'reason 必须为 text 的子串');
           enumeration(node.stance, STANCES, `${nf}.stance`);
+          // R024: an L3 node states both edges of one report's condition (only on a neutral node).
+          if (Object.hasOwn(node, 'condition') && text(node, 'condition', `${nf}.condition`, 30)) {
+            if (node.stance !== 'neutral') fail(`${nf}.condition`, 'condition', 'condition 只能写在两面（neutral）节点上');
+            else twoSided = true;
+          }
           attribution(node, nf);
         });
         if (['L1', 'L2', 'L3'].includes(data.grade)) {
           const stances = Array.isArray(card.nodes) ? card.nodes.filter(isObject).map(n => n.stance) : [];
-          if (!stances.includes('headwind') || !stances.some(s => ['tailwind', 'manageable', 'easing'].includes(s))) fail(`${field}.nodes`, 'turn', '时间线没有逻辑转向');
+          const turn = stances.includes('headwind') && stances.some(s => ['tailwind', 'manageable', 'easing'].includes(s));
+          // SOP v1.2: L3 is a condition inside one report; it needs one two-sided node and one node that takes a side.
+          const condition = data.grade === 'L3' && twoSided && stances.some(s => s !== 'neutral');
+          if (!turn && !condition) fail(`${field}.nodes`, 'turn', '时间线没有逻辑转向');
         }
         break;
       }

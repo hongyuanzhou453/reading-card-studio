@@ -99,7 +99,7 @@ function cardBody(data, i) {
     case 'cover': return field(`${f}.title`, card.title, 'h1') + `<div class="contrasts">${card.contrast.map((s, j) => field(`${f}.contrast[${j}]`, s, 'p', 'contrast')).join('')}</div>`;
     case 'timeline': return field('fixed.timeline_title', '顺着日期，找出理由。', 'h1') + `<ol class="nodes">${card.nodes.map((node, j) => {
       const nf = `${f}.nodes[${j}]`;
-      return `<li class="node" data-field="${nf}"><div class="node-meta">${field(`${nf}.date`, node.date, 'span')}${field(`${nf}.stance`, DIRECTIONS[node.stance], 'span', 'stance')}</div>${highlighted(node, nf)}</li>`;
+      return `<li class="node" data-field="${nf}"><div class="node-meta">${field(`${nf}.date`, node.date, 'span')}${field(`${nf}.stance`, node.stance === 'neutral' && node.condition ? '↕ Two edges' : DIRECTIONS[node.stance], 'span', 'stance')}</div>${highlighted(node, nf)}</li>`;
     }).join('')}</ol>`;
     case 'quiz': return field(`${f}.question`, card.question, 'h1') + `<ol class="options">${card.options.map((s, j) => `<li class="option">${field(`${f}.options[${j}].letter`, 'ABC'[j], 'span', 'option-letter')}${field(`${f}.options[${j}]`, s, 'span', 'option-text')}</li>`).join('')}</ol>`;
     case 'answer': return field('fixed.answer_title', '答案与理由', 'h1') + field('cards[2].answer_index', 'ABC'[data.cards[2].answer_index], 'p', 'answer-letter') + field(`${f}.text`, card.text, 'p', 'answer-text') + field(`${f}.trap`, trapLabel(card.trap), 'p', 'trap');
