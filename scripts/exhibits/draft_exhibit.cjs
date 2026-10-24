@@ -25,8 +25,9 @@ const PATTERNS = {
   'X-10': {en: 'Two scales', zh: '双刻度（不单独出题）', trap: null}
 };
 const FINDS = {
-  'F-01': '最大的浅色柱', 'F-02': '比例最高或最低', 'F-03': '离参考线最近', 'F-04': '深色柱第二多',
-  'F-05': '两根柱子差得最多', 'F-06': '量的排名和比例的排名差得最远（人工）', 'F-07': '两期之间变化最大（表格）'
+  'F-01': '量最大（最高的浅色柱；表格里一列中最大的数）', 'F-02': '比例最高或最低', 'F-03': '离参考线最近', 'F-04': '深色柱第二多',
+  'F-05': '两根柱子差得最多', 'F-06': '量的排名和比例的排名差得最远（人工）', 'F-07': '两期之间变化最大或没变（表格）',
+  'F-08': '比例和它的两个数看起来对不上（四舍五入，表格）'
 };
 // 读图表达库 v1: reuse beats novelty; each lesson takes at least 3 of its 6 phrases from here (rules §7).
 const PHRASES = [
@@ -45,7 +46,9 @@ const PHRASES = [
   {phrase: 'from … to …', zh: '从……到……', for: ['X-05', 'X-06']},
   {phrase: 'grow faster than', zh: '比……增长更快', for: ['X-05']},
   {phrase: 'percentage points', zh: '百分点', for: ['X-06']},
-  {phrase: 'over the same period', zh: '同期', for: ['X-07']}
+  {phrase: 'over the same period', zh: '同期', for: ['X-07']},
+  {phrase: 'month on month', zh: '环比（和上个月相比）', for: ['X-07']},
+  {phrase: 'edge up / edge down', zh: '小幅上升 / 小幅下降', for: ['X-05', 'X-06']}
 ];
 const SPEC_ONLY = ['say', 'category_noun', 'quirks', 'institution'];
 
@@ -68,7 +71,9 @@ const fitsAll = (rates, nums, dens) => rates.every((v, i) => inside(v, interval(
 function uniqueIndex(values, pick) { const t = pick.apply(null, values), idx = values.map((v, i) => v === t ? i : -1).filter(i => i >= 0); return idx.length === 1 ? idx[0] : null; }
 function secondIndex(values) { const order = [...new Set(values)].sort((a, b) => b - a); if (order.length < 2) return null; return uniqueIndex(values.map(v => v === order[1] ? 1 : 0), Math.max); }
 const say = s => s && (s.say || s.label);
-const nounOf = ex => ex.category_noun || (ex.category_label || ex.row_label || 'category').toLowerCase();
+// The noun for one category or row: category_noun from the spec; a table's printed first heading only when it is one singular word
+// (tables often head that column with something else, e.g. “Company Scores” over developer types), otherwise just “row”.
+const nounOf = ex => ex.category_noun || (ex.type === 'table' ? (/^[A-Za-z]+$/.test(ex.row_label || '') && !/s$/i.test(ex.row_label) ? ex.row_label.toLowerCase() : 'row') : (ex.category_label || 'category').toLowerCase());
 const words = s => (String(s).toLowerCase().match(/[a-z]+/g) || []);
 const listJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const capital = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
@@ -233,28 +238,96 @@ function bigOf(src) {
   return {id: src.id, number: src.number, cat: src.categories[big], slug: C.exSlug(src.categories[big]), den: ratio[1].values[big], rate: line.values[big], total: sum(ratio[1].values), unit: bars[0].unit};
 }
 
-/* ---------- two-period tables (planning only until the table renderer lands, C-014b) ---------- */
+/* ---------- printed tables (rendered by the table component, C-014b) ---------- */
+const UNIT_WORD = /^(%|[A-Z]{1,4})$/;
+const unitWord = label => { const w = String(label).trim().split(/\s+/); const last = w[w.length - 1]; return w.length > 1 && UNIT_WORD.test(last) ? last : null; };
+const PERIOD_WORDS = /\b(TTM|LTM|YTD|Y\/Y|M\/M|QoQ|YoY|MoM)\b/i;
 function analyseTable(ex, all, report) {
   const r = blank(ex), check = checker(r), hook = hooker(r);
-  const rows = Array.isArray(ex.rows) ? ex.rows : [], periods = Array.isArray(ex.periods) ? ex.periods : [], cols = Array.isArray(ex.columns) ? ex.columns : [], V = ex.values || {}, nn = nounOf(ex);
-  check('note', 'renderer', 'tables are not rendered yet (C-014b); use these checks and patterns to plan the lesson');
-  if (!rows.length || periods.length < 2 || !cols.length) { check('error', 'spec', 'rows, 2+ periods and columns are required'); return r; }
-  for (const p of periods) for (const c of cols) { const v = (V[p] || {})[c.key]; if (!Array.isArray(v) || v.length !== rows.length) check('error', 'values', `${p} ${c.label}: one number per row`); }
+  const rows = Array.isArray(ex.rows) ? ex.rows : [], periods = Array.isArray(ex.periods) ? ex.periods : [], cols = Array.isArray(ex.columns) ? ex.columns : [], V = ex.values || {}, nn = nounOf(ex), slug = rows.map(C.exSlug);
+  if (rows.length < 2 || !periods.length || !cols.length) { check('error', 'spec', 'rows (2+), periods (1+) and columns are required'); return r; }
+  for (const p of periods) for (const c of cols) { const v = (V[p] || {})[c.key]; if (!Array.isArray(v) || v.length !== rows.length || v.some(x => typeof x !== 'number')) check('error', 'values', `${p} ${c.label}: one number per row`); }
   if (r.checks.some(c => c.level === 'error')) return r;
-  const rate = cols.find(c => c.unit === '%'), amounts = cols.filter(c => c.unit !== '%');
-  let ratio = rate && Array.isArray(rate.ratio) ? rate.ratio.map(k => cols.find(c => c.key === k)) : null;
+  const rate = cols.find(c => c.unit === '%'), amounts = cols.filter(c => c.unit !== '%'), p1 = periods[0], p2 = periods[periods.length - 1], many = periods.length > 1;
+
+  // 1. Which columns make the rate: given, or found within rounding in every period.
+  let ratio = rate && Array.isArray(rate.ratio) ? rate.ratio.map(k => cols.find(c => c.key === k)) : null, found = false;
+  if (ratio && ratio.some(x => !x || x.unit === '%')) { check('error', 'ratio', 'ratio must name two amount columns'); ratio = null; }
   if (rate && !ratio && amounts.length >= 2) for (const pair of [[amounts[1], amounts[0]], [amounts[0], amounts[1]]]) {
-    if (periods.every(p => fitsAll(V[p][rate.key], V[p][pair[0].key], V[p][pair[1].key]))) { ratio = pair; check('ok', 'ratio.found', `${rate.label} = ${pair[0].label} ÷ ${pair[1].label} in every period (within rounding)`); break; }
+    if (periods.every(p => fitsAll(V[p][rate.key], V[p][pair[0].key], V[p][pair[1].key]))) { ratio = pair; found = true; check('ok', 'ratio.found', `${rate.label} = ${pair[0].label} ÷ ${pair[1].label} in every period (within rounding): set "ratio": ["${pair[0].key}", "${pair[1].key}"]`); break; }
   }
-  if (rate && ratio) periods.forEach(p => V[p][rate.key].forEach((v, i) => {
-    const iv = interval(V[p][ratio[0].key][i], V[p][ratio[1].key][i], v);
-    if (!inside(v, iv)) check('error', 'ratio.round', `${p} ${rows[i]}: ${v}% cannot come from ${V[p][ratio[0].key][i]} ÷ ${V[p][ratio[1].key][i]}`);
-  }));
+  if (rate && !ratio && amounts.length >= 2) check('warn', 'ratio.none', `${rate.label} is not one amount column divided by another in every period; leave "ratio" out and explain it in frame.key`);
+  const outliers = [];
+  if (rate && ratio) {
+    const [num, den] = ratio;
+    periods.forEach(p => V[p][rate.key].forEach((v, i) => {
+      const a = V[p][num.key][i], b = V[p][den.key][i], iv = interval(a, b, v);
+      if (!inside(v, iv)) check('error', 'ratio.round', `${p} ${rows[i]}: ${v}% cannot come from ${a} ÷ ${b} with rounded labels (${iv[0].toFixed(1)}–${iv[1].toFixed(1)}%); re-read the page`);
+      const x = b ? Math.round(a / b * 100) : null;
+      if (x !== null && Math.abs(x - v) >= 3) outliers.push({i, text: `${p} ${rows[i]}: ${a} ÷ ${b} ≈ ${x}%, printed ${v}%`});
+    }));
+    if (!r.checks.some(c => c.code === 'ratio.round')) check('ok', 'ratio.round', `every printed ${rate.label} is reachable from its two rounded columns`);
+    // A rate that works on the raw numbers needs both columns in one unit; different unit words in the headings mean one is a slip.
+    const un = unitWord(num.label), ud = unitWord(den.label);
+    if (un && ud && un !== ud && num.unit === un && den.unit === ud) check('warn', 'unit', `${num.label} and ${den.label} print different units (${un}, ${ud}), yet ${rate.label} = ${num.label} ÷ ${den.label} works on the raw numbers: one heading is a slip. Record the real unit in "unit" and explain it in frame.units`);
+  }
+  const slips = cols.filter(c => unitWord(c.label) && unitWord(c.label) !== '%' && unitWord(c.label) !== c.unit);
+  slips.forEach(c => check('note', 'unit', `${c.label}: the heading says ${unitWord(c.label)}, the numbers are ${c.unit} (as you recorded); quote the heading as printed and explain it in frame.units`));
+
+  // 2. Totals: a printed total row must match its rows; without one, our own sum only when the rows cover a whole dataset.
+  let totals = ex.totals === true;
+  const tot = (p, c) => ex.total && ex.total.values && ex.total.values[p] ? ex.total.values[p][c.key] : undefined;
+  if (ex.total) {
+    let bad = false;
+    for (const p of periods) for (const c of cols) {
+      const t = tot(p, c);
+      if (typeof t !== 'number') { check('error', 'total', `${p} ${c.label}: the total row needs a number`); bad = true; continue; }
+      if (c.unit !== '%') {
+        const sm = sum(V[p][c.key]), slack = sum(V[p][c.key].map(halfStep)) + halfStep(t);
+        if (Math.abs(sm - t) > slack + 1e-9) { check('error', 'total', `${p} ${c.label}: printed total ${t} is not the sum of its rows (${sm}); re-read the page`); bad = true; }
+        else if (sm !== t) outliers.push({i: null, text: `${p} ${c.label}: the rows add up to ${sm}, the printed total says ${t}`});
+      } else if (ratio) {
+        const iv = interval(tot(p, ratio[0]), tot(p, ratio[1]), t);
+        if (!inside(t, iv)) { check('error', 'total', `${p} total ${t}% cannot come from ${tot(p, ratio[0])} ÷ ${tot(p, ratio[1])}`); bad = true; }
+      }
+    }
+    if (!bad) check('ok', 'total', `the printed “${ex.total.label}” row matches its rows within rounding`);
+  } else if (totals) check('ok', 'totals', '"totals": true is set: the rows are taken to cover the whole dataset');
+  else if (amounts.length) {
+    const a0 = amounts[0];
+    for (const o of all) {
+      if (o === ex || o.type !== 'table' || !o.total || !Array.isArray(o.columns)) continue;
+      const oc = o.columns.find(c => c.unit === a0.unit);
+      if (!oc) continue;
+      const fits = periods.every(p => { const t = o.total.values && o.total.values[p] && o.total.values[p][oc.key], v = V[p][a0.key]; return typeof t === 'number' && Math.abs(sum(v) - t) <= sum(v.map(halfStep)) + halfStep(t) + 1e-9; });
+      if (fits) { totals = true; check('ok', 'totals', `the ${a0.label} rows add up to ${o.number}'s printed total (${periods.map(p => `${sum(V[p][a0.key])} vs ${o.total.values[p][oc.key]} in ${p}`).join(', ')}): the rows cover the whole dataset, so set "totals": true`); break; }
+    }
+    if (!totals) check('note', 'totals', 'no printed total row: set "totals": true only if the rows cover the whole dataset (the page says so, or another exhibit prints that total)');
+  }
   printedCheck(ex, report, check);
   (ex.quirks || []).forEach(q => check('note', 'quirk', `as printed: ${q} (quote it; explain in the frame if it could confuse)`));
-  const p1 = periods[0], p2 = periods[periods.length - 1], u = ratio ? ratio[0].unit : (amounts[0] || {}).unit;
-  if (rate && ratio) {
-    const [num, den] = ratio, slug = rows.map(C.exSlug);
+
+  // 3. Question patterns the numbers support.
+  const allTot = (p, c) => ex.total ? tot(p, c) : sum(V[p][c.key]);
+  if (/\b(only|exclud\w*|includ\w*)\b/i.test(ex.note || '')) {
+    const den = ratio ? ratio[1] : amounts[0];
+    hook('X-01', 'the note says what is in and what is out', den ? {
+      prompt: `What does the ${p2} ${den.label} column of ${ex.number} count?`,
+      options: ['Everything, including what the note under the exhibit leaves out.', 'TODO(the note in plain words: what is counted, what is left out)', ratio ? `Only the ${say(ratio[0])}: the part the bank expects to happen.` : 'TODO(a narrower wrong reading)'],
+      answer: 1, traps: ['T15', null, ratio ? 'T08' : 'TODO'],
+      feedback: ['Read the note under the exhibit: TODO(what it leaves out).', 'Right. The note says what is counted.', ratio ? `That is the ${say(ratio[0])} column. The ${den.label} column is everything counted, before the bank's judgment.` : 'TODO'],
+      evidence: [`${ex.id}:note`]
+    } : null);
+  }
+  if (ratio && /\b(estimates?|analysis|forecasts?)\b/i.test(ex.source || '')) hook('X-03', 'the source line names a data supplier and the bank\'s own analysis or estimates', {
+    prompt: `The source line reads “${ex.source}”. Which column in ${ex.number} is the bank's own work?`,
+    options: ['None of them: every number comes from the database, so they are all facts.', `${ratio[1].label}: the bank's forecast of what will happen.`, `${ratio[0].label} and ${rate.label}: TODO(how the bank estimates them, in plain words).`],
+    answer: 2, traps: ['T09', 'T08', null],
+    feedback: [`The source line names more than one source. TODO(who supplies the data); ${ratio[0].label} is the bank's estimate.`, `${ratio[1].label} comes from the database. The bank's estimate is ${ratio[0].label}.`, 'Right. TODO(why it is a view, not a count).'],
+    evidence: [`${ex.id}:source`]
+  });
+  if (rate && ratio && many) {
+    const [num, den] = ratio, u = num.unit;
     const moves = rows.map((row, i) => ({i, row, r1: V[p1][rate.key][i], r2: V[p2][rate.key][i], n1: V[p1][num.key][i], n2: V[p2][num.key][i], d1: V[p1][den.key][i], d2: V[p2][den.key][i]}));
     const opposite = moves.filter(m => (m.r2 < m.r1 && m.n2 > m.n1) || (m.r2 > m.r1 && m.n2 < m.n1)).sort((a, b) => Math.abs(b.n2 - b.n1) - Math.abs(a.n2 - a.n1));
     if (opposite.length) {
@@ -279,13 +352,81 @@ function analyseTable(ex, all, report) {
         feedback: [`Two rates differ by percentage points: ${Math.max(m.r1, m.r2)} − ${Math.min(m.r1, m.r2)} = ${pp} points. “${pp}%” would mean a relative change.`, `Right. ${m.r1}% to ${m.r2}% is a change of ${pp} percentage points.`, `${rel}% is the relative change (${pp} ÷ ${m.r1}). As points, the change is ${pp}.`],
         evidence: [`${ex.id}:${slug[m.i]}`]
       });
-      r.find = [{pattern: 'F-07', ask: `Tap the ${nn} whose ${rate.label} changed most from ${p1} to ${p2}.`, target: m.row, right: `${m.row}: ${m.r1}% → ${m.r2}%, ${pp} percentage points.`, hint: `Read across each row: ${p1}, then ${p2}.`}];
+    }
+    // X-04 (mix): every row's rate moved one way, the all-rows rate the other way. Only when the rows cover the whole dataset.
+    if (ex.total || totals) {
+      const o1 = Math.round(allTot(p1, num) / allTot(p1, den) * 100), o2 = Math.round(allTot(p2, num) / allTot(p2, den) * 100);
+      const down = moves.every(m => m.r2 <= m.r1) && moves.some(m => m.r2 < m.r1) && o2 > o1, up = moves.every(m => m.r2 >= m.r1) && moves.some(m => m.r2 > m.r1) && o2 < o1;
+      if (down || up) {
+        const grow = moves.map(m => ({...m, g: m.d2 - m.d1})).sort((a, b) => b.g - a.g), added = sum(grow.map(m => m.g)), lead = [];
+        for (const m of grow) { if ((down ? m.r2 > o2 : m.r2 < o2) && m.g > 0) lead.push(m); if (sum(lead.map(x => x.g)) > added / 2) break; }
+        const half = lead.length && sum(lead.map(x => x.g)) > added / 2;
+        hook('X-04', `every ${nn}'s ${rate.label} ${down ? 'fell or stayed the same' : 'rose or stayed the same'}, yet the all-rows rate ${down ? 'rose' : 'fell'} from ${o1}% to ${o2}%: the mix moved${half ? ` (${listJoin(lead.map(x => x.row))} added ${sum(lead.map(x => x.g))} of the ${added} ${u} of new ${say(den)})` : ''}`, {
+          prompt: `From ${p1} to ${p2}, every ${nn}'s ${rate.label} ${down ? 'fell or stayed the same' : 'rose or stayed the same'}, yet the rate for all rows ${down ? 'rose' : 'fell'} from ${o1}% to ${o2}%. How?`,
+          options: [half ? `The mix changed: ${listJoin(lead.map(x => x.row))}, with ${down ? 'high' : 'low'} rates, added more than half of the new ${say(den)}.` : 'TODO(the mix changed: name the rows that grew most)', `The all-rows rate is the average of the ${nn}s' rates, so it cannot ${down ? 'rise' : 'fall'}.`, `The all-rows rate counts ${nn}s that are not in the table.`],
+          answer: 0, traps: [null, 'T15', 'T15'],
+          feedback: [`Right. The all-rows rate is weighted by size: when ${down ? 'high' : 'low'}-rate ${nn}s grow fastest, it can move against every row.`, `It is not a plain average: ${allTot(p2, num)} ÷ ${allTot(p2, den)} ≈ ${o2}%, weighted by size.`, `The rows add up to the whole dataset (${allTot(p2, den)} ${u}); the change comes from the mix, not from missing rows.`],
+          evidence: [`${ex.id}:key`].concat(lead.length ? [`${ex.id}:${slug[lead[0].i]}`] : [])
+        });
+      }
     }
   }
-  if (periods.concat(cols.map(c => c.label)).some(s => /\b(TTM|LTM|YTD|Y\/Y|M\/M|QoQ|YoY|MoM)\b/i.test(s))) hook('X-07', 'the table mixes periods (TTM, YTD, Y/Y, M/M…)', null);
-  if (/\b(only|exclud\w*|includ\w*)\b/i.test(ex.note || '')) hook('X-01', 'the note says what is in and what is out', null);
-  if (/\b(estimates?|analysis|forecasts?)\b/i.test(ex.source || '')) hook('X-03', 'the source line names the bank\'s own analysis or estimates', null);
+  if (many && [ex.title].concat(periods, cols.map(c => c.label)).some(s => PERIOD_WORDS.test(s || ''))) {
+    const mom = /\b(MoM|M\/M)\b/i.test([ex.title].concat(cols.map(c => c.label)).join(' '));
+    hook('X-07', `${listJoin(periods)} side by side${mom ? ', and the title says MoM' : ''}: say which period each group measures (check: levels at each date, or flows during each period?)`, {
+      prompt: `${ex.number} has ${periods.length} groups of columns, ${listJoin(periods)}. What do they show?`,
+      options: [`The same ${cols.length} measures for ${listJoin(periods)}, one ${mom ? 'month' : 'period'} apart.`, mom ? `${p2} compared with the same month a year earlier.` : 'TODO(a wrong comparison period, e.g. year on year)', `What was added during ${listJoin(periods)}, not the level in each.`],
+      answer: 0, traps: [null, 'T04', 'T06'],
+      feedback: [`Right. Each group repeats the same columns for one ${mom ? 'month' : 'period'}; the change is what you work out between them.`, mom ? 'MoM in the title means month on month. A year-on-year comparison would need the same month of the year before.' : 'TODO', 'These are amounts in each period, not what was added in it. The change is the gap between the groups.'],
+      evidence: [`${ex.id}:key`]
+    });
+  }
+  if (outliers.length) hook('X-09', outliers.map(o => o.text).join('; '), null);
   titleClaim(ex, hook);
+
+  // 4. Find-it tasks: across a row (change) and down a column (largest, highest, lowest); unique targets only.
+  const cand = [], add = (id, i, scale, ask, right, hint) => { if (i !== null && i !== undefined) cand.push({pattern: id, scale, ask, target: rows[i], right: right(i), hint}); };
+  if (rate && many) {
+    const d = rows.map((x, i) => Math.abs(V[p2][rate.key][i] - V[p1][rate.key][i]));
+    add('F-07', uniqueIndex(d, Math.max), 'row', `Tap the ${nn} whose ${rate.label} changed the most from ${p1} to ${p2}.`, i => `${rows[i]}: from ${V[p1][rate.key][i]}% to ${V[p2][rate.key][i]}%, ${d[i]} percentage points.`, `Read across each row: ${p1}, then ${p2}.`);
+  }
+  if (ratio && many) {
+    const g = rows.map((x, i) => V[p2][ratio[0].key][i] - V[p1][ratio[0].key][i]);
+    add('F-07', uniqueIndex(g, Math.max), 'row', `Tap the ${nn} that added the most ${say(ratio[0])}.`, i => `${rows[i]}: from ${V[p1][ratio[0].key][i]} to ${V[p2][ratio[0].key][i]} ${ratio[0].unit}, up ${g[i]}.`, `In each row, take ${p1} from ${p2} in the ${ratio[0].label} column.`);
+  }
+  const big = ratio ? ratio[1] : amounts[0];
+  if (big) add('F-01', uniqueIndex(V[p2][big.key], Math.max), 'col', `Tap the ${nn} with the most ${say(big)}${many ? ` in ${p2}` : ''}.`, i => { const t = ex.total ? tot(p2, big) : totals ? sum(V[p2][big.key]) : null, w = t && shareWords(V[p2][big.key][i], t); return `${rows[i]}: ${V[p2][big.key][i]} ${big.unit}${w ? `, ${w} the ${t} ${big.unit}` : ''}.`; }, `Read down the ${big.label} column${many ? ` under ${p2}` : ''}.`);
+  if (rate) {
+    const under = many ? ` under ${p2}` : '';
+    add('F-02', uniqueIndex(V[p2][rate.key], Math.max), 'col', `Tap the ${nn} with the highest ${rate.label}${many ? ` in ${p2}` : ''}.`, i => `${rows[i]}: ${V[p2][rate.key][i]}%.`, `Read down the ${rate.label} column${under}.`);
+    add('F-02', uniqueIndex(V[p2][rate.key], Math.min), 'col', `Tap the ${nn} with the lowest ${rate.label}${many ? ` in ${p2}` : ''}.`, i => `${rows[i]}: ${V[p2][rate.key][i]}%.`, `Read down the ${rate.label} column${under}.`);
+  }
+  if (rate && many) {
+    const same = rows.map((x, i) => V[p2][rate.key][i] === V[p1][rate.key][i] ? 1 : 0);
+    add('F-07', uniqueIndex(same, Math.max) !== null && same.filter(Boolean).length === 1 ? same.indexOf(1) : null, 'row', `Tap the ${nn} whose ${rate.label} did not change.`, i => `${rows[i]}: ${V[p2][rate.key][i]}% in both.`, 'Look for the same rate in both groups.');
+  }
+  const odd = outliers.filter(o => o.i !== null).map(o => o.i), oddRows = [...new Set(odd)];
+  if (oddRows.length === 1) add('F-08', oddRows[0], 'row', `Tap the ${nn} whose rate looks wrong next to its two numbers.`, i => `${rows[i]}: the labels are rounded, so the re-computed rate is off; the bank divided the unrounded numbers.`, 'Work each rate out again from its two columns.');
+  r.findAll = cand;
+  r.find = pickFinds(cand);
+
+  // 5. Frame drafts (rules §4). Notes and sources need a paraphrase, so they stay TODO.
+  const mom = /\b(MoM|M\/M)\b/i.test(ex.title || '');
+  const label = c => c === rate && ratio ? `${rate.label} (${say(ratio[0])} ÷ ${say(ratio[1])})` : say(c); // printed labels keep their case
+  const rowsAre = ex.category_noun && !words(ex.row_label).some(w => words(ex.category_noun).includes(w)) ? ` The first heading reads “${ex.row_label}”, but the rows are ${ex.category_noun}s.` : '';
+  r.frame = {
+    title: `${capital(listJoin(cols.map(c => say(c))))} for each ${nn}${many ? `, ${listJoin(periods)} side by side` : `, ${p1}`}.${mom ? ` MoM means month on month: read each row from ${p1} to ${p2}.` : ''}`,
+    units: `${ex.units} for ${listJoin(amounts.map(c => say(c)))}${rate ? `; ${rate.label} is a rate in %` : ''}.${slips.map(c => ` The ${c.label} heading says ${unitWord(c.label)}, but its numbers are ${c.unit}.`).join('')}`,
+    key: `Each ${many ? 'period' : 'row'} has ${listJoin(cols.map(label))}.${rowsAre}${ex.total ? ` The bottom row, “${ex.total.label}”, is printed by the bank.` : ''}`,
+    note: `TODO(say in plain words what is counted and what is left out: “${ex.note}”)`,
+    source: `TODO(say who supplies the data and who adds analysis or estimates, and which columns are an estimate: “${ex.source}”)`
+  };
+  r.frameZh = {
+    title: `TODO(标题说了几个量、按什么分${many ? '；几个期间并排' : ''}${mom ? '；MoM 是环比' : ''})`,
+    units: `TODO(每列的单位${slips.length ? '；指出表头印错的单位' : ''})`,
+    key: 'TODO(每个期间各有哪几列；比例是哪两列相除)', note: 'TODO(统计口径：算了什么，没算什么)', source: 'TODO(来源一行写了谁：谁给数据，谁做估计)'
+  };
+  r.exhibit = emit(ex, {ratio: found ? ratio.map(c => c.key) : null, totals: totals && !ex.total, frame: Object.assign({}, r.frame, {zh: r.frameZh}), find: r.find});
   return r;
 }
 
@@ -319,8 +460,8 @@ function pickFinds(cand) {
 function emit(ex, add) {
   const out = JSON.parse(JSON.stringify(ex));
   for (const k of SPEC_ONLY) delete out[k];
-  (out.series || []).forEach(s => SPEC_ONLY.forEach(k => delete s[k]));
-  if (add.ratio) { const line = out.series.find(s => s.mark === 'line'); if (line) line.ratio = add.ratio; }
+  (out.series || []).concat(out.columns || []).forEach(s => SPEC_ONLY.forEach(k => delete s[k]));
+  if (add.ratio) { const target = out.type === 'table' ? (out.columns || []).find(c => c.unit === '%') : (out.series || []).find(s => s.mark === 'line'); if (target) target.ratio = add.ratio; }
   if (add.totals) out.totals = true;
   if (!out.frame) out.frame = add.frame;
   if (!out.find) out.find = add.find.map(f => ({ask: f.ask, target: f.target, right: f.right, hint: f.hint}));

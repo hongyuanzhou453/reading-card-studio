@@ -240,6 +240,18 @@ if(fs.existsSync(exFile)){
   // 读图出题规则 v1: drafts cannot slip through, and bank exhibits cannot sit in a public shelf file.
   exReject('TODO left in a frame text','draft.placeholder',l=>{l.doc.exhibits[0].frame.note='TODO(say what is counted)';});
   test('exhibits may sit in a public shelf file once the guide is approved (D-022)',()=>{const e=C.checkLesson(path.join(C.ROOT,'content/shelf/x.json'),clone(exLesson)).issues;assert(!e.some(i=>i.code==='exhibits.public'),JSON.stringify(e.map(i=>i.code)));});
+  // C-014b: the x02 table lesson (Exhibits 96 and 92), when present.
+  const tbLesson=JSON.parse(fs.readFileSync(exFile,'utf8')).lessons.find(l=>Array.isArray(l.doc.exhibits)&&l.doc.exhibits.some(e=>e.type==='table'));
+  if(tbLesson){
+    const tbReject=(name,code,mutate)=>test('table lesson '+name,()=>{const l=clone(tbLesson);mutate(l);const e=exErrors(l);assert(e.some(i=>i.code===code),'missing '+code+': '+JSON.stringify(e.map(i=>i.code)));});
+    test('table lesson passes',()=>assert.deepEqual(exErrors(clone(tbLesson)),[]));
+    test('table lesson evidence may name a row',()=>{assert(C.exhibitRefOk(tbLesson,'ex96:hyperscaler-self'));assert(C.exhibitRefOk(tbLesson,'ex92:land-bank'));assert(!C.exhibitRefOk(tbLesson,'ex92:rate'));});
+    tbReject('rate that rounding cannot explain','exhibits.ratio',l=>{l.doc.exhibits[0].values['Aug-26'].rate[1]=70;});
+    tbReject('printed total that is not the sum of its rows','exhibits.total',l=>{l.doc.exhibits[1].total.values['Jul-26'].db=420;});
+    tbReject('row not in the report','exhibits.printed',l=>{l.doc.exhibits[0].rows[4]='Zebracorp';});
+    tbReject('period not in the report','exhibits.printed',l=>{l.doc.exhibits[0].periods=['Q3-26','Aug-26'];l.doc.exhibits[0].values={'Q3-26':l.doc.exhibits[0].values['Jul-26'],'Aug-26':l.doc.exhibits[0].values['Aug-26']};});
+    tbReject('find target that is a column, not a row','exhibits.find',l=>{l.doc.exhibits[0].find[0].target='Completion Rate';});
+  }
   test('checkExhibitsPrinted is exported for the draft tool',()=>{const errs=[];C.checkExhibitsPrinted(exLesson.doc.exhibits,'nothing printed here',(c,m)=>errs.push(c));assert(errs.length>0&&errs.every(c=>c==='exhibits.printed'));});
 }
 // C-014b: printed tables (type "table"), on made-up numbers; the real x02 lesson is checked above when the private repo is present.
