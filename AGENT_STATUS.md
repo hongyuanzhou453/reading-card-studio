@@ -20,7 +20,7 @@
 
 - 产品：以 U 盘真实外资投行研报为核心（[D-015](./docs/decisions/D-015-report-core.md)）；只用研报库作来源（D-018）；先跑通试验、条款暂停（D-019）；学员可读原文（D-017，学员区未建）。人群 D-001、每周 8–10 小时 D-002、英文为主 D-005。
 - 课程单位是误读点（D-007，[目录](./docs/curriculum/traps.md) 20 条）；每篇 3 题、6 表达、6 填空（D-014）。规则见[课程规则 v1.1](./docs/specs/研报到课程设计规则_2026-10-21.md)、[投行变脸 SOP v1.2](./docs/series/投行变脸/SOP.md)。
-- 书架（shelf/v1.1-en，`node scripts/check_shelf.cjs`，21 课 0 error，另有 C-014 示例课 x01 在做）：公开 11 课；私有待批 IonQ、沃尔玛 c01/c02、m04 导读、bl01–bl03 导读、误读点导读（腾讯、美团、英伟达）；原文精读 9 节（p-m04、p-c02、p-c04、p-bl01–p-bl03、三节 p-r0d）只在内部页。时间线支持 L3 两面节点（condition，显示 Two edges）。公开页 `deliverables/web/`，试学入口 `deliverables/pilot/`，内部页 `content/private/build/`。
+- 书架（shelf/v1.1-en，`node scripts/check_shelf.cjs`，21 课 0 error，另有 C-014 读图示例课 x01（待批，已提交））：公开 11 课；私有待批 IonQ、沃尔玛 c01/c02、m04 导读、bl01–bl03 导读、误读点导读（腾讯、美团、英伟达）；原文精读 9 节（p-m04、p-c02、p-c04、p-bl01–p-bl03、三节 p-r0d）只在内部页。时间线支持 L3 两面节点（condition，显示 Two edges）。公开页 `deliverables/web/`，试学入口 `deliverables/pilot/`，内部页 `content/private/build/`。
 - 卡片：`scripts/cards/`（cards/v1，出图须在沙箱外跑）。宣传录屏 `scripts/promo/`。
 - 研报库只读：目录 v1.1 `content/private/library/catalog_v1_1/`（可读性分级、发布日期、首页评级与目标价、多版本归并）；变脸与逻辑转向探测；`rag_data/reports.db` 迁移前禁止写入（D-012）。7 月 MiMo OCR 的结果在 reports.db；7 月后约 3,354 份图片版无正文。不在 Mac 本机做 OCR。
 - 尚未发生：学生试学、公开发帖、网页部署、收款、push。
@@ -52,7 +52,7 @@
 | G-015 | BL-03 与三组误读点课质检（8 节课） | Gemini（用户转交） | READY | docs/library/gemini/G-015_BL-03与误读点课质检.md；可排在 G-016 之后或另开会话 |
 | E-009 | 3–5 位目标学生试学 | 你 | READY | 按试学包发邀请；分发方式见上一行 |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色（回执卡已转给 E-046） | Claude | 待做 | docs/specs/前端视觉_C-012_2026-10-22.md |
-| C-014 | 读图组件：柱线图重绘（窄屏改横排）、表格视图、先读框架、点柱读数、找图、答对后在图上标证据；示例课 x01 用伯恩斯坦 2026-09-08 图表 3、4（研报库 18f40faa，私有 R0d） | Claude（并行会话） | IN_PROGRESS | 做完给你看内部页 |
+| C-014 | 读图组件：柱线图重绘（窄屏改横排）、表格视图、先读框架、点柱读数与比例复核、找图、答对后在图上标证据（[规范](./docs/specs/读图组件_C-014_2026-10-24.md)、[记录](./docs/reviews/C-014_读图记录_2026-10-24.md)）；示例课 x01 用伯恩斯坦 2026-09-08 图表 3、4（私有 R0d，待批） | Claude（并行会话） | REVIEW | 你看内部页 x01 与演示视频；建议下一批：同一报告的印出表格（图表 96）与瀑布图（图表 2） |
 | C-007 | 两篇导读 m04、c02（R0d，私有） | Claude | REVIEW | 等你批准（D-014） |
 | E-022 | 事件导读备料（德银 CPI / 花旗杰克逊霍尔 / 大摩 Salesforce） | Codex CLI | DONE | 等你选组，或交 Claude 按热度选 |
 
@@ -65,7 +65,6 @@
 | Claude | BL-01、BL-02、BL-03 课程与卡片；误读点课并入 | guides_companies.json（bl01–bl03 及误读点导读并入）、close_reading/ 下 p-bl0x 与并入的 p-r0d-*、shelf/drafts/ 与 close_reading/drafts/（并入后移入 merged/）、series/投行变脸/BL-0x/ | 你批准后释放 |
 | Claude | C-012 下一批 | scripts/templates/（回执部分除外）、scripts/build_pilot.cjs | 下一批完成后释放 |
 | Codex CLI | E-062 / E-063 | close_reading/drafts/p-blx-gs-msft.json、p-blx-gs-moutai.json（新）及其 build 文件；series/投行变脸/msft/、moutai/ 的 lesson_prep.*（新）；各自 tmp 目录 | Claude 验收后 |
-| Claude（并行会话） | C-014 | scripts/templates/shelf_page.html 的读图部分；scripts/check_shelf.cjs、test_check_shelf.cjs 的 exhibits 校验；content/private/shelf/exhibits_tech.json（新）；content/private/reports/20260908-bernstein-dc-pipeline-18f40faa.*（新）；scripts/promo/scenes/ | 完成并提交后释放 |
 | Gemini | G-016（长线）/ G-015 | G-016：content/private/library/flip_screen_g016/、content/private/reports/（只新增 *-g016-*）；G-015：tmp/gemini/G-015/ | 交回后 Claude 验收 |
 
 ## 等你决定

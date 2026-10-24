@@ -119,6 +119,124 @@ function checkTimeline(t,err) {
   if(t.level==='L3'){if(!hasCondition||!(hasPositive||hasHeadwind))err('timeline.l3','L3 时间线需要一个写明两端条件的中性节点（condition），且至少一个有方向的节点');}
   else if(!hasPositive||!hasHeadwind)err('timeline.flip','时间线没有逻辑转向');
 }
+// C-014: doc.exhibits, a bank exhibit redrawn from its printed numbers. Printed fields are quotes and must appear in
+// report_text; frame and find texts are our words and stay inside the guide overlap gate.
+const EX_PARTS=['title','units','key','note','source'];
+const EX_PRINTED=new Set(['id','number','page','type','title','units','categories','series','refs','axes','note','source','totals']);
+const exSlug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const halfStep=v=>{const m=String(v).match(/\.(\d+)$/);return 0.5*Math.pow(10,-(m?m[1].length:0));};
+function exhibitRefOk(l,ref){
+  const m=/^(ex\d{1,2}):([a-z0-9-]+)$/.exec(String(ref));if(!m)return false;
+  const ex=(Array.isArray(l.doc?.exhibits)?l.doc.exhibits:[]).find(e=>e&&e.id===m[1]);if(!ex)return false;
+  return EX_PARTS.includes(m[2])||(Array.isArray(ex.categories)&&ex.categories.map(exSlug).includes(m[2]));
+}
+function checkExhibits(l,err) {
+  const list=l.doc.exhibits;
+  if(l.kind!=='guide')err('exhibits.kind','doc.exhibits is supported on research guides only (printed labels are checked against report_text)');
+  if(!Array.isArray(list)||list.length<1||list.length>3){err('exhibits.type','doc.exhibits must contain 1–3 exhibits');return;}
+  const ids=new Set();
+  const str=(v,name,max)=>{if(typeof v!=='string'||!v.trim()){err('exhibits.field',name+' must be a non-empty string');return false;}if(max&&reportWords(v).length>max)err('exhibits.length',name+' exceeds '+max+' words');return true;};
+  const ok=s=>s&&Array.isArray(s.values)&&s.values.every(v=>typeof v==='number'&&Number.isFinite(v));
+  list.forEach((ex,x)=>{
+    const at='doc.exhibits.'+x;
+    if(!ex||typeof ex!=='object'||Array.isArray(ex)){err('exhibits.type',at+' must be an object');return;}
+    if(typeof ex.id!=='string'||!/^ex\d{1,2}$/.test(ex.id)||ids.has(ex.id))err('exhibits.id',at+'.id must be a unique exN');else ids.add(ex.id);
+    if(typeof ex.number!=='string'||!/^Exhibit \d{1,3}$/.test(ex.number))err('exhibits.field',at+'.number must read "Exhibit N"');
+    if(!Number.isInteger(ex.page)||ex.page<1)err('exhibits.field',at+'.page must be a positive integer');
+    if(ex.type!=='bar-line')err('exhibits.type',at+'.type must be bar-line');
+    str(ex.title,at+'.title',20);str(ex.units,at+'.units',4);str(ex.note,at+'.note',30);str(ex.source,at+'.source',12);
+    if(Object.hasOwn(ex,'category_label'))str(ex.category_label,at+'.category_label',4);
+    const cats=Array.isArray(ex.categories)?ex.categories:[];
+    if(cats.length<2||cats.length>12||cats.some(c=>typeof c!=='string'||!c.trim()||!exSlug(c)||reportWords(c).length>4))err('exhibits.categories',at+'.categories must be 2–12 short labels');
+    else if(new Set(cats.map(exSlug)).size!==cats.length)err('exhibits.categories',at+'.categories must have distinct slugs');
+    const series=Array.isArray(ex.series)?ex.series:[];
+    if(!series.length||series.length>4)err('exhibits.series',at+'.series must contain 1–4 series');
+    const keys=new Set();
+    series.forEach((s,j)=>{
+      const sn=at+'.series.'+j;
+      if(!s||typeof s!=='object'||Array.isArray(s)){err('exhibits.series',sn+' must be an object');return;}
+      if(typeof s.key!=='string'||!/^[a-z]{1,12}$/.test(s.key)||keys.has(s.key))err('exhibits.series',sn+'.key must be unique lowercase letters');else keys.add(s.key);
+      str(s.label,sn+'.label',6);str(s.unit,sn+'.unit',3);
+      if(!['bar','line'].includes(s.mark))err('exhibits.series',sn+'.mark must be bar or line');
+      if(!ok(s)||s.values.length!==cats.length)err('exhibits.values',sn+'.values must give one number per category');
+      else if(s.mark==='bar'&&s.values.some(v=>v<0))err('exhibits.values',sn+'.values: a bar cannot be negative');
+    });
+    const bars=series.filter(s=>s&&s.mark==='bar'),lines=series.filter(s=>s&&s.mark==='line'),byKey=k=>series.find(s=>s&&s.key===k);
+    if(!bars.length||bars.length>2||lines.length>1)err('exhibits.series',at+': 1–2 bar series and at most 1 line series');
+    const fits=s=>ok(s)&&s.values.length===cats.length;
+    for(const s of lines)if(Object.hasOwn(s,'ratio')){
+      const pair=Array.isArray(s.ratio)&&s.ratio.length===2?s.ratio.map(byKey):[];
+      if(pair.length!==2||pair.some(p=>!p||p.mark!=='bar')){err('exhibits.ratio',at+': ratio must name two bar series');continue;}
+      const [num,den]=pair;if(!fits(s)||!fits(num)||!fits(den))continue;
+      // The bank divides unrounded figures; a printed rate must fall inside what the rounded labels allow.
+      s.values.forEach((v,i)=>{
+        const a=num.values[i],b=den.values[i],ha=halfStep(a),hb=halfStep(b),hv=halfStep(v);
+        if(b-hb<=0)return;
+        const lo=Math.max(a-ha,0)/(b+hb)*100,hi=(a+ha)/(b-hb)*100;
+        if(v<lo-hv-1e-9||v>hi+hv+1e-9)err('exhibits.ratio',at+': '+cats[i]+' '+v+s.unit+' cannot come from '+a+' ÷ '+b+' with rounded labels');
+      });
+    }
+    const refs=Object.hasOwn(ex,'refs')?ex.refs:[];
+    if(!Array.isArray(refs)||refs.length>2)err('exhibits.refs',at+'.refs must be an array of at most 2');
+    else refs.forEach((r,j)=>{
+      const rn=at+'.refs.'+j;
+      if(!r||typeof r!=='object'||Array.isArray(r)){err('exhibits.refs',rn+' must be an object');return;}
+      str(r.label,rn+'.label',4);str(r.unit,rn+'.unit',3);
+      if(typeof r.value!=='number'||!Number.isFinite(r.value))err('exhibits.refs',rn+'.value must be a number');
+      if(typeof r.printed!=='boolean')err('exhibits.refs',rn+'.printed must be true or false');
+      if(r.printed===false){
+        const src=list.find(e=>e&&e!==ex&&e.id===r.from),twin=src&&Array.isArray(src.refs)&&src.refs.find(q=>q&&q.label===r.label&&q.printed===true);
+        if(!twin||twin.value!==r.value)err('exhibits.refs',rn+': a value not printed here must equal the same printed reference in another exhibit (from)');
+      }
+      const ratio=lines[0]&&Array.isArray(lines[0].ratio)&&lines[0].ratio.map(byKey);
+      if(r.printed===true&&ex.totals===true&&ratio&&ratio.every(fits)&&r.unit===lines[0].unit&&Number.isFinite(r.value)){
+        const [num,den]=ratio,sa=num.values.reduce((p,v)=>p+v,0),sb=den.values.reduce((p,v)=>p+v,0);
+        const ha=num.values.reduce((p,v)=>p+halfStep(v),0),hb=den.values.reduce((p,v)=>p+halfStep(v),0),hv=halfStep(r.value);
+        const lo=Math.max(sa-ha,0)/(sb+hb)*100,hi=(sa+ha)/(sb-hb)*100;
+        if(r.value<lo-hv-1e-9||r.value>hi+hv+1e-9)err('exhibits.refs',rn+': '+r.value+r.unit+' does not match the totals ('+sa+' ÷ '+sb+')');
+      }
+    });
+    if(Object.hasOwn(ex,'totals')&&typeof ex.totals!=='boolean')err('exhibits.field',at+'.totals must be true or false');
+    if(Object.hasOwn(ex,'axes')){
+      const ax=ex.axes,pair=r=>Array.isArray(r)&&r.length===2&&r.every(v=>typeof v==='number'&&Number.isFinite(v))&&r[0]<r[1];
+      if(!ax||typeof ax!=='object'||Array.isArray(ax)||Object.hasOwn(ax,'bar')&&!pair(ax.bar)||Object.hasOwn(ax,'line')&&!pair(ax.line))err('exhibits.axes',at+'.axes must hold [min, max] pairs');
+      else{
+        if(ax.bar&&bars.some(s=>fits(s)&&s.values.some(v=>v<ax.bar[0]||v>ax.bar[1])))err('exhibits.axes',at+': a bar falls outside axes.bar');
+        if(ax.line&&(lines.some(s=>fits(s)&&s.values.some(v=>v<ax.line[0]||v>ax.line[1]))||Array.isArray(refs)&&refs.some(r=>r&&Number.isFinite(r.value)&&(r.value<ax.line[0]||r.value>ax.line[1]))))err('exhibits.axes',at+': a line or reference value falls outside axes.line');
+      }
+    }
+    const fr=ex.frame;
+    if(!fr||typeof fr!=='object'||Array.isArray(fr))err('exhibits.frame',at+'.frame must explain title, units, key, note and source');
+    else{
+      for(const k of EX_PARTS)str(fr[k],at+'.frame.'+k,40);
+      if(Object.hasOwn(fr,'zh')&&(!fr.zh||typeof fr.zh!=='object'||Array.isArray(fr.zh)||Object.values(fr.zh).some(v=>typeof v!=='string')))err('exhibits.frame',at+'.frame.zh must map parts to strings');
+    }
+    if(Object.hasOwn(ex,'find')){
+      if(!Array.isArray(ex.find)||ex.find.length>3)err('exhibits.find',at+'.find must hold at most 3 tasks');
+      else ex.find.forEach((f,j)=>{
+        const fn=at+'.find.'+j;
+        if(!f||typeof f!=='object'||Array.isArray(f)){err('exhibits.find',fn+' must be an object');return;}
+        if(str(f.ask,fn+'.ask',16)&&!/[.?]$/.test(f.ask.trim()))err('exhibits.find',fn+'.ask must end with . or ?');
+        str(f.right,fn+'.right',20);str(f.hint,fn+'.hint',16);
+        if(!cats.includes(f.target))err('exhibits.find',fn+'.target must be one of the categories');
+      });
+    }
+    if(Object.hasOwn(ex,'zh')&&typeof ex.zh!=='string')err('exhibits.field',at+'.zh must be a string');
+  });
+}
+function checkExhibitsPrinted(list,text,err) {
+  // Quotes must be in the report: whitespace collapsed; category words may wrap across layout lines.
+  const fold=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
+  const flat=fold(text),lower=flat.toLowerCase(),vocab=new Set(reportWords(text));
+  (Array.isArray(list)?list:[]).forEach((ex,x)=>{
+    if(!ex||typeof ex!=='object')return;
+    const at='doc.exhibits.'+x,need=[['number',ex.number,true],['title',ex.title],['units',ex.units],['note',ex.note],['source',ex.source]];
+    for(const s of Array.isArray(ex.series)?ex.series:[])need.push(['series label',s&&s.label]);
+    for(const r of Array.isArray(ex.refs)?ex.refs:[])need.push(['reference label',r&&r.label]);
+    for(const [what,s,ci] of need)if(typeof s==='string'&&s.trim()&&!(ci?lower.includes(fold(s).toLowerCase()):flat.includes(fold(s))))err('exhibits.printed',at+': '+what+' is not in the report text: '+s);
+    for(const c of Array.isArray(ex.categories)?ex.categories:[])if(typeof c==='string'&&reportWords(c).some(w=>!vocab.has(w)))err('exhibits.printed',at+': category is not in the report text: '+c);
+  });
+}
 function evidenceFor(l,file,opts) {
   if(opts.evidence)return opts.evidence;
   const id=l.source?.evidence;
@@ -158,6 +276,7 @@ function checkLesson(file,l,opts={}) {
   if(!sentences.length||ids.size!==sentences.length||sentences.some(s=>!/^S\d+$/.test(s?.id)||typeof s?.text!=='string'||!s.text))err('doc.sentences','unique sentence ids and text required');
   if(!l.doc.title||!l.doc.meta||!(typeof l.doc.band==='string'||Array.isArray(l.doc.band)&&l.doc.band.every(s=>typeof s==='string')))err('doc.fields','title, meta and string/array band required');
   if(Object.hasOwn(l.doc,'timeline'))checkTimeline(l.doc.timeline,err);
+  if(Object.hasOwn(l.doc,'exhibits'))checkExhibits(l,err);
   let ev=null;if(l.kind!=='guide')try{ev=evidenceFor(l,file,opts);}catch(e){err('evidence.missing',e.message);}
   if(ev){
     if(ev.rights_tier!==tier)err('rights.mismatch','snapshot tier differs');
@@ -184,7 +303,7 @@ function checkLesson(file,l,opts={}) {
     if(!Array.isArray(q.feedback)||q.feedback.length!==3)err('questions.feedback',q.id+': 3 feedback entries');
     if(!Array.isArray(q.traps)||q.traps.length!==q.options?.length)err('questions.traps',q.id+': trap count');
     else q.traps.forEach((t,i)=>{if(i===q.answer?t!==null:!validTrap(t))err('questions.traps',q.id+' option '+(i+1)+': correct trap must be null; wrong traps T01–T20/lang:');});
-    if(!Array.isArray(q.evidence)||!q.evidence.length||q.evidence.some(id=>!ids.has(id)))err('questions.evidence',q.id+': unknown sentence');
+    if(!Array.isArray(q.evidence)||!q.evidence.length||q.evidence.some(id=>!ids.has(id)&&!exhibitRefOk(l,id)))err('questions.evidence',q.id+': unknown sentence or exhibit part');
     if(!(q.main===null||typeof q.main==='boolean'||validTrap(q.main)))err('questions.main',q.id+': main must be boolean or trap id');
   }
   if(!Array.isArray(l.phrases)||l.phrases.length!==6)err('phrases.count','exactly 6 expressions required');
@@ -239,13 +358,15 @@ function checkLesson(file,l,opts={}) {
       if(typeof text!=='string'||!text.trim())throw Error('empty report');
     }catch(e){err('guide.report_text','report text missing/unreadable: '+e.message);}
     // Includes timeline labels/figures/question in the existing report-overlap gate.
-    const docStrings=[];englishWalk(l.doc,s=>docStrings.push(clean(s)));
+    // C-014: printed exhibit labels are quotes (checked below against the report); frame and find texts are ours and stay in.
+    const docStrings=[];englishWalk(l.doc,(s,k)=>{if(k[0]==='exhibits'&&EX_PRINTED.has(k[2]))return;docStrings.push(clean(s));});
     const teaching=[...sentences.map(s=>clean(s.text)),...docStrings].join(' ');
     if(text){const tw=words(teaching),rw=words(text);const report9=new Set();for(let i=0;i+9<=rw.length;i++)report9.add(rw.slice(i,i+9).join(' '));
       const compact=rw.join('');let overlap=false;
       for(let i=0;i+9<=tw.length;i++){const nine=tw.slice(i,i+9);if(report9.has(nine.join(' '))||compact.includes(nine.join(''))){overlap=true;break;}}
       if(longestSharedRun(teaching,text).length>8)overlap=true;
       if(overlap)err('guide.overlap','guide has a run of at least 9 words shared with report (also checked without spaces)');
+      if(Array.isArray(l.doc.exhibits))checkExhibitsPrinted(l.doc.exhibits,text,err);
     }
     // Includes timeline labels/figures/question and the rest of the English teaching text.
     const all=[];englishWalk(l,(s,k)=>{if(!isChineseField(k)&&k[0]!=='source'&&k[0]!=='report_text'&&k[0]!=='public_reports')all.push({text:s,field:k.join('.')});});
@@ -292,5 +413,5 @@ function checkFiles(files=collectFiles(),opts={}) {
   return {results,totals:{lessons:results.length,errors:count('error'),warns:count('warn'),gaps:count('gap')}};
 }
 function main(argv){let out=null,quiet=false;const files=[],opts={};for(let i=0;i<argv.length;i++){if(argv[i]==='--json')out=argv[++i];else if(argv[i]==='--quiet')quiet=true;else if(argv[i]==='--channel')opts.channel=argv[++i];else files.push(argv[i]);}const report=checkFiles(collectFiles(files),opts);for(const r of report.results){const count=l=>r.issues.filter(i=>i.level===l).length;console.log(`${count('error')?'FAIL':'ok  '} ${String(r.id).padEnd(28)} ${String(r.tier).padEnd(3)} error ${count('error')} warn ${count('warn')} gap ${count('gap')}  ${r.file}`);if(!quiet)for(const i of r.issues)console.log(`       [${i.level}] ${i.code}: ${i.msg}`);}console.log(`lessons ${report.totals.lessons} · error ${report.totals.errors} · warn ${report.totals.warns} · gap ${report.totals.gaps}`);if(out)fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');return report.totals.errors?1:0;}
-module.exports={ROOT,trapNames,TRAP_NAMES,approved,publicAllowed,longestSharedRun,publicReportsOk,RATING,FICTIONAL,clean,norm,words,phraseIn,permutation,buildAnswers,checkLesson,checkContainer,checkFiles,collectFiles};
+module.exports={ROOT,exSlug,exhibitRefOk,checkExhibits,trapNames,TRAP_NAMES,approved,publicAllowed,longestSharedRun,publicReportsOk,RATING,FICTIONAL,clean,norm,words,phraseIn,permutation,buildAnswers,checkLesson,checkContainer,checkFiles,collectFiles};
 if(require.main===module)process.exitCode=main(process.argv.slice(2));

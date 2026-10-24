@@ -188,7 +188,8 @@ async function main(argv=process.argv.slice(2)) {
       await page.goto(pathToFileURL(path.resolve(filename)).href);
       check(data.shelf.id + ': internal warning visible', await page.locator('#internal-warning').isVisible() && await page.textContent('#internal-warning') === '内部预览，含未批准材料');
       if (data.shelf.id === 'companies') check('internal includes pending Walmart', data.lessons.some(l => l.id === 'c01-walmart-q2'));
-      if (data.shelf.id === 'tech-industry') check('internal includes pending IonQ alongside DARPA', data.lessons.length === 2 && data.lessons.some(l => l.id === 'ionq-qbi-stage-c-release' && l.source.approval === 'pending'));
+      // C-014: the internal tech shelf may hold more lessons (x01 exhibits), so check presence rather than a count.
+      if (data.shelf.id === 'tech-industry') check('internal includes pending IonQ alongside DARPA', data.lessons.some(l => l.id === 'darpa-qbi-stage-c') && data.lessons.some(l => l.id === 'ionq-qbi-stage-c-release' && l.source.approval === 'pending'));
       // C-007 research guides: internal only while approval is pending (D-014); footer names the bank and the public report.
       for (const g of data.lessons.filter(l => l.kind === 'guide')) {
         await page.goto(pathToFileURL(path.resolve(filename)).href + '#' + g.id);

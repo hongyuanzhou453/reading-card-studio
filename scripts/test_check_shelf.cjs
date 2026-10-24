@@ -207,6 +207,37 @@ for(const key of ['label','figure','question']){
 }
 test('timeline guide eight report words are allowed',()=>{const l=timelineLesson(true),text='one two three four five six seven eight';l.doc.timeline.points[0].label=text;assert.deepEqual(errors(l,{reportLoader:()=>text}),[]);});
 test('timeline guide glued report words are checked',()=>{const l=timelineLesson(true),text='one two three four five six seven eight nine';l.doc.timeline.points[0].label=text;assert(errors(l,{reportLoader:()=>text.replace(/ /g,'')}).some(i=>i.code==='guide.overlap'));});
+// C-014: exhibits, using in-memory clones of the real x01 lesson; the checker reads its private report text.
+const exFile=path.join(C.ROOT,'content/private/shelf/exhibits_tech.json');
+if(fs.existsSync(exFile)){
+  const exLesson=JSON.parse(fs.readFileSync(exFile,'utf8')).lessons.find(l=>Array.isArray(l.doc.exhibits));
+  const exErrors=l=>C.checkLesson(exFile,l).issues.filter(i=>i.level==='error');
+  const exReject=(name,code,mutate)=>test('exhibits '+name,()=>{const l=clone(exLesson);mutate(l);const e=exErrors(l);assert(e.some(i=>i.code===code),'missing '+code+': '+JSON.stringify(e.map(i=>i.code)));});
+  test('exhibits real lesson passes',()=>assert.deepEqual(exErrors(clone(exLesson)),[]));
+  test('exhibits printed labels are quotes, not paraphrase overlap',()=>assert(!exErrors(clone(exLesson)).some(i=>i.code==='guide.overlap')));
+  test('exhibits slug of "Hyperscaler (Self)"',()=>assert.equal(C.exSlug('Hyperscaler (Self)'),'hyperscaler-self'));
+  test('exhibits evidence may name a part or a category',()=>{assert(C.exhibitRefOk(exLesson,'ex4:note'));assert(C.exhibitRefOk(exLesson,'ex3:stack-infra'));assert(!C.exhibitRefOk(exLesson,'ex4:legend'));});
+  exReject('rate that rounding cannot explain','exhibits.ratio',l=>l.doc.exhibits[0].series[2].values[0]=60);
+  exReject('ratio naming a line series','exhibits.ratio',l=>l.doc.exhibits[0].series[2].ratio=['rate','db']);
+  exReject('values shorter than categories','exhibits.values',l=>l.doc.exhibits[0].series[0].values.pop());
+  exReject('negative bar','exhibits.values',l=>l.doc.exhibits[0].series[1].values[0]=-1);
+  exReject('two line series','exhibits.series',l=>l.doc.exhibits[0].series.push({...l.doc.exhibits[0].series[2],key:'rate2'}));
+  exReject('printed note not in the report','exhibits.printed',l=>l.doc.exhibits[0].note='Capacity includes every project ever announced');
+  exReject('printed series label not in the report','exhibits.printed',l=>l.doc.exhibits[0].series[0].label='Planned Capacity GW');
+  exReject('category not in the report','exhibits.printed',l=>l.doc.exhibits[0].categories[0]='Zebracorp');
+  exReject('duplicate category slug','exhibits.categories',l=>l.doc.exhibits[1].categories[1]='amazon');
+  exReject('find target outside the categories','exhibits.find',l=>l.doc.exhibits[0].find[0].target='Nobody');
+  exReject('evidence names a missing part','questions.evidence',l=>l.questions[0].evidence=['ex4:legend']);
+  exReject('evidence names a missing exhibit','questions.evidence',l=>l.questions[0].evidence=['ex9:note']);
+  exReject('unprinted reference differs from its source','exhibits.refs',l=>l.doc.exhibits[1].refs[0].value=36);
+  exReject('printed average does not match the totals','exhibits.refs',l=>{l.doc.exhibits[0].refs[0].value=42;l.doc.exhibits[1].refs[0].value=42;});
+  exReject('bar outside the printed axis','exhibits.axes',l=>l.doc.exhibits[0].axes.bar=[0,200]);
+  exReject('frame text copies nine report words','guide.overlap',l=>l.doc.exhibits[0].frame.note='Capacity shown only includes Under Construction, Announced and Land Bank. Excludes Active');
+  exReject('frame missing a part','exhibits.field',l=>delete l.doc.exhibits[0].frame.source);
+  exReject('Chinese in an English frame text','lang.cjk_in_en',l=>l.doc.exhibits[0].frame.key+=' 中文');
+  exReject('exhibits on a company text','exhibits.kind',l=>{l.kind='company';});
+  exReject('four exhibits','exhibits.type',l=>{l.doc.exhibits=[0,1,2,3].map(i=>({...clone(l.doc.exhibits[0]),id:'ex'+(i+5)}));});
+}
 const out=process.argv.indexOf('--json');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify({passed:results.filter(r=>r.ok).length,failed:results.filter(r=>!r.ok).length,results},null,2)+'\n');
 console.log(`${results.filter(r=>r.ok).length} passed, ${results.filter(r=>!r.ok).length} failed (includes current corpus acceptance)`);
 process.exitCode=results.some(r=>!r.ok)?1:0;
