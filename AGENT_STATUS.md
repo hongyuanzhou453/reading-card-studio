@@ -54,6 +54,7 @@
 | E-009 | 3–5 位目标学生试学 | 你 | READY | 按试学包发邀请；分发方式见上一行 |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色（回执卡已转给 E-046） | Claude | 待做 | docs/specs/前端视觉_C-012_2026-10-22.md |
 | C-014 | 读图组件：柱线图重绘（窄屏改横排）、表格视图、先读框架、点柱读数与比例复核、找图、答对后在图上标证据（[规范](./docs/specs/读图组件_C-014_2026-10-24.md)、[记录](./docs/reviews/C-014_读图记录_2026-10-24.md)）；示例课 x01 用伯恩斯坦 2026-09-08 图表 3、4（私有 R0d，待批） | Claude（并行会话） | REVIEW | 你看内部页 x01 与演示视频；建议下一批：同一报告的印出表格（图表 96）与瀑布图（图表 2） |
+| C-014b | 表格组件（印出的表格按原样重画、两期对比、我们算的变化、窄屏行卡片）；D-022 放开研报图表公开（用户已获授权） | Claude（并行会话） | IN_PROGRESS | 做完给你看内部页 |
 | C-007 | 两篇导读 m04、c02（R0d，私有） | Claude | REVIEW | 等你批准（D-014） |
 | E-022 | 事件导读备料（德银 CPI / 花旗杰克逊霍尔 / 大摩 Salesforce） | Codex CLI | DONE | 等你选组，或交 Claude 按热度选 |
 
@@ -66,6 +67,7 @@
 | Claude | BL-01、BL-02、BL-03 课程与卡片；误读点课并入 | guides_companies.json（bl01–bl03 及误读点导读并入）、close_reading/ 下 p-bl0x 与并入的 p-r0d-*、shelf/drafts/ 与 close_reading/drafts/（并入后移入 merged/）、series/投行变脸/BL-0x/ | 你批准后释放 |
 | Claude | C-012 下一批 | scripts/templates/（回执部分除外）、scripts/build_pilot.cjs | 下一批完成后释放 |
 | Codex CLI | E-062 / E-063 | close_reading/drafts/p-blx-gs-msft.json、p-blx-gs-moutai.json（新）及其 build 文件；series/投行变脸/msft/、moutai/ 的 lesson_prep.*（新）；各自 tmp 目录 | Claude 验收后 |
+| Claude（并行会话） | C-014b | scripts/templates/shelf_page.html 的读图部分；scripts/check_shelf.cjs、test_check_shelf.cjs 的 exhibits 校验；scripts/exhibits/；content/private/shelf/exhibits_tech.json；content/private/exhibits/；docs/specs/读图*；docs/decisions/D-022（新） | 完成并提交后释放 |
 | Gemini | G-016（长线）/ G-015 | G-016：content/private/library/flip_screen_g016/、content/private/reports/（只新增 *-g016-*）；G-015：tmp/gemini/G-015/ | 交回后 Claude 验收 |
 
 ## 等你决定
