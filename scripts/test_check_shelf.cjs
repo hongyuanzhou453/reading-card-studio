@@ -237,6 +237,10 @@ if(fs.existsSync(exFile)){
   exReject('Chinese in an English frame text','lang.cjk_in_en',l=>l.doc.exhibits[0].frame.key+=' 中文');
   exReject('exhibits on a company text','exhibits.kind',l=>{l.kind='company';});
   exReject('four exhibits','exhibits.type',l=>{l.doc.exhibits=[0,1,2,3].map(i=>({...clone(l.doc.exhibits[0]),id:'ex'+(i+5)}));});
+  // 读图出题规则 v1: drafts cannot slip through, and bank exhibits cannot sit in a public shelf file.
+  exReject('TODO left in a frame text','draft.placeholder',l=>{l.doc.exhibits[0].frame.note='TODO(say what is counted)';});
+  test('exhibits in a public shelf file are rejected',()=>{const e=C.checkLesson(path.join(C.ROOT,'content/shelf/x.json'),clone(exLesson)).issues;assert(e.some(i=>i.code==='exhibits.public'),JSON.stringify(e.map(i=>i.code)));});
+  test('checkExhibitsPrinted is exported for the draft tool',()=>{const errs=[];C.checkExhibitsPrinted(exLesson.doc.exhibits,'nothing printed here',(c,m)=>errs.push(c));assert(errs.length>0&&errs.every(c=>c==='exhibits.printed'));});
 }
 const out=process.argv.indexOf('--json');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify({passed:results.filter(r=>r.ok).length,failed:results.filter(r=>!r.ok).length,results},null,2)+'\n');
 console.log(`${results.filter(r=>r.ok).length} passed, ${results.filter(r=>!r.ok).length} failed (includes current corpus acceptance)`);

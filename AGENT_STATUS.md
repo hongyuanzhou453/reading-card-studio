@@ -34,6 +34,7 @@
 | [试学包](./docs/pilot/试学包_v0.1.md) · [R023 盘点与派工](./docs/reviews/R023_进度盘点与派工_2026-10-22.md) | 邀请、回执、访谈；上一轮全记录 |
 | [第一批 60 节计划](./docs/series/第一批60节_生产计划.md) · [题材库](./docs/series/投行变脸/题材库.md) | 节奏、分工、选题与验收结论 |
 | [研报库架构方案](./docs/library/研报库架构方案_2026-10-22.md) · [诊断与正文层方案](./docs/library/研报库诊断与正文层方案_2026-10-22.md) | 迁库、目录、正文层 L-08 至 L-12 |
+| [读图出题规则 v1](./docs/specs/读图出题规则_v1_2026-10-24.md) · [读图组件](./docs/specs/读图组件_C-014_2026-10-24.md) | 研报图表与表格怎么选、录数、出题（题型库 X-01–X-10、找图 F-01–F-07）；录数后跑 `scripts/exhibits/draft_exhibit.cjs` |
 | [Gemini prompt](./docs/library/gemini/) | G-002–G-016 |
 
 研报源库：`/Volumes/NAMEZY/外资研报/`，默认只读；进入时先读该库 `AGENTS.md` 和 `HANDOFF.md` 顶部的风险提示。

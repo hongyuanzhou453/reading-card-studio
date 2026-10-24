@@ -277,6 +277,10 @@ function checkLesson(file,l,opts={}) {
   if(!l.doc.title||!l.doc.meta||!(typeof l.doc.band==='string'||Array.isArray(l.doc.band)&&l.doc.band.every(s=>typeof s==='string')))err('doc.fields','title, meta and string/array band required');
   if(Object.hasOwn(l.doc,'timeline'))checkTimeline(l.doc.timeline,err);
   if(Object.hasOwn(l.doc,'exhibits'))checkExhibits(l,err);
+  // 读图出题规则 v1 §1: bank exhibits stay internal (v1.1 §4.2: public guides never copy a bank's charts or data tables).
+  if(Object.hasOwn(l.doc,'exhibits')&&path.relative(ROOT,path.dirname(path.resolve(file))).split(path.sep).join('/')==='content/shelf')err('exhibits.public','bank exhibits stay internal: keep this lesson in content/private/shelf (读图出题规则 v1 §1)');
+  // scripts/exhibits/draft_exhibit.cjs marks what it cannot write for you as TODO(...); a lesson must not keep one.
+  englishWalk(l,(s,k)=>{if(/\bTODO\b/.test(s))err('draft.placeholder',k.join('.')+': draft text left in (TODO)');});
   let ev=null;if(l.kind!=='guide')try{ev=evidenceFor(l,file,opts);}catch(e){err('evidence.missing',e.message);}
   if(ev){
     if(ev.rights_tier!==tier)err('rights.mismatch','snapshot tier differs');
@@ -413,5 +417,5 @@ function checkFiles(files=collectFiles(),opts={}) {
   return {results,totals:{lessons:results.length,errors:count('error'),warns:count('warn'),gaps:count('gap')}};
 }
 function main(argv){let out=null,quiet=false;const files=[],opts={};for(let i=0;i<argv.length;i++){if(argv[i]==='--json')out=argv[++i];else if(argv[i]==='--quiet')quiet=true;else if(argv[i]==='--channel')opts.channel=argv[++i];else files.push(argv[i]);}const report=checkFiles(collectFiles(files),opts);for(const r of report.results){const count=l=>r.issues.filter(i=>i.level===l).length;console.log(`${count('error')?'FAIL':'ok  '} ${String(r.id).padEnd(28)} ${String(r.tier).padEnd(3)} error ${count('error')} warn ${count('warn')} gap ${count('gap')}  ${r.file}`);if(!quiet)for(const i of r.issues)console.log(`       [${i.level}] ${i.code}: ${i.msg}`);}console.log(`lessons ${report.totals.lessons} · error ${report.totals.errors} · warn ${report.totals.warns} · gap ${report.totals.gaps}`);if(out)fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');return report.totals.errors?1:0;}
-module.exports={ROOT,exSlug,exhibitRefOk,checkExhibits,trapNames,TRAP_NAMES,approved,publicAllowed,longestSharedRun,publicReportsOk,RATING,FICTIONAL,clean,norm,words,phraseIn,permutation,buildAnswers,checkLesson,checkContainer,checkFiles,collectFiles};
+module.exports={ROOT,exSlug,exhibitRefOk,checkExhibits,checkExhibitsPrinted,trapNames,TRAP_NAMES,approved,publicAllowed,longestSharedRun,publicReportsOk,RATING,FICTIONAL,clean,norm,words,phraseIn,permutation,buildAnswers,checkLesson,checkContainer,checkFiles,collectFiles};
 if(require.main===module)process.exitCode=main(process.argv.slice(2));
