@@ -239,8 +239,47 @@ if(fs.existsSync(exFile)){
   exReject('four exhibits','exhibits.type',l=>{l.doc.exhibits=[0,1,2,3].map(i=>({...clone(l.doc.exhibits[0]),id:'ex'+(i+5)}));});
   // 读图出题规则 v1: drafts cannot slip through, and bank exhibits cannot sit in a public shelf file.
   exReject('TODO left in a frame text','draft.placeholder',l=>{l.doc.exhibits[0].frame.note='TODO(say what is counted)';});
-  test('exhibits in a public shelf file are rejected',()=>{const e=C.checkLesson(path.join(C.ROOT,'content/shelf/x.json'),clone(exLesson)).issues;assert(e.some(i=>i.code==='exhibits.public'),JSON.stringify(e.map(i=>i.code)));});
+  test('exhibits may sit in a public shelf file once the guide is approved (D-022)',()=>{const e=C.checkLesson(path.join(C.ROOT,'content/shelf/x.json'),clone(exLesson)).issues;assert(!e.some(i=>i.code==='exhibits.public'),JSON.stringify(e.map(i=>i.code)));});
   test('checkExhibitsPrinted is exported for the draft tool',()=>{const errs=[];C.checkExhibitsPrinted(exLesson.doc.exhibits,'nothing printed here',(c,m)=>errs.push(c));assert(errs.length>0&&errs.every(c=>c==='exhibits.printed'));});
+}
+// C-014b: printed tables (type "table"), on made-up numbers; the real x02 lesson is checked above when the private repo is present.
+{
+  const tbl=()=>({id:'ex1',number:'Exhibit 1',page:3,type:'table',title:'Pipeline by region',units:'GW',row_label:'Region',
+    rows:['North','South','West'],periods:['Q1','Q2'],
+    columns:[{key:'all',label:'All GW',unit:'GW'},{key:'ok',label:'Firm GW',unit:'GW'},{key:'rate',label:'Firm Rate',unit:'%',ratio:['ok','all']}],
+    values:{Q1:{all:[10,20,30],ok:[5,5,3],rate:[50,25,10]},Q2:{all:[12,20,40],ok:[6,4,4],rate:[50,20,10]}},
+    note:'Only projects with a permit.',source:'Example data',frame:{title:'t',units:'u',key:'k',note:'n',source:'s'},
+    find:[{ask:'Which region has the most?',right:'West.',hint:'Read down the column.',target:'West'}]});
+  const tLesson=ex=>({kind:'guide',doc:{exhibits:[ex]}});
+  const tErr=ex=>{const e=[];C.checkExhibits(tLesson(ex),(c,m)=>e.push(c+' '+m));return e;};
+  const tReject=(name,code,mutate)=>test('table '+name,()=>{const ex=tbl();mutate(ex);const e=tErr(ex);assert(e.some(x=>x.startsWith(code+' ')),'missing '+code+': '+JSON.stringify(e));});
+  test('table made-up exhibit passes',()=>assert.deepEqual(tErr(tbl()),[]));
+  test('table printed total within rounding passes',()=>{const ex=tbl();ex.total={label:'Total',values:{Q1:{all:61,ok:13,rate:21},Q2:{all:72,ok:14,rate:19}}};assert.deepEqual(tErr(ex),[]);});
+  tReject('rate that rounding cannot explain','exhibits.ratio',ex=>{ex.values.Q1.rate[0]=60;});
+  tReject('ratio on a column that is not %','exhibits.ratio',ex=>{ex.columns[2].unit='GW';});
+  tReject('ratio naming a % column','exhibits.ratio',ex=>{ex.columns[2].ratio=['rate','all'];});
+  tReject('values missing a period','exhibits.values',ex=>{delete ex.values.Q2;});
+  tReject('values shorter than the rows','exhibits.values',ex=>{ex.values.Q1.all.pop();});
+  tReject('negative amount','exhibits.values',ex=>{ex.values.Q2.ok[1]=-1;});
+  tReject('printed total that is not the sum of its rows','exhibits.total',ex=>{ex.total={label:'Total',values:{Q1:{all:70,ok:13,rate:19},Q2:{all:72,ok:14,rate:19}}};});
+  tReject('printed total rate that the totals cannot give','exhibits.total',ex=>{ex.total={label:'Total',values:{Q1:{all:60,ok:13,rate:40},Q2:{all:72,ok:14,rate:19}}};});
+  tReject('printed total next to our own total','exhibits.total',ex=>{ex.totals=true;ex.total={label:'Total',values:{Q1:{all:60,ok:13,rate:22},Q2:{all:72,ok:14,rate:19}}};});
+  tReject('find target outside the rows','exhibits.find',ex=>{ex.find[0].target='East';});
+  tReject('duplicate row slug','exhibits.rows',ex=>{ex.rows[1]='north';});
+  tReject('five periods','exhibits.periods',ex=>{ex.periods=['Q1','Q2','Q3','Q4','Q5'];});
+  tReject('missing row label','exhibits.field',ex=>{delete ex.row_label;});
+  tReject('unknown type','exhibits.type',ex=>{ex.type='pie';});
+  test('table evidence may name a row or a part, not a column',()=>{const l=tLesson(tbl());assert(C.exhibitRefOk(l,'ex1:west'));assert(C.exhibitRefOk(l,'ex1:key'));assert(!C.exhibitRefOk(l,'ex1:rate'));});
+  test('table printed labels are checked against the report text',()=>{
+    const text='EXHIBIT 1: Pipeline by region (GW) Q1 Q2 Region All Firm GW Rate North South West Total Only projects with a permit. Source: Example data';
+    const run=(ex,t)=>{const e=[];C.checkExhibitsPrinted([ex],t,(c,m)=>e.push(m));return e;};
+    const ex=tbl();ex.total={label:'Total',values:{Q1:{all:60,ok:13,rate:22},Q2:{all:72,ok:14,rate:19}}};
+    assert.deepEqual(run(ex,text),[]);
+    assert(run(ex,text.replace('Region','')).some(m=>m.includes('row label')));
+    assert(run(ex,text.replace(' Q2','')).some(m=>m.includes('period')));
+    assert(run(ex,text.replace('Firm','')).some(m=>m.includes('column label')));
+    assert(run(ex,text.replace('Total','')).some(m=>m.includes('total label')));
+  });
 }
 const out=process.argv.indexOf('--json');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify({passed:results.filter(r=>r.ok).length,failed:results.filter(r=>!r.ok).length,results},null,2)+'\n');
 console.log(`${results.filter(r=>r.ok).length} passed, ${results.filter(r=>!r.ok).length} failed (includes current corpus acceptance)`);

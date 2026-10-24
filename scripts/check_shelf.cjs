@@ -122,13 +122,16 @@ function checkTimeline(t,err) {
 // C-014: doc.exhibits, a bank exhibit redrawn from its printed numbers. Printed fields are quotes and must appear in
 // report_text; frame and find texts are our words and stay inside the guide overlap gate.
 const EX_PARTS=['title','units','key','note','source'];
-const EX_PRINTED=new Set(['id','number','page','type','title','units','categories','series','refs','axes','note','source','totals']);
+const EX_PRINTED=new Set(['id','number','page','type','title','units','categories','series','refs','axes','note','source','totals','rows','periods','columns','values','row_label','total']);
 const exSlug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const halfStep=v=>{const m=String(v).match(/\.(\d+)$/);return 0.5*Math.pow(10,-(m?m[1].length:0));};
+// What a printed rate may be when the bank divided unrounded figures and printed rounded labels.
+function rateInterval(a,b,v){const ha=halfStep(a),hb=halfStep(b),hv=halfStep(v);if(b-hb<=0)return null;return [Math.max(a-ha,0)/(b+hb)*100-hv,(a+ha)/(b-hb)*100+hv];}
 function exhibitRefOk(l,ref){
   const m=/^(ex\d{1,2}):([a-z0-9-]+)$/.exec(String(ref));if(!m)return false;
   const ex=(Array.isArray(l.doc?.exhibits)?l.doc.exhibits:[]).find(e=>e&&e.id===m[1]);if(!ex)return false;
-  return EX_PARTS.includes(m[2])||(Array.isArray(ex.categories)&&ex.categories.map(exSlug).includes(m[2]));
+  const cats=Array.isArray(ex.categories)?ex.categories:Array.isArray(ex.rows)?ex.rows:[];
+  return EX_PARTS.includes(m[2])||cats.map(exSlug).includes(m[2]);
 }
 function checkExhibits(l,err) {
   const list=l.doc.exhibits;
@@ -143,10 +146,13 @@ function checkExhibits(l,err) {
     if(typeof ex.id!=='string'||!/^ex\d{1,2}$/.test(ex.id)||ids.has(ex.id))err('exhibits.id',at+'.id must be a unique exN');else ids.add(ex.id);
     if(typeof ex.number!=='string'||!/^Exhibit \d{1,3}$/.test(ex.number))err('exhibits.field',at+'.number must read "Exhibit N"');
     if(!Number.isInteger(ex.page)||ex.page<1)err('exhibits.field',at+'.page must be a positive integer');
-    if(ex.type!=='bar-line')err('exhibits.type',at+'.type must be bar-line');
+    if(!['bar-line','table'].includes(ex.type))err('exhibits.type',at+'.type must be bar-line or table');
     str(ex.title,at+'.title',20);str(ex.units,at+'.units',4);str(ex.note,at+'.note',30);str(ex.source,at+'.source',12);
+    const isTable=ex.type==='table';
+    const cats=isTable?(Array.isArray(ex.rows)?ex.rows:[]):(Array.isArray(ex.categories)?ex.categories:[]);
+    if(isTable)checkExhibitTable(ex,at,err,str);
+    else{
     if(Object.hasOwn(ex,'category_label'))str(ex.category_label,at+'.category_label',4);
-    const cats=Array.isArray(ex.categories)?ex.categories:[];
     if(cats.length<2||cats.length>12||cats.some(c=>typeof c!=='string'||!c.trim()||!exSlug(c)||reportWords(c).length>4))err('exhibits.categories',at+'.categories must be 2–12 short labels');
     else if(new Set(cats.map(exSlug)).size!==cats.length)err('exhibits.categories',at+'.categories must have distinct slugs');
     const series=Array.isArray(ex.series)?ex.series:[];
@@ -205,6 +211,7 @@ function checkExhibits(l,err) {
         if(ax.line&&(lines.some(s=>fits(s)&&s.values.some(v=>v<ax.line[0]||v>ax.line[1]))||Array.isArray(refs)&&refs.some(r=>r&&Number.isFinite(r.value)&&(r.value<ax.line[0]||r.value>ax.line[1]))))err('exhibits.axes',at+': a line or reference value falls outside axes.line');
       }
     }
+    }
     const fr=ex.frame;
     if(!fr||typeof fr!=='object'||Array.isArray(fr))err('exhibits.frame',at+'.frame must explain title, units, key, note and source');
     else{
@@ -218,11 +225,60 @@ function checkExhibits(l,err) {
         if(!f||typeof f!=='object'||Array.isArray(f)){err('exhibits.find',fn+' must be an object');return;}
         if(str(f.ask,fn+'.ask',16)&&!/[.?]$/.test(f.ask.trim()))err('exhibits.find',fn+'.ask must end with . or ?');
         str(f.right,fn+'.right',20);str(f.hint,fn+'.hint',16);
-        if(!cats.includes(f.target))err('exhibits.find',fn+'.target must be one of the categories');
+        if(!cats.includes(f.target))err('exhibits.find',fn+'.target must be one of the '+(isTable?'rows':'categories'));
       });
     }
     if(Object.hasOwn(ex,'zh')&&typeof ex.zh!=='string')err('exhibits.field',at+'.zh must be a string');
   });
+}
+function checkExhibitTable(ex,at,err,str){
+  // C-014b: a printed table, one group of columns per period. Rates are checked against their two columns like bar-line ratios;
+  // a printed total row must be the sum of its rows within rounding. Our own total (totals: true) and a printed one never both.
+  str(ex.row_label,at+'.row_label',4);
+  const rows=Array.isArray(ex.rows)?ex.rows:[];
+  if(rows.length<2||rows.length>12||rows.some(c=>typeof c!=='string'||!c.trim()||!exSlug(c)||reportWords(c).length>4))err('exhibits.rows',at+'.rows must be 2–12 short labels');
+  else if(new Set(rows.map(exSlug)).size!==rows.length)err('exhibits.rows',at+'.rows must have distinct slugs');
+  const periods=Array.isArray(ex.periods)?ex.periods:[];
+  if(!periods.length||periods.length>4||periods.some(p=>typeof p!=='string'||!p.trim()||reportWords(p).length>3)||new Set(periods).size!==periods.length)err('exhibits.periods',at+'.periods must be 1–4 distinct short labels');
+  const cols=Array.isArray(ex.columns)?ex.columns:[],keys=new Set();
+  if(!cols.length||cols.length>4)err('exhibits.columns',at+'.columns must contain 1–4 columns');
+  cols.forEach((c,j)=>{
+    const cn=at+'.columns.'+j;
+    if(!c||typeof c!=='object'||Array.isArray(c)){err('exhibits.columns',cn+' must be an object');return;}
+    if(typeof c.key!=='string'||!/^[a-z]{1,12}$/.test(c.key)||keys.has(c.key))err('exhibits.columns',cn+'.key must be unique lowercase letters');else keys.add(c.key);
+    str(c.label,cn+'.label',6);str(c.unit,cn+'.unit',3);
+  });
+  const V=ex.values,byKey=k=>cols.find(c=>c&&c.key===k);
+  const col=(p,k)=>V&&V[p]&&Array.isArray(V[p][k])&&V[p][k].length===rows.length&&V[p][k].every(v=>typeof v==='number'&&Number.isFinite(v))?V[p][k]:null;
+  if(!V||typeof V!=='object'||Array.isArray(V)||Object.keys(V).sort().join('|')!==[...periods].sort().join('|'))err('exhibits.values',at+'.values must hold exactly one entry per period');
+  else for(const p of periods)for(const c of cols)if(c&&typeof c.key==='string'){
+    const v=col(p,c.key);
+    if(!v)err('exhibits.values',at+'.values.'+p+'.'+c.key+' must give one number per row');
+    else if(c.unit!=='%'&&v.some(x=>x<0))err('exhibits.values',at+'.values.'+p+'.'+c.key+': an amount cannot be negative');
+  }
+  for(const c of cols)if(c&&Object.hasOwn(c,'ratio')){
+    const pair=Array.isArray(c.ratio)&&c.ratio.length===2?c.ratio.map(byKey):[];
+    if(pair.length!==2||pair.some(q=>!q||q===c||q.unit==='%')){err('exhibits.ratio',at+': '+c.key+'.ratio must name two amount columns');continue;}
+    if(c.unit!=='%'){err('exhibits.ratio',at+': '+c.key+' has a ratio, so its unit must be %');continue;}
+    for(const p of periods){
+      const r=col(p,c.key),a=col(p,pair[0].key),b=col(p,pair[1].key);if(!r||!a||!b)continue;
+      r.forEach((v,i)=>{const iv=rateInterval(a[i],b[i],v);if(iv&&(v<iv[0]-1e-9||v>iv[1]+1e-9))err('exhibits.ratio',at+': '+p+' '+rows[i]+' '+v+'% cannot come from '+a[i]+' ÷ '+b[i]+' with rounded labels');});
+    }
+  }
+  if(Object.hasOwn(ex,'totals')&&typeof ex.totals!=='boolean')err('exhibits.field',at+'.totals must be true or false');
+  if(Object.hasOwn(ex,'total')){
+    const t=ex.total;
+    if(ex.totals===true)err('exhibits.total',at+': a printed total row and our own total cannot both be shown');
+    if(!t||typeof t!=='object'||Array.isArray(t)||!str(t.label,at+'.total.label',3)||!t.values||typeof t.values!=='object'){err('exhibits.total',at+'.total must have a label and values per period');return;}
+    for(const p of periods)for(const c of cols){
+      if(!c||typeof c.key!=='string')continue;
+      const tv=t.values[p]&&t.values[p][c.key];
+      if(typeof tv!=='number'||!Number.isFinite(tv)){err('exhibits.total',at+'.total.values.'+p+'.'+c.key+' must be a number');continue;}
+      const v=col(p,c.key);if(!v)continue;
+      if(c.unit!=='%'){const sum=v.reduce((q,x)=>q+x,0),slack=v.reduce((q,x)=>q+halfStep(x),0)+halfStep(tv);if(Math.abs(sum-tv)>slack+1e-9)err('exhibits.total',at+': '+p+' '+c.label+' total '+tv+' is not the sum of its rows ('+sum+')');}
+      else if(Array.isArray(c.ratio)){const nt=t.values[p][c.ratio[0]],dt=t.values[p][c.ratio[1]],iv=typeof nt==='number'&&typeof dt==='number'?rateInterval(nt,dt,tv):null;if(iv&&(tv<iv[0]-1e-9||tv>iv[1]+1e-9))err('exhibits.total',at+': '+p+' total '+tv+'% cannot come from '+nt+' ÷ '+dt);}
+    }
+  }
 }
 function checkExhibitsPrinted(list,text,err) {
   // Quotes must be in the report: whitespace collapsed; category words may wrap across layout lines.
@@ -232,9 +288,12 @@ function checkExhibitsPrinted(list,text,err) {
     if(!ex||typeof ex!=='object')return;
     const at='doc.exhibits.'+x,need=[['number',ex.number,true],['title',ex.title],['units',ex.units],['note',ex.note],['source',ex.source]];
     for(const s of Array.isArray(ex.series)?ex.series:[])need.push(['series label',s&&s.label]);
+    if(ex.type==='table'){need.push(['row label',ex.row_label]);for(const p of Array.isArray(ex.periods)?ex.periods:[])need.push(['period',p]);if(ex.total&&typeof ex.total==='object')need.push(['total label',ex.total.label]);}
     for(const r of Array.isArray(ex.refs)?ex.refs:[])need.push(['reference label',r&&r.label]);
     for(const [what,s,ci] of need)if(typeof s==='string'&&s.trim()&&!(ci?lower.includes(fold(s).toLowerCase()):flat.includes(fold(s))))err('exhibits.printed',at+': '+what+' is not in the report text: '+s);
-    for(const c of Array.isArray(ex.categories)?ex.categories:[])if(typeof c==='string'&&reportWords(c).some(w=>!vocab.has(w)))err('exhibits.printed',at+': category is not in the report text: '+c);
+    // Category, row and column words may wrap across layout lines (table headers are often stacked), so they are checked word by word.
+    const loose=[...(Array.isArray(ex.categories)?ex.categories:[]).map(c=>['category',c]),...(Array.isArray(ex.rows)?ex.rows:[]).map(c=>['row',c]),...(Array.isArray(ex.columns)?ex.columns:[]).map(c=>['column label',c&&c.label])];
+    for(const [what,c] of loose)if(typeof c==='string'&&reportWords(c).some(w=>!vocab.has(w)))err('exhibits.printed',at+': '+what+' is not in the report text: '+c);
   });
 }
 function evidenceFor(l,file,opts) {
@@ -277,8 +336,7 @@ function checkLesson(file,l,opts={}) {
   if(!l.doc.title||!l.doc.meta||!(typeof l.doc.band==='string'||Array.isArray(l.doc.band)&&l.doc.band.every(s=>typeof s==='string')))err('doc.fields','title, meta and string/array band required');
   if(Object.hasOwn(l.doc,'timeline'))checkTimeline(l.doc.timeline,err);
   if(Object.hasOwn(l.doc,'exhibits'))checkExhibits(l,err);
-  // 读图出题规则 v1 §1: bank exhibits stay internal (v1.1 §4.2: public guides never copy a bank's charts or data tables).
-  if(Object.hasOwn(l.doc,'exhibits')&&path.relative(ROOT,path.dirname(path.resolve(file))).split(path.sep).join('/')==='content/shelf')err('exhibits.public','bank exhibits stay internal: keep this lesson in content/private/shelf (读图出题规则 v1 §1)');
+  // D-022 (2026-10-24): the user has authorization for bank exhibits, so they may go public with an approved guide (D-014).
   // scripts/exhibits/draft_exhibit.cjs marks what it cannot write for you as TODO(...); a lesson must not keep one.
   englishWalk(l,(s,k)=>{if(/\bTODO\b/.test(s))err('draft.placeholder',k.join('.')+': draft text left in (TODO)');});
   let ev=null;if(l.kind!=='guide')try{ev=evidenceFor(l,file,opts);}catch(e){err('evidence.missing',e.message);}
