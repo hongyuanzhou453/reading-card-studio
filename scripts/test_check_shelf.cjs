@@ -294,6 +294,58 @@ if(fs.existsSync(exFile)){
     assert(run(ex,text.replace('Total','')).some(m=>m.includes('total label')));
   });
 }
+// C-014c: waterfalls (type "waterfall"), on made-up numbers; the real x03 lesson is checked below when the private repo holds it.
+{
+  const fall=()=>({id:'ex1',number:'Exhibit 1',page:3,type:'waterfall',title:'Pipeline walk by haircut',units:'GW',unit:'GW',
+    steps:[{label:'Start total',kind:'total',value:100},{label:'Closed',kind:'step',value:-10},{label:'Stage haircut',kind:'step',value:-20},{label:'Tenant haircut',kind:'step',value:-15},{label:'End total',kind:'total',value:55}],
+    source:'Example data',frame:{title:'t',units:'u',key:'k',note:'n',source:'s'},
+    find:[{ask:'Which step is the biggest?',right:'Stage haircut.',hint:'Compare the floating bars.',target:'Stage haircut'}]});
+  const fLesson=ex=>({kind:'guide',doc:{exhibits:[ex]}});
+  const fErr=ex=>{const e=[];C.checkExhibits(fLesson(ex),(c,m)=>e.push(c+' '+m));return e;};
+  const fReject=(name,code,mutate)=>test('waterfall '+name,()=>{const ex=fall();mutate(ex);const e=fErr(ex);assert(e.some(x=>x.startsWith(code+' ')),'missing '+code+': '+JSON.stringify(e));});
+  test('waterfall made-up exhibit passes without a printed note',()=>assert.deepEqual(fErr(fall()),[]));
+  test('waterfall end total within the rounding of every label passes',()=>{const ex=fall();ex.steps[4].value=57;assert.deepEqual(fErr(ex),[]);});
+  test('waterfall subtotal in the middle is checked too',()=>{const ex=fall();ex.steps.splice(3,0,{label:'Sub total',kind:'total',value:70});assert.deepEqual(fErr(ex),[]);ex.steps[3].value=75;assert(fErr(ex).some(x=>x.startsWith('exhibits.total ')));});
+  test('waterfall a step that adds is allowed',()=>{const ex=fall();ex.steps[1].value=10;ex.steps[4].value=75;assert.deepEqual(fErr(ex),[]);});
+  fReject('end total the steps cannot reach','exhibits.total',ex=>{ex.steps[4].value=58;});
+  fReject('first step that is not a total','exhibits.steps',ex=>{ex.steps[0].kind='step';});
+  fReject('step of zero','exhibits.values',ex=>{ex.steps[1].value=0;});
+  fReject('negative total','exhibits.values',ex=>{ex.steps[0].value=-5;});
+  fReject('walk below zero','exhibits.values',ex=>{ex.steps=[{label:'Start total',kind:'total',value:10},{label:'Closed',kind:'step',value:-30},{label:'Stage haircut',kind:'step',value:25},{label:'End total',kind:'total',value:5}];});
+  fReject('unknown kind','exhibits.steps',ex=>{ex.steps[1].kind='cut';});
+  fReject('duplicate step slug','exhibits.steps',ex=>{ex.steps[3].label='Stage Haircut';});
+  fReject('only totals','exhibits.steps',ex=>{ex.steps=[{label:'Start total',kind:'total',value:10},{label:'Mid total',kind:'total',value:10},{label:'End total',kind:'total',value:10}];});
+  fReject('two steps','exhibits.steps',ex=>{ex.steps=ex.steps.slice(0,2);});
+  fReject('thirteen steps','exhibits.steps',ex=>{ex.steps=[{label:'Start total',kind:'total',value:100}].concat(Array.from({length:12},(_,i)=>({label:'Cut '+(i+1),kind:'step',value:-1})));});
+  fReject('missing unit','exhibits.field',ex=>{delete ex.unit;});
+  fReject('empty printed note','exhibits.field',ex=>{ex.note='';});
+  fReject('step label over six words','exhibits.length',ex=>{ex.steps[1].label='Closed for good in the last year';});
+  fReject('find target that is not a step','exhibits.find',ex=>{ex.find[0].target='Nobody';});
+  fReject('bar above axes.bar','exhibits.axes',ex=>{ex.axes={bar:[0,50]};});
+  test('waterfall evidence may name a step or a part',()=>{const l=fLesson(fall());assert(C.exhibitRefOk(l,'ex1:stage-haircut'));assert(C.exhibitRefOk(l,'ex1:source'));assert(!C.exhibitRefOk(l,'ex1:haircut'));});
+  test('waterfall printed labels are checked against the report text',()=>{
+    const text='EXHIBIT 1: Pipeline walk by haircut (GW) Start total Closed Stage haircut Tenant haircut End total Source: Example data';
+    const run=(ex,t)=>{const e=[];C.checkExhibitsPrinted([ex],t,(c,m)=>e.push(m));return e;};
+    assert.deepEqual(run(fall(),text),[]);
+    assert(run(fall(),text.replace('Tenant','')).some(m=>m.includes('step label')));
+    assert(run(fall(),text.replace('(GW)','')).some(m=>m.includes(': unit is not')));
+  });
+}
+// C-014c: the x03 waterfall lesson (Exhibit 2), private until the user approves it.
+const fallFile=path.join(C.ROOT,'content/private/shelf/exhibits_tech.json');
+const fallLesson=fs.existsSync(fallFile)?JSON.parse(fs.readFileSync(fallFile,'utf8')).lessons.find(l=>Array.isArray(l.doc?.exhibits)&&l.doc.exhibits.some(e=>e.type==='waterfall')):null;
+if(fallLesson){
+  const wErrors=l=>C.checkLesson(fallFile,l).issues.filter(i=>i.level==='error');
+  const wReject=(name,code,mutate)=>test('waterfall lesson '+name,()=>{const l=clone(fallLesson);mutate(l);const e=wErrors(l);assert(e.some(i=>i.code===code),'missing '+code+': '+JSON.stringify(e.map(i=>i.code)));});
+  test('waterfall lesson passes',()=>assert.deepEqual(wErrors(clone(fallLesson)),[]));
+  test('waterfall lesson evidence may name a step',()=>{assert(C.exhibitRefOk(fallLesson,'ex2:developer-company-haircut'));assert(C.exhibitRefOk(fallLesson,'ex2:cancelled'));assert(!C.exhibitRefOk(fallLesson,'ex2:haircut'));});
+  test('waterfall lesson end total may differ from the steps by their rounding (169 vs 170; 173 still passes)',()=>{const l=clone(fallLesson);l.doc.exhibits[0].steps[7].value=173;assert.deepEqual(wErrors(l),[]);});
+  wReject('end total the steps cannot reach','exhibits.total',l=>{l.doc.exhibits[0].steps[7].value=175;});
+  wReject('step label not in the report','exhibits.printed',l=>{l.doc.exhibits[0].steps[3].label='Zebra haircut';});
+  wReject('a note that is not printed in the report','exhibits.printed',l=>{l.doc.exhibits[0].note='Only credible projects are shown';});
+  wReject('find target that is not a step','exhibits.find',l=>{l.doc.exhibits[0].find[0].target='Haircut';});
+  wReject('frame text that copies nine report words','guide.overlap',l=>{l.doc.exhibits[0].frame.note='we strip out what is already active and what is knowingly dead';});
+}
 const out=process.argv.indexOf('--json');if(out>=0)fs.writeFileSync(process.argv[out+1],JSON.stringify({passed:results.filter(r=>r.ok).length,failed:results.filter(r=>!r.ok).length,results},null,2)+'\n');
 console.log(`${results.filter(r=>r.ok).length} passed, ${results.filter(r=>!r.ok).length} failed (includes current corpus acceptance)`);
 process.exitCode=results.some(r=>!r.ok)?1:0;

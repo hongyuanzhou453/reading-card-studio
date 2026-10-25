@@ -137,6 +137,42 @@ test('table: find tasks mix reading across a row and down a column, never repeat
   assert(ids.includes('F-07') && ids.some(id => id === 'F-01' || id === 'F-02'), ids.join());
 });
 
+// C-014c: waterfalls. Synthetic: 100 GW, two records out, three haircuts in turn, 30 GW left.
+const FALL = () => ({id: 'ex5', number: 'Exhibit 5', page: 5, type: 'waterfall', title: 'Sample Pipeline by Haircut', units: 'GW', unit: 'GW',
+  steps: [{label: 'Database Total', kind: 'total', value: 100}, {label: 'Closed', kind: 'step', value: -10}, {label: 'Cancelled', kind: 'step', value: -10},
+    {label: 'Stage haircut', kind: 'step', value: -20}, {label: 'Tenant haircut', kind: 'step', value: -15}, {label: 'Developer haircut', kind: 'step', value: -15},
+    {label: 'Credible total', kind: 'total', value: 30}],
+  source: 'Vendor, Bank analysis'});
+test('waterfall: totals walk within rounding; X-01 base, X-03 judged steps, X-11 in turn; emitted exhibit passes once TODOs are written', () => {
+  const r = D.analyse([FALL()], null).results[0];
+  assert(r.checks.some(c => c.code === 'total' && c.level === 'ok') && r.checks.some(c => c.code === 'note' && c.level === 'warn'), JSON.stringify(r.checks));
+  const x1 = hookOf(r, 'X-01'), x3 = hookOf(r, 'X-03'), x11 = hookOf(r, 'X-11');
+  assert(x1 && /38% of 80 GW/.test(x1.draft.prompt) && /30% of the 100 GW/.test(x1.draft.prompt) && /closed and cancelled/.test(x1.draft.options[1]), JSON.stringify(x1 && x1.draft));
+  assert(x3 && /^The three haircuts/.test(x3.draft.options[2]) && /Closed and Cancelled are records/.test(x3.draft.feedback[0]), JSON.stringify(x3 && x3.draft));
+  assert(x11 && x11.draft.answer === 0 && /15 of 45 GW is about 33%, 15 of 60 GW about 25%/.test(x11.draft.options[0]), JSON.stringify(x11 && x11.draft));
+  for (const h of r.hooks.filter(h => h.draft)) h.draft.traps.forEach((t, i) => assert(i === h.draft.answer ? t === null : !!t, h.pattern + ' option ' + i));
+  assert(!hookOf(r, 'X-09'), 'the steps add up exactly');
+  const errs = []; C.checkExhibits({kind: 'guide', doc: {exhibits: [fillTodo(r.exhibit)]}}, (c, m) => errs.push(c + ' ' + m));
+  assert.deepEqual(errs, []);
+});
+test('waterfall: finds are the biggest haircut, the largest share of what is left and the step to a known level; ties are skipped', () => {
+  const r = D.analyse([FALL()], null).results[0];
+  assert.deepEqual(r.find.map(f => f.target), ['Stage haircut', 'Developer haircut', 'Cancelled'], JSON.stringify(r.find));
+  assert.deepEqual(r.find.map(f => f.pattern), ['F-01', 'F-02', 'F-09']);
+  assert(!r.findAll.some(c => /smallest/.test(c.ask)), 'Closed and Cancelled tie for the smallest step');
+});
+test('waterfall: a total the steps cannot reach is an error; a gap within rounding is X-09', () => {
+  const a = FALL(); a.steps[6].value = 40;
+  assert(D.analyse([a], null).results[0].checks.some(c => c.code === 'total' && c.level === 'error'));
+  const b = FALL(); b.steps[6].value = 31;
+  const r = D.analyse([b], null).results[0];
+  assert(r.checks.some(c => c.code === 'total' && c.level === 'ok') && /add up to 30, printed 31/.test(hookOf(r, 'X-09').why));
+});
+test('waterfall: a spec without a starting total is refused', () => {
+  const a = FALL(); a.steps[0].kind = 'step';
+  assert(D.analyse([a], null).results[0].checks.some(c => c.code === 'spec' && c.level === 'error'));
+});
+
 // The real lesson: the tool must reproduce what was chosen by hand for x01.
 const exFile = path.join(C.ROOT, 'content/shelf/tech_exhibits.json');
 if (fs.existsSync(exFile)) {
@@ -186,6 +222,26 @@ if (fs.existsSync(exFile)) {
     });
     test('x02: the hand-written find targets are among the candidates', () => { for (const ex of x02.doc.exhibits) { const got = out.results.find(x => x.id === ex.id).findAll.map(f => f.target); for (const f of ex.find) assert(got.includes(f.target), ex.id + ' ' + f.target); } });
   }
+}
+// The x03 waterfall lesson (private until approved): the tool reproduces the three patterns and the find targets chosen by hand.
+const fallFile = path.join(C.ROOT, 'content/private/shelf/exhibits_tech.json');
+const x03 = fs.existsSync(fallFile) ? JSON.parse(fs.readFileSync(fallFile, 'utf8')).lessons.find(x => Array.isArray(x.doc.exhibits) && x.doc.exhibits.some(e => e.type === 'waterfall')) : null;
+if (x03) {
+  const text = fs.readFileSync(path.join(C.ROOT, 'content/private', x03.source.report_text), 'utf8'), out = D.analyse(x03.doc.exhibits, text), r = out.results[0];
+  test('x03: labels in the report, no number errors; the steps add up to 169, printed 170 (X-09)', () => {
+    assert.strictEqual(out.errors, 0, JSON.stringify(r.checks));
+    assert(r.checks.some(c => c.code === 'printed' && c.level === 'ok'));
+    assert(/add up to 169, printed 170/.test(hookOf(r, 'X-09').why));
+  });
+  test('x03: the three questions are patterns X-01 (base), X-11 (in turn) and X-03 (whose judgment)', () => {
+    assert(/35% of 488 GW/.test(hookOf(r, 'X-01').draft.prompt) && /29% of the 582 GW/.test(hookOf(r, 'X-01').draft.prompt));
+    assert(/83 of 274 GW is about 30%, 80 of 354 GW about 23%/.test(hookOf(r, 'X-11').draft.options[0]));
+    assert(/^The four haircuts/.test(hookOf(r, 'X-03').draft.options[2]));
+    assert.deepEqual(x03.questions.map(q => q.evidence[0]), ['X-01', 'X-11', 'X-03'].map(id => hookOf(r, id).draft.evidence[0]));
+  });
+  test('x03: the hand-written find targets are the three the tool picks', () => assert.deepEqual(r.find.map(f => f.target).sort(), x03.doc.exhibits[0].find.map(f => f.target).sort()));
+  const ex2Spec = path.join(C.ROOT, 'content/private/exhibits/specs/20260908-bernstein-dc-pipeline_ex2.json');
+  if (fs.existsSync(ex2Spec)) test('x03: the lesson redraws exactly the numbers recorded in the spec', () => assert.deepEqual(x03.doc.exhibits[0].steps, JSON.parse(fs.readFileSync(ex2Spec, 'utf8')).exhibits[0].steps));
 }
 console.log(`${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;

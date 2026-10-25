@@ -636,6 +636,32 @@
   /* a printed unit that is not the numbers' unit gets a wavy line; the plain-words panel says what the numbers really are */
   .ex[data-focus="units"] .ex-colbtn { text-decoration: none; }
   .ex[data-focus="units"] .ex-u.is-slip { text-decoration: underline wavy var(--fam) 1.5px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+  /* C-014c · waterfalls: full bars are totals, floating bars are steps taken from what is left; the running totals are ours */
+  .ex-wbar.is-total { fill: var(--fam); }
+  .ex-wbar.is-down { fill: var(--fam-tint); stroke: var(--fam); stroke-width: 1.5; }
+  .ex-wbar.is-up { fill: var(--surface-raised); stroke: var(--fam); stroke-width: 1.5; }
+  .ex-svg .ex-wval.is-in { fill: var(--ink-ds); }
+  .ex-svg .ex-wval.is-in.is-total { fill: var(--on-fam); }
+  .ex-conn { stroke: var(--control-line); stroke-width: 1; }
+  .ex-svg .ex-conn, .ex-svg .ex-xlabs, .ex-svg .ex-left, .ex-svg .ex-wbar, .ex-svg .ex-wval { pointer-events: none; }
+  .ex-svg .ex-left { display: none; font-family: var(--font-mono); font-weight: 500; fill: var(--fam); }
+  .ex.is-left .ex-svg .ex-left { display: inline; }
+  .ex-wrows .ex-rows-head, .ex-wrow { grid-template-columns: minmax(0, 34%) minmax(0, 1fr) 100px; }
+  .ex-wtrack { position: relative; display: block; height: 16px; border-bottom: 1px solid var(--hairline); }
+  .ex-wseg { position: absolute; top: 3px; height: 11px; left: calc(100% * var(--a)); width: max(2px, calc(100% * (var(--b) - var(--a)))); border-radius: 2px; }
+  .ex-wseg.is-total { background: var(--fam); }
+  .ex-wseg.is-down { background: var(--fam-tint); box-shadow: inset 0 0 0 1.5px var(--fam); }
+  .ex-wseg.is-up { background: var(--surface-raised); box-shadow: inset 0 0 0 1.5px var(--fam); }
+  .ex-wv { font: 700 13px/1.3 var(--font-mono); text-align: right; white-space: nowrap; }
+  .ex-wv .ex-left { display: none; margin-left: 6px; font-weight: 500; color: var(--fam); }
+  .ex.is-left .ex-wv .ex-left { display: inline; }
+  .ex.is-left .ex-left-note { display: block; }
+  .ex-plot[data-layout="table"] + .ex-left-note { display: none; }
+  .ex-tools .ex-left-btn { flex: none; padding: 5px 12px; }
+  .ex-wtable .ex-ours { color: var(--ink-muted); }
+  .ex-explain .ex-none { color: var(--ink-muted); }
+  .ex[data-focus="key"] .ex-xlabs text, .ex-xlabs.is-evidence text { fill: var(--fam); } /* colour only: bold would widen the labels */
+  .ex[data-focus="key"] .ex-wbar, .ex[data-focus="key"] .ex-wval, .ex[data-focus="key"] .ex-conn, .ex[data-focus="key"] .ex-wtrack, .ex[data-focus="key"] .ex-wv { opacity: .35; }
   /* reading out one column, and the find-it strip */
   .ex-tools { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 14px; }
   .ex-read { flex: 1 1 260px; min-height: 44px; font-size: 14px; line-height: 1.5; }
@@ -679,7 +705,8 @@
     .ex-rows-head, .ex-row { grid-template-columns: minmax(0, 29%) minmax(0, 1fr) 92px; column-gap: 8px; }
     .ex-row { padding: 6px 4px; }
     .ex-rows-head { padding: 0 4px 2px; }
-    .ex-delta, .ex-chg-note, .ex-cards-head, .ex-mini thead th, .ex-tbl thead tr:first-child th.ex-per { font-size: 14px; }
+    .ex-delta, .ex-chg-note, .ex-cards-head, .ex-mini thead th, .ex-tbl thead tr:first-child th.ex-per, .ex-wv { font-size: 14px; }
+    .ex-wrows .ex-rows-head, .ex-wrow { grid-template-columns: minmax(0, 32%) minmax(0, 1fr) 92px; }
   }
   @media (max-width: 480px) {
     /* phones: the name gets its own line so bars keep their length and names never break mid-word */
@@ -689,6 +716,9 @@
     .ex-row-name { grid-area: name; }
     .ex-row-bars { grid-area: bars; }
     .ex-row-rate { grid-area: rate; }
+    .ex-wrows .ex-rows-head, .ex-wrow { grid-template-columns: minmax(0, 1fr) 92px; }
+    .ex-wtrack { grid-area: bars; }
+    .ex-wv { grid-area: rate; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .ex-bar, .ex-dot { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -704,6 +734,13 @@
     .ex-row { transition: background-color var(--mo-fast), box-shadow var(--mo-base); }
     .ex-explain:not([hidden]), .ex-find-fb:not(:empty), .ex-read p { animation: rr-drop calc(var(--mo-base) * var(--rr-speed)) var(--ease-out) backwards; }
     .ex-col.is-hit .ex-colbg { animation: ex-ring-svg calc(.75s * var(--rr-speed)) var(--ease-out); }
+    .ex-wbar { transform-box: fill-box; transform-origin: 50% 0%; }
+    .ex-wbar.is-total, .ex-wbar.is-up { transform-origin: 50% 100%; }
+    .ex.play:not(.played) .ex-wbar { animation: ex-grow calc(.5s * var(--rr-speed)) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 110ms * var(--rr-speed)); }
+    .ex.play:not(.played) .ex-wval { animation: ex-fade calc(.3s * var(--rr-speed)) var(--ease-out) backwards; animation-delay: calc((var(--i, 0) * 110ms + .35s) * var(--rr-speed)); }
+    .ex.play:not(.played) .ex-conn { animation: ex-fade calc(.3s * var(--rr-speed)) var(--ease-out) backwards; animation-delay: calc((var(--i, 0) * 110ms + .4s) * var(--rr-speed)); }
+    .ex.play:not(.played) .ex-wseg { transform-origin: 0 50%; animation: ex-grow-x calc(.5s * var(--rr-speed)) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 90ms * var(--rr-speed)); }
+    .ex.is-left .ex-left, .ex.is-left .ex-left-note { animation: ex-rise calc(.32s * var(--rr-speed)) var(--ease-out) backwards; }
     .ex.play:not(.played) .ex-tbl tbody tr, .ex.play:not(.played) .ex-tbl tfoot tr, .ex.play:not(.played) .ex-card { animation: ex-rise calc(.45s * var(--rr-speed)) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 60ms * var(--rr-speed)); }
     .ex.is-chg .ex-delta, .ex.is-chg .ex-chg-note { animation: ex-rise calc(.32s * var(--rr-speed)) var(--ease-out) backwards; }
     .ex-tbl th, .ex-tbl td, .ex-mini th, .ex-mini td, .ex-card { transition: background-color var(--mo-fast), border-color var(--mo-fast), opacity calc(var(--mo-base) * var(--rr-speed)) var(--ease-out); }
@@ -1087,7 +1124,13 @@
   var EX_SVG = "http://www.w3.org/2000/svg", exCtx = null;
   function hasEx(l) { return !!(l && l.doc && Array.isArray(l.doc.exhibits) && l.doc.exhibits.length); }
   function exCountText(l) { var n = l.doc.exhibits.length; return (EX_NUM[n] || String(n)) + (n === 1 ? " exhibit" : " exhibits"); }
-  function exTapText(l) { var t = l.doc.exhibits.map(function (e) { return e.type === "table"; }); return t.every(Boolean) ? "tap a row" : t.some(Boolean) ? "tap the bars and the rows" : "tap the bars"; }
+  function exTapText(l) {
+    var one = { "bar-line": "tap the bars", table: "tap a row", waterfall: "tap a step" }, many = { "bar-line": "the bars", table: "the rows", waterfall: "the steps" }, kinds = [];
+    l.doc.exhibits.forEach(function (e) { if (kinds.indexOf(e.type) < 0) kinds.push(e.type); });
+    if (kinds.length === 1) return one[kinds[0]] || "tap the bars";
+    var names = kinds.map(function (k) { return many[k] || "the bars"; });
+    return "tap " + names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
   function exCountZh(l) { var n = l.doc.exhibits.length; return (EX_NUM_ZH[n] || String(n)) + "张图表"; }
   function exFootText(l) {
     var list = l.doc.exhibits, pages = [];
@@ -1148,10 +1191,12 @@
   }
   function exhibitFigure(l, ex) {
     var isTable = ex.type === "table"; // C-014b: a printed table (rows, and columns per period) instead of a bar-line chart
-    var cats = isTable ? ex.rows : ex.categories, n = cats.length, slugs = cats.map(exSlug), refs = ex.refs || [];
-    var series = isTable ? [] : ex.series, periods = isTable ? ex.periods : [], cols = isTable ? ex.columns : [];
+    var isFall = ex.type === "waterfall"; // C-014c: a waterfall (a total walked step by step to the next total)
+    var steps = isFall ? ex.steps : [];
+    var cats = isTable ? ex.rows : isFall ? steps.map(function (x) { return x.label; }) : ex.categories, n = cats.length, slugs = cats.map(exSlug), refs = ex.refs || [];
+    var series = isTable || isFall ? [] : ex.series, periods = isTable ? ex.periods : [], cols = isTable ? ex.columns : [];
     var bars = series.filter(function (s) { return s.mark === "bar"; }), line = series.filter(function (s) { return s.mark === "line"; })[0] || null;
-    var st = { view: "chart", sel: null, col: null, tot: false, last: null, change: false, focus: null, seen: {}, find: 0, solved: false, ev: [], layout: "", width: 0, narrow: false };
+    var st = { view: "chart", sel: null, col: null, tot: false, last: null, change: false, left: false, focus: null, seen: {}, find: 0, solved: false, ev: [], layout: "", width: 0, narrow: false };
     function pid(part) { return l.id + "-" + ex.id + "-" + part; } // plain CSS-safe ids; data refs stay "ex4:note"
     function byKey(k) { return series.filter(function (s) { return s.key === k; })[0]; }
     function tone(s) { return bars.indexOf(s) === 0 ? "light" : "dark"; }
@@ -1166,8 +1211,8 @@
     add(tpart, el("span", { "class": "ex-no" }, ex.number.toUpperCase() + ":"), document.createTextNode(" "), el("b", {}, ex.title));
     add(title, tpart, document.createTextNode(" "), el("span", { "class": "ex-units", "data-part": "units", id: pid("units") }, "(" + ex.units + ")"));
     head.appendChild(title);
-    var key = null; // a table's key is its own column headings, drawn with the table
-    if (!isTable) {
+    var key = null; // a table's key is its own column headings, a waterfall's its step labels; both are drawn with the exhibit
+    if (!isTable && !isFall) {
       key = el("ul", { "class": "ex-key", "data-part": "key", id: pid("key"), "aria-label": "Key" });
       ex.series.forEach(function (s) { var li = el("li"); add(li, el("span", { "class": "ex-sw sw-" + (s.mark === "bar" ? tone(s) : "line"), "aria-hidden": "true" }), document.createTextNode(s.label)); key.appendChild(li); });
       refs.forEach(function (r) { var li = el("li"); add(li, el("span", { "class": "ex-sw sw-ref", "aria-hidden": "true" }), document.createTextNode(r.label)); key.appendChild(li); });
@@ -1179,7 +1224,7 @@
     var explain = el("div", { "class": "ex-explain", "aria-live": "polite", hidden: "" });
     EX_PARTS.forEach(function (p, i) {
       var b = el("button", { "class": "chip ex-chip", type: "button", "data-for": p[0], "aria-pressed": "false" });
-      add(b, el("span", { "class": "ex-chip-n", "aria-hidden": "true" }, String(i + 1)), document.createTextNode(isTable && p[0] === "key" ? "Columns" : p[1]));
+      add(b, el("span", { "class": "ex-chip-n", "aria-hidden": "true" }, String(i + 1)), document.createTextNode(p[0] === "key" && isTable ? "Columns" : p[0] === "key" && isFall ? "Steps" : p[1]));
       b.addEventListener("click", function () { setFocus(p[0]); });
       chips.appendChild(b);
     });
@@ -1187,6 +1232,8 @@
     function printedText(part) {
       if (part === "title") return ex.number.toUpperCase() + ": " + ex.title;
       if (part === "units") return "(" + ex.units + ")";
+      if (part === "key" && isFall) return cats.join(" · ");
+      if (part === "note" && !ex.note) return null;
       if (part === "key" && isTable) return [ex.row_label, periods.join(" · "), cols.map(function (c) { return c.label; }).join(" · ")].concat(ex.total ? [ex.total.label] : []).join(" | ");
       if (part === "key") return ex.series.map(function (s) { return s.label; }).concat(refs.map(function (r) { return r.label; })).join(" · ");
       if (part === "note") return ex.note;
@@ -1204,18 +1251,19 @@
       explain.hidden = !st.focus;
       if (st.focus) {
         var pp = el("p", { "class": "ex-printed" }), po = el("p", { "class": "ex-ours" });
-        add(pp, el("span", { "class": "ex-tag" }, "As printed"), el("q", {}, printedText(part)));
+        var printed = printedText(part);
+        add(pp, el("span", { "class": "ex-tag" }, "As printed"), printed == null ? el("em", { "class": "ex-none" }, "No note is printed under this exhibit.") : el("q", {}, printed));
         add(po, el("span", { "class": "ex-tag" }, "In plain words"), document.createTextNode(ex.frame[part]));
         add(explain, pp, po, ex.frame.zh && ex.frame.zh[part] ? zh(ex.frame.zh[part]) : null);
       }
       var done = EX_PARTS.every(function (p) { return st.seen[p[0]]; });
       flabel.classList.toggle("is-done", done);
-      flabel.textContent = done ? (isTable ? "Frame read. Now tap a row or a column." : "Frame read. Now tap the bars.") : "Read the frame first";
+      flabel.textContent = done ? (isTable ? "Frame read. Now tap a row or a column." : isFall ? "Frame read. Now tap a step." : "Frame read. Now tap the bars.") : "Read the frame first";
     }
 
     var plot = el("div", { "class": "ex-plot" });
     var tools = el("div", { "class": "ex-tools" }), read = el("div", { "class": "ex-read", "aria-live": "polite" });
-    var vChart = null, vTable = null, vChg = null, views = null, chgNote = null;
+    var vChart = null, vTable = null, vChg = null, vLeft = null, views = null, chgNote = null;
     if (!isTable) {
       vChart = el("button", { "class": "ghost ex-view", type: "button", "aria-pressed": "true" }, "Chart");
       vTable = el("button", { "class": "ghost ex-view", type: "button", "aria-pressed": "false" }, "Table");
@@ -1231,10 +1279,16 @@
       vChg.addEventListener("click", function () { setChange(!st.change); });
       chgNote = el("p", { "class": "ex-chg-note" }, periods.length === 2 ? "Small figures under " + periods[1] + ": the change from " + periods[0] + ", our arithmetic. pp = percentage points." : "Small figures: the change from the period before, our arithmetic. pp = percentage points.");
     }
-    add(tools, read, views);
+    if (isFall) {
+      // the running totals are our arithmetic, so they stay hidden until asked for
+      vLeft = el("button", { "class": "ghost ex-left-btn", type: "button", "aria-pressed": "false" }, "Show what is left");
+      vLeft.addEventListener("click", function () { setLeft(!st.left); });
+      chgNote = el("p", { "class": "ex-chg-note ex-left-note" }, "Small figures under each cut: what is left after it, our sums.");
+    }
+    add(tools, read, views, vLeft);
     var findBox = Array.isArray(ex.find) && ex.find.length ? el("div", { "class": "ex-find" }) : null;
     var findFb = el("p", { "class": "ex-find-fb", "aria-live": "polite" });
-    var note = el("p", { "class": "ex-note", "data-part": "note", id: pid("note") }, ex.note);
+    var note = ex.note ? el("p", { "class": "ex-note", "data-part": "note", id: pid("note") }, ex.note) : null;
     var source = el("p", { "class": "ex-src", "data-part": "source", id: pid("source") }, "Source: " + ex.source);
     add(fig, band, head, key, frame, plot, chgNote, tools, findBox, note, source, ex.zh ? zh(ex.zh) : null);
 
@@ -1267,7 +1321,7 @@
       nd.classList.remove("is-hit", "is-miss"); void nd.getBoundingClientRect(); nd.classList.add(cls);
       setTimeout(function () { nd.classList.remove(cls); }, 900 * exSpeed());
     }
-    function readNow() { if (isTable) tRead(); else showRead(st.sel); }
+    function readNow() { if (isTable) tRead(); else if (isFall) fallRead(st.sel); else showRead(st.sel); }
     function pick(i) {
       st.sel = i; st.last = "row";
       if (isTable) { st.tot = false; markTot(); }
@@ -1321,6 +1375,7 @@
       var w = Math.floor(plot.clientWidth);
       if (!w) return;
       if (isTable) { drawPrinted(w, force); return; }
+      if (isFall) { drawFall(w, force); return; }
       var lines = st.view === "table" ? null : layoutFor(w), layout = st.view === "table" ? "table" : lines ? "columns" : "rows";
       var narrow = w < 520;
       if (!force && layout === st.layout && (layout === "rows" || (layout === "columns" ? w === st.width : narrow === st.narrow))) return;
@@ -1656,6 +1711,129 @@
           return c.label + " " + tDelta(c, x, y) + (c.unit !== "%" && x > 0 ? " (" + tSigned(Math.round((y - x) / x * 100)) + "%)" : "");
         }).join(", ") + "."));
       }
+    }
+    /* C-014c · waterfalls. Full bars are totals; each floating bar is a step that starts where the bar before it ended. Labels are
+       printed without signs, as on the page; the readout gives the sign, the level before and after (our sums) and the share of what
+       was left. "Show what is left" writes the running total under each cut (our arithmetic). Columns on wide screens, rows on narrow. */
+    var wf = isFall ? (function () {
+      var run = 0, out = [];
+      steps.forEach(function (x, i) {
+        if (x.kind === "total") { out.push({ i: i, total: true, top: x.value, bottom: 0, before: run, after: x.value, sum: run }); run = x.value; }
+        else { var a = run, b = run + x.value; out.push({ i: i, total: false, top: Math.max(a, b), bottom: Math.min(a, b), before: a, after: b, down: x.value < 0 }); run = b; }
+      });
+      return out;
+    })() : [];
+    function wNum(v) { return String(Math.round(v * 10) / 10); }
+    function wAria(i) { var r = wf[i]; return cats[i] + ": " + (r.total ? steps[i].value + " " + ex.unit : (r.down ? "minus " : "plus ") + Math.abs(steps[i].value) + " " + ex.unit + ", from " + wNum(r.before) + " to " + wNum(r.after)); }
+    function setLeft(on) { st.left = on; if (vLeft) vLeft.setAttribute("aria-pressed", String(on)); fig.classList.toggle("is-left", on); }
+    // The GW caption sits in a left margin sized to its text, so a highlighted column never runs under it (as in the bar-line chart).
+    function fallPads() { return [Math.ceil(exTextW(ex.unit, exFont(14, 500, true))) + 12, 8]; }
+    function fallLines(w) {
+      var pd = fallPads(), cw = (w - pd[0] - pd[1]) / n, font = exFont(14), out = [];
+      if (cw < 56) return null;
+      for (var i = 0; i < n; i++) { var ls = exWrap(cats[i], cw - 6, font); if (!ls || ls.length > 3) return null; out.push(ls); }
+      return out;
+    }
+    function drawFall(w, force) {
+      var lines = st.view === "table" ? null : fallLines(w), layout = st.view === "table" ? "table" : lines ? "columns" : "rows", narrow = w < 520;
+      if (!force && layout === st.layout && (layout === "rows" || (layout === "columns" ? w === st.width : narrow === st.narrow))) return;
+      st.layout = layout; st.width = w; st.narrow = narrow;
+      plot.innerHTML = ""; plot.setAttribute("data-layout", layout);
+      if (vLeft) vLeft.hidden = layout === "table"; // the table always shows what is left, in its own column
+      if (layout === "table") drawFallTable(); else if (layout === "columns") drawFallColumns(w, lines); else drawFallRows();
+      markSel(); applyEv(); fallRead(st.sel);
+    }
+    function drawFallColumns(w, lines) {
+      var pd = fallPads(), padL = pd[0], padR = pd[1], top = 30, ph = 220, base = top + ph, nl = Math.max.apply(null, lines.map(function (x) { return x.length; }));
+      var hgt = base + 14 + nl * 18 + 4, cw = (w - padL - padR) / n, bw = Math.min(cw * 0.62, 66);
+      var bAx = ex.axes && ex.axes.bar, max = bAx ? bAx[1] : Math.max.apply(null, wf.map(function (r) { return r.top; })) * 1.08;
+      function y(v) { return base - v / max * ph; }
+      var s = svgEl("svg", { "class": "ex-svg ex-fall", width: w, height: hgt, viewBox: "0 0 " + w + " " + hgt, role: "group", "aria-label": ex.number + ". Tap a step to read it, or switch to Table." });
+      s.appendChild(svgEl("line", { "class": "ex-axis", x1: padL, x2: w - padR, y1: base + 0.5, y2: base + 0.5 }));
+      wf.forEach(function (r, i) {
+        if (i === n - 1) return;
+        var yy = y(r.after).toFixed(1);
+        s.appendChild(svgEl("line", { "class": "ex-conn", x1: (padL + cw * i + (cw + bw) / 2).toFixed(1), x2: (padL + cw * (i + 1) + (cw - bw) / 2).toFixed(1), y1: yy, y2: yy, style: "--i:" + i }));
+      });
+      var labs = svgEl("g", { "class": "ex-xlabs", "data-part": "key", id: pid("key") });
+      wf.forEach(function (r, i) {
+        var cx = padL + cw * (i + 0.5), yt = y(r.top), yb = y(r.bottom), h = Math.max(yb - yt, 1), inside = h >= 22;
+        var g = svgEl("g", { "class": "ex-col ex-wcol", "data-i": i, id: pid(slugs[i]), style: "--i:" + i });
+        g.appendChild(svgEl("rect", { "class": "ex-colbg", x: (padL + cw * i + 3).toFixed(1), y: top - 26, width: (cw - 6).toFixed(1), height: ph + 29, rx: 6 }));
+        g.appendChild(svgEl("rect", { "class": "ex-wbar " + (r.total ? "is-total" : r.down ? "is-down" : "is-up"), x: (cx - bw / 2).toFixed(1), y: yt.toFixed(1), width: bw.toFixed(1), height: h.toFixed(1) }));
+        g.appendChild(svgEl("text", { "class": "ex-val ex-wval" + (inside ? " is-in" : "") + (r.total ? " is-total" : ""), x: cx.toFixed(1), y: (inside ? yt + h / 2 + 5 : yt - 7).toFixed(1), "text-anchor": "middle" }, String(Math.abs(steps[i].value))));
+        if (!r.total) g.appendChild(svgEl("text", { "class": "ex-left", x: cx.toFixed(1), y: (yb + 17).toFixed(1), "text-anchor": "middle" }, wNum(r.after)));
+        var label = svgEl("text", { "class": "ex-catlab", x: cx.toFixed(1), y: base + 22, "text-anchor": "middle" });
+        lines[i].forEach(function (ln, j) { label.appendChild(svgEl("tspan", { x: cx.toFixed(1), dy: j ? 18 : 0 }, ln)); });
+        labs.appendChild(label);
+        var hit = svgEl("rect", { "class": "ex-hit", x: (padL + cw * i).toFixed(1), y: 0, width: cw.toFixed(1), height: hgt, role: "button", "aria-pressed": "false", "aria-label": wAria(i),
+          tabindex: (st.sel == null ? i === 0 : i === st.sel) ? "0" : "-1" });
+        hit.addEventListener("click", function () { pick(i); });
+        hit.addEventListener("keydown", function (e) { keys(e, i, s); });
+        hit.addEventListener("focus", function () { g.classList.add("is-focus"); });
+        hit.addEventListener("blur", function () { g.classList.remove("is-focus"); });
+        g.appendChild(hit);
+        s.appendChild(g);
+      });
+      add(s, labs, svgEl("text", { "class": "ex-unit", x: 2, y: 15 }, ex.unit));
+      plot.appendChild(s);
+    }
+    function drawFallRows() {
+      var box = el("div", { "class": "ex-rows ex-wrows", role: "group", "aria-label": ex.number + ". Tap a step to read it." });
+      var headRow = el("div", { "class": "ex-rows-head", "aria-hidden": "true" });
+      add(headRow, el("span", {}, ""), el("span", { "class": "ex-unit" }, ex.unit), el("span", {}, ""));
+      box.appendChild(headRow);
+      var max = Math.max.apply(null, wf.map(function (r) { return r.top; })) || 1;
+      wf.forEach(function (r, i) {
+        var b = el("button", { "class": "ex-row ex-wrow", type: "button", "data-i": i, id: pid(slugs[i]), "aria-pressed": "false", "aria-label": wAria(i), style: "--i:" + i });
+        var tr = el("span", { "class": "ex-wtrack" }), seg = el("span", { "class": "ex-wseg " + (r.total ? "is-total" : r.down ? "is-down" : "is-up") });
+        seg.style.setProperty("--a", (r.bottom / max).toFixed(4)); seg.style.setProperty("--b", (r.top / max).toFixed(4));
+        tr.appendChild(seg);
+        var val = el("span", { "class": "ex-wv" }, String(Math.abs(steps[i].value)));
+        if (!r.total) val.appendChild(el("span", { "class": "ex-left" }, "→ " + wNum(r.after)));
+        add(b, el("span", { "class": "ex-row-name", "data-part": "key", "data-ev": "key" }, cats[i]), tr, val);
+        b.addEventListener("click", function () { pick(i); });
+        box.appendChild(b);
+      });
+      plot.appendChild(box);
+    }
+    // Table view: the printed labels, and the level after each step, which is our sum.
+    function drawFallTable() {
+      var t = el("table", { "class": "changes ex-table ex-wtable" }), th = el("thead"), hr = el("tr"), tb = el("tbody");
+      t.appendChild(el("caption", {}, ex.number + ": " + ex.title + " (" + ex.units + ")"));
+      var hu = el("th", { scope: "col" });
+      add(hu, el("span", { "class": "ex-u" }, ex.unit), document.createTextNode(", as printed"));
+      add(hr, el("th", { scope: "col" }, ""), hu, el("th", { scope: "col", "class": "ex-ours" }, "Left after it (our sum)"));
+      th.appendChild(hr); t.appendChild(th);
+      wf.forEach(function (r, i) {
+        var tr = el("tr", { "data-i": i, id: pid(slugs[i]) }), rh = el("th", { scope: "row", "data-part": "key", "data-ev": "key" });
+        var b = el("button", { "class": "ex-cat", type: "button", "aria-pressed": "false" }, cats[i]);
+        b.addEventListener("click", function () { pick(i); });
+        rh.appendChild(b);
+        add(tr, rh, el("td", {}, String(Math.abs(steps[i].value))), el("td", { "class": "ex-ours" }, wNum(r.total ? (i ? r.sum : steps[i].value) : r.after)));
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      plot.appendChild(t);
+    }
+    function fallRead(i) {
+      read.innerHTML = "";
+      if (i == null) { read.appendChild(el("p", { "class": "ex-read-hint" }, st.layout === "table" ? "Tap a name to pick its step." : "Tap a step to read it.")); return; }
+      var r = wf[i], x = steps[i], u = ex.unit, vals = el("p", { "class": "ex-read-vals" }), msg;
+      vals.appendChild(el("b", {}, cats[i]));
+      if (r.total) vals.appendChild(el("span", {}, x.value + " " + u));
+      else add(vals, el("span", {}, (r.down ? "−" : "+") + Math.abs(x.value) + " " + u), el("span", {}, wNum(r.before) + " → " + wNum(r.after) + " " + u + " (our sums)"));
+      read.appendChild(vals);
+      if (!r.total) msg = r.before > 0 ? "That is about " + Math.round(Math.abs(x.value) / r.before * 100) + "% of the " + wNum(r.before) + " " + u + " left before it." : null;
+      else if (i === 0) msg = "Where the walk starts: every step after it changes this total.";
+      else {
+        var j = i - 1; while (j > 0 && !wf[j].total) j--;
+        var terms = [String(steps[j].value)];
+        for (var k = j + 1; k < i; k++) terms.push((steps[k].value < 0 ? "− " : "+ ") + Math.abs(steps[k].value));
+        msg = "Check: " + terms.join(" ") + " = " + wNum(r.sum) + (r.sum === x.value ? "." : ". The labels are rounded, so the printed " + x.value + " can differ a little.") +
+          (steps[0].value > 0 ? " " + x.value + " is about " + Math.round(x.value / steps[0].value * 100) + "% of the " + steps[0].value + " " + u + " at the start." : "");
+      }
+      if (msg) read.appendChild(el("p", { "class": "ex-check" }, msg));
     }
     if (!exReduced() && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {

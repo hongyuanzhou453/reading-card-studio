@@ -22,12 +22,14 @@ const PATTERNS = {
   'X-07': {en: 'Which period', zh: '哪个期间', trap: 'T06'},
   'X-08': {en: 'The title is a claim', zh: '标题是结论', trap: 'T11'},
   'X-09': {en: 'Rounded labels', zh: '四舍五入（不单独出题）', trap: null},
-  'X-10': {en: 'Two scales', zh: '双刻度（不单独出题）', trap: null}
+  'X-10': {en: 'Two scales', zh: '双刻度（不单独出题）', trap: null},
+  'X-11': {en: 'Each step from what is left', zh: '每一步从剩下的扣（瀑布图）', trap: 'T03'}
 };
 const FINDS = {
-  'F-01': '量最大（最高的浅色柱；表格里一列中最大的数）', 'F-02': '比例最高或最低', 'F-03': '离参考线最近', 'F-04': '深色柱第二多',
+  'F-01': '量最大（最高的浅色柱；表格里一列中最大的数；瀑布图里最大的一步）', 'F-02': '比例最高或最低（瀑布图：占剩余比例最大的一步）', 'F-03': '离参考线最近', 'F-04': '深色柱第二多',
   'F-05': '两根柱子差得最多', 'F-06': '量的排名和比例的排名差得最远（人工）', 'F-07': '两期之间变化最大或没变（表格）',
-  'F-08': '比例和它的两个数看起来对不上（四舍五入，表格）'
+  'F-08': '比例和它的两个数看起来对不上（四舍五入，表格）',
+  'F-09': '走到某个剩余值的那一步（瀑布图）'
 };
 // 读图表达库 v1: reuse beats novelty; each lesson takes at least 3 of its 6 phrases from here (rules §7).
 const PHRASES = [
@@ -48,7 +50,9 @@ const PHRASES = [
   {phrase: 'percentage points', zh: '百分点', for: ['X-06']},
   {phrase: 'over the same period', zh: '同期', for: ['X-07']},
   {phrase: 'month on month', zh: '环比（和上个月相比）', for: ['X-07']},
-  {phrase: 'edge up / edge down', zh: '小幅上升 / 小幅下降', for: ['X-05', 'X-06']}
+  {phrase: 'edge up / edge down', zh: '小幅上升 / 小幅下降', for: ['X-05', 'X-06']},
+  {phrase: 'what is left', zh: '剩下的部分', for: ['X-11']},
+  {phrase: 'in turn', zh: '依次', for: ['X-11']}
 ];
 const SPEC_ONLY = ['say', 'category_noun', 'quirks', 'institution'];
 
@@ -430,6 +434,100 @@ function analyseTable(ex, all, report) {
   return r;
 }
 
+/* ---------- waterfalls (rendered by the waterfall component, C-014c) ---------- */
+const RECORD_STEP = /\b(operat\w*|active|closed|cancel\w*|exclud\w*|remov\w*|dead|stranded|sold)\b/i;
+const JUDGED_STEP = /\b(haircut\w*|adjust\w*|weight\w*|estimate\w*|probab\w*|risk|discount\w*|scor\w*)\b/i;
+function analyseWaterfall(ex, all, report) {
+  const r = blank(ex), check = checker(r), hook = hooker(r);
+  const steps = Array.isArray(ex.steps) ? ex.steps : [], labels = steps.map(x => x && x.label), slug = labels.map(C.exSlug), u = ex.unit || '';
+  if (steps.length < 3 || !steps[0] || steps[0].kind !== 'total' || steps.some(x => !x || typeof x.value !== 'number' || !['total', 'step'].includes(x.kind))) {
+    check('error', 'spec', 'steps (3+) are required: a starting total, then steps and totals, each {label, kind, value}'); return r;
+  }
+  // 1. Walk the steps: every later total must be what the steps add up to, within the rounding of every label used.
+  const walk = [], mism = [];
+  let run = 0, slack = 0;
+  steps.forEach((x, i) => {
+    if (x.kind === 'total') {
+      if (i) {
+        if (Math.abs(run - x.value) > slack + halfStep(x.value) + 1e-9) check('error', 'total', `${x.label}: ${x.value} is not what the steps add up to (${fmt(run)}); re-read the page`);
+        else if (Math.abs(run - x.value) > 1e-9) mism.push(`${x.label}: the steps add up to ${fmt(run)}, printed ${x.value}`);
+      }
+      walk.push({i, total: true, before: run, after: x.value, sum: run}); run = x.value; slack = halfStep(x.value);
+    } else { walk.push({i, total: false, before: run, after: run + x.value}); run += x.value; slack += halfStep(x.value); }
+  });
+  if (!r.checks.some(c => c.code === 'total')) check('ok', 'total', 'every printed total is what the steps add up to (within rounding)');
+  if (!ex.note) check('warn', 'note', 'no note under the exhibit: say in frame.note what the steps take out, and which steps are records and which are the bank\'s judgment');
+  (ex.quirks || []).forEach(q => check('note', 'quirk', `as printed: ${q} (quote it; explain in the frame if it could confuse)`));
+  printedCheck(ex, report, check);
+  const cuts = walk.filter(w => !w.total), share = w => w.before > 0 ? Math.abs(steps[w.i].value) / w.before * 100 : null;
+  const first = steps[0], lastW = walk.filter(w => w.total).pop(), last = steps[lastW.i];
+  const rec = cuts.filter(w => RECORD_STEP.test(labels[w.i])), judged = cuts.filter(w => JUDGED_STEP.test(labels[w.i]));
+  const afterRec = rec.length ? rec[rec.length - 1].after : null, recLast = rec.length ? rec[rec.length - 1] : null;
+  // 2. Question patterns the numbers support.
+  if (lastW.i > 0 && afterRec !== null && Math.abs(afterRec - first.value) > 1e-9 && first.value > 0 && afterRec > 0) {
+    const s1 = Math.round(last.value / first.value * 100), s2 = Math.round(last.value / afterRec * 100);
+    hook('X-01', `${last.label} (${last.value} ${u}) is ${s1}% of ${first.label} (${first.value} ${u}) but ${s2}% of the ${fmt(afterRec)} ${u} left after ${listJoin(rec.map(w => labels[w.i]))}`, {
+      prompt: `${last.value} ${u} is about ${s2}% of ${fmt(afterRec)} ${u}, but only about ${s1}% of the ${first.value} ${u} in ${ex.number}. Which share is right?`,
+      options: ['Only one of them: one number cannot be two different shares.', `Both: ${s2}% is of what is left after ${listJoin(rec.map(w => labels[w.i].toLowerCase()))}; ${s1}% is of the starting total.`, `${s1}%, because the starting total is always the right base.`],
+      answer: 1, traps: ['T15', null, 'T15'],
+      feedback: [`Both are right with different bases: ${last.value} ÷ ${first.value} ≈ ${s1}%, ${last.value} ÷ ${fmt(afterRec)} ≈ ${s2}%. Ask what a share is a share of.`, `Right. Say the base with the share: “${s2}% of the ${fmt(afterRec)} ${u}”.`, 'The right base depends on the question. TODO(say which base the report uses, and why).'],
+      evidence: [`${ex.id}:${slug[recLast.i]}`]
+    });
+  }
+  if (judged.length && /\b(analysis|estimates?|research)\b/i.test(ex.source || '')) {
+    const names = judged.length === 1 ? labels[judged[0].i] : 'The ' + (judged.length === 4 ? 'four' : judged.length === 3 ? 'three' : judged.length === 2 ? 'two' : String(judged.length)) + (/haircut/i.test(labels[judged[0].i]) ? ' haircuts' : ' adjustments');
+    hook('X-03', `the source line names the bank's own analysis; ${listJoin(judged.map(w => labels[w.i]))} are its judgment, ${rec.length ? listJoin(rec.map(w => labels[w.i])) + ' are records' : 'TODO(which steps are records)'}`, {
+      prompt: `The source line reads “${ex.source}”. Which bars show the bank's own judgment?`,
+      options: ['All of them: the total and every step come from the data supplier\'s records.', `Only the last bar: ${last.value} ${u} is a forecast, while the steps are measured facts.`, `${names}: TODO(how the bank works them out, in plain words).`],
+      answer: 2, traps: ['T09', 'T08', null],
+      feedback: [`The source line names more than one party. ${rec.length ? `${listJoin(rec.map(w => labels[w.i]))} ${rec.length > 1 ? 'are records' : 'is a record'}; the rest is the bank's analysis.` : 'TODO(which steps are records)'}`, `${names} ${judged.length > 1 ? 'are' : 'is'} not a measured fact but the bank's estimate, so the ${last.value} ${u} is too.`, 'Right. TODO(why it is a view, not a record).'],
+      evidence: [`${ex.id}:source`]
+    });
+  }
+  const pairs = [];
+  for (let a = 0; a < cuts.length; a++) for (let b = a + 1; b < cuts.length; b++) {
+    const A = cuts[a], B = cuts[b], va = Math.abs(steps[A.i].value), vb = Math.abs(steps[B.i].value), sa = share(A), sb = share(B);
+    if (sa === null || sb === null || !Math.max(va, vb)) continue;
+    if (Math.abs(va - vb) / Math.max(va, vb) <= 0.1 && Math.abs(sa - sb) >= 5) pairs.push({A, B, sa, sb, gap: Math.abs(sa - sb)});
+  }
+  pairs.sort((p, q) => q.gap - p.gap);
+  if (pairs.length) {
+    const p = pairs[0], big = p.sa > p.sb ? p.A : p.B, small = big === p.A ? p.B : p.A, vb = Math.abs(steps[big.i].value), vs = Math.abs(steps[small.i].value);
+    hook('X-11', `${labels[p.A.i]} (${Math.abs(steps[p.A.i].value)} ${u}) and ${labels[p.B.i]} (${Math.abs(steps[p.B.i].value)} ${u}) are close in size, but ${Math.round(p.sa)}% and ${Math.round(p.sb)}% of what was left`, {
+      prompt: `${labels[big.i]} (${vb} ${u}) is about the same size as ${labels[small.i]} (${vs} ${u}). Which reading is right?`,
+      options: [`Each step comes off what is left: ${vb} of ${fmt(big.before)} ${u} is about ${Math.round(share(big))}%, ${vs} of ${fmt(small.before)} ${u} about ${Math.round(share(small))}%.`, `They weigh the same: both take away about ${Math.round((vb + vs) / 2)} ${u}.`, `Both are shares of the ${first.value} ${u} starting total.`],
+      answer: 0, traps: [null, 'T03', 'T15'],
+      feedback: ['Right. The steps come in turn, so a later step works on less and can take a bigger share of it.', `The amounts are close, the shares are not: ${vb} ÷ ${fmt(big.before)} ≈ ${Math.round(share(big))}%, ${vs} ÷ ${fmt(small.before)} ≈ ${Math.round(share(small))}%.`, 'Each step is taken from what is left at that point, not from the starting total.'],
+      evidence: [`${ex.id}:${slug[big.i]}`]
+    });
+  }
+  if (mism.length) hook('X-09', mism.join('; '), null);
+  titleClaim(ex, hook);
+  // 3. Find-it tasks: the biggest step, the largest share of what was left, the step after which a known level remains.
+  const cand = [], add = (id, i, scale, ask, right, hint) => { if (i !== null && i !== undefined && i >= 0) cand.push({pattern: id, scale, ask, target: labels[i], right: right(i), hint}); };
+  const pool = judged.length >= 2 ? judged : cuts, noun = judged.length >= 2 ? (/haircut/i.test(labels[judged[0].i]) ? 'haircut' : 'adjustment') : 'step';
+  const pick = (vals) => { const k = uniqueIndex(vals, Math.max); return k === null ? null : pool[k].i; };
+  add('F-01', pick(pool.map(w => Math.abs(steps[w.i].value))), 'size', `Tap the biggest ${noun}.`, i => `${labels[i]}: ${Math.abs(steps[i].value)} ${u}, the largest single ${noun}.`, 'Compare the floating bars.');
+  add('F-02', pick(pool.map(w => share(w) || 0)), 'share', `Tap the ${noun} that takes the largest share of what is left.`, i => { const w = walk[i]; return `${labels[i]}: ${Math.abs(steps[i].value)} of ${fmt(w.before)} ${u}, about ${Math.round(share(w))}%.`; }, `Divide each ${noun} by what was left before it.`);
+  if (recLast) add('F-09', recLast.i, 'level', `Tap the step after which ${fmt(recLast.after)} ${u} remain.`, i => `${labels[i]}: ${[first.value].concat(rec.map(w => Math.abs(steps[w.i].value))).join(' − ')} = ${fmt(walk[i].after)} ${u}.`, `Start at ${first.value} and take away each bar in turn.`);
+  else { const k = cuts.find(w => w.after < first.value / 2); if (k) add('F-09', k.i, 'level', `Tap the step that takes the total below half of ${first.value} ${u}.`, i => `${labels[i]}: after it, ${fmt(walk[i].after)} ${u} remain.`, 'Follow the level the bars leave.'); }
+  add('F-01', uniqueIndex(walk.map(w => w.total ? -Infinity : -Math.abs(steps[w.i].value)), Math.max), 'size', `Tap the smallest step.`, i => `${labels[i]}: ${Math.abs(steps[i].value)} ${u}.`, 'Compare the floating bars.');
+  r.findAll = cand;
+  r.find = pickFinds(cand);
+  // 4. Frame drafts (rules §4). The note (or the absence of one) and the source need a paraphrase, so they stay TODO.
+  const totals = walk.filter(w => w.total);
+  r.frame = {
+    title: `How ${first.label} (${first.value} ${u}) becomes ${last.label} (${last.value} ${u}), one step at a time.`,
+    units: `${u} for every bar. The steps are amounts taken away${cuts.some(w => steps[w.i].value > 0) ? ' or added' : ''}, not percentages, so read each one against what is left.`,
+    key: `The full bars are totals: ${first.value} ${u} at the start${totals.length > 1 ? `, ${last.value} ${u} at the end` : ''}. Each floating bar starts where the bar before it ended; the labels have no minus sign.`,
+    note: ex.note ? `TODO(say in plain words what is counted: “${ex.note}”)` : 'TODO(no note is printed: say what the steps take out, and which steps are records and which are the bank\'s judgment)',
+    source: `TODO(say who supplies the data and who adds analysis or estimates, and which steps are an estimate: “${ex.source}”)`
+  };
+  r.frameZh = {title: 'TODO(从哪个总数走到哪个总数，一步一步扣)', units: `TODO(每根柱的单位是 ${u}；各步是量，不是比例)`, key: 'TODO(两根完整的柱是总数，悬空的柱是各步，从上一根留下的高度开始)', note: 'TODO(统计口径；没印注释时说明各步扣掉了什么)', source: 'TODO(来源一行写了谁：哪几步是记录，哪几步是投行的判断)'};
+  r.exhibit = emit(ex, {ratio: null, totals: false, frame: Object.assign({}, r.frame, {zh: r.frameZh}), find: r.find});
+  return r;
+}
+
 /* ---------- shared pieces ---------- */
 function blank(ex) { return {id: ex.id, number: ex.number, type: ex.type, checks: [], hooks: [], find: [], findAll: [], frame: null, frameZh: null, exhibit: null}; }
 function checker(r) { return (level, code, msg) => r.checks.push({level, code, msg}); }
@@ -439,6 +537,7 @@ function printedCheck(ex, report, check) {
   const errs = [];
   // Table headers are often stacked over two lines in the text layer, so column labels are checked word by word.
   C.checkExhibitsPrinted([Object.assign({}, ex, ex.type === 'table' ? {categories: ex.rows, series: []} : {})], report, (code, msg) => errs.push(msg));
+  // (waterfall step labels are checked word by word inside checkExhibitsPrinted, like table rows)
   if (ex.type === 'table') { const vocab = new Set(words(report)); for (const c of ex.columns || []) if (words(c.label).some(w => !vocab.has(w))) errs.push(`column label is not in the report text: ${c.label}`); }
   if (errs.length) errs.forEach(m => check('error', 'printed', m)); else check('ok', 'printed', 'every printed label is in the report text');
 }
@@ -471,7 +570,7 @@ function emit(ex, add) {
 /* ---------- entry points ---------- */
 function analyse(exhibits, report) {
   const list = Array.isArray(exhibits) ? exhibits : [exhibits];
-  const results = list.map(ex => ex.type === 'table' ? analyseTable(ex, list, report) : analyseBarLine(ex, list, report));
+  const results = list.map(ex => ex.type === 'table' ? analyseTable(ex, list, report) : ex.type === 'waterfall' ? analyseWaterfall(ex, list, report) : analyseBarLine(ex, list, report));
   const used = new Set(results.flatMap(r => r.hooks.map(h => h.pattern)));
   const phrases = PHRASES.filter(p => p.for.some(f => used.has(f)));
   return {results, phrases, errors: results.reduce((p, r) => p + r.checks.filter(c => c.level === 'error').length, 0)};

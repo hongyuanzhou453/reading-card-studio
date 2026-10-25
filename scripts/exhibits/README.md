@@ -4,9 +4,9 @@
 
 `draft_exhibit.cjs` 把录好的图表数字变成出题草稿：
 
-1. **核数**：折线（表格是比例列）是哪两组数相除（自动找）、每个比例是否落在四舍五入区间、印出的平均或合计行是否等于各行之和与合计之比、刻度、表头单位、引文是否在研报正文里。
-2. **题型**：列出数字支持的题型（X-01 至 X-10），能写的直接写出题干、三个选项、误读点编号、反馈和证据。
-3. **找图**：柱线图按 F-01 至 F-05，表格按 F-01、F-02、F-07、F-08 生成候选，剔除并列，选 3 个（柱线图柱、线都有；表格横读、竖读都有）。
+1. **核数**：折线（表格是比例列）是哪两组数相除（自动找）、每个比例是否落在四舍五入区间、印出的平均或合计行是否等于各行之和与合计之比、刻度、表头单位、引文是否在研报正文里；瀑布图逐步走数，后面的总数要等于各步相加（四舍五入范围内）。
+2. **题型**：列出数字支持的题型（X-01 至 X-11），能写的直接写出题干、三个选项、误读点编号、反馈和证据。
+3. **找图**：柱线图按 F-01 至 F-05，表格按 F-01、F-02、F-07、F-08，瀑布图按 F-01、F-02、F-09 生成候选，剔除并列，选 3 个（柱线图柱、线都有；表格横读、竖读都有；瀑布图量、比例、余额都有）。
 4. **框架初稿**：title、units、key 三段写好；note、source 留 `TODO(...)`，必须自己转述。
 
 草稿里的 `TODO` 不能进课：`check_shelf.cjs` 会报 `draft.placeholder`。工具不写任何课程文件。
@@ -18,6 +18,7 @@
 node scripts/exhibits/draft_exhibit.cjs content/private/exhibits/specs/<spec>.json --md tmp/<draft>.md [--json tmp/<draft>.json]
 # 已写好的课：重新核一遍
 node scripts/exhibits/draft_exhibit.cjs --lesson content/shelf/tech_exhibits.json [--id x01-bern-dc-pipeline | --id x02-bern-dc-mom]
+node scripts/exhibits/draft_exhibit.cjs --lesson content/private/shelf/exhibits_tech.json   # x03（瀑布图，待批准）
 # 测试
 node scripts/exhibits/test_draft_exhibit.cjs
 ```
@@ -76,3 +77,28 @@ node scripts/exhibits/test_draft_exhibit.cjs
   - `label` 照抄（连印错的单位一起），`unit` 写数字真正的单位；比例列的 `ratio` 可不写，工具会找出。
   - 印出的合计行写 `total`；没印合计、但各行能加成整个数据集时写 `"totals": true`（同一份 spec 里另一张表印了合计，工具会自动核对并提示）。两者不能同时有。
   - 1–4 期，每期 1–4 列，行 2–12。示例：`content/private/exhibits/specs/20260908-bernstein-dc-pipeline_ex96.json`（图表 96 与 92）。
+- 瀑布图用 `"type": "waterfall"`（页面组件 C-014c：宽屏按原图画实心总数柱和悬空的步骤柱，窄屏一步一行）：
+
+```json
+{
+  "id": "ex2", "number": "Exhibit 2", "page": 9, "type": "waterfall",
+  "title": "Data Center Pipeline Impact by Credibility Haircut", "units": "GW, North America", "unit": "GW",
+  "quirks": ["no note is printed under the exhibit; page 8 says what the steps take out", "the step labels carry no minus signs"],
+  "steps": [
+    {"label": "Database Total", "kind": "total", "value": 582},
+    {"label": "Operating today", "kind": "step", "value": -53},
+    {"label": "Cancelled", "kind": "step", "value": -41},
+    {"label": "Stage haircut", "kind": "step", "value": -134},
+    {"label": "Tenant haircut", "kind": "step", "value": -80},
+    {"label": "Developer / Company haircut", "kind": "step", "value": -83},
+    {"label": "State haircut", "kind": "step", "value": -22},
+    {"label": "Forward credible pipeline", "kind": "total", "value": 170}
+  ],
+  "source": "Aterio, Bernstein Research and Analysis"
+}
+```
+
+  - `label` 照抄；`kind`：实心柱（起点、小计、终值）写 `total`，悬空柱写 `step`；`value` 带符号（往下走为负，原图标签没有负号也要写）。
+  - 3–12 步，第一步必须是总数；后面每个总数都要等于各步相加，误差不超过所用标签的四舍五入（图表 2：各步加起来 169，印出 170，在范围内，工具记 X-09）。
+  - 没印注释就不写 `note`，工具会提醒在框架 note 段说明各步扣掉了什么。步骤名里有 operating、cancelled、closed 等的算记录，有 haircut、adjustment、weight 等的算投行判断（X-01、X-03 草稿据此分开写）。
+  - 示例：`content/private/exhibits/specs/20260908-bernstein-dc-pipeline_ex2.json`（图表 2）。

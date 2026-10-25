@@ -122,7 +122,7 @@ function checkTimeline(t,err) {
 // C-014: doc.exhibits, a bank exhibit redrawn from its printed numbers. Printed fields are quotes and must appear in
 // report_text; frame and find texts are our words and stay inside the guide overlap gate.
 const EX_PARTS=['title','units','key','note','source'];
-const EX_PRINTED=new Set(['id','number','page','type','title','units','categories','series','refs','axes','note','source','totals','rows','periods','columns','values','row_label','total']);
+const EX_PRINTED=new Set(['id','number','page','type','title','units','categories','series','refs','axes','note','source','totals','rows','periods','columns','values','row_label','total','steps','unit']);
 const exSlug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const halfStep=v=>{const m=String(v).match(/\.(\d+)$/);return 0.5*Math.pow(10,-(m?m[1].length:0));};
 // What a printed rate may be when the bank divided unrounded figures and printed rounded labels.
@@ -130,7 +130,7 @@ function rateInterval(a,b,v){const ha=halfStep(a),hb=halfStep(b),hv=halfStep(v);
 function exhibitRefOk(l,ref){
   const m=/^(ex\d{1,2}):([a-z0-9-]+)$/.exec(String(ref));if(!m)return false;
   const ex=(Array.isArray(l.doc?.exhibits)?l.doc.exhibits:[]).find(e=>e&&e.id===m[1]);if(!ex)return false;
-  const cats=Array.isArray(ex.categories)?ex.categories:Array.isArray(ex.rows)?ex.rows:[];
+  const cats=Array.isArray(ex.categories)?ex.categories:Array.isArray(ex.rows)?ex.rows:Array.isArray(ex.steps)?ex.steps.map(s=>s&&s.label):[];
   return EX_PARTS.includes(m[2])||cats.map(exSlug).includes(m[2]);
 }
 function checkExhibits(l,err) {
@@ -146,11 +146,13 @@ function checkExhibits(l,err) {
     if(typeof ex.id!=='string'||!/^ex\d{1,2}$/.test(ex.id)||ids.has(ex.id))err('exhibits.id',at+'.id must be a unique exN');else ids.add(ex.id);
     if(typeof ex.number!=='string'||!/^Exhibit \d{1,3}$/.test(ex.number))err('exhibits.field',at+'.number must read "Exhibit N"');
     if(!Number.isInteger(ex.page)||ex.page<1)err('exhibits.field',at+'.page must be a positive integer');
-    if(!['bar-line','table'].includes(ex.type))err('exhibits.type',at+'.type must be bar-line or table');
-    str(ex.title,at+'.title',20);str(ex.units,at+'.units',4);str(ex.note,at+'.note',30);str(ex.source,at+'.source',12);
-    const isTable=ex.type==='table';
-    const cats=isTable?(Array.isArray(ex.rows)?ex.rows:[]):(Array.isArray(ex.categories)?ex.categories:[]);
+    if(!['bar-line','table','waterfall'].includes(ex.type))err('exhibits.type',at+'.type must be bar-line, table or waterfall');
+    // C-014c: some exhibits print no note (Exhibit 2); the frame still explains what is counted in our words.
+    str(ex.title,at+'.title',20);str(ex.units,at+'.units',4);if(Object.hasOwn(ex,'note'))str(ex.note,at+'.note',30);str(ex.source,at+'.source',12);
+    const isTable=ex.type==='table',isFall=ex.type==='waterfall';
+    const cats=isTable?(Array.isArray(ex.rows)?ex.rows:[]):isFall?(Array.isArray(ex.steps)?ex.steps.map(s=>s&&s.label):[]):(Array.isArray(ex.categories)?ex.categories:[]);
     if(isTable)checkExhibitTable(ex,at,err,str);
+    else if(isFall)checkExhibitFall(ex,at,err,str);
     else{
     if(Object.hasOwn(ex,'category_label'))str(ex.category_label,at+'.category_label',4);
     if(cats.length<2||cats.length>12||cats.some(c=>typeof c!=='string'||!c.trim()||!exSlug(c)||reportWords(c).length>4))err('exhibits.categories',at+'.categories must be 2–12 short labels');
@@ -225,7 +227,7 @@ function checkExhibits(l,err) {
         if(!f||typeof f!=='object'||Array.isArray(f)){err('exhibits.find',fn+' must be an object');return;}
         if(str(f.ask,fn+'.ask',16)&&!/[.?]$/.test(f.ask.trim()))err('exhibits.find',fn+'.ask must end with . or ?');
         str(f.right,fn+'.right',20);str(f.hint,fn+'.hint',16);
-        if(!cats.includes(f.target))err('exhibits.find',fn+'.target must be one of the '+(isTable?'rows':'categories'));
+        if(!cats.includes(f.target))err('exhibits.find',fn+'.target must be one of the '+(isTable?'rows':isFall?'steps':'categories'));
       });
     }
     if(Object.hasOwn(ex,'zh')&&typeof ex.zh!=='string')err('exhibits.field',at+'.zh must be a string');
@@ -280,6 +282,42 @@ function checkExhibitTable(ex,at,err,str){
     }
   }
 }
+function checkExhibitFall(ex,at,err,str){
+  // C-014c: a waterfall walks from a printed total, step by step, to the next printed total. Every later total must be what the
+  // steps add up to, within the rounding of every label used since the total before it.
+  str(ex.unit,at+'.unit',3);
+  const steps=Array.isArray(ex.steps)?ex.steps:[];
+  if(steps.length<3||steps.length>12){err('exhibits.steps',at+'.steps must hold 3–12 steps');return;}
+  const slugs=new Set();
+  steps.forEach((s,j)=>{
+    const sn=at+'.steps.'+j;
+    if(!s||typeof s!=='object'||Array.isArray(s)){err('exhibits.steps',sn+' must be an object');return;}
+    if(str(s.label,sn+'.label',6)){const g=exSlug(s.label);if(!g||slugs.has(g))err('exhibits.steps',sn+'.label must have a distinct slug');else slugs.add(g);}
+    if(!['total','step'].includes(s.kind))err('exhibits.steps',sn+'.kind must be total or step');
+    if(typeof s.value!=='number'||!Number.isFinite(s.value))err('exhibits.values',sn+'.value must be a number');
+    else if(s.kind==='total'&&s.value<0)err('exhibits.values',sn+': a total cannot be negative');
+    else if(s.kind==='step'&&s.value===0)err('exhibits.values',sn+': a step of 0 draws nothing');
+  });
+  if(steps[0]&&steps[0].kind!=='total')err('exhibits.steps',at+': the first step must be a total (where the walk starts)');
+  if(!steps.some(s=>s&&s.kind==='step'))err('exhibits.steps',at+': at least one step must change the total');
+  let run=null,slack=0,top=0;
+  for(const s of steps){
+    if(!s||typeof s.value!=='number'||!Number.isFinite(s.value))return;
+    if(s.kind==='total'){
+      if(run!==null&&Math.abs(run-s.value)>slack+halfStep(s.value)+1e-9)err('exhibits.total',at+': '+s.label+' '+s.value+' is not what the steps add up to ('+Math.round(run*1000)/1000+')');
+      run=s.value;slack=halfStep(s.value);
+    }else if(run!==null){
+      run+=s.value;slack+=halfStep(s.value);
+      if(run<-slack-1e-9)err('exhibits.values',at+': the walk goes below zero at '+s.label);
+    }
+    if(run!==null)top=Math.max(top,run);
+  }
+  if(Object.hasOwn(ex,'axes')){
+    const ax=ex.axes,okPair=Array.isArray(ax?.bar)&&ax.bar.length===2&&ax.bar.every(v=>typeof v==='number'&&Number.isFinite(v))&&ax.bar[0]<ax.bar[1];
+    if(!ax||typeof ax!=='object'||Array.isArray(ax)||!okPair)err('exhibits.axes',at+'.axes must hold a [min, max] bar pair');
+    else if(top>ax.bar[1]||ax.bar[0]>0)err('exhibits.axes',at+': a bar falls outside axes.bar');
+  }
+}
 function checkExhibitsPrinted(list,text,err) {
   // Quotes must be in the report: whitespace collapsed; category words may wrap across layout lines.
   const fold=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g,' ').trim();
@@ -288,11 +326,12 @@ function checkExhibitsPrinted(list,text,err) {
     if(!ex||typeof ex!=='object')return;
     const at='doc.exhibits.'+x,need=[['number',ex.number,true],['title',ex.title],['units',ex.units],['note',ex.note],['source',ex.source]];
     for(const s of Array.isArray(ex.series)?ex.series:[])need.push(['series label',s&&s.label]);
+    if(ex.type==='waterfall')need.push(['unit',ex.unit]);
     if(ex.type==='table'){need.push(['row label',ex.row_label]);for(const p of Array.isArray(ex.periods)?ex.periods:[])need.push(['period',p]);if(ex.total&&typeof ex.total==='object')need.push(['total label',ex.total.label]);}
     for(const r of Array.isArray(ex.refs)?ex.refs:[])need.push(['reference label',r&&r.label]);
     for(const [what,s,ci] of need)if(typeof s==='string'&&s.trim()&&!(ci?lower.includes(fold(s).toLowerCase()):flat.includes(fold(s))))err('exhibits.printed',at+': '+what+' is not in the report text: '+s);
     // Category, row and column words may wrap across layout lines (table headers are often stacked), so they are checked word by word.
-    const loose=[...(Array.isArray(ex.categories)?ex.categories:[]).map(c=>['category',c]),...(Array.isArray(ex.rows)?ex.rows:[]).map(c=>['row',c]),...(Array.isArray(ex.columns)?ex.columns:[]).map(c=>['column label',c&&c.label])];
+    const loose=[...(Array.isArray(ex.categories)?ex.categories:[]).map(c=>['category',c]),...(Array.isArray(ex.rows)?ex.rows:[]).map(c=>['row',c]),...(Array.isArray(ex.columns)?ex.columns:[]).map(c=>['column label',c&&c.label]),...(Array.isArray(ex.steps)?ex.steps:[]).map(c=>['step label',c&&c.label])];
     for(const [what,c] of loose)if(typeof c==='string'&&reportWords(c).some(w=>!vocab.has(w)))err('exhibits.printed',at+': '+what+' is not in the report text: '+c);
   });
 }
