@@ -208,7 +208,8 @@ for(const key of ['label','figure','question']){
 test('timeline guide eight report words are allowed',()=>{const l=timelineLesson(true),text='one two three four five six seven eight';l.doc.timeline.points[0].label=text;assert.deepEqual(errors(l,{reportLoader:()=>text}),[]);});
 test('timeline guide glued report words are checked',()=>{const l=timelineLesson(true),text='one two three four five six seven eight nine';l.doc.timeline.points[0].label=text;assert(errors(l,{reportLoader:()=>text.replace(/ /g,'')}).some(i=>i.code==='guide.overlap'));});
 // C-014: exhibits, using in-memory clones of the real x01 lesson; the checker reads its private report text.
-const exFile=path.join(C.ROOT,'content/private/shelf/exhibits_tech.json');
+// D-023: x01 and x02 are public now; the checker still reads their report text from the private repo.
+const exFile=path.join(C.ROOT,'content/shelf/tech_exhibits.json');
 if(fs.existsSync(exFile)){
   const exLesson=JSON.parse(fs.readFileSync(exFile,'utf8')).lessons.find(l=>Array.isArray(l.doc.exhibits));
   const exErrors=l=>C.checkLesson(exFile,l).issues.filter(i=>i.level==='error');

@@ -74,7 +74,7 @@ test('synthetic: ties are never a find target', () => {
 test('synthetic: drafts keep TODO where a paraphrase is needed, and check_shelf rejects them in a lesson', () => {
   const r = D.analyse([clone(SYN)], null).results[0];
   assert(/TODO\(/.test(r.frame.note) && /TODO\(/.test(r.frame.source));
-  const exFile = path.join(C.ROOT, 'content/private/shelf/exhibits_tech.json');
+  const exFile = path.join(C.ROOT, 'content/shelf/tech_exhibits.json');
   if (!fs.existsSync(exFile)) return;
   const l = clone(JSON.parse(fs.readFileSync(exFile, 'utf8')).lessons.find(x => Array.isArray(x.doc.exhibits)));
   l.doc.exhibits[0].frame.note = r.frame.note;
@@ -138,7 +138,7 @@ test('table: find tasks mix reading across a row and down a column, never repeat
 });
 
 // The real lesson: the tool must reproduce what was chosen by hand for x01.
-const exFile = path.join(C.ROOT, 'content/private/shelf/exhibits_tech.json');
+const exFile = path.join(C.ROOT, 'content/shelf/tech_exhibits.json');
 if (fs.existsSync(exFile)) {
   const l = JSON.parse(fs.readFileSync(exFile, 'utf8')).lessons.find(x => Array.isArray(x.doc.exhibits));
   const text = fs.readFileSync(path.join(C.ROOT, 'content/private', l.source.report_text), 'utf8');

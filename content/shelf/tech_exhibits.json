@@ -1,0 +1,1410 @@
+{
+ "schema": "shelf/v1.1-en",
+ "shelf": {
+  "id": "tech-industry",
+  "title": "Technology & industry",
+  "intro": "Read a source release about quantum computing, then read a bank's charts and tables on planned data centers."
+ },
+ "lessons": [
+  {
+   "id": "x01-bern-dc-pipeline",
+   "pair": "Reading exhibits 01 · Bernstein on planned data centers, Sep 2026",
+   "kind": "guide",
+   "title": "Big bar, low rate",
+   "minutes": 15,
+   "points": {
+    "read": "Read two Bernstein exhibits on planned data centers: the frame first, then the bars and the line.",
+    "learn": "Six phrases for reading exhibits: left out, weighted by, the share of, well below, account for, pull down.",
+    "say": "Walk an interviewer through Exhibit 4 in three sentences."
+   },
+   "zh_intro": "读图第 1 课（导读，我们的转述）：伯恩斯坦 2026 年 9 月追踪北美数据中心项目，判断其中有多少“可信”、会真正建成。这一课练读投行最常见的柱线组合图：先读标题、单位、统计口径和来源，再看柱子和折线。柱子是容量（GW），折线是比例（可信容量 ÷ 数据库容量），两个刻度不能互相比较。",
+   "doc": {
+    "style": "note",
+    "band": [
+     "Research guide · our paraphrase",
+     "Bernstein · US Industrials & Tech · 8 Sep 2026"
+    ],
+    "company": "Bernstein",
+    "company_small": "Research guide · our paraphrase of one note, with two exhibits redrawn",
+    "dateline": "North American data center projects · August 2026 data",
+    "title": "Bernstein on how much planned data center capacity is credible",
+    "meta": "Our paraphrase of one Bernstein research note dated 8 September 2026; Exhibits 3 and 4 redrawn from page 10",
+    "headline": "Big plans, a smaller credible part",
+    "exhibits": [
+     {
+      "id": "ex4",
+      "number": "Exhibit 4",
+      "page": 10,
+      "type": "bar-line",
+      "category_label": "Developer type",
+      "title": "In Dataset & Credible Capacity by Developer Type",
+      "units": "GW, %",
+      "categories": [
+       "Colocation",
+       "Hyperscaler (Self)",
+       "Miner Pivot",
+       "Neoclouds",
+       "Others"
+      ],
+      "series": [
+       {
+        "key": "db",
+        "label": "In Database GW",
+        "mark": "bar",
+        "unit": "GW",
+        "values": [
+         81,
+         93,
+         26,
+         20,
+         268
+        ]
+       },
+       {
+        "key": "cr",
+        "label": "Credible GW",
+        "mark": "bar",
+        "unit": "GW",
+        "values": [
+         55,
+         73,
+         6,
+         6,
+         30
+        ]
+       },
+       {
+        "key": "rate",
+        "label": "Completion Rate",
+        "mark": "line",
+        "unit": "%",
+        "values": [
+         67,
+         79,
+         23,
+         30,
+         11
+        ],
+        "ratio": [
+         "cr",
+         "db"
+        ]
+       }
+      ],
+      "refs": [
+       {
+        "label": "Average Completion",
+        "unit": "%",
+        "value": 35,
+        "printed": true
+       }
+      ],
+      "axes": {
+       "bar": [
+        0,
+        500
+       ],
+       "line": [
+        -100,
+        100
+       ]
+      },
+      "note": "Capacity shown only includes Under Construction, Announced and Land Bank. Excludes Active and Cancelled",
+      "source": "Aterio, Bernstein analysis and estimates",
+      "totals": true,
+      "frame": {
+       "title": "Two measures, split by type of developer: all capacity in the dataset, and the part the bank finds credible.",
+       "units": "GW for the bars: power capacity. % for the line: a share. The two scales share one picture but measure different things.",
+       "key": "Light bar: capacity in the dataset. Dark bar: the credible part. Line: dark bar ÷ light bar. Dashed line: the average for all types.",
+       "note": "What is counted: projects under construction, announced or on a land bank. Centers already running and cancelled projects are left out.",
+       "source": "Two sources in one line: Aterio supplies the project data; Bernstein adds the analysis and estimates. The credible bars are the bank's estimate.",
+       "zh": {
+        "title": "标题说了两个量，按开发商类型分：数据库里的全部容量，以及投行认为可信的部分。",
+        "units": "柱子的单位是 GW（电力容量），折线的单位是 %（比例）。两个刻度画在同一张图里，量的却不是一回事。",
+        "key": "浅色柱：数据库里的容量；深色柱：其中可信的部分；折线：深色柱 ÷ 浅色柱；虚线：全部类型的平均值。",
+        "note": "统计口径：在建、已宣布、储备用地上的项目；已经运行的数据中心和已取消的项目不计入。",
+        "source": "来源一行写了两家：Aterio 提供项目数据，伯恩斯坦做分析和估计。深色柱“可信容量”是投行的估计。"
+       }
+      },
+      "find": [
+       {
+        "ask": "Tap the type with the most capacity in the dataset.",
+        "target": "Others",
+        "right": "Others: 268 GW, more than half of the 488 GW.",
+        "hint": "Look for the tallest light bar."
+       },
+       {
+        "ask": "Tap the type with the highest completion rate.",
+        "target": "Hyperscaler (Self)",
+        "right": "Hyperscalers building for themselves: 79%.",
+        "hint": "Follow the line to its highest point."
+       },
+       {
+        "ask": "Tap the type closest to the 35% average.",
+        "target": "Neoclouds",
+        "right": "Neoclouds: 30%, 5 percentage points below the average.",
+        "hint": "Compare each point on the line with the dashed line."
+       }
+      ],
+      "zh": "图表 4：按开发商类型看数据库里的容量和可信容量（GW，%）。浅色柱是数据库里的容量，深色柱是可信容量，折线是两者之比（完成率），虚线是全部项目的平均完成率 35%。"
+     },
+     {
+      "id": "ex3",
+      "number": "Exhibit 3",
+      "page": 10,
+      "type": "bar-line",
+      "category_label": "Developer",
+      "title": "In Dataset & Credible Capacity Top 10 Developers",
+      "units": "GW, %",
+      "categories": [
+       "Amazon",
+       "Google",
+       "Meta",
+       "Microsoft",
+       "QTS",
+       "Vantage",
+       "Stack Infra.",
+       "Digital Realty",
+       "Prologis",
+       "Crusoe"
+      ],
+      "series": [
+       {
+        "key": "db",
+        "label": "In Database GW",
+        "mark": "bar",
+        "unit": "GW",
+        "values": [
+         42,
+         17,
+         16,
+         11,
+         10,
+         5,
+         8,
+         5,
+         5,
+         8
+        ]
+       },
+       {
+        "key": "cr",
+        "label": "Credible GW",
+        "mark": "bar",
+        "unit": "GW",
+        "values": [
+         32,
+         15,
+         14,
+         9,
+         8,
+         4,
+         5,
+         4,
+         3,
+         3
+        ]
+       },
+       {
+        "key": "rate",
+        "label": "Completion Rate",
+        "mark": "line",
+        "unit": "%",
+        "values": [
+         77,
+         85,
+         87,
+         82,
+         79,
+         79,
+         72,
+         75,
+         61,
+         40
+        ],
+        "ratio": [
+         "cr",
+         "db"
+        ]
+       }
+      ],
+      "refs": [
+       {
+        "label": "Average Completion",
+        "unit": "%",
+        "value": 35,
+        "printed": false,
+        "from": "ex4"
+       }
+      ],
+      "axes": {
+       "bar": [
+        0,
+        50
+       ],
+       "line": [
+        -50,
+        90
+       ]
+      },
+      "note": "Capacity shown only includes Under Construction, Announced and Land Bank. Excludes Active and Cancelled",
+      "source": "Aterio, Bernstein Analysis and Estimates",
+      "frame": {
+       "title": "The same two measures for the bank's top 10 developers. The title does not say how the ten were chosen, and the bars are not in order of size.",
+       "units": "Again GW for the bars and % for the line. Here the dashed line has no number; Exhibit 4 gives it: 35%.",
+       "key": "Same key as Exhibit 4. Each point on the line is the dark bar divided by the light bar, worked out before rounding.",
+       "note": "Same scope as Exhibit 4: only projects that are not yet running and not cancelled.",
+       "source": "Same two sources: Aterio data, with Bernstein's analysis and estimates.",
+       "zh": {
+        "title": "同样两个量，换成投行列出的前 10 家开发商。标题没说这 10 家按什么选出，柱子也不是按大小排的。",
+        "units": "柱子仍是 GW，折线仍是 %。这张图的虚线没标数字，图表 4 标了：35%。",
+        "key": "图例和图表 4 一样。折线上每个点是深色柱 ÷ 浅色柱，按四舍五入之前的数算。",
+        "note": "口径和图表 4 相同：只算尚未运行、也没取消的项目。",
+        "source": "同样两家来源：Aterio 的数据，加上伯恩斯坦的分析和估计。"
+       }
+      },
+      "find": [
+       {
+        "ask": "Tap the developer with the lowest completion rate.",
+        "target": "Crusoe",
+        "right": "Crusoe: 40%, still above the 35% average.",
+        "hint": "Find the lowest point on the line."
+       },
+       {
+        "ask": "Tap the developer with the second most credible capacity.",
+        "target": "Google",
+        "right": "Google: 15 GW of credible capacity, after Amazon's 32 GW.",
+        "hint": "Compare the dark bars, not the light ones."
+       }
+      ],
+      "zh": "图表 3：投行列出的前 10 家开发商。虚线是全部项目的平均完成率，这张图没标数字，图表 4 标了 35%。10 家都在平均线之上，Crusoe 的 40% 最接近平均线。"
+     }
+    ],
+    "sentences": [
+     {
+      "id": "S1",
+      "text": "Each month Bernstein tracks data center projects in North America, using a project database from a firm called Aterio."
+     },
+     {
+      "id": "S2",
+      "text": "For this count, centers that already run and projects known to be cancelled are {{left out}}, which leaves 488 [[gw|GW]] of capacity under construction, announced or on a [[landbank|land bank]]."
+     },
+     {
+      "id": "S3",
+      "text": "The bank then judged how likely each project is to be built, looking at the stage of building, the tenant, the developer and the rules in its state."
+     },
+     {
+      "id": "S4",
+      "text": "Credible capacity is each project's capacity {{weighted by}} that chance, so it is the bank's estimate, not a count of finished centers."
+     },
+     {
+      "id": "S5",
+      "text": "In total the bank sees 170 GW, or 35%, as credible, and Exhibit 4 shows {{the share of}} capacity that is credible for each type of developer."
+     },
+     {
+      "id": "S6",
+      "text": "[[hyperscaler|Hyperscalers]] building for themselves (79%) and [[colocation|colocation providers]] (67%) are well above that average, while [[minerpivot|miner pivots]] (23%), [[neocloud|neoclouds]] (30%) and other developers (11%) are {{well below}} it."
+     },
+     {
+      "id": "S7",
+      "text": "Other developers {{account for}} 268 GW, more than half of the 488 GW, so their low rate of 11% can {{pull the average down}}."
+     },
+     {
+      "id": "S8",
+      "text": "In Exhibit 3, every one of the bank's top 10 developers is above the 35% average; Crusoe, at 40%, is the closest to it."
+     }
+    ],
+    "side": [
+     [
+      "Counted",
+      "Capacity under construction, announced or on a land bank: 488 GW"
+     ],
+     [
+      "Left out",
+      "Centers already running, and projects known to be cancelled"
+     ],
+     [
+      "Credible",
+      "170 GW, or 35%: the bank's estimate"
+     ],
+     [
+      "The bank's four checks",
+      "Stage of building, tenant, developer, state rules"
+     ]
+    ],
+    "foot": "Our paraphrase of Bernstein, “US Industrials & Tech: The Data Center Project Pipeline” (8 September 2026), pages 1 and 8 to 10; the note itself is not reproduced. Exhibits 3 and 4 are redrawn by us from page 10: the numbers and labels are as printed, the drawing is ours. Credible capacity is the bank's estimate, not a count of finished centers."
+   },
+   "terms": {
+    "gw": [
+     "GW",
+     "Gigawatt, a unit of power. Data centers are often sized by the power they can use; 1 GW = 1,000 MW.",
+     "吉瓦（GW）；1 GW = 1,000 MW"
+    ],
+    "landbank": [
+     "land bank",
+     "Land a developer holds for a future project, before any building starts.",
+     "储备用地（尚未开工）"
+    ],
+    "hyperscaler": [
+     "hyperscaler",
+     "A very large cloud company, such as Amazon, Google, Meta or Microsoft.",
+     "超大规模云厂商"
+    ],
+    "colocation": [
+     "colocation provider",
+     "A company that builds data centers and rents space and power in them to other firms.",
+     "托管数据中心运营商"
+    ],
+    "minerpivot": [
+     "miner pivot",
+     "A bitcoin-mining company turning its sites and power into AI data centers.",
+     "由加密货币挖矿转型做 AI 数据中心的企业"
+    ],
+    "neocloud": [
+     "neocloud",
+     "A newer cloud company that rents out computing power for AI.",
+     "新兴 AI 云服务商"
+    ]
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "label": "Question 1",
+     "main": "T15",
+     "prompt": "Exhibit 4 adds up to 488 GW (81 + 93 + 26 + 20 + 268). What does the 488 GW count?",
+     "options": [
+      "All data center capacity in North America, including centers that already run.",
+      "Projects under construction, announced or on a land bank, with running and cancelled projects left out.",
+      "The capacity the bank expects to be built."
+     ],
+     "answer": 1,
+     "traps": [
+      "T15",
+      null,
+      "T09"
+     ],
+     "evidence": [
+      "ex4:note",
+      "S2"
+     ],
+     "feedback": [
+      "Read the note under the exhibit: active (running) and cancelled capacity are excluded. The 488 GW is what is still planned or being built.",
+      "Right. The note says what is counted, and S2 puts it in plain words: projects not yet running, with cancelled ones left out.",
+      "That is the credible part: 170 GW, or 35% of 488 GW. The 488 GW is everything still in the plans, before the bank's judgment."
+     ]
+    },
+    {
+     "id": "q2",
+     "label": "Question 2",
+     "main": "T03",
+     "prompt": "In Exhibit 4, Others has the tallest bar but the lowest point on the line. Which reading is right?",
+     "options": [
+      "Others has the most capacity in the plans, but only 11% of it, 30 GW, is seen as credible.",
+      "Others has less credible capacity than any other type.",
+      "Others is the most credible type, because its bar is the tallest."
+     ],
+     "answer": 0,
+     "traps": [
+      null,
+      "T03",
+      "T03"
+     ],
+     "evidence": [
+      "ex4:others",
+      "S7"
+     ],
+     "feedback": [
+      "Right. The bar is an amount (268 GW in the plans); the line is a share (30 ÷ 268, about 11%). They answer different questions.",
+      "Not the amount. Others still has 30 GW of credible capacity, more than miner pivots or neoclouds (6 GW each). A low share is not a small amount.",
+      "The bar shows how much is planned, not how credible it is. Only 11% of Others' capacity is credible, the lowest rate in the exhibit."
+     ]
+    },
+    {
+     "id": "q3",
+     "label": "Question 3",
+     "main": "T09",
+     "prompt": "The source line reads “Aterio, Bernstein analysis and estimates”. Which number in Exhibit 4 is the bank's own estimate?",
+     "options": [
+      "None of them: every number comes from Aterio's database, so they are all facts.",
+      "The 488 GW: it is the bank's forecast of how much will be built.",
+      "The 170 GW of credible capacity: the bank weights each project by its chance of being built."
+     ],
+     "answer": 2,
+     "traps": [
+      "T09",
+      "T08",
+      null
+     ],
+     "evidence": [
+      "ex4:source",
+      "S4"
+     ],
+     "feedback": [
+      "The source line names two sources. Aterio supplies the project data; the credible bars are Bernstein's estimate (S4).",
+      "The 488 GW is what developers have planned or started, taken from the database. The bank's estimate is the credible part: 170 GW.",
+      "Right. Credible capacity is weighted by the bank's own chances for each project, so it is a view, not a count of finished centers."
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "key": "leftout",
+     "phrase": "left out (of)",
+     "mean": "Not included in a count or a list.",
+     "zh": "不计入；被排除在外",
+     "from": "S2: “projects known to be cancelled are left out”",
+     "use": "Part-time workers are left out of this survey.",
+     "watch": "Before you compare two totals, check what each one leaves out."
+    },
+    {
+     "key": "weightedby",
+     "phrase": "weighted by",
+     "mean": "Counted more or less according to something, such as size or chance.",
+     "zh": "按……加权",
+     "from": "S4: “capacity weighted by that chance”",
+     "use": "The index is weighted by company size, so big firms move it most.",
+     "watch": "A weighted number is a calculation, not a simple count."
+    },
+    {
+     "key": "shareof",
+     "phrase": "the share of",
+     "mean": "The part of a total, often given as a percentage.",
+     "zh": "……所占的比例",
+     "from": "S5: “the share of capacity that is credible”",
+     "use": "The share of sales made online rose to 30%.",
+     "watch": "A share needs two numbers: the part and the total."
+    },
+    {
+     "key": "wellbelow",
+     "phrase": "well below",
+     "mean": "A lot lower than.",
+     "zh": "远低于",
+     "from": "S6: “are well below it”",
+     "use": "Inflation stayed well below the target last year.",
+     "watch": "“Well below” is not exact. Give the numbers too."
+    },
+    {
+     "key": "accountfor",
+     "phrase": "account for",
+     "mean": "Make up a part of a total.",
+     "zh": "占（总量的一部分）",
+     "from": "S7: “Other developers account for 268 GW”",
+     "use": "Phones account for most of the company's sales.",
+     "watch": "“Account for” can also mean “explain”. Here it means “make up”."
+    },
+    {
+     "key": "pulldown",
+     "phrase": "pull … down",
+     "mean": "Make a number, such as an average, lower.",
+     "zh": "拉低",
+     "from": "S7: “can pull the average down”",
+     "use": "A few weak stores pulled the chain's results down.",
+     "watch": "The thing being pulled can sit in the middle: pull the average down."
+    }
+   ],
+   "cloze": {
+    "title": "Practice: the same phrases in new sentences",
+    "items": [
+     {
+      "before": "Workers on short contracts are left",
+      "after": "of the official count.",
+      "answer": "out",
+      "why": "“Left out of” means not included.",
+      "options": [
+       "out",
+       "weighted",
+       "share",
+       "below",
+       "account",
+       "down"
+      ]
+     },
+     {
+      "before": "Each school's score is",
+      "after": "by the number of pupils it has.",
+      "answer": "weighted",
+      "why": "“Weighted by” means counted according to something, here the number of pupils.",
+      "options": [
+       "out",
+       "weighted",
+       "share",
+       "below",
+       "account",
+       "down"
+      ]
+     },
+     {
+      "before": "Young people now make up a larger",
+      "after": "of the workforce.",
+      "answer": "share",
+      "why": "A share is a part of a total.",
+      "options": [
+       "out",
+       "weighted",
+       "share",
+       "below",
+       "account",
+       "down"
+      ]
+     },
+     {
+      "before": "Wage growth stayed well",
+      "after": "the rate of inflation.",
+      "answer": "below",
+      "why": "“Well below” means a lot lower than.",
+      "options": [
+       "out",
+       "weighted",
+       "share",
+       "below",
+       "account",
+       "down"
+      ]
+     },
+     {
+      "before": "Exports",
+      "after": "for about a third of the country's output.",
+      "answer": "account",
+      "why": "“Account for” here means make up a part of a total.",
+      "options": [
+       "out",
+       "weighted",
+       "share",
+       "below",
+       "account",
+       "down"
+      ]
+     },
+     {
+      "before": "One very bad month can pull the yearly average",
+      "after": ".",
+      "answer": "down",
+      "why": "“Pull … down” means make a number lower.",
+      "options": [
+       "out",
+       "weighted",
+       "share",
+       "below",
+       "account",
+       "down"
+      ]
+     }
+    ]
+   },
+   "sentence": {
+    "intro": "S7 puts an amount, a share of the total and an effect on the average into one sentence.",
+    "chunks": [
+     {
+      "t": "Other developers account for 268 GW,",
+      "l": "who and how much",
+      "n": true
+     },
+     {
+      "t": "more than half of the 488 GW,",
+      "l": "their share of the total",
+      "n": true
+     },
+     {
+      "t": "so their low rate of 11%",
+      "l": "the result: their rate",
+      "n": true
+     },
+     {
+      "t": "can pull the average down.",
+      "l": "the effect on the average"
+     }
+    ],
+    "notes": [
+     "“Account for 268 GW” is an amount; “more than half” is a share of the total.",
+     "“So” brings the result: a big group with a low rate.",
+     "“Pull the average down” is about the average for all types, not about any one type's own rate."
+    ],
+    "zh": "这句是说：其他开发商占 268 GW，超过 488 GW 的一半，所以它们 11% 的低比例会把整体平均值拉低。"
+   },
+   "build": {
+    "prompt": "Say this in English: 其他类在数据库里的容量最多，但其中只有 11% 被认为可信。",
+    "pieces": [
+     "Others has",
+     "the most capacity",
+     "in the dataset,",
+     "but only 11%",
+     "of it",
+     "is seen as credible."
+    ],
+    "order": [
+     3,
+     0,
+     5,
+     2,
+     4,
+     1
+    ],
+    "accept": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "right": "Yes. The amount comes first; “but only 11%” then gives the share.",
+    "wrong": "Not yet. Start with who and how much (“Others has the most capacity”), then “but only 11%” and what it refers to."
+   },
+   "say": {
+    "lead": "An interviewer shows you Exhibit 4 and asks: “Walk me through this chart.” Answer in three sentences. Use at least two of today's phrases.",
+    "frames": [
+     "Exhibit 4 shows…",
+     "This suggests…",
+     "But…"
+    ],
+    "answer": [
+     "Exhibit 4 shows that of 488 GW of planned data center capacity, Bernstein sees 170 GW, or 35%, as credible.",
+     "This suggests hyperscalers building for themselves and colocation providers are the most likely to build, while miner pivots, neoclouds and other developers are well below the average.",
+     "But credible capacity is the bank's estimate, weighted by each project's chance, and centers that already run are left out."
+    ],
+    "checks": [
+     "I gave the amount (GW) and the share (%) separately.",
+     "I said which number is the bank's estimate.",
+     "I said what the exhibit leaves out."
+    ],
+    "zh": "参考说法：图表 4 显示，在 488 GW 的规划数据中心容量里，伯恩斯坦认为 170 GW（35%）可信。自建的超大规模云厂商和托管运营商最可能建成，矿企转型、新兴 AI 云和其他开发商远低于平均。但“可信容量”是投行按每个项目建成的可能性加权得出的估计，而且已经运行的数据中心不在统计里。"
+   },
+   "background": {
+    "title": "Optional · background: why investors watch data center plans",
+    "paras": [
+     "AI data centers use a lot of electricity, so their size is often given as power: megawatts (MW) or gigawatts (GW). One GW is 1,000 MW.",
+     "Companies that sell power equipment, cables and cooling follow these plans closely. A plan is not a building, though: projects can be delayed or cancelled, which is why the bank tries to judge which plans are credible."
+    ]
+   },
+   "source": {
+    "institution": "Bernstein",
+    "title": "US Industrials & Tech: The Data Center Project Pipeline - Capacity, Construction, Credibility & Cancellations (Aug '26)",
+    "published": "2026-09-08",
+    "tier": "R0d",
+    "approval": {
+     "status": "approved",
+     "by": "user (zhouyang)",
+     "date": "2026-10-25",
+     "decision": "D-023: approved for public use by the user on 2026-10-25; exhibits within the user's authorization (D-022)"
+    },
+    "report_text": "reports/20260908-bernstein-dc-pipeline-18f40faa.txt",
+    "checked_against": [
+     "Bernstein 2026-09-08 p1: 35% or 170 GW of the project pipeline seen as likely to be built; hyperscaler self-builds 79% (73 GW), colocation 67% (55 GW), neoclouds 30% and miner pivots 23% (6 GW each), long tail 11% (30 GW)",
+     "p8: credibility analysis leaves out active and cancelled capacity and weights the rest by stage, tenant, developer and state risk; 35% of the 488 GW in the August dataset is credible",
+     "p10: every Exhibit 3 and Exhibit 4 value, legend label, note and source line, checked on the page image and the text layer (report card reports/20260908-bernstein-dc-pipeline-18f40faa.json)"
+    ]
+   },
+   "traps": [
+    "T03",
+    "T15",
+    "T09"
+   ]
+  },
+  {
+   "id": "x02-bern-dc-mom",
+   "pair": "Reading exhibits 02 · Bernstein on planned data centers, Sep 2026",
+   "kind": "guide",
+   "title": "Rate down, amount up",
+   "minutes": 15,
+   "points": {
+    "read": "Read two Bernstein tables that compare July with August: the frame first, then across the rows and down the columns.",
+    "learn": "Six phrases for comparing two periods: from … to …, percentage points, grow faster than, the bulk of, month on month, edge up.",
+    "say": "Walk an interviewer through Exhibit 96 in three sentences."
+   },
+   "zh_intro": "读图第 2 课（导读，我们的转述）：同一份伯恩斯坦 2026 年 9 月数据中心报告的后半部分，用两张表比较 7 月和 8 月。这一课练读投行最常见的两期对比表：先读标题、单位、列名、口径和来源，再横着读一行（这一类从 7 月到 8 月怎么变），竖着读一列（各类之间怎么比）。比例下降不等于数量下降；两个比例相减得到的是“百分点”，不是“百分比”。",
+   "doc": {
+    "style": "note",
+    "band": [
+     "Research guide · our paraphrase",
+     "Bernstein · US Industrials & Tech · 8 Sep 2026"
+    ],
+    "company": "Bernstein",
+    "company_small": "Research guide · our paraphrase of one note, with two tables redrawn",
+    "dateline": "North American data center projects · July and August 2026 data",
+    "title": "Bernstein on how planned and credible capacity changed from July to August",
+    "meta": "Our paraphrase of one Bernstein research note dated 8 September 2026; Exhibits 96 and 92 redrawn from pages 46 and 45",
+    "headline": "Lower rates, more credible capacity",
+    "exhibits": [
+     {
+      "id": "ex96",
+      "number": "Exhibit 96",
+      "page": 46,
+      "type": "table",
+      "title": "Developer Type - In Dataset & Credible Capacity MoM Overview",
+      "units": "GW",
+      "row_label": "Company Scores",
+      "rows": [
+       "Colocation",
+       "Hyperscaler (Self)",
+       "Miner Pivot",
+       "Neoclouds",
+       "Others"
+      ],
+      "periods": [
+       "Jul-26",
+       "Aug-26"
+      ],
+      "columns": [
+       {
+        "key": "db",
+        "label": "In Dataset GW",
+        "unit": "GW"
+       },
+       {
+        "key": "cr",
+        "label": "Credible GW",
+        "unit": "GW"
+       },
+       {
+        "key": "rate",
+        "label": "Completion Rate",
+        "unit": "%",
+        "ratio": [
+         "cr",
+         "db"
+        ]
+       }
+      ],
+      "values": {
+       "Jul-26": {
+        "db": [
+         64,
+         64,
+         21,
+         16,
+         245
+        ],
+        "cr": [
+         46,
+         53,
+         5,
+         6,
+         26
+        ],
+        "rate": [
+         71,
+         83,
+         24,
+         35,
+         11
+        ]
+       },
+       "Aug-26": {
+        "db": [
+         81,
+         93,
+         26,
+         20,
+         268
+        ],
+        "cr": [
+         55,
+         73,
+         6,
+         6,
+         30
+        ],
+        "rate": [
+         67,
+         79,
+         23,
+         30,
+         11
+        ]
+       }
+      },
+      "totals": true,
+      "note": "Capacity shown only includes Under Construction, Announced and Land Bank. Excludes Active and Cancelled",
+      "source": "Aterio, Bernstein analysis and estimates",
+      "frame": {
+       "title": "The five developer types of Exhibit 4, now with two months side by side. MoM means month on month, so each row reads from July to August.",
+       "units": "The title gives GW, which fits the two capacity columns. The third column of each month is a rate in %, so check every label, not just the title.",
+       "key": "Each month has capacity in the dataset, the credible part, and the completion rate: credible ÷ dataset. The first heading reads “Company Scores”, but the rows are developer types.",
+       "note": "Same scope as Exhibit 4: projects under construction, announced or on a land bank. Centers already running and cancelled projects are left out.",
+       "source": "Aterio supplies the project data; the credible columns and the rates are Bernstein's analysis and estimates.",
+       "zh": {
+        "title": "和图表 4 一样的五类开发商，这次把两个月并排放。MoM 是 month on month（环比），所以每一行都从 7 月读到 8 月。",
+        "units": "标题只写了 GW，对应两列容量；每个月的第三列是比例（%）。所以要逐列看列名，不能只看标题。",
+        "key": "每个月三列：数据库里的容量、其中可信的部分、完成率（可信 ÷ 数据库）。第一列表头印的是“Company Scores”，其实各行是开发商类型。",
+        "note": "口径和图表 4 相同：在建、已宣布、储备用地上的项目；已经运行的数据中心和已取消的项目不计入。",
+        "source": "Aterio 提供项目数据；可信容量和完成率是伯恩斯坦的分析和估计。"
+       }
+      },
+      "find": [
+       {
+        "ask": "Tap the type whose rate changed the most from July to August.",
+        "target": "Neoclouds",
+        "right": "Neoclouds: from 35% to 30%, down 5 percentage points.",
+        "hint": "Read across each row and compare its two rates."
+       },
+       {
+        "ask": "Tap the type that added the most credible capacity.",
+        "target": "Hyperscaler (Self)",
+        "right": "Hyperscalers building for themselves: from 53 GW to 73 GW, up 20 GW.",
+        "hint": "In each row, take July's Credible GW from August's."
+       },
+       {
+        "ask": "Tap the type whose rate did not change.",
+        "target": "Others",
+        "right": "Others: 11% in both months, although both of its amounts rose.",
+        "hint": "Look for the same rate in both months."
+       }
+      ],
+      "zh": "图表 96：按开发商类型比较 7 月和 8 月（GW）。每个月三列：数据库里的容量、可信容量、完成率（可信 ÷ 数据库）。第一列表头印成了“Company Scores”，其实是开发商类型。五类的完成率都下降或持平，可信容量却大多增加。"
+     },
+     {
+      "id": "ex92",
+      "number": "Exhibit 92",
+      "page": 45,
+      "type": "table",
+      "title": "In Dataset & Credible Capacity MoM Overview",
+      "units": "GW",
+      "row_label": "Stage",
+      "rows": [
+       "Under Construction",
+       "Announced",
+       "Land Bank"
+      ],
+      "periods": [
+       "Jul-26",
+       "Aug-26"
+      ],
+      "columns": [
+       {
+        "key": "db",
+        "label": "In Dataset GW",
+        "unit": "GW"
+       },
+       {
+        "key": "cr",
+        "label": "Credible MW",
+        "unit": "GW"
+       },
+       {
+        "key": "rate",
+        "label": "Weighted P(build)",
+        "unit": "%",
+        "ratio": [
+         "cr",
+         "db"
+        ]
+       }
+      ],
+      "values": {
+       "Jul-26": {
+        "db": [
+         63,
+         345,
+         2
+        ],
+        "cr": [
+         54,
+         80,
+         1
+        ],
+        "rate": [
+         86,
+         23,
+         43
+        ]
+       },
+       "Aug-26": {
+        "db": [
+         73,
+         413,
+         2
+        ],
+        "cr": [
+         63,
+         106,
+         1
+        ],
+        "rate": [
+         87,
+         26,
+         43
+        ]
+       }
+      },
+      "total": {
+       "label": "Total",
+       "values": {
+        "Jul-26": {
+         "db": 411,
+         "cr": 136,
+         "rate": 33
+        },
+        "Aug-26": {
+         "db": 488,
+         "cr": 170,
+         "rate": 35
+        }
+       }
+      },
+      "note": "Capacity shown only includes Under Construction, Announced and Land Bank. Excludes Active and Cancelled",
+      "source": "Aterio, Bernstein Analysis",
+      "frame": {
+       "title": "The whole dataset split by stage of building, in July and in August. MoM again means month on month; the bottom row is the bank's own total.",
+       "units": "Read the numbers, not only the headings: the credible column says MW, but its numbers are GW. 136 MW next to 411 GW would give 0.03%, not 33%.",
+       "key": "Each month has capacity in the dataset, the credible part, and Weighted P(build), the share likely to be built. That share is Exhibit 96's completion rate under another name.",
+       "note": "Same scope again: running and cancelled projects are left out, which is why the only stages are under construction, announced and land bank.",
+       "source": "Data from Aterio, analysis by Bernstein. This line leaves out the word estimates, but the credible column is still the bank's own weighting.",
+       "zh": {
+        "title": "按建设阶段拆分整个数据库，7 月和 8 月各一组。MoM 同样是环比；最后一行是投行印出的合计。",
+        "units": "要看数字，不能只看表头：可信容量那一列写的是 MW，数字其实是 GW。136 MW 配 411 GW，比例只有 0.03%，而不是 33%。",
+        "key": "每个月三列：数据库里的容量、其中可信的部分、Weighted P(build)（可能建成的比例）。这个比例就是图表 96 的完成率，只是换了个名字。",
+        "note": "口径照旧：已经运行和已取消的项目不计入，所以只剩在建、已宣布、储备用地三个阶段。",
+        "source": "数据来自 Aterio，分析来自伯恩斯坦。这一行没写“estimates”（估计），但可信容量仍是投行自己的加权结果。"
+       }
+      },
+      "find": [
+       {
+        "ask": "Tap the stage with the most capacity in the dataset.",
+        "target": "Announced",
+        "right": "Announced: 413 of the 488 GW in August.",
+        "hint": "Read down an In Dataset GW column."
+       },
+       {
+        "ask": "Tap the stage most likely to be built.",
+        "target": "Under Construction",
+        "right": "Under construction: 87% in August, up from 86% in July.",
+        "hint": "Read down a Weighted P(build) column."
+       },
+       {
+        "ask": "Tap the stage whose rate looks wrong next to its two numbers.",
+        "target": "Land Bank",
+        "right": "Land bank: 1 ÷ 2 looks like 50%, but both labels are rounded; the unrounded numbers give 43%.",
+        "hint": "Work each rate out again from its two columns."
+       }
+      ],
+      "zh": "图表 92：按项目阶段比较 7 月和 8 月：在建、已宣布、储备用地，最后一行是印出的合计。可信容量那一列表头写 MW，数字其实是 GW。Weighted P(build) 就是完成率：可信容量 ÷ 数据库容量。"
+     }
+    ],
+    "sentences": [
+     {
+      "id": "S1",
+      "text": "At the back of its 8 September note on planned data centers, Bernstein sets its July figures next to its August ones and compares them {{month on month}}."
+     },
+     {
+      "id": "S2",
+      "text": "In Exhibit 92, capacity in the dataset grew {{from}} 411 [[gw|GW]] in July {{to}} 488 GW in August, and its credible part from 136 GW to 170 GW."
+     },
+     {
+      "id": "S3",
+      "text": "[[announced|Announced]] projects make up {{the bulk of}} the dataset (413 of the 488 GW), but the bank counts only 26% of their capacity as credible, against 87% for projects [[uc|under construction]]."
+     },
+     {
+      "id": "S4",
+      "text": "Exhibit 96 splits the same capacity by type of developer, and from July to August the completion rate fell or stayed the same for every type."
+     },
+     {
+      "id": "S5",
+      "text": "For [[hyperscaler|hyperscalers]] building for themselves, the rate fell from 83% to 79% even though their credible capacity rose from 53 GW to 73 GW: a rate falls when the amounts in the dataset {{grow faster than}} the credible ones."
+     },
+     {
+      "id": "S6",
+      "text": "For [[neocloud|neoclouds]], the rate went from 35% to 30%, a fall of 5 {{percentage points}}, or about 14% of where it started."
+     },
+     {
+      "id": "S7",
+      "text": "Hyperscalers and [[colocation|colocation providers]], the two types with the highest rates, added more than half of the new capacity, so the overall rate could still {{edge up}} from 33% to 35%."
+     },
+     {
+      "id": "S8",
+      "text": "Credible capacity remains the bank's estimate, and the bank also updates its scores for tenants, developers and states, so a rate can move because of new scores as well as new projects."
+     }
+    ],
+    "side": [
+     [
+      "July to August",
+      "Dataset 411 to 488 GW; credible part 136 to 170 GW"
+     ],
+     [
+      "Overall rate",
+      "33% to 35%"
+     ],
+     [
+      "Each type's own rate",
+      "Fell or stayed the same"
+     ],
+     [
+      "Why the overall rate rose",
+      "The two high-rate types added more than half of the new capacity"
+     ]
+    ],
+    "foot": "Our paraphrase of Bernstein, “US Industrials & Tech: The Data Center Project Pipeline” (8 September 2026), pages 1, 8, 45 and 46; the note itself is not reproduced. Exhibits 96 and 92 are redrawn by us from pages 46 and 45: the numbers and labels are as printed, the layout is ours, and the change figures and our sums are our own arithmetic. Credible capacity is the bank's estimate, not a count of finished centers."
+   },
+   "terms": {
+    "gw": [
+     "GW",
+     "Gigawatt, a unit of power. Data centers are often sized by the power they can use; 1 GW = 1,000 MW.",
+     "吉瓦（GW）；1 GW = 1,000 MW"
+    ],
+    "announced": [
+     "announced",
+     "A project a developer has made public but not yet started to build.",
+     "已宣布（尚未开工）的项目"
+    ],
+    "uc": [
+     "under construction",
+     "Being built now: work on the site has started.",
+     "在建"
+    ],
+    "hyperscaler": [
+     "hyperscaler",
+     "A very large cloud company, such as Amazon, Google, Meta or Microsoft.",
+     "超大规模云厂商"
+    ],
+    "neocloud": [
+     "neocloud",
+     "A newer cloud company that rents out computing power for AI.",
+     "新兴 AI 云服务商"
+    ],
+    "colocation": [
+     "colocation provider",
+     "A company that builds data centers and rents space and power in them to other firms.",
+     "托管数据中心运营商"
+    ]
+   },
+   "questions": [
+    {
+     "id": "q1",
+     "label": "Question 1",
+     "main": "T06",
+     "prompt": "Exhibit 96 has two groups of columns, Jul-26 and Aug-26. What do they show?",
+     "options": [
+      "The same three measures in the July and the August datasets, one month apart.",
+      "The August 2026 dataset compared with the August 2025 one, a year earlier.",
+      "The capacity added during July, and the capacity added during August."
+     ],
+     "answer": 0,
+     "traps": [
+      null,
+      "T04",
+      "T06"
+     ],
+     "evidence": [
+      "ex96:key",
+      "S1"
+     ],
+     "feedback": [
+      "Right. The title says MoM, month on month, and each group repeats the same three columns for one month's dataset. The change is what you work out between them.",
+      "Both groups are 2026: Jul-26 and Aug-26. MoM in the title means month on month; a year-on-year comparison would need Aug-25.",
+      "These are amounts in each month's dataset, not what was added that month. The change is the gap between the groups: colocation went from 64 GW to 81 GW."
+     ]
+    },
+    {
+     "id": "q2",
+     "label": "Question 2",
+     "main": "T03",
+     "prompt": "From Jul-26 to Aug-26, the completion rate for Hyperscaler (Self) fell from 83% to 79%. What happened to its credible capacity?",
+     "options": [
+      "It fell too: a lower rate means less credible capacity.",
+      "It rose from 53 GW to 73 GW, as the dataset grew faster (64 to 93 GW).",
+      "It stayed at 53 GW; only the share that is credible changed."
+     ],
+     "answer": 1,
+     "traps": [
+      "T03",
+      null,
+      "T03"
+     ],
+     "evidence": [
+      "ex96:hyperscaler-self",
+      "S5"
+     ],
+     "feedback": [
+      "A rate is a share, not an amount. Read across the row: credible capacity went from 53 GW to 73 GW. The rate fell because the dataset grew faster.",
+      "Right. Both amounts rose. 73 ÷ 93 is about 79%, below 53 ÷ 64, about 83%, because the dataset grew by 45% and the credible part by 38%.",
+      "Read the Credible GW column in both months: 53, then 73. When a rate moves, check the two amounts behind it."
+     ]
+    },
+    {
+     "id": "q3",
+     "label": "Question 3",
+     "main": "T02",
+     "prompt": "Neoclouds' completion rate went from 35% to 30%. Which description is right?",
+     "options": [
+      "It fell by 5%: the rate is now 5% lower than before.",
+      "It fell by 14 percentage points, since 5 is 14% of 35.",
+      "It fell by 5 percentage points, about 14% of where it started."
+     ],
+     "answer": 2,
+     "traps": [
+      "T02",
+      "T02",
+      null
+     ],
+     "evidence": [
+      "ex96:neoclouds",
+      "S6"
+     ],
+     "feedback": [
+      "Subtracting one rate from another gives percentage points: 35 − 30 = 5 points. A 5% fall would take 35% only to about 33%.",
+      "14 is the relative change: 5 ÷ 35 ≈ 14%. In points, the gap between the two rates is 5.",
+      "Right. 35% − 30% = 5 percentage points; measured against where it started, 5 ÷ 35 is about 14%."
+     ]
+    }
+   ],
+   "phrases": [
+    {
+     "key": "fromto",
+     "phrase": "from … to …",
+     "mean": "Gives a starting value and an ending value, often for two dates.",
+     "zh": "从……到……",
+     "from": "S2: “from 411 GW in July to 488 GW in August”",
+     "use": "Sales rose from $2 million in 2024 to $3 million in 2025.",
+     "watch": "Put the earlier value after “from”, and say which date each value belongs to."
+    },
+    {
+     "key": "points",
+     "phrase": "percentage points",
+     "mean": "The gap between two percentages, found by taking one from the other.",
+     "zh": "百分点",
+     "from": "S6: “a fall of 5 percentage points”",
+     "use": "Unemployment rose from 4% to 5%, up one percentage point.",
+     "watch": "From 4% to 5% is one percentage point, but a 25% rise in relative terms."
+    },
+    {
+     "key": "growfaster",
+     "phrase": "grow faster than",
+     "mean": "Rise by a larger share than something else over the same time.",
+     "zh": "比……增长更快",
+     "from": "S5: “the amounts in the dataset grow faster than the credible ones”",
+     "use": "When costs grow faster than sales, profit margins get thinner.",
+     "watch": "Compare growth rates, not amounts: 64 to 93 is +45%, 53 to 73 is +38%."
+    },
+    {
+     "key": "bulk",
+     "phrase": "the bulk of",
+     "mean": "Most of something.",
+     "zh": "……的大部分",
+     "from": "S3: “make up the bulk of the dataset”",
+     "use": "The bulk of the company's sales comes from Europe.",
+     "watch": "“The bulk of” is vague. Give the numbers too: 413 of 488 GW."
+    },
+    {
+     "key": "mom",
+     "phrase": "month on month",
+     "mean": "Compared with the month before.",
+     "zh": "环比（和上个月相比）",
+     "from": "S1: “compares them month on month”",
+     "use": "Prices rose 0.3% month on month and 3% year on year.",
+     "watch": "Do not mix it up with year on year, which compares with the same month a year earlier."
+    },
+    {
+     "key": "edgeup",
+     "phrase": "edge up",
+     "mean": "Rise by a small amount.",
+     "zh": "小幅上升",
+     "from": "S7: “the overall rate could still edge up”",
+     "use": "The jobless rate edged up to 4.2% in May.",
+     "watch": "Use it for small moves, and give the size: for a rate, in points (33% to 35%, 2 points)."
+    }
+   ],
+   "cloze": {
+    "title": "Practice: the same phrases in new sentences",
+    "items": [
+     {
+      "before": "Exports rose from $10 billion in 2024",
+      "after": "$12 billion in 2025.",
+      "answer": "to",
+      "why": "“From … to …” gives the start and the end value.",
+      "options": [
+       "to",
+       "points",
+       "faster",
+       "bulk",
+       "month",
+       "edge"
+      ]
+     },
+     {
+      "before": "The jobless rate went from 4% to 6%, a rise of two percentage",
+      "after": ".",
+      "answer": "points",
+      "why": "Two rates subtracted: 6 − 4 = 2 percentage points, although that is a 50% rise in relative terms.",
+      "options": [
+       "to",
+       "points",
+       "faster",
+       "bulk",
+       "month",
+       "edge"
+      ]
+     },
+     {
+      "before": "When costs grow",
+      "after": "than sales, profit margins get thinner.",
+      "answer": "faster",
+      "why": "“Grow faster than” compares two growth rates.",
+      "options": [
+       "to",
+       "points",
+       "faster",
+       "bulk",
+       "month",
+       "edge"
+      ]
+     },
+     {
+      "before": "The",
+      "after": "of the company's sales comes from China.",
+      "answer": "bulk",
+      "why": "“The bulk of” means most of.",
+      "options": [
+       "to",
+       "points",
+       "faster",
+       "bulk",
+       "month",
+       "edge"
+      ]
+     },
+     {
+      "before": "Retail sales rose 0.4% month on",
+      "after": ", after a fall in May.",
+      "answer": "month",
+      "why": "“Month on month” compares with the month before.",
+      "options": [
+       "to",
+       "points",
+       "faster",
+       "bulk",
+       "month",
+       "edge"
+      ]
+     },
+     {
+      "before": "The savings rate may",
+      "after": "up to 5% next quarter.",
+      "answer": "edge",
+      "why": "“Edge up” means rise by a small amount.",
+      "options": [
+       "to",
+       "points",
+       "faster",
+       "bulk",
+       "month",
+       "edge"
+      ]
+     }
+    ]
+   },
+   "sentence": {
+    "intro": "S7 puts two groups, their share of the growth and the effect on the overall rate into one sentence.",
+    "chunks": [
+     {
+      "t": "Hyperscalers and colocation providers,",
+      "l": "who",
+      "n": true
+     },
+     {
+      "t": "the two types with the highest rates,",
+      "l": "what they have in common",
+      "n": true
+     },
+     {
+      "t": "added more than half of the new capacity,",
+      "l": "their share of the growth",
+      "n": true
+     },
+     {
+      "t": "so the overall rate could still edge up from 33% to 35%.",
+      "l": "the effect on the overall rate"
+     }
+    ],
+    "notes": [
+     "“The two types with the highest rates” describes them; it sits between commas.",
+     "“More than half of the new capacity” is a share of the growth, not of the whole dataset.",
+     "“Could still edge up” says the overall rate rose a little even though each type's own rate fell or stayed the same."
+    ],
+    "zh": "这句是说：超大规模云厂商和托管运营商这两类完成率最高，新增容量里一半以上来自它们，所以整体完成率仍能从 33% 小幅升到 35%。"
+   },
+   "build": {
+    "prompt": "Say this in English: 超大规模云厂商的完成率下降了，但可信容量从 53 GW 增加到 73 GW。",
+    "pieces": [
+     "The rate",
+     "for hyperscalers fell,",
+     "but their credible capacity",
+     "rose",
+     "from 53 GW",
+     "to 73 GW."
+    ],
+    "order": [
+     4,
+     2,
+     0,
+     5,
+     3,
+     1
+    ],
+    "accept": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    ],
+    "right": "Yes. The rate comes first; “but” then turns to the amount, with “from … to …” for the two months.",
+    "wrong": "Not yet. Start with the rate (“The rate for hyperscalers fell,”), then “but”, and end with the amount from July to August."
+   },
+   "say": {
+    "lead": "An interviewer shows you Exhibit 96 and asks: “Walk me through this table.” Answer in three sentences. Use at least two of today's phrases.",
+    "frames": [
+     "Exhibit 96 shows…",
+     "This suggests…",
+     "But…"
+    ],
+    "answer": [
+     "Exhibit 96 shows that from July to August, capacity in the dataset rose for every type of developer, while completion rates fell or stayed the same; for neoclouds the rate fell by 5 percentage points.",
+     "This suggests that in most types the dataset grew faster than its credible part, yet the overall rate could still edge up from 33% to 35%, because hyperscalers and colocation providers, the types with the highest rates, added more than half of the new capacity.",
+     "But credible capacity is the bank's estimate, and a rate can also move when the bank re-scores tenants, developers or states, not only when new projects arrive."
+    ],
+    "checks": [
+     "I gave the change in amounts (GW) and in rates (percentage points) separately.",
+     "I said the overall rate can rise while each type's own rate falls.",
+     "I said which number is the bank's estimate."
+    ],
+    "zh": "参考说法：图表 96 显示，从 7 月到 8 月，各类开发商在数据库里的容量都增加了，完成率却下降或持平，新兴 AI 云下降了 5 个百分点。这说明多数类型里数据库容量比可信部分增长得快；但整体完成率仍从 33% 小幅升到 35%，因为完成率最高的超大规模云厂商和托管运营商贡献了一半以上的新增容量。不过可信容量是投行的估计，投行重新给租户、开发商或州打分时，完成率也会变，不只是因为有新项目。"
+   },
+   "background": {
+    "title": "Optional · background: why a rate can fall while the amount rises",
+    "paras": [
+     "A rate is one number divided by another. If both rise, the rate still falls when the number underneath grows faster than the number on top.",
+     "An overall rate also depends on the mix. When the groups with high rates grow fastest, the overall rate can rise even if every group's own rate falls. Statisticians call this a mix effect."
+    ]
+   },
+   "source": {
+    "institution": "Bernstein",
+    "title": "US Industrials & Tech: The Data Center Project Pipeline - Capacity, Construction, Credibility & Cancellations (Aug '26)",
+    "published": "2026-09-08",
+    "tier": "R0d",
+    "approval": {
+     "status": "approved",
+     "by": "user (zhouyang)",
+     "date": "2026-10-25",
+     "decision": "D-023: approved for public use by the user on 2026-10-25; exhibits within the user's authorization (D-022)"
+    },
+    "report_text": "reports/20260908-bernstein-dc-pipeline-18f40faa.txt",
+    "checked_against": [
+     "p1: 35% or 170 GW of the project pipeline seen as likely to be built, based on construction stage, tenant, developer and regulation",
+     "p8: the probability scores were updated since June for tenant credit quality, developer and project execution, and state legislation",
+     "p45: every Exhibit 92 value, heading, total row, note and source line, checked on the page image (pdftoppm 90 dpi) and the text layer; the credible column is headed MW but its values are GW (170 GW on p1)",
+     "p46: every Exhibit 96 value, heading, note and source line, checked on the page image (pdftoppm 90 dpi) and the text layer; the first heading reads Company Scores although the rows are developer types",
+     "our arithmetic: Exhibit 96 rows add up to 410 GW (July) and 488 GW (August) in the dataset, 136 GW and 170 GW credible; hyperscalers and colocation added 46 of the 78 GW; with July's mix, August's rates would give about 32%"
+    ]
+   },
+   "traps": [
+    "T03",
+    "T02",
+    "T06"
+   ]
+  }
+ ]
+}

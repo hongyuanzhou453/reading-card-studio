@@ -17,7 +17,7 @@
 # 新图：先录 spec（放私有仓库 content/private/exhibits/specs/），再出草稿
 node scripts/exhibits/draft_exhibit.cjs content/private/exhibits/specs/<spec>.json --md tmp/<draft>.md [--json tmp/<draft>.json]
 # 已写好的课：重新核一遍
-node scripts/exhibits/draft_exhibit.cjs --lesson content/private/shelf/exhibits_tech.json [--id x01-bern-dc-pipeline | --id x02-bern-dc-mom]
+node scripts/exhibits/draft_exhibit.cjs --lesson content/shelf/tech_exhibits.json [--id x01-bern-dc-pipeline | --id x02-bern-dc-mom]
 # 测试
 node scripts/exhibits/test_draft_exhibit.cjs
 ```
