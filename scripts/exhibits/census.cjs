@@ -34,7 +34,7 @@ const MIN_FREE = 3e9;
 const TYPES = ['bar', 'bar-line', 'line', 'stacked-bar', 'area', 'table', 'waterfall', 'pie', 'scatter', 'map', 'multi', 'text', 'other'];
 const SUPPORTED = new Set(['bar', 'bar-line', 'table', 'waterfall']);
 const TIME_TYPES = new Set(['bar', 'bar-line', 'line', 'stacked-bar', 'area']);
-const SKIPS = ['not_an_exhibit', 'wrong_page', 'duplicate', 'unsupported_type', 'no_labels', 'too_big', 'too_small', 'negative_bars', 'table_shape', 'values_not_in_text', 'printed_inconsistent', 'unreadable', 'blocked'];
+const SKIPS = ['not_an_exhibit', 'wrong_page', 'duplicate', 'unsupported_type', 'no_labels', 'too_big', 'too_small', 'grouped_axis', 'negative_bars', 'table_shape', 'values_not_in_text', 'printed_inconsistent', 'unreadable', 'blocked'];
 const NOTE_NEEDED = new Set(['wrong_page', 'table_shape', 'values_not_in_text', 'printed_inconsistent', 'unreadable', 'blocked']);
 const LIGHT = new Set(['not_an_exhibit', 'wrong_page', 'duplicate']);
 // Same limits as check_shelf.cjs (bar-line: 2–12 categories, 1–2 bar series, at most 1 line; table: 2–12 rows,
@@ -332,6 +332,7 @@ function checkFill(x, E) {
     if (x.skip_reason === 'too_small' && lim !== 'small') E.push('too_small：counts 没有低于下限');
     if (x.skip_reason === 'negative_bars' && !['bar', 'bar-line'].includes(x.type)) E.push('negative_bars：只用于 bar 或 bar-line');
     if (x.skip_reason === 'table_shape' && x.type !== 'table') E.push('table_shape：只用于 table');
+    if (x.skip_reason === 'grouped_axis' && !TIME_TYPES.has(x.type)) E.push('grouped_axis：只用于 bar / bar-line / line / stacked-bar / area（两层横轴）');
     if (fits && ['unsupported_type', 'no_labels', 'too_big', 'too_small'].includes(x.skip_reason)) E.push('这张图符合录数条件（支持的类型、数字全印、数量在范围内）：应当录数（decision 写 spec）');
     if (NOTE_NEEDED.has(x.skip_reason) && !String(x.note_zh || '').trim()) E.push(`fill.note_zh：用中文简单说明原因（${x.skip_reason}）`);
   } else if (x.decision === 'spec') {
