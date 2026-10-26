@@ -14,6 +14,8 @@
 //   node scripts/exhibits/census.cjs report                     write summary.md from the checked items
 //   node scripts/exhibits/census.cjs queue [--force]            (Claude) build queue.jsonl from content/private/reports
 //   node scripts/exhibits/census.cjs audit [--n 30] [--seed 1]  (Claude) compare with known specs; draw a sample to look at
+//   node scripts/exhibits/census.cjs reopen <id…> --reason <text>   (Claude) send checked items back to the queue to be filled again
+// notice.txt in the output dir (Claude) is printed by next and status: how the task card tells a running worker it changed.
 // Env: G018_LIB_ROOT = report library root (default /Volumes/NAMEZY/外资研报); G018_OUT = output dir (tests only).
 // Node built-ins only (node:sqlite opens the catalog read-only); page images need pdftoppm (poppler).
 const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto');
@@ -218,6 +220,7 @@ function buildQueue(o) {
 /* ---------- state ---------- */
 function loadQueue() { if (!fs.existsSync(QUEUE)) die('还没有队列（queue.jsonl）：请 Claude 先运行 queue'); return fs.readFileSync(QUEUE, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); }
 function loadProgress() { return fs.existsSync(PROGRESS) ? rd(PROGRESS) : {batches: 0, open: null, started_at: null}; }
+function notice() { const f = at('notice.txt'); if (fs.existsSync(f)) { const t = fs.readFileSync(f, 'utf8').trim(); if (t) console.log('⚑ ' + t); } }
 const itemFile = id => path.join(ITEMS, id + '.json'), batchFile = id => path.join(BATCHES, id + '.json');
 const isDone = it => !!(it && it.check && it.check.status === 'pass' && it.check.fill_sha === shaOf(it.fill));
 function loadItems() {
@@ -279,12 +282,13 @@ function next(o) {
   wr(batchFile(id), {id, created_at: iso(), pages: [...byPage.keys()].map(b => rel(b) + '.jpg'), items: pick.map(q => q.item), passed_at: null, checks: 0});
   Object.assign(prog, {batches: (prog.batches || 0) + 1, open: id, started_at: prog.started_at || iso(), updated_at: iso()});
   wr(PROGRESS, prog);
+  notice();
   console.log(`G-018 ${id} · ${byPage.size} 页、${pick.length} 项。逐页：打开页面图（.jpg）看图，读同名 .txt（该页文字层），把这一页下列出的每个条目的 fill 填好；全部填完运行 node scripts/exhibits/census.cjs check`);
   let k = 0;
   for (const [base, pg] of byPage) {
     const q0 = pg.items[0];
     console.log(`${++k}) ${rel(base)}.jpg ｜ ${rel(base)}.txt · ${q0.broker} ${q0.date} · 第 ${q0.page} 页${pg.ok ? '' : ' · 没有页面图，已自动标为 blocked'}`);
-    for (const q of pg.items) console.log(`   - ${rel(itemFile(q.item))} · ${q.printed} · ${q.caption.slice(0, 90)}`);
+    for (const q of pg.items) { const r = (items.get(q.item) || {}).reopened; console.log(`   - ${rel(itemFile(q.item))} · ${q.printed} · ${q.caption.slice(0, 90)}${r ? `（重开：${r.reason}；原来的填写在 reopened.previous_fill，按任务卡现行规则重新看图填写）` : ''}`); }
   }
   warn.forEach(w => console.log('⚠ ' + w));
   writeProgressMd();
@@ -481,7 +485,7 @@ function check(o) {
   }
   if (b) {
     // Five or more fills written within one second look like a script filling items without looking (sticky once seen).
-    const t = res.filter(r => !(r.skip === 'blocked' && r.type === 'other')).map(r => r.filled_ms).filter(Number.isFinite).sort((p, q) => p - q);
+    const t = res.filter(r => r.decision != null && !(r.skip === 'blocked' && r.type === 'other')).map(r => r.filled_ms).filter(Number.isFinite).sort((p, q) => p - q);   // untouched stubs were all written by next at once
     const burst = t.some((v, i) => i + 4 < t.length && t[i + 4] - v < 1000);
     Object.assign(b, {checks: (b.checks || 0) + 1, last_check: iso(), failing: fails.length, bulk_write: !!(b.bulk_write || burst)});
     if (!fails.length) {
@@ -526,6 +530,7 @@ function writeProgressMd() { try { fs.writeFileSync(at('progress.md'), progressT
 function status() {
   const S = snapshot(), t = progressText(S);
   fs.writeFileSync(at('progress.md'), t);
+  notice();
   console.log(t.split('\n').filter(l => l && !l.startsWith('#')).join('\n'));
   const open = S.prog.open && S.batches.find(b => b.id === S.prog.open);
   console.log(open && !open.passed_at ? `下一步：node scripts/exhibits/census.cjs check（${open.id} 还没通过）` : S.done.length === S.queue.length ? '下一步：node scripts/exhibits/census.cjs report' : '下一步：node scripts/exhibits/census.cjs next');
@@ -588,9 +593,27 @@ function audit(o) {
   console.log(`\n## 过程\n- 批次 ${S.batches.length}；批量写入告警 ${S.batches.filter(b => b.bulk_write).length} 批；九成以上条目填得一模一样的批 ${uniform.length} 个${uniform.length ? `（${uniform.slice(0, 10).map(b => b.id).join('、')}）` : ''}`);
 }
 
+function reopen(o) {
+  const ids = process.argv.slice(3).filter(a => !a.startsWith('--') && a !== o.reason), reason = typeof o.reason === 'string' ? o.reason : '';
+  if (!ids.length || !reason) die('用法：census.cjs reopen <id…> --reason <原因>');
+  const prog = loadProgress(), open = prog.open && fs.existsSync(batchFile(prog.open)) ? rd(batchFile(prog.open)) : null;
+  for (const id of ids) {
+    const f = itemFile(id);
+    if (!fs.existsSync(f)) { console.log(`✗ ${id}：没有条目文件`); continue; }
+    if (open && !open.passed_at && open.items.includes(id)) { console.log(`✗ ${id}：在未通过的批次 ${open.id} 里，不能重开`); continue; }
+    const it = rd(f);
+    if (!isDone(it)) { console.log(`✗ ${id}：还没完成，不用重开`); continue; }
+    it.reopened = {at: iso(), by: 'Claude', reason, previous_fill: it.fill, previous_check: {status: it.check.status, at: it.check.at, batch: it.batch}};
+    it.fill = stub({}, '').fill;
+    it.check = null;
+    wr(f, it);
+    console.log(`✓ ${id}：已重开（${reason}）`);
+  }
+  writeProgressMd();
+}
 function main() {
   const [cmd, ...rest] = process.argv.slice(2), o = args(rest);
-  const run = {queue: buildQueue, next, check, status, report, audit}[cmd];
+  const run = {queue: buildQueue, next, check, status, report, audit, reopen}[cmd];
   if (run) return run(o);
   console.log(fs.readFileSync(__filename, 'utf8').split('\n').filter(l => l.startsWith('//   node')).map(l => l.slice(5)).join('\n'));
   process.exitCode = cmd ? 2 : 0;
