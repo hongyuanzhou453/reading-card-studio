@@ -102,3 +102,21 @@ node scripts/exhibits/test_draft_exhibit.cjs
   - 3–12 步，第一步必须是总数；后面每个总数都要等于各步相加，误差不超过所用标签的四舍五入（图表 2：各步加起来 169，印出 170，在范围内，工具记 X-09）。
   - 没印注释就不写 `note`，工具会提醒在框架 note 段说明各步扣掉了什么。步骤名里有 operating、cancelled、closed 等的算记录，有 haircut、adjustment、weight 等的算投行判断（X-01、X-03 草稿据此分开写）。
   - 示例：`content/private/exhibits/specs/20260908-bernstein-dc-pipeline_ex2.json`（图表 2）。
+
+## census.cjs · 读图素材普查（G-018）
+
+把 `content/private/reports/` 里已抽出全文的研报中每一张带编号的图表（Exhibit / Figure / Fig. / Table / Chart）排成队列，逐页看图分类；组件能画、数字全印、大小在范围内的照抄录数（格式同上面的 spec，去掉 id、number、page、type）。任务卡：[G-018](../../docs/library/gemini/G-018_读图素材普查与录数_长线.md)。
+
+```bash
+node scripts/exhibits/census.cjs status              # 进度与下一步
+node scripts/exhibits/census.cjs next [--pages 6]    # 开一批：页面图与该页文字（tmp/gemini/G-018/pages/）、条目文件
+node scripts/exhibits/census.cjs check [--item <id>] # 核对本批或一个条目
+node scripts/exhibits/census.cjs report              # 汇总 summary.md（类型分布、候选、一课两图）
+node scripts/exhibits/census.cjs queue [--force]     # 建队列（Claude）
+node scripts/exhibits/census.cjs audit [--n 30]      # 验收：与已有课的录数对照、抽样清单（Claude）
+```
+
+- 产出都在私有仓库 `content/private/exhibits/census_g018/`：`queue.jsonl`（按档排序：已有课的研报 → D-014 优先机构 2026 年 → 其他 2026 年 → 2025 年）、`items/<id>.json`（每张图一个，填写区是 `fill`）、`batches/`、`selfcheck/`、`progress.md`、`summary.md`。
+- `check` 核对：字段取值与跳过理由是否自洽（支持的类型、数字全印、数量在范围内的必须录数）；录数的每个数都在该页文字层里（只印在图上的最多 2 个，记 `image_only_values`）；标签在该页（标题、注释、来源按词序）；数字过 `draft_exhibit.cjs` 的比例、平均、合计、走数核对；结构过 `check_shelf.cjs` 的读图规则（长度上限、重复类别名只记标记）。还会提示落在图题到来源行之外的数，记录写入时间（5 个以上条目 1 秒内写入记为批量写入）。
+- 候选 = 核实（数都在文字层）+ 印了来源 + 计分题型 ≥ 2。写课前注意 `summary.md` 第 7 节的标记，例如 `number_format`：图号是 Figure / Table / Chart 的，课程检查器暂只认 “Exhibit N”，写课时要先放开。
+- 研报库根目录默认 `/Volumes/NAMEZY/外资研报`；迁到新盘后用 `G018_LIB_ROOT=<新路径>` 运行。测试用 `G018_OUT=<临时目录>`，不碰正式产出。

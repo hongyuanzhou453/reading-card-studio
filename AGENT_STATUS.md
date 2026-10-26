@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-10-25 10:58（Asia/Seoul）
+更新时间：2026-10-26 11:24（Asia/Seoul）
 
-当前轮次：R024（三组事件导读已并入，现有 39 节；G-016 验收不通过，筛题改由 Codex E-067、E-068；并行会话完成读图 C-014c 瀑布图，示例课 x03 待批）
+当前轮次：R025（10-26：派 Gemini 长线 G-018 读图素材普查与录数；E-067、E-068、G-015 已交回，待 Claude 验收）
 
-本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R024 协调
+本轮维护者：Claude 会话（配置 claude-opus-5-5，实际服务模型未核实），R025 协调
 
-当前状态：第一批目标 60 节，现有 39 节（公开 13）。BL-01、BL-02 质检问题已改，待你批准；BL-03（瑞银 · 美光）、三组误读点课、三组事件导读已并入，待 Gemini 质检（G-015、G-017）；读图课 x03（瀑布图）待你批准。试学页分发方式后续再定。研报库目录 v1.1 已完成；Gemini 的全库筛题 G-016 验收不通过（[验收记录](./docs/library/gemini/G-016_验收记录_2026-10-25.md)），只留用清单与全文，筛题改由 Codex。迁库等硬盘（下周）。
+当前状态：第一批目标 60 节，现有 39 节（公开 13）。BL-01、BL-02 质检问题已改，待你批准；BL-03（瑞银 · 美光）、三组误读点课、三组事件导读已并入，待 Gemini 质检（G-015、G-017）；读图课 x03（瀑布图）待你批准。试学页分发方式后续再定。研报库目录 v1.1 已完成；Gemini 的全库筛题 G-016 验收不通过（[验收记录](./docs/library/gemini/G-016_验收记录_2026-10-25.md)），只留用清单与全文，筛题改由 Codex；Gemini 改做长线 G-018（读图素材普查与录数，脚本逐项核对）。迁库等硬盘（本周）。
 
-状态文件写入者：Claude R024
+状态文件写入者：Claude R025
 
 当前分支：`codex/r011-shelf-landing`（未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
 
@@ -34,8 +34,8 @@
 | [试学包](./docs/pilot/试学包_v0.1.md) · [R023 盘点与派工](./docs/reviews/R023_进度盘点与派工_2026-10-22.md) | 邀请、回执、访谈；上一轮全记录 |
 | [第一批 60 节计划](./docs/series/第一批60节_生产计划.md) · [题材库](./docs/series/投行变脸/题材库.md) | 节奏、分工、选题与验收结论 |
 | [研报库架构方案](./docs/library/研报库架构方案_2026-10-22.md) · [诊断与正文层方案](./docs/library/研报库诊断与正文层方案_2026-10-22.md) | 迁库、目录、正文层 L-08 至 L-12 |
-| [读图出题规则 v1.2](./docs/specs/读图出题规则_v1_2026-10-24.md) · [读图组件](./docs/specs/读图组件_C-014_2026-10-24.md) | 研报图表、表格与瀑布图怎么选、录数、出题（题型库 X-01–X-11、找图 F-01–F-09）；录数后跑 `scripts/exhibits/draft_exhibit.cjs` |
-| [Gemini prompt](./docs/library/gemini/) | G-002–G-017 |
+| [读图出题规则 v1.2](./docs/specs/读图出题规则_v1_2026-10-24.md) · [读图组件](./docs/specs/读图组件_C-014_2026-10-24.md) | 研报图表、表格与瀑布图怎么选、录数、出题（题型库 X-01–X-11、找图 F-01–F-09）；录数后跑 `scripts/exhibits/draft_exhibit.cjs`；全库普查 `census.cjs`（G-018） |
+| [Gemini prompt](./docs/library/gemini/) | G-002–G-018 |
 
 研报源库：`/Volumes/NAMEZY/外资研报/`，默认只读；进入时先读该库 `AGENTS.md` 和 `HANDOFF.md` 顶部的风险提示。
 
@@ -49,13 +49,14 @@
 | 试学分发 | 试学页（deliverables/pilot/）怎么交到同学手里 | 你 | 等你决定 | Claude 把试学页传到外部托管的操作被会话安全检查拦下，未做；由你选择分发方式 |
 | BL-01 | 投行变脸第 1 期：两节课＋6 张卡片（内部样片） | Claude | REVIEW | G-011 问题已改，等你批准，封面三选一 |
 | G-016 | Gemini 长线筛题（26 个对象） | Gemini | 验收不通过 | 候选等级判错、后半程模板化；只留用清单与全文（见验收记录） |
-| G-015 / G-017 | Gemini 质检：BL-03 与三组误读点课（G-015，8 节）；三组事件导读（G-017，6 节） | Gemini（用户转交） | READY | docs/library/gemini/ 下两份 prompt，可以开两个会话同时跑 |
+| G-015 / G-017 | Gemini 质检：BL-03 与三组误读点课（G-015，8 节；10-24 22:20 已交回 9 条，tmp/gemini/G-015/）；三组事件导读（G-017，6 节） | Gemini（用户转交） | G-015 REVIEW · G-017 READY | Claude 验收 G-015；G-017 可另开会话跑 |
+| G-018 | **长线**：读图素材普查与录数。已抽全文的 1,018 份研报、15,501 张带编号的图表按档排队（已有课的研报 → D-014 优先机构 2026 年 → 其他）：逐页看图分类；组件能画、数字全印、大小在范围内的照抄录数。`census.cjs` 逐项核对：每个数在该页文字层、标签在该页、比例与合计算得通，并算出可出题型；说“继续 G-018”续跑 | Gemini（用户转交） | READY | 卡 docs/library/gemini/G-018_读图素材普查与录数_长线.md；产出 content/private/exhibits/census_g018/；Claude 分档验收（对照已有课的录数、抽 30 张看图） |
 | E-009 | 3–5 位目标学生试学 | 你 | READY | 按试学包发邀请；分发方式见上一行 |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色（回执卡已转给 E-046） | Claude | 待做 | docs/specs/前端视觉_C-012_2026-10-22.md |
 | C-014 / C-014b / C-014c | 读图组件：柱线图（C-014）、印出的表格（C-014b）、瀑布图（C-014c：同一报告图表 2，582 GW 一步步扣到 170 GW）（[规范](./docs/specs/读图组件_C-014_2026-10-24.md)、记录 [C-014](./docs/reviews/C-014_读图记录_2026-10-24.md) · [C-014b](./docs/reviews/C-014b_表格组件记录_2026-10-24.md) · [C-014c](./docs/reviews/C-014c_瀑布图记录_2026-10-25.md)）；x01、x02 已公开（D-023），x03 在内部页 | Claude（并行会话） | REVIEW | x03 等你批准（D-014）；部署与发布另行确认 |
 | C-007 | 两篇导读 m04、c02（R0d，私有） | Claude | REVIEW | 等你批准（D-014） |
 | E-064 / E-065 / E-066 | 事件导读（你 10-24 交 Claude 选组，三组都做）：德银 · 美国 8 月 CPI（与官方课 m07-cpi 成对）、花旗 · 杰克逊霍尔（沃什讲话）、大摩 · Salesforce 二季度；各一节导读＋一节原文精读；Codex 起草，Claude 审改，10-25 已并入 | Codex CLI → Claude | REVIEW | G-017 质检 → 你批准 |
-| E-067 / E-068 | 第 4 期起逐页筛题（借用 G-016 的清单与全文）：特斯拉、阿里巴巴（E-067）；英伟达全因素、腾讯全因素（E-068） | Codex CLI | IN_PROGRESS（10-25 10:10 起） | Claude 验收 → 题材库 |
+| E-067 / E-068 | 第 4 期起逐页筛题（借用 G-016 的清单与全文）：特斯拉、阿里巴巴（E-067）；英伟达全因素、腾讯全因素（E-068）。自报：特斯拉 L3 1 条、阿里 L3 2 条；英伟达不成立、腾讯 L3 1 条 | Codex CLI | REVIEW（10-25 10:36、10:44 交回） | Claude 验收 → 题材库 |
 
 已完成项（E-010、E-012–E-057、E-062–E-063（第 4 期备料，储备）、E-064–E-066（事件导读）、C-005、C-008–C-010、C-013、G-002–G-012、G-014 等）见 [logs/rounds.md](./logs/rounds.md)；迁库工具 `scripts/library/migrate/`，入库诊断 [E-049](./docs/library/E-049_入库流程诊断/README.md)。条款工作按 D-019 暂停。
 
@@ -65,8 +66,7 @@
 |---|---|---|---|
 | Claude | BL-01、BL-02、BL-03 课程与卡片；误读点课并入 | guides_companies.json（bl01–bl03 及误读点导读并入）、close_reading/ 下 p-bl0x 与并入的 p-r0d-*、shelf/drafts/ 与 close_reading/drafts/（并入后移入 merged/）、series/投行变脸/BL-0x/ | 你批准后释放 |
 | Claude | C-012 下一批 | scripts/templates/（回执部分除外）、scripts/build_pilot.cjs | 下一批完成后释放 |
-| Codex CLI | E-067 / E-068 | content/private/series/投行变脸/screen-e067/、screen-e068/（新）；content/private/reports/（只新增）；各自 tmp 目录 | Claude 验收后 |
-| Gemini | G-015 / G-017 | tmp/gemini/G-015/、tmp/gemini/G-017/ | 交回后 Claude 验收 |
+| Gemini | G-017；G-018 | tmp/gemini/G-017/；content/private/exhibits/census_g018/ 下 items/、batches/、selfcheck/、progress.*、summary.md，tmp/gemini/G-018/ | 交回后 Claude 验收 |
 
 ## 等你决定
 
@@ -74,6 +74,6 @@
 
 ## 下一步
 
-1. 你：把 G-015、G-017 交给 Gemini（质检，规则明确的活）；回复上面 1–9。
-2. Claude：验收 E-067、E-068；C-012 下一批。
-3. Codex：E-067、E-068 在跑。
+1. 你：把 G-018 交给 Gemini（长线；G-017 可另开会话）；回复上面 1–9。
+2. Claude：验收 G-015、E-067、E-068；G-018 分档验收；C-012 下一批。
+3. Codex：暂无在跑任务。
