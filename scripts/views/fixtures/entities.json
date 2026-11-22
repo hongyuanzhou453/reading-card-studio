@@ -1,0 +1,24 @@
+{
+  "schema": "entities/v1",
+  "entities": [
+    {
+      "id": "ALPHA",
+      "type": "company",
+      "peers": ["BETA"],
+      "factor_files": [
+        "scripts/views/fixtures/factors_human_read.json",
+        "scripts/views/fixtures/factors_e054.json",
+        "scripts/views/fixtures/factors_screen.json",
+        "scripts/views/fixtures/factors_flip.json"
+      ]
+    },
+    {
+      "id": "BETA",
+      "type": "company",
+      "peers": ["ALPHA"],
+      "factor_files": [
+        "scripts/views/fixtures/factors_peer.json"
+      ]
+    }
+  ]
+}

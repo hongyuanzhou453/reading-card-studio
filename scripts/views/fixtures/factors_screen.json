@@ -1,0 +1,18 @@
+{
+  "schema": "factor-screen/v1",
+  "company": "Alpha Corp",
+  "factors": [
+    {
+      "id": "fs-1",
+      "report_id": "r020",
+      "date": "2026-08-08",
+      "broker": "BankC",
+      "factor": "扩产节奏",
+      "scope": "海外工厂产能投放",
+      "polarity": "tailwind",
+      "attribution": "base_case",
+      "page": 1,
+      "anchor": "synthetic factor screen anchor"
+    }
+  ]
+}

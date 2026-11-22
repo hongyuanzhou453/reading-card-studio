@@ -1,0 +1,30 @@
+{
+  "schema": "e054-factors/v1",
+  "company": "Alpha Corp",
+  "factors": [
+    {
+      "id": "e054-1",
+      "report_id": "r010",
+      "date": "2026-08-03",
+      "broker": "BankB",
+      "factor": "合约定价",
+      "scope": "季度毛利弹性",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "page": 4,
+      "anchor": "synthetic e054 anchor"
+    },
+    {
+      "id": "e054-unmapped",
+      "report_id": "r011",
+      "date": "2026-08-03",
+      "broker": "BankB",
+      "factor": "混合议题",
+      "scope": "复合范围",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "page": 2,
+      "anchor": "unmapped bank factor"
+    }
+  ]
+}

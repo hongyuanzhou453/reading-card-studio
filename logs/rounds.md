@@ -463,3 +463,34 @@
 未提交：同 R026，本会话的文件工具不能安全运行 git 写操作，R026 与本轮文件都未提交；下一位能运行 git 的会话按两轮清单提交（主仓库：scripts/views/、docs/library/gemini/G-019_*、docs/library/zhipu/、docs/decisions/D-024-*、docs/decisions/README.md、docs/reviews/C-015_*、docs/specs/view_v1.md、docs/README.md、AGENTS.md、ZHIPU.md、AGENT_STATUS.md、logs/rounds.md；私有仓库 content/private/views/）。
 
 下一步：你在启动 Gemini 的终端设 GEMINI_API_KEY（建议计费项目），把 G-019 交给 Gemini；或说“G-019 用 CLI／用千问”。Claude：G-019 试点验收、定阈值；验收 Z 卡；写美光对读课。
+
+## R028 · 2026-11-22 10:29–11:08 KST · Antigravity（Gemini 4 Neon）· 接手 Claude 迁移包、积压验收、v2 只读接入与智润 Z-002/Z-003 收口
+
+用户指令：“接手eng项目迁移包” → “1，2，3逐条推进”。本轮外置硬盘 `/Volumes/NAMEZY` 未挂载，所有外部研报库与智润音频实跑留待插盘。
+
+做了什么：
+1. **迁移包接手与工作区配置**：校验 `eng项目迁移包_20261122/迁移清单_manifest.json` 全部 92/92 文件字节与 SHA-256 无损一致；安装工作区插件至 `.agents/plugins/eng-context/`（`plugin.json`、`rules/AGENTS.md`、`skills/eng-project-handoff/SKILL.md`）；将 `eng项目迁移包_20261122/` 加入 `.gitignore` 防内部对话记录外推至 GitHub；将 R026/R027 遗留未提交改动独立提交（`f8cd322`）。
+2. **本地积压验收与修复（主线 1）**：
+   - **G-015 质检验收与全修**：核实 9 条问题全部成立并修复：`p-bl03-ubs-micron.json` 表达 key `ratherthan`→`bl03ratherthan`（消除与 `m04` 冲突）并压缩 `q1.feedback[1]` 至 ≤30 词；`r0d-tencent-games` 压缩 S3 并同步 `sentence.chunks`；`p-r0d-tencent-games.json` 压缩 `q2.feedback[1]`；`r0d-meituan-instore` 压缩 S5 并修正冒号后 `{{on one hand}}`；`r0d-nvda-china` 压缩 S8（保留 August note 归属）；`p-r0d-nvda-china.json` 标题补齐 `Close reading:` 前缀；`bl03-ubs-micron-lta` Q2/Q3 选项、traps 与 feedback 同步打散（答案 `[0, 2, 1]`）；三组误读点导读课 `build.prompt` 统一为 `Say this in English:`。重建内部书架页 `content/private/build/shelf_companies_internal_v0_1.html`。
+   - **E-067 / E-068 筛题验收**：复核 4 家公司 `candidates.md`、`factors.json`、五项核对表、精读定位及 `content/private/reports/*.txt` 逐字/跨栏锚点（无 ≥10 词英文泄漏）；结论写入 `docs/series/投行变脸/题材库.md`（阿里大摩 `AL-C01` L3、特斯拉大摩 `TS-C01` L3 均在 D-014 优先名单，推荐作第 4–5 期候选；腾讯小摩 `TC-01` L3 备选；英伟达非 H200 不成立）；将 `E-067/events.jsonl`、`E-068/events.jsonl` 归档至 `content/private/codex_logs/`。
+   - **Z-005 贯通索引与专题页验收**：复跑四条命令并逐项核对 `MU.html` 深链/时间线/配对/视频路径/页脚及手机截图，全部通过。
+   - **G-018 B0049–B0306 核查存档**：确认已完成 306 批（3,933/15,501 项 25.4%、录数 137 项核实率 100%、金标准 5/5 逐数一致、批量写入告警 0 批），抽看 `5d7bbeb1_p010.jpg` 与 `d20bf79e_p029.jpg` 录数吻合，私有仓完成 checkpoint 提交（`aa2aad9`）；本机余 9.7 GiB，已解除磁盘停机限制。
+3. **研报库 v2 只读接入代码（主线 2）**：
+   - `scripts/library/db_readonly.py` 新增 `v2-stat`、`v2-sql`（`--db meta|facts|<shard>`）、`open_v2_readonly()`、`finish_v2()`、`v2_file_state()`、`volume_is_readonly_v2()` 与 `load_v2db()`，保留全部 v1 接口并复用 macOS `sandbox-exec` 写拒绝证明与前后全目录文件快照（含新 `-wal`/`-shm` 检出，变动返回退出码 3）。
+   - `scripts/library/db_phrase_stats.py` 新增 `--source v2|v1`（默认 `v2`）与 `--out-dir`，v2 模式下按 `meta.db` `text_id = id` 去重并按 `text_shard, id` 顺序取分片正文，补齐 `reports_by_tier` 与 `N=0` 防护。
+   - `scripts/library/test_db_readonly.py` 扩展 `ReadonlyV2Tests`（含合成 `v2db.py`、`immutable=1` 分片、真 `sandbox-exec` EPERM 测试、篡改/新增 WAL 检测及 `db_phrase_stats --source v2` 端到端测试），同步 `scripts/README.md`。
+4. **智润融合收口（主线 3）**：
+   - **Z-002 因素词典收口**：逐条审阅剩余 262 个因素名及 `scope | note` 例子并补齐归类（最终 862 项：797 mapped、65 unmapped 占 7.5%，0 error / 0 warning），抽核已有 550 项跨类边界与 MU 金标准 5 组对齐全部通过。
+   - **Z-003 配对器加固**：重写 `scripts/views/pair_views.py` 改为读取 `entities.json` 与 `factor_dictionary_v1.json`（删除全部硬编码别名表）、兼容四种因素表格式（`human-read-factors/v1`、`e054-factors/v1`、`factor-screen/v1`、`flip-screen/v1`）、加入单条判断每机构上限 2 条、同原因素名优先与 15 天口径重合加分、新增 `--all` 与 `zhirun-pairs/v1` 计数输出；编写合成夹具 `scripts/views/fixtures/` 与单测 `scripts/views/test_pair_views.py`；重跑 MU 配对（185 对，`agree: 52, disagree: 53, partial: 80`，金标准 5/5 全中）并重建 `links_v1.json` 与 28 页内部专题页。
+   - **G-019 就绪核查**：现有 8/104 份（均 `funasr`，含 `ZR-META-01/02`、`ZR-MSFT-01/02`），待转 96 份；`ffmpeg` 在位、env 已设 `GEMINI_API_KEY/GOOGLE_API_KEY`（未读取/打印密文），待插盘并确认计费项目后跑试点。
+
+验证（全部实跑）：
+- `node scripts/check_shelf.cjs`：27 课 0 error / 0 warn（27 gap）；`node scripts/check_lessons.cjs`：7 课 0 error；`node scripts/cards/check_cards.cjs content/private/series/投行变脸/BL-03/cards.json`：PASS 6 张卡 0 error；4 份精读课 `check_close_reading.cjs --require-complete` 全 0 error；`build_shelf.cjs internal` 重建通过；`check_shelf_browser.cjs` + `check_shelf_learner.cjs` 全量 0 JS error / 0 越界。
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/library/test_db_readonly.py`：18/18 OK（含 v1 11 项 + v2 7 项与真 `sandbox-exec` EPERM 测试）。
+- `python3 -B scripts/views/check_dictionary.py factors`：862 项（797 mapped / 65 unmapped），0 error / 0 warning；`entities`：0 error / 8 warning（多公司报告）。
+- `python3 -B scripts/views/test_pair_views.py`：7/7 OK；`pair_views.py MU` / `--all`：185 对，5/5 金标准通过；`check_views.py`：3 文件 57 行 0 error；`test_transcripts_cloud.py`：26/26 OK。
+- `build_index.py` + `build_hub.cjs` + `check_hub.cjs`（324 passed, 0 failed）+ `check_hub_browser.cjs`（21 passed, 0 failed，桌面/手机均无横向滚动，目视核查 `index_phone.png` / `MSFT_phone.png`）。
+
+未验证（外置盘未挂载）：`/Volumes/NAMEZY/外资研报/rag_data/v2/` 真库回归与 `db_phrase_stats.py --source v2` 全库重跑；`G-023` 4 片完成进度；`G-019` 真实云端转写试点。
+
+提交（仅本地提交，未 push、未合并 master）：主仓库 `f8cd322`（R027 补提）、`851f28b`（Z-005/题材库/.gitignore）、`a854dbd`（v2 只读接入）、本轮 Z-003 与看板日志提交；私有仓库 `51b174a`（G-015 修复与内部书架重建）、`633e3e6`（E-067/E-068 验收）、`98f0a81`（Z-005 专题页）、`aa2aad9`（G-018 B0306 checkpoint）及本轮 Z-002/Z-003/hub 更新提交。`.agents/` 暂留未跟踪，待用户确认是否纳入仓库。

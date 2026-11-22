@@ -1,0 +1,64 @@
+{
+  "schema": "zhirun-views/v1",
+  "lecture_id": "ZR-SYN-01",
+  "recorded_at": {"not_before": "2026-08-01"},
+  "rows": [
+    {
+      "id": "SYN-V01",
+      "entity": "ALPHA",
+      "factor": "合约定价",
+      "scope": "产品合约价格周期",
+      "polarity": "headwind",
+      "stance": "thesis",
+      "status": "verified",
+      "t_start_ms": 60000,
+      "claim_zh": "合成判断：合约价格接近周期高点。",
+      "source_broker": "BankA",
+      "source_date": "2026-08-01"
+    },
+    {
+      "id": "SYN-V02",
+      "entity": "ALPHA",
+      "factor": "扩产节奏",
+      "scope": "新增产能投放",
+      "polarity": "headwind",
+      "stance": "risk",
+      "status": "verified",
+      "t_start_ms": 120000,
+      "claim_zh": "合成判断：扩产可能带来供给压力。"
+    },
+    {
+      "id": "SYN-V03",
+      "entity": "ALPHA",
+      "factor": "毛利趋势",
+      "scope": "营业毛利率",
+      "polarity": "two_edges",
+      "stance": "debate",
+      "status": "verified",
+      "t_start_ms": 180000,
+      "claim_zh": "合成判断：毛利率存在双向拉扯。"
+    },
+    {
+      "id": "SYN-V04",
+      "entity": "ALPHA",
+      "factor": "混合议题",
+      "scope": "复合范围",
+      "polarity": "headwind",
+      "stance": "risk",
+      "status": "verified",
+      "t_start_ms": 240000,
+      "claim_zh": "合成判断：未映射因素不应参与配对。"
+    },
+    {
+      "id": "SYN-V05-DRAFT",
+      "entity": "BETA",
+      "factor": "扩产节奏",
+      "scope": "行业新增产能",
+      "polarity": "headwind",
+      "stance": "risk",
+      "status": "draft",
+      "t_start_ms": 300000,
+      "claim_zh": "合成草稿：仅在 --drafts 下参与配对。"
+    }
+  ]
+}

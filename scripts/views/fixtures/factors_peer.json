@@ -1,0 +1,18 @@
+{
+  "schema": "human-read-factors/v1",
+  "company": "Beta Peer",
+  "factors": [
+    {
+      "id": "peer-1",
+      "report_id": "r040",
+      "date": "2026-08-02",
+      "broker": "BankPeer",
+      "factor": "扩产节奏",
+      "scope": "行业新增产能",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "page": 3,
+      "anchor": "synthetic peer anchor"
+    }
+  ]
+}

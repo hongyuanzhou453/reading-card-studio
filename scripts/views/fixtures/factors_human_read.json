@@ -1,0 +1,93 @@
+{
+  "schema": "human-read-factors/v1",
+  "company": "Alpha Corp",
+  "factors": [
+    {
+      "id": "hr-1",
+      "report_id": "r001",
+      "date": "2026-08-01",
+      "broker": "BankA",
+      "factor": "周期价格",
+      "scope": "产品合约价格周期",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "horizon": "2H26",
+      "page": 1,
+      "anchor": "synthetic anchor alpha one"
+    },
+    {
+      "id": "hr-2",
+      "report_id": "r002",
+      "date": "2026-08-05",
+      "broker": "BankA",
+      "factor": "合约定价",
+      "scope": "现货报价",
+      "polarity": "tailwind",
+      "attribution": "base_case",
+      "horizon": "2H26",
+      "page": 2,
+      "anchor": "synthetic anchor alpha two"
+    },
+    {
+      "id": "hr-3",
+      "report_id": "r003",
+      "date": "2026-08-06",
+      "broker": "BankA",
+      "factor": "合约定价",
+      "scope": "现货报价",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "horizon": "2H26",
+      "page": 3,
+      "anchor": "synthetic anchor alpha three"
+    },
+    {
+      "id": "hr-out-old",
+      "report_id": "r004",
+      "date": "2026-04-02",
+      "broker": "BankOld",
+      "factor": "周期价格",
+      "scope": "周期价格",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "page": 1,
+      "anchor": "too old by one day"
+    },
+    {
+      "id": "hr-in-old",
+      "report_id": "r005",
+      "date": "2026-04-03",
+      "broker": "BankEdgeOld",
+      "factor": "周期价格",
+      "scope": "周期价格",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "page": 1,
+      "anchor": "exact minus 120 days"
+    },
+    {
+      "id": "hr-in-new",
+      "report_id": "r006",
+      "date": "2026-09-15",
+      "broker": "BankEdgeNew",
+      "factor": "周期价格",
+      "scope": "周期价格",
+      "polarity": "neutral",
+      "attribution": "base_case",
+      "page": 1,
+      "anchor": "exact plus 45 days"
+    },
+    {
+      "id": "hr-out-new",
+      "report_id": "r007",
+      "date": "2026-09-16",
+      "broker": "BankFuture",
+      "factor": "周期价格",
+      "scope": "周期价格",
+      "polarity": "headwind",
+      "attribution": "base_case",
+      "page": 1,
+      "anchor": "too new by one day"
+    }
+  ]
+}

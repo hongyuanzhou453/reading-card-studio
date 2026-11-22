@@ -1,0 +1,17 @@
+{
+  "schema": "factor-dictionary/v1",
+  "canonical": [
+    {"id": "MEM_PRICE", "zh": "存储价格与周期"},
+    {"id": "CAPACITY", "zh": "产能与供给"},
+    {"id": "MARGIN", "zh": "利润率与经营杠杆"}
+  ],
+  "aliases": {
+    "周期价格": {"to": "MEM_PRICE", "basis": "合成测试：周期价格对应价格周期"},
+    "合约定价": {"to": "MEM_PRICE", "basis": "合成测试：合约定价对应价格周期"},
+    "扩产节奏": {"to": "CAPACITY", "basis": "合成测试：扩产节奏对应产能供给"},
+    "毛利趋势": {"to": "MARGIN", "basis": "合成测试：毛利趋势对应利润率"}
+  },
+  "unmapped": {
+    "混合议题": "合成测试：混了两个不同议题"
+  }
+}

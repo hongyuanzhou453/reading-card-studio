@@ -1,0 +1,17 @@
+{
+  "schema": "flip-screen/v1",
+  "company": "Alpha Corp",
+  "factors": [
+    {
+      "id": "fl-1",
+      "report_id": "r030",
+      "date": "2026-08-09",
+      "broker": "BankD",
+      "factor": "毛利趋势",
+      "scope": "单季营业毛利率",
+      "polarity": "tailwind",
+      "attribution": "base_case",
+      "anchor": "synthetic flip screen anchor"
+    }
+  ]
+}
