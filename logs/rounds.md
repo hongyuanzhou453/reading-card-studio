@@ -435,3 +435,31 @@
 - 11:59 补记（R025）：用户转来 Gemini 的 G-018 首轮回报（B0001、B0002 共 25 项，各用 3.1、4.2 分钟，检查一次即通过）。Claude 抽查：audit 对照已有录数，图表 2（8/8）、3（30/30）、4（16/16）数值逐个一致，标题多了末尾的单位括号（卡没写清，已有课把单位放在 units）；图表 5 两期两组柱 411→488、136→170 与页面图一致，“Credible MW” 照抄、unit 写 GW，符合规则；看图复核第 11–13 页的分类（图表 6、7 为两层横轴的柱子图，记成 multi；8–10 折线；跳过理由都成立）；条目逐个写入、间隔 4–13 秒，无批量写入。问题是做完两批就停下汇报，并已开了 B0003。处理：census.cjs 增加跳过原因 grouped_axis（只用于 bar / bar-line / line / stacked-bar / area，counts 可不写；隔离目录测过：两层横轴的 bar 通过、table 用它报错）；卡顶加补充说明 v1.1（连续做、停的条件、目标每次 ≥ 30 批；标题末尾单位括号进 units；两层横轴写 grouped_axis；不必读脚本源码），对应改了决策表与 title 说明；已有条目不重做。
 
 - 14:32 定时抽查（R025，G-018 第二次）：Gemini 11:48 起连续做到 B0049，47 批通过、610 项（第 1 档 198 项做完，第 2 档 412 项），每批中位 2.8 分钟，逐项填写。录数 32（伯恩斯坦 27、大摩 5），候选 8。audit：已有录数的 5 张图（图表 2、3、4、92、96）逐数一致；看图复核大摩 MSASI 指标表（24 个数都对，但单期表的期名借了标题里的 MSASI，应写 n/a）、T-Mobile 补贴表（6 列，该跳过，但理由写成“少于 3 行”，有误）、大摩小米 Exhibit 9 各分部估值表（6 行、New/Old/Pct. Of Change、印了合计，只因 % 列有 −6%、−2% 被记成 table_shape，是漏录）。table_shape 共 164 项：约 90 项其实是表太大（应写 too_big），其余多为留白、文字格、嵌套、各行单位不同，成立。B0006、B0046 的批量写入告警是误报：next 同时写出的空条目被算进去了；检测改为只算已填写的条目，两批按实际填写时间重算后清除告警（批次文件里写了说明）。新增 census.cjs reopen（Claude 用：把已完成条目送回队列，原填写留在 reopened.previous_fill）与 notice.txt（next、status 第一行打印“⚑”提示，任务卡更新时不用用户转告）；重开 8c3d3d5a-ex9。卡顶加补充说明 v1.2：% 列可以有负数；表太大写 too_big 并填 counts、行数下限 2；单期没表头写 ["n/a"]；labels 不是 all 先写 no_labels；已做的批不重做。
+
+## R026 · 2026-10-27 19:40 起 KST · Claude · C-015 智润讲座接入方案、美光试点、派智谱 Z-001–Z-006
+
+用户：“我们现在有了这些板块……请你判断还需要补充什么，你可以将任务布置给智谱。查看我的智润文件夹……利用他的视频，将投研观点和判断加入到我的研报英语学习系统中。”10-27 用户授权本会话读写 Desktop/English 与 /Volumes/NAMEZY/外资研报（研报库本轮只读，未打开 rag_data）。
+
+做了什么：通读智润文件夹（105 个音频、104 段不重复、约 109 小时；107 篇报告 HTML；看板程序与工具）。审计：107 篇报告时间点等间隔（101 篇在整分钟格上，15 篇超过音频长度），时长一律 60.0 分钟，数据集要点为三句模板，播放器讲稿为写死示例；报告由 Gemini 听音频一次生成，无转写稿。新建 scripts/views/（build_manifest、asr_batch、check_transcripts、compare_transcripts、check_views、pair_views v0、factor_canon、list_factor_names、check_dictionary）、docs/specs/view_v1.md、docs/library/zhipu/（README、Z-001–Z-006）、根目录 ZHIPU.md、方案 docs/reviews/C-015_智润接入与贯通方案_2026-10-27.md；content/private/views/：manifest.json、entities.json（48 个实体）、factor_dictionary_v1.json（规范因素 35 个，aliases 待 Z-002）、美光三期转写稿与判断行、pairs/MU.*。AGENTS.md 加智谱角色一行；docs/README.md 加一行导航。
+
+验证（实测）：美光三期由 Claude 云端 FunASR（paraformer-zh+fsmn-vad+ct-punc）转写，check_transcripts 3/3 ✓（语音覆盖 93%/91%/90%）；57 行判断行全文通读后抽取，check_views 0 error；check_views 10 类注入错误全部报错；compare_transcripts 同模型不同切片相似度 0.996；asr_batch 端到端实跑 ZR-MKT-10（27 分钟，直接读智润 mp3）346 秒 ✓，默认标点模型改为 ct-punc-c（云端实测内存峰值约 3.5 GB，ct-punc 约 5.4 GB）；pair_views MU 154 条配对，金标准 5 条（V03↔F048/F049 等）在本机复现；check_dictionary entities 0 error（8 条多公司报告提示）；全部脚本 py_compile 通过（生成的 __pycache__ 已被 .gitignore 忽略）。
+
+未验证：Mac 本机 FunASR 环境（Z-001 第一步与云端 ZR-MU-02 比对）；因素词典归类（Z-002）；对读课尚未写。
+
+未提交：本会话的文件工具不能安全运行 git 写操作（删除被禁时 git 会留下 .lock），本轮文件全部未提交；AGENT_STATUS.md 里 G-018 那一行是 Gemini 会话的改动，本轮一并保留。下一位能运行 git 的 Claude/Codex 会话按 R026 文件清单提交。
+
+下一步：你把 Z-001、Z-002 交给智谱；回复方案第 6 节五件事。Claude：验收 Z 卡；写美光对读课（R0z）。
+
+## R027 · 2026-10-28 22:40 起 KST · Claude · D-024 智润并入 eng 作素材层；讲座转写交云端（G-019）
+
+用户（回复 C-015 第 6 节）：“转写我希望交给gemini或者其他大模型，比如qcode中的千问模型或者其他工具，比如百度网盘的转写文字稿功能。我希望两个课程合并，但是以eng课程为主，智润课程是为eng课程提供素材，资料，观点。”
+
+做了什么：记 D-024（只有 eng 一个产品；智润作素材层提供观点、素材、资料；看板冻结；研报库仍是原文与数字的唯一出处，补充 D-018；转写交云端，默认 Gemini，千问与百度网盘导出可替代；R0z 不变）。查官方文档：Gemini 有专用语音转写模型 `gemini-3.5-transcribe`（词级时间戳，带时间戳单次 ≤ 30 分钟，普通话代码 cmn-Hans-CN，约 US$0.005/音频分钟，免费层数据可能被用于改进产品；文档同时给了 generateContent 与 Interactions API 两种写法）；百炼 Qwen3-ASR-Flash-Filetrans（≤ 12 小时、句级时间，需公网或 oss:// 临时 URL）。新脚本（只用标准库与 ffmpeg）：`scripts/views/transcribe_gemini.py`（20 分钟一段、在停顿处切；两种接口自动切换；原始回复缓存续跑；HTTP 400/401/403/404 即停；`--engine prompt`／`cli` 备用）、`transcribe_dashscope.py`（临时存储上传、异步任务轮询）、`import_transcript.py`（SRT、VTT、LRC、带时间的 TXT／Word、JSON；`--id auto` 按文件名找讲座）、共用 `tx_common.py`、`zh_norm.py`；`check_transcripts.py` 改为接受 funasr／gemini／dashscope／import 四类并查时间粒度、`--alt`；`compare_transcripts.py` 改为数字写法与语气词规范化后按 3 分钟窗口对齐，报漂移中位与 P90、术语召回；`asr_batch.py` 注明只供 Claude 云端金标准与抽查。离线测试 `scripts/views/tests/test_transcripts_cloud.py`（26 项）。Gemini 长线卡 docs/library/gemini/G-019_智润讲座云端转写_长线.md（环境 → 1 分钟冒烟 → ZR-MKT-10 金标准比对 PASS 才批量 → P1–P3 → 导入 tmp/imports/；key 只从环境变量读；遇 4xx 停）。Z-001 标作废、Z-006 标取消，智谱卡总表、ZHIPU.md、AGENTS.md（Gemini 与智谱分工各改半句）、view/v1 §2 与 §7、scripts/views/README.md、docs/README.md、决策索引同步；C-015 方案加第 7 节（项目文档同步）。
+
+验证（实测）：云端与 Mac 工作区单元测试 26/26；模拟全流程（美光第一期真音频＋按金标准生成的假回复）切三段、拼回相似度 1.0、漂移中位 0.11 秒；千问脚本模拟上传—提交—轮询—取结果，窗口偏移正确；假 `gemini` 命令走通 CLI 备用做法；比对器：8% 错字副本 0.935 PASS，两期不同讲座 0.084 FAIL，整体错开 60 秒 FAIL；金标准导成 SRT 再导入 1.0，改成每 45 秒一个时间点 1.0／漂移 0.86 秒；Mac 上 ZR-MKT-10、ZR-MU-01 原 mp3 指纹一致、停顿检测 1–2 秒、切段 20.0+7.3／20.1+20.0+16.0 分钟；真实接口用无效 key：Gemini 400、百炼 401，脚本第一段即停；新检查器下四份金标准 ✓，check_views 57 行 0 error。
+
+未验证：真实转写（本会话没有 key；Claude 没有读取 Mac 上的 key 文件）；转写模型实际回复格式（按文档两种格式写了解析与测试）；百度网盘导出的真实格式；比对阈值 0.85／2 秒为暂定。
+
+未提交：同 R026，本会话的文件工具不能安全运行 git 写操作，R026 与本轮文件都未提交；下一位能运行 git 的会话按两轮清单提交（主仓库：scripts/views/、docs/library/gemini/G-019_*、docs/library/zhipu/、docs/decisions/D-024-*、docs/decisions/README.md、docs/reviews/C-015_*、docs/specs/view_v1.md、docs/README.md、AGENTS.md、ZHIPU.md、AGENT_STATUS.md、logs/rounds.md；私有仓库 content/private/views/）。
+
+下一步：你在启动 Gemini 的终端设 GEMINI_API_KEY（建议计费项目），把 G-019 交给 Gemini；或说“G-019 用 CLI／用千问”。Claude：G-019 试点验收、定阈值；验收 Z 卡；写美光对读课。

@@ -24,6 +24,7 @@
 | [研报到课程设计规则 v1.1](./specs/研报到课程设计规则_2026-10-21.md) | 三篇一组、3 题/6 表达/6 填空等内容规则；P-018、P-020 已由 D-014 确认，P-019 仍待决 |
 | [lesson/v1](./specs/lesson_v1.md) · [结构定义](./specs/lesson_v1.schema.json) | 现有逐课格式，使用 `check_lessons.cjs`；不覆盖书架全部活动 |
 | [书架格式并入方案](./specs/书架格式并入方案_2026-10-21.md) | 工程建议，仍为 proposed；已确认课型不等于已批准格式迁移 |
+| [view/v1 买方判断行](./specs/view_v1.md) · [C-015 智润接入与贯通方案](./reviews/C-015_智润接入与贯通方案_2026-10-27.md) · [智谱任务卡](./library/zhipu/README.md) · [G-019 云端转写](./library/gemini/G-019_智润讲座云端转写_长线.md) | 智润并入 eng 作素材层（D-024）：讲座云端转写、买方判断行与研报因素表配对（R0z，只进内部构建）；脚本 `scripts/views/` |
 
 `shelf/v1.1-en` 目前由 `check_shelf.cjs`、注入测试、`build_shelf.cjs` 和模板共同实现，入口见[脚本说明](../scripts/README.md)。两种格式独立检查，不能相加当成独立来源材料数量。
 

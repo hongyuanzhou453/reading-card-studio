@@ -28,6 +28,7 @@
 | [D-021](./D-021-bianlian-logic-flip.md) | 投行变脸以“逻辑转向”为核心（因素由利好变利空或反之），评级/目标价只作佐证；SOP v1.2 | accepted | 2026-10-22 |
 | [D-022](./D-022-exhibits-public-authorized.md) | 用户已获授权：研报图表与数据表可随获批导读公开，检查器删除 `exhibits.public`；仍逐篇批准 | accepted | 2026-10-24 |
 | [D-023](./D-023-exhibit-lessons-public.md) | 读图课 x01、x02 批准公开（移入公开科技书架；部署与发布另行确认） | accepted | 2026-10-25 |
+| [D-024](./D-024-zhirun-into-eng-cloud-asr.md) | 智润课程并入英语练习室（eng 为主，智润作素材层：观点、素材、资料）；看板冻结；讲座转写交给云端模型（Gemini 为主，千问、百度网盘导出可替代），不在 Mac 本机转写（补充 D-018） | accepted | 2026-10-28 |
 | D-013b | 导读等“我们的转述”属 R0d 派生等级，检查器通过、用户逐篇批准后可公开；研报原文只放 `content/private/`（原文在《外资研报使用方案》§5，随 [D-014](./D-014-research-guides.md) 确认） | accepted | 2026-10-21 |
 
 ## 待用户决定
