@@ -16,7 +16,8 @@ how each bank names its price target.
 Deterministic: no model or API. Only phrases and counts are written, to content/private/library/
 (db_phrase_stats.json and .tsv). No sentence, file name or report id leaves this script.
 
-Usage: python3 scripts/library/db_phrase_stats.py [--workers 6] [--limit 0]
+Usage:
+  python3 -B scripts/library/db_phrase_stats.py [--source v2|v1] [--workers 6] [--limit 0] [--out-dir PATH]
 """
 from __future__ import annotations
 
@@ -144,44 +145,79 @@ def doc_hits(text: str):
 
 
 def work(row):
-    rid, broker, year, is_image, is_industry, text = row
+    rid, broker, year, is_image, is_industry, tier, text = row
     hits, front, sig, n = doc_hits(text or "")
-    return broker, year, is_image, is_industry, hits, front, sig, n
+    return broker, year, is_image, is_industry, tier, hits, front, sig, n
 
 
-def rows(con, limit):
+def rows_v1(con, limit: int):
     q = ("SELECT id, broker, year, is_image_pdf, is_industry_report, substr(full_text, 1, ?) FROM reports "
          "WHERE text_length > 1000 AND broker != '' AND broker != '未知券商'")
     if limit:
         q += f" LIMIT {int(limit)}"
-    yield from con.execute(q, (HEAD_CHARS,))
+    for rid, broker, year, is_image, is_industry, text in con.execute(q, (HEAD_CHARS,)):
+        yield rid, broker, str(year or ""), int(bool(is_image)), int(bool(is_industry)), "image" if is_image else "text", text
+
+
+def rows_v2(v2, limit: int):
+    """Iterate canonical unique-text reports (text_id = id) from v2 meta.db + shard chunks."""
+    q = (
+        "SELECT id, broker, year, date, tier, is_industry_report FROM reports "
+        "WHERE text_id = id AND text_chars > 1000 AND broker != '' AND broker != '未知券商' "
+        "ORDER BY text_shard, id"
+    )
+    if limit:
+        q += f" LIMIT {int(limit)}"
+    _cols, meta_rows = v2.sql(q, db="meta")
+    for rid, broker, year, dt, tier, is_industry in meta_rows:
+        text = (v2.text(rid) or "")[:HEAD_CHARS]
+        yr = str(year or "") or (str(dt)[:4] if dt else "")
+        tier_s = str(tier or "unknown")
+        yield rid, broker, yr, int(tier_s == "image"), int(bool(is_industry)), tier_s, text
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--source", choices=("v2", "v1"), default="v2", help="database version to scan (default: v2)")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int, default=0, help="for a quick trial run")
     ap.add_argument("--min-chars", type=int, default=800, help="cleaned characters a report needs to count")
+    ap.add_argument("--out-dir", type=Path, default=PRIVATE, help="output directory for json/tsv stats")
     a = ap.parse_args()
-    if not D.sandboxed() and not D.volume_is_readonly():
+    ro_check = D.volume_is_readonly_v2 if a.source == "v2" else D.volume_is_readonly
+    if not D.sandboxed() and not ro_check():
         D.reexec_in_sandbox(__file__)  # before any worker starts: every process runs inside the sandbox
     cands = load_candidates()
-    pool = Pool(a.workers, initializer=init, initargs=(cands,))  # start workers before touching the database
-    con, before = D.open_readonly(__file__)
+    use_pool = a.workers > 1
+    if use_pool:
+        pool = Pool(a.workers, initializer=init, initargs=(cands,))  # start workers before touching the database
+    else:
+        pool = None
+        init(cands)
+    if a.source == "v2":
+        handle, before = D.open_v2_readonly(__file__)
+        row_iter = rows_v2(handle, a.limit)
+        finish_fn = D.finish_v2
+    else:
+        handle, before = D.open_readonly(__file__)
+        row_iter = rows_v1(handle, a.limit)
+        finish_fn = D.finish
     t0 = time.time()
     N = 0
     df = collections.Counter(); fr = collections.Counter()
     by_b = collections.defaultdict(collections.Counter); by_y = collections.defaultdict(collections.Counter)
     by_k = collections.defaultdict(collections.Counter)
     sig = collections.Counter(); sig_b = collections.defaultdict(collections.Counter)
-    docs_b = collections.Counter(); docs_y = collections.Counter(); docs_k = collections.Counter(); img = 0
+    docs_b = collections.Counter(); docs_y = collections.Counter(); docs_k = collections.Counter()
+    docs_t = collections.Counter(); img = 0
     try:
-        for broker, year, is_image, is_industry, hits, front, s, n in pool.imap_unordered(work, rows(con, a.limit), chunksize=8):
+        results = pool.imap_unordered(work, row_iter, chunksize=8) if pool is not None else map(work, row_iter)
+        for broker, year, is_image, is_industry, tier, hits, front, s, n in results:
             if n < a.min_chars:
                 continue
             N += 1
             kind = "industry_or_macro" if is_industry else "single_stock"
-            docs_b[broker] += 1; docs_y[year] += 1; docs_k[kind] += 1; img += bool(is_image)
+            docs_b[broker] += 1; docs_y[year] += 1; docs_k[kind] += 1; docs_t[tier] += 1; img += bool(is_image)
             df.update(hits); fr.update(front)
             for h in hits:
                 by_b[h][broker] += 1; by_y[h][year] += 1; by_k[h][kind] += 1
@@ -191,16 +227,21 @@ def main() -> int:
             if N % 2000 == 0:
                 print(f"{N} reports, {time.time() - t0:.0f}s", flush=True)
     except BaseException:
-        pool.terminate(); pool.join()
-        D.finish(con, before)
+        if pool is not None:
+            pool.terminate(); pool.join()
+        finish_fn(handle, before)
         raise
-    pool.close(); pool.join()
-    code = D.finish(con, before)
+    if pool is not None:
+        pool.close(); pool.join()
+    code = finish_fn(handle, before)
+    denom = max(1, N)
     out = {
-        "schema": "library/db_phrase_stats/v1", "method": __doc__.split("\n\n")[0],
+        "schema": f"library/db_phrase_stats/{a.source}", "source": a.source,
+        "method": __doc__.split("\n\n")[0],
         "generated_seconds": round(time.time() - t0), "head_chars": HEAD_CHARS, "front_chars": FRONT_CHARS,
-        "reports": N, "image_pdf_reports": img, "reports_by_bank": dict(docs_b.most_common()),
-        "reports_by_year": dict(docs_y), "reports_by_kind": dict(docs_k), "candidates": len(cands),
+        "reports": N, "image_pdf_reports": img, "reports_by_tier": dict(docs_t.most_common()),
+        "reports_by_bank": dict(docs_b.most_common()),
+        "reports_by_year": dict(sorted(docs_y.items())), "reports_by_kind": dict(docs_k), "candidates": len(cands),
         "phrases": [], "signals": {},
     }
     for c, i in sorted(((c, CAND_i) for CAND_i, c in enumerate(cands)), key=lambda x: -df[x[1]]):
@@ -209,23 +250,25 @@ def main() -> int:
             continue
         bb = by_b[i]
         out["phrases"].append({
-            "phrase": " ".join(c), "df": d, "share": round(d / N, 4), "front_share": round(fr[i] / N, 4),
+            "phrase": " ".join(c), "df": d, "share": round(d / denom, 4), "front_share": round(fr[i] / denom, 4),
             "banks": len(bb), "max_bank_share": round(max(bb.values()) / d, 3),
             "by_bank_share": {b: round(bb[b] / docs_b[b], 4) for b in docs_b if docs_b[b] >= 100},
-            "by_year": dict(by_y[i]), "by_kind_share": {k: round(by_k[i][k] / docs_k[k], 4) for k in docs_k},
+            "by_year": dict(sorted(by_y[i].items())), "by_kind_share": {k: round(by_k[i][k] / docs_k[k], 4) for k in docs_k},
         })
     for k in SIGNALS:
-        out["signals"][k] = {"df": sig[k], "share": round(sig[k] / N, 4),
+        out["signals"][k] = {"df": sig[k], "share": round(sig[k] / denom, 4),
                              "by_bank_share": {b: round(sig_b[k][b] / docs_b[b], 4) for b in docs_b if docs_b[b] >= 100}}
-    PRIVATE.mkdir(parents=True, exist_ok=True)
-    (PRIVATE / "db_phrase_stats.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    with (PRIVATE / "db_phrase_stats.tsv").open("w", encoding="utf-8") as f:
+    out_dir = Path(a.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "db_phrase_stats.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    with (out_dir / "db_phrase_stats.tsv").open("w", encoding="utf-8") as f:
         f.write("phrase\tdf\tshare\tfront_share\tbanks\tmax_bank_share\tsingle_stock_share\tindustry_or_macro_share\n")
         for p in out["phrases"]:
             ks = p["by_kind_share"]
             f.write(f"{p['phrase']}\t{p['df']}\t{p['share']}\t{p['front_share']}\t{p['banks']}\t{p['max_bank_share']}\t"
                     f"{ks.get('single_stock', '')}\t{ks.get('industry_or_macro', '')}\n")
-    print(json.dumps({"reports": N, "phrases_with_hits": len(out["phrases"]), "seconds": out["generated_seconds"],
+    print(json.dumps({"source": a.source, "reports": N, "phrases_with_hits": len(out["phrases"]),
+                      "seconds": out["generated_seconds"],
                       "signals": {k: v["share"] for k, v in out["signals"].items()}}, ensure_ascii=False))
     return code
 

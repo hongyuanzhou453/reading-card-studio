@@ -83,8 +83,8 @@ python3 -B scripts/build_macro_pack.py
 
 | 位置 | 用途与前置条件 |
 |---|---|
-| `library/db_readonly.py` | 数据库只读入口；必须使用其写保护证明与三文件核对，见[只读接入](../docs/library/研报数据库只读接入_2026-10-21.md) |
-| `library/db_phrase_stats.py`、`library/db_coverage.py` | 全库表达统计、覆盖对账；范围与局限见[只读接入](../docs/library/研报数据库只读接入_2026-10-21.md)和[对账记录](../docs/library/研报数据库覆盖对账_2026-10-21.md)；不作为日常文档检查运行 |
+| `library/db_readonly.py` | 数据库只读入口（支持旧库 `stat/schema/sql` 与 v2 `v2-stat/v2-sql`）；必须使用写保护证明与运行前后文件核对；离线回归 `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/library/test_db_readonly.py` |
+| `library/db_phrase_stats.py`、`library/db_coverage.py` | 全库表达统计（`--source v2` 按 `meta.db` `text_id = id` 读分片正文，保留 `--source v1`）、覆盖对账；不作为日常文档检查运行 |
 | `library/inventory.py`、`terms_scan.py`、`terms_ai_mentions.py`、`phrase_mine.py`、`phrase_lookup.py`、`radar.py` | R010 元数据/条款/短语/选题工具，参数和历史结果见[使用记录](../docs/library/研报库使用记录_2026-10-21.md) |
 | [private/README.md](./private/README.md) | 按私有定位从 PDF 取文，正文只进私有构建；包含依赖、写保护与测试说明 |
 | `ops/rag_db_verify.py` | D-012 历史只读核验工具；运行前先读[核验记录](../docs/reviews/研报库数据库核验_2026-10-21.md)，不当成修库或迁移命令 |
