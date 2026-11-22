@@ -33,3 +33,6 @@ demos/macro_interactive_v0_2.html
 
 # Intermediate products (screenshots, prototype runs, scratch scripts)
 tmp/
+
+# Claude migration archive (contains private transcripts & internal notes; keep out of remote repo)
+eng项目迁移包_20261122/
