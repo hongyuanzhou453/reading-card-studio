@@ -1,0 +1,51 @@
+{
+  "name": "@zhouyang/rtr-ui-kit",
+  "version": "1.0.0",
+  "description": "Zero-build, offline-first Read the Research UI kit (C-012 tokens & surfaces, C-014 interactive exhibits, C-013 motion).",
+  "type": "module",
+  "main": "./dist/rtr-ui.iife.js",
+  "module": "./src/js/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/js/index.mjs",
+      "default": "./src/js/index.mjs"
+    },
+    "./esm": {
+      "types": "./types/index.d.ts",
+      "import": "./src/js/index.mjs"
+    },
+    "./iife": "./dist/rtr-ui.iife.js",
+    "./css": "./dist/rtr-ui.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./schemas/exhibit": "./schemas/exhibit.schema.json",
+    "./schemas/timeline": "./schemas/timeline.schema.json",
+    "./schemas/surfaces": "./schemas/surfaces.schema.json"
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "tokens/",
+    "schemas/",
+    "types/",
+    "helpers/",
+    "examples/",
+    "gallery.html",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/bundle.cjs",
+    "check": "node scripts/bundle.cjs --check",
+    "test": "node test/test_unit.cjs",
+    "test:browser": "node test/check_gallery_browser.cjs --out ../tmp/rtr_ui_kit_check"
+  },
+  "keywords": [
+    "design-system",
+    "financial-research",
+    "data-visualization",
+    "zero-build",
+    "offline-first"
+  ],
+  "license": "UNLICENSED"
+}

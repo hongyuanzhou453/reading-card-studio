@@ -494,3 +494,25 @@
 未验证（外置盘未挂载）：`/Volumes/NAMEZY/外资研报/rag_data/v2/` 真库回归与 `db_phrase_stats.py --source v2` 全库重跑；`G-023` 4 片完成进度；`G-019` 真实云端转写试点。
 
 提交（仅本地提交，未 push、未合并 master）：主仓库 `f8cd322`（R027 补提）、`851f28b`（Z-005/题材库/.gitignore）、`a854dbd`（v2 只读接入）、本轮 Z-003 与看板日志提交；私有仓库 `51b174a`（G-015 修复与内部书架重建）、`633e3e6`（E-067/E-068 验收）、`98f0a81`（Z-005 专题页）、`aa2aad9`（G-018 B0306 checkpoint）及本轮 Z-002/Z-003/hub 更新提交。`.agents/` 暂留未跟踪，待用户确认是否纳入仓库。
+
+
+## R029 · 2026-11-25 09:54–10:15 KST · Antigravity（Gemini 4 Carbon）· 抽离跨项目前端组件包 `frontend-kit/` 与本机全局 Skill
+
+用户指令：“把我们这个项目中的前端内容整理出来方便给其他项目使用和调用”（确认选型：零构建通用组件包 + 本机全局 Skill；范围覆盖设计系统底座、交互式图表与时间线引擎、微交互动效层；新增独立目录 `frontend-kit/`，不改现有生产模板）。
+
+做了什么：
+1. **设计系统底座与令牌（C-012 + Dark/Light 双模）**：
+   - 建立 `frontend-kit/tokens/tokens.json`、`schemas/{exhibit,timeline,surfaces}.schema.json` 与 `src/css/01..05-*.css`（作用域收口至 `.rtr-root` / `.rtr-page` 与独立组件类，不污染宿主页面；基于 `:root` `color-scheme: light dark`、`@supports (color: light-dark(...))` 与 `@media (prefers-color-scheme: dark)` 回退实现浅/深双主题，支持 Macro/Company 双家族局部或全局切换）。
+2. **SSR 安全 ES 模块与单文件构建产物**：
+   - 抽离 `src/js/{dom,theme,surfaces,timeline,exhibits,motion,index}.mjs` 与 `types/index.d.ts`，覆盖 `ShelfMark`、`SectionHeader`、`FigureStrip`、`VoiceStrip`、`SourceSheet`、术语 `Popover`、中英渐进折叠、`Timeline`（含 `neutral+condition` 双刃剑）以及完整 `C-014 / C-014b / C-014c` 读图三件套与 `C-013` 动效层。
+   - 编写零依赖打包器 `frontend-kit/scripts/bundle.cjs`（`--check` 校验字节一致），产出 `dist/rtr-ui.css`（64,896 B）与 `dist/rtr-ui.iife.js`（88,558 B，挂载 `window.RTR`）。
+3. **跨语言直出助手、离线画廊与本机全局 Skill**：
+   - 编写 Node（`helpers/html_inline.cjs`）与 Python 标准库（`helpers/html_inline.py`，含 `--dry-run`）单文件离线 HTML 拼装助手。
+   - 编写纯合成演示数据 `examples/sample-data.json`、离线交互画廊 `gallery.html`、`frontend-kit/README.md` 与 `frontend-kit/skill/SKILL.md`，并安装至本机全局 Skill `/Users/zhouhongyuan/.gemini/config/skills/rtr-frontend-kit/SKILL.md`。更新根 `README.md` 索引。
+
+验证（全部实跑）：
+- `node frontend-kit/scripts/bundle.cjs --check`：通过，字节一致。
+- `node frontend-kit/test/test_unit.cjs`：8/8 通过（含 SSR 无 `window` import、IIFE 沙箱执行、Python/Node HTML 内联与 `</script>` 转义、零外网 CDN 检查、零私有数据检查）。
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B frontend-kit/helpers/html_inline.py --dry-run`：退出码 0（154,423 bytes）。
+- `node frontend-kit/test/check_gallery_browser.cjs --out tmp/rtr_ui_kit_check`：Playwright + Chrome 离线实跑 24/24 通过（0 外网请求、0 console/pageerror、浅深主题与双家族切换、柱线/表格/瀑布图/时间线/术语弹窗交互、375px/390px/320px 无横向溢出且手机小字 ≥ 14px），截图存 `tmp/rtr_ui_kit_check/`。
+- 宿主仓库回归：`node scripts/check_shelf.cjs`（27 课 0 error）、`node scripts/check_lessons.cjs`（7 课 0 error）。

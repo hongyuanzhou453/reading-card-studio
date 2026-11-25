@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Read the Research UI Kit · 01-tokens.css
+   Light/Dark color-scheme tokens + Macro/Company family accents + C-013 motion
+   ========================================================================== */
+
+:root {
+  /* Light raw palette */
+  --rtr-surface-light: #f3f5f7;
+  --rtr-surface-raised-light: #ffffff;
+  --rtr-ink-light: #17202a;
+  --rtr-ink-muted-light: #5a6673;
+  --rtr-hairline-light: #d5dbe1;
+  --rtr-control-line-light: #7d8a97;
+  --rtr-hover-light: #e9edf1;
+  --rtr-press-light: #dde3e9;
+  --rtr-focus-light: #c58a1a;
+
+  --rtr-macro-light: #1d4f7a;
+  --rtr-macro-tint-light: #e3edf6;
+  --rtr-on-macro-light: #ffffff;
+
+  --rtr-company-light: #6b2d5c;
+  --rtr-company-tint-light: #f3e6ef;
+  --rtr-on-company-light: #ffffff;
+
+  --rtr-mark-light: #fbefc7;
+  --rtr-mark-line-light: #a27a0e;
+  --rtr-correct-light: #1f7a4a;
+  --rtr-correct-tint-light: #e2f3e9;
+  --rtr-wrong-light: #a83b2e;
+  --rtr-wrong-tint-light: #f8e6e3;
+
+  /* Dark raw palette */
+  --rtr-surface-dark: #12171d;
+  --rtr-surface-raised-dark: #1a2129;
+  --rtr-ink-dark: #e4e9ee;
+  --rtr-ink-muted-dark: #9aa7b4;
+  --rtr-hairline-dark: #2e3944;
+  --rtr-control-line-dark: #66768a;
+  --rtr-hover-dark: #222b35;
+  --rtr-press-dark: #25303b;
+  --rtr-focus-dark: #eab308;
+
+  --rtr-macro-dark: #8cbbe6;
+  --rtr-macro-tint-dark: #1f3346;
+  --rtr-on-macro-dark: #10202e;
+
+  --rtr-company-dark: #d9a3c9;
+  --rtr-company-tint-dark: #3a2234;
+  --rtr-on-company-dark: #2a1424;
+
+  --rtr-mark-dark: #3d3417;
+  --rtr-mark-line-dark: #d9b24a;
+  --rtr-correct-dark: #6fcf98;
+  --rtr-correct-tint-dark: #173528;
+  --rtr-wrong-dark: #f0907f;
+  --rtr-wrong-tint-dark: #3e211d;
+
+  /* Semantic tokens (light default) */
+  --surface: var(--rtr-surface-light);
+  --surface-raised: var(--rtr-surface-raised-light);
+  --ink: var(--rtr-ink-light);
+  --ink-ds: var(--ink);
+  --ink-muted: var(--rtr-ink-muted-light);
+  --hairline: var(--rtr-hairline-light);
+  --control-line: var(--rtr-control-line-light);
+  --hover: var(--rtr-hover-light);
+  --press: var(--rtr-press-light);
+  --focus: var(--rtr-focus-light);
+
+  --macro: var(--rtr-macro-light);
+  --macro-tint: var(--rtr-macro-tint-light);
+  --on-macro: var(--rtr-on-macro-light);
+
+  --company: var(--rtr-company-light);
+  --company-tint: var(--rtr-company-tint-light);
+  --on-company: var(--rtr-on-company-light);
+
+  --mark: var(--rtr-mark-light);
+  --mark-ds: var(--mark);
+  --mark-line: var(--rtr-mark-line-light);
+  --correct: var(--rtr-correct-light);
+  --correct-tint: var(--rtr-correct-tint-light);
+  --wrong: var(--rtr-wrong-light);
+  --wrong-tint: var(--rtr-wrong-tint-light);
+
+  /* Typography, spacing, radius */
+  --font-ui: "Public Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: Literata, "Iowan Old Style", Georgia, "Songti SC", serif;
+  --font-note: "IBM Plex Sans", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-sheet: 4px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Family defaults (macro) */
+  --fam: var(--macro);
+  --fam-tint: var(--macro-tint);
+  --on-fam: var(--on-macro);
+  --accent: var(--fam);
+  --accent-soft: var(--fam-tint);
+
+  /* Motion tokens (C-013) */
+  --mo-press: 70ms;
+  --mo-fast: 160ms;
+  --mo-base: 260ms;
+  --mo-slow: 420ms;
+  --mo-ripple: 560ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --rtr-speed: 1;
+  --rr-speed: var(--rtr-speed);
+
+  /* Viewport-wide native UI theming */
+  color-scheme: light dark;
+  accent-color: var(--fam);
+}
+
+/* Reflect meta[name="color-scheme"] or data-theme on :root */
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Fallback for browsers without light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --surface: var(--rtr-surface-dark);
+    --surface-raised: var(--rtr-surface-raised-dark);
+    --ink: var(--rtr-ink-dark);
+    --ink-muted: var(--rtr-ink-muted-dark);
+    --hairline: var(--rtr-hairline-dark);
+    --control-line: var(--rtr-control-line-dark);
+    --hover: var(--rtr-hover-dark);
+    --press: var(--rtr-press-dark);
+    --focus: var(--rtr-focus-dark);
+    --macro: var(--rtr-macro-dark);
+    --macro-tint: var(--rtr-macro-tint-dark);
+    --on-macro: var(--rtr-on-macro-dark);
+    --company: var(--rtr-company-dark);
+    --company-tint: var(--rtr-company-tint-dark);
+    --on-company: var(--rtr-on-company-dark);
+    --mark: var(--rtr-mark-dark);
+    --mark-line: var(--rtr-mark-line-dark);
+    --correct: var(--rtr-correct-dark);
+    --correct-tint: var(--rtr-correct-tint-dark);
+    --wrong: var(--rtr-wrong-dark);
+    --wrong-tint: var(--rtr-wrong-tint-dark);
+  }
+}
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --surface: var(--rtr-surface-dark);
+  --surface-raised: var(--rtr-surface-raised-dark);
+  --ink: var(--rtr-ink-dark);
+  --ink-muted: var(--rtr-ink-muted-dark);
+  --hairline: var(--rtr-hairline-dark);
+  --control-line: var(--rtr-control-line-dark);
+  --hover: var(--rtr-hover-dark);
+  --press: var(--rtr-press-dark);
+  --focus: var(--rtr-focus-dark);
+  --macro: var(--rtr-macro-dark);
+  --macro-tint: var(--rtr-macro-tint-dark);
+  --on-macro: var(--rtr-on-macro-dark);
+  --company: var(--rtr-company-dark);
+  --company-tint: var(--rtr-company-tint-dark);
+  --on-company: var(--rtr-on-company-dark);
+  --mark: var(--rtr-mark-dark);
+  --mark-line: var(--rtr-mark-line-dark);
+  --correct: var(--rtr-correct-dark);
+  --correct-tint: var(--rtr-correct-tint-dark);
+  --wrong: var(--rtr-wrong-dark);
+  --wrong-tint: var(--rtr-wrong-tint-dark);
+}
+
+/* Progressive enhancement with light-dark() so subtree color-scheme also adapts */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --surface: light-dark(var(--rtr-surface-light), var(--rtr-surface-dark));
+    --surface-raised: light-dark(var(--rtr-surface-raised-light), var(--rtr-surface-raised-dark));
+    --ink: light-dark(var(--rtr-ink-light), var(--rtr-ink-dark));
+    --ink-muted: light-dark(var(--rtr-ink-muted-light), var(--rtr-ink-muted-dark));
+    --hairline: light-dark(var(--rtr-hairline-light), var(--rtr-hairline-dark));
+    --control-line: light-dark(var(--rtr-control-line-light), var(--rtr-control-line-dark));
+    --hover: light-dark(var(--rtr-hover-light), var(--rtr-hover-dark));
+    --press: light-dark(var(--rtr-press-light), var(--rtr-press-dark));
+    --focus: light-dark(var(--rtr-focus-light), var(--rtr-focus-dark));
+    --macro: light-dark(var(--rtr-macro-light), var(--rtr-macro-dark));
+    --macro-tint: light-dark(var(--rtr-macro-tint-light), var(--rtr-macro-tint-dark));
+    --on-macro: light-dark(var(--rtr-on-macro-light), var(--rtr-on-macro-dark));
+    --company: light-dark(var(--rtr-company-light), var(--rtr-company-dark));
+    --company-tint: light-dark(var(--rtr-company-tint-light), var(--rtr-company-tint-dark));
+    --on-company: light-dark(var(--rtr-on-company-light), var(--rtr-on-company-dark));
+    --mark: light-dark(var(--rtr-mark-light), var(--rtr-mark-dark));
+    --mark-line: light-dark(var(--rtr-mark-line-light), var(--rtr-mark-line-dark));
+    --correct: light-dark(var(--rtr-correct-light), var(--rtr-correct-dark));
+    --correct-tint: light-dark(var(--rtr-correct-tint-light), var(--rtr-correct-tint-dark));
+    --wrong: light-dark(var(--rtr-wrong-light), var(--rtr-wrong-dark));
+    --wrong-tint: light-dark(var(--rtr-wrong-tint-light), var(--rtr-wrong-tint-dark));
+  }
+}
+
+/* Family scoping: works on html, body, or any nested container */
+[data-family="macro"] {
+  --fam: var(--macro);
+  --fam-tint: var(--macro-tint);
+  --on-fam: var(--on-macro);
+}
+
+[data-family="company"] {
+  --fam: var(--company);
+  --fam-tint: var(--company-tint);
+  --on-fam: var(--on-company);
+}
+
+body.rec {
+  --rtr-speed: 1.7;
+}
+
+[hidden] {
+  display: none !important;
+}

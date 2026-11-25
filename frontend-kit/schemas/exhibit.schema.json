@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rtr-ui-kit.local/schemas/exhibit.schema.json",
+  "title": "Read the Research Exhibit (C-014 / C-014b / C-014c)",
+  "type": "object",
+  "required": ["id", "number", "page", "type", "title", "units", "source", "frame"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ex[0-9a-zA-Z_-]+$" },
+    "number": { "type": "string", "minLength": 1 },
+    "page": { "type": "integer", "minimum": 1 },
+    "type": { "enum": ["bar-line", "table", "waterfall"] },
+    "title": { "type": "string", "minLength": 1 },
+    "units": { "type": "string", "minLength": 1 },
+    "note": { "type": "string" },
+    "source": { "type": "string", "minLength": 1 },
+    "zh": { "type": "string" },
+    "frame": {
+      "type": "object",
+      "required": ["title", "units", "key", "note", "source"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "units": { "type": "string", "minLength": 1 },
+        "key": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "zh": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "units": { "type": "string" },
+            "key": { "type": "string" },
+            "note": { "type": "string" },
+            "source": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "find": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["ask", "target", "right", "hint"],
+        "properties": {
+          "ask": { "type": "string", "minLength": 1 },
+          "target": { "type": "string", "minLength": 1 },
+          "right": { "type": "string", "minLength": 1 },
+          "hint": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "bar-line" } } },
+      "then": {
+        "required": ["categories", "series"],
+        "properties": {
+          "category_label": { "type": "string" },
+          "categories": { "type": "array", "minItems": 2, "maxItems": 12, "items": { "type": "string", "minLength": 1 } },
+          "series": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["key", "label", "mark", "unit", "values"],
+              "properties": {
+                "key": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "mark": { "enum": ["bar", "line"] },
+                "unit": { "type": "string", "minLength": 1 },
+                "values": { "type": "array", "minItems": 2, "items": { "type": "number" } },
+                "ratio": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } }
+              }
+            }
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "unit", "value", "printed"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "unit": { "type": "string", "minLength": 1 },
+                "value": { "type": "number" },
+                "printed": { "type": "boolean" },
+                "from": { "type": "string" }
+              }
+            }
+          },
+          "axes": {
+            "type": "object",
+            "properties": {
+              "bar": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+              "line": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+            }
+          },
+          "totals": { "type": "boolean" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "table" } } },
+      "then": {
+        "required": ["row_label", "rows", "periods", "columns", "values"],
+        "properties": {
+          "row_label": { "type": "string", "minLength": 1 },
+          "rows": { "type": "array", "minItems": 2, "maxItems": 12, "items": { "type": "string", "minLength": 1 } },
+          "periods": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string", "minLength": 1 } },
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": ["key", "label", "unit"],
+              "properties": {
+                "key": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 },
+                "unit": { "type": "string", "minLength": 1 },
+                "ratio": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "string" } }
+              }
+            }
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": { "type": ["number", "null"] }
+              }
+            }
+          },
+          "total": {
+            "type": "object",
+            "required": ["label", "values"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "values": { "type": "object" }
+            }
+          },
+          "totals": { "type": "boolean" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "waterfall" } } },
+      "then": {
+        "required": ["unit", "steps"],
+        "properties": {
+          "unit": { "type": "string", "minLength": 1 },
+          "steps": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["label", "kind", "value"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "kind": { "enum": ["total", "step"] },
+                "value": { "type": "number" }
+              }
+            }
+          },
+          "axes": {
+            "type": "object",
+            "properties": {
+              "bar": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Read the Research · Frontend Kit Gallery</title>
+  <script>
+    (function(){try{var v=localStorage.getItem("rtr-color-scheme");var m=document.querySelector('meta[name="color-scheme"]');var r=document.documentElement;if(v==="light"||v==="dark"){if(m)m.content=v;r.setAttribute("data-theme",v);}else{if(m)m.content="light dark";r.removeAttribute("data-theme");}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="./dist/rtr-ui.css">
+  <style>
+    .gal-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface-raised);
+      border-bottom: 1px solid var(--hairline);
+      padding-block: 10px;
+      padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+    }
+    .gal-toolbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .gal-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .gal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .gal-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      padding: 2px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-control);
+      background: var(--surface);
+    }
+    .gal-group .rtr-chip {
+      border-color: transparent;
+      min-height: 30px;
+      padding: 3px 10px;
+      font-size: 12.5px;
+    }
+    .gal-stage {
+      width: 100%;
+      margin: 0 auto;
+      transition: max-width .2s ease;
+    }
+    .gal-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gal-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 6px;
+    }
+    .gal-section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .gal-marks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .gal-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .gal-code {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--hairline);
+      background: var(--surface-raised);
+      font: 12.5px/1.6 var(--font-mono);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    @media (max-width: 720px) {
+      .gal-group .rtr-chip {
+        min-height: 40px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body class="rtr-page rtr-root" data-family="macro">
+  <header class="gal-toolbar">
+    <div class="gal-toolbar-inner">
+      <div class="gal-brand">
+        <span>Read the Research · UI Kit</span>
+        <span class="rtr-code rtr-muted">v1.0.0 offline</span>
+      </div>
+      <div class="gal-controls" role="region" aria-label="Gallery controls">
+        <div class="gal-group" role="group" aria-label="Theme">
+          <button class="rtr-chip" type="button" data-theme-btn="system" aria-pressed="true">System</button>
+          <button class="rtr-chip" type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+          <button class="rtr-chip" type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="gal-group" role="group" aria-label="Family">
+          <button class="rtr-chip" type="button" data-fam-btn="macro" aria-pressed="true">Macro</button>
+          <button class="rtr-chip" type="button" data-fam-btn="company" aria-pressed="false">Company</button>
+        </div>
+        <div class="gal-group" role="group" aria-label="Container width">
+          <button class="rtr-chip" type="button" data-width-btn="100%" aria-pressed="true">Full</button>
+          <button class="rtr-chip" type="button" data-width-btn="640px" aria-pressed="false">640px</button>
+          <button class="rtr-chip" type="button" data-width-btn="375px" aria-pressed="false">375px</button>
+        </div>
+        <button class="rtr-chip" type="button" id="btn-rec" aria-pressed="false">1.7× Rec</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rtr-wrap gal-stage" id="stage">
+    <section class="gal-section">
+      <div class="gal-section-head">
+        <h2>1. Shelf Marks &amp; Family Tokens</h2>
+        <span class="rtr-code rtr-muted">M1–M4 (Macro) · C1–C2 (Company)</span>
+      </div>
+      <div class="gal-marks" id="slot-marks"></div>
+    </section>
+
+    <section class="gal-section" id="sec-macro" data-family="macro">
+      <div class="gal-section-head">
+        <h2>2. Macro Surfaces (Header + FigureStrip + Official SourceSheet + Glossary)</h2>
+        <div class="gal-actions-row">
+          <button class="rtr-btn-ghost" type="button" id="btn-ev-macro">Toggle S1 Evidence</button>
+          <button class="rtr-btn-ghost" type="button" id="btn-fly">Fly Token</button>
+          <span class="rtr-code rtr-muted" id="fly-target">Saved (0)</span>
+        </div>
+      </div>
+      <div id="slot-macro"></div>
+    </section>
+
+    <section class="gal-section" id="sec-company" data-family="company">
+      <div class="gal-section-head">
+        <h2>3. Company Surfaces (Header + VoiceStrip + Guide SourceSheet)</h2>
+        <span class="rtr-code rtr-muted">Dashed border = paraphrase</span>
+      </div>
+      <div id="slot-company"></div>
+    </section>
+
+    <section class="gal-section" id="sec-timeline">
+      <div class="gal-section-head">
+        <h2>4. Viewpoint-Shift Timeline (C-012 Batch 2)</h2>
+        <span class="rtr-code rtr-muted">Tailwind · Manageable · Two edges · Headwind</span>
+      </div>
+      <div id="slot-timeline"></div>
+    </section>
+
+    <section class="gal-section" id="sec-exhibits">
+      <div class="gal-section-head">
+        <h2>5. Interactive Exhibits Engine (C-014 Bar-Line · C-014b Table · C-014c Waterfall)</h2>
+        <button class="rtr-btn-ghost" type="button" id="btn-ev-ex">Highlight Ex1 Note Evidence</button>
+      </div>
+      <div id="slot-exhibits"></div>
+    </section>
+
+    <section class="gal-section">
+      <div class="gal-section-head">
+        <h2>6. Quick Embed Snippet</h2>
+        <span class="rtr-code rtr-muted">Zero-build IIFE or ESM</span>
+      </div>
+      <pre class="gal-code">&lt;link rel="stylesheet" href="./dist/rtr-ui.css"&gt;
+&lt;script src="./dist/rtr-ui.iife.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  RTR.initMotion(document);
+  RTR.initReadingProgress();
+  document.getElementById("root").appendChild(RTR.createExhibit(exhibitJson));
+&lt;/script&gt;</pre>
+    </section>
+  </main>
+
+  <script type="application/json" id="gallery-data">
+{
+  "shelfMarks": [
+    { "code": "M1", "label": "Central banks & macro", "family": "macro" },
+    { "code": "M2", "label": "China economy", "family": "macro" },
+    { "code": "M3", "label": "Energy & commodities", "family": "macro" },
+    { "code": "M4", "label": "Banks & markets", "family": "macro" },
+    { "code": "C1", "label": "Companies & earnings", "family": "company" },
+    { "code": "C2", "label": "Tech & industry", "family": "company" }
+  ],
+  "macroHeader": {
+    "step": 1,
+    "family": "macro",
+    "shelfMark": { "code": "M1", "label": "Central banks & macro" },
+    "meta": "Official release · Synthetic fixture · 12 min",
+    "title": "Sales growth slowed. Did total sales fall?",
+    "points": [
+      ["Read", "Slower positive growth still adds to the total level."],
+      ["Learn", "from the prior month · seasonally adjusted · core index"]
+    ],
+    "zh": "示例抬头（宏观蓝家族 + 圆角标记）：用于区分“增速放缓”与“总量下降”。"
+  },
+  "figureStrip": {
+    "items": [
+      {
+        "value": "+0.3%",
+        "what": "Headline retail sales index, month-on-month change",
+        "period": "Sep 2026 · seasonally adjusted · nominal",
+        "type": "reported (advance)",
+        "source": "Statistics Office (Synthetic) · 15 Oct 2026 08:30 ET (20:30 Beijing)"
+      },
+      {
+        "value": "3.2%",
+        "what": "Core services price index, year-on-year",
+        "period": "Q3 2026 · 12-month change",
+        "type": "decided benchmark",
+        "source": "Central Statistical Agency (Synthetic) · 18 Oct 2026"
+      }
+    ]
+  },
+  "officialSheet": {
+    "id": "demo-official",
+    "variant": "official",
+    "family": "macro",
+    "band": ["Statistics release · M1", "15 Oct 2026"],
+    "style": "statement",
+    "title": "Monthly Retail and Services Summary (Synthetic Sample)",
+    "meta": "Advance release · nominal values",
+    "sentences": [
+      { "id": "S1", "text": "Total retail sales [[nominal|rose 0.3 percent]] {{from the prior month}} in September, following a 0.7 percent gain in August." },
+      { "id": "S2", "text": "Excluding motor vehicles, core receipts were {{broadly flat}}, while [[services|food services]] expanded 0.5 percent." },
+      { "id": "S3", "text": "The advance reading remains {{subject to revision}} as late survey responses arrive." }
+    ],
+    "side": [
+      ["Headline m/m", "+0.3%"],
+      ["Prior month", "+0.7%"],
+      ["Core ex-auto", "+0.1%"]
+    ],
+    "table": {
+      "caption": "Monthly change (%)",
+      "head": ["Category", "Aug", "Sep"],
+      "rows": [
+        ["Total", "+0.7", "+0.3"],
+        ["Ex-auto", "+0.4", "+0.1"],
+        ["Services", "+0.6", "+0.5"]
+      ]
+    },
+    "after": [
+      ["Check:", "A move from +0.7% to +0.3% is slower growth, not a contraction."]
+    ],
+    "footer": "Synthetic teaching excerpt · solid border indicates verbatim official wording."
+  },
+  "companyHeader": {
+    "step": 2,
+    "family": "company",
+    "shelfMark": { "code": "C2", "label": "Tech & industry" },
+    "meta": "Paraphrase + Exhibits · Synthetic fixture · 15 min",
+    "title": "How much of the announced capacity is likely to be built?",
+    "points": [
+      ["Read", "Separate gross project announcements from risk-adjusted estimates."],
+      ["Learn", "account for · subject to · drag down · percentage points"]
+    ],
+    "zh": "示例抬头（公司紫家族 + 方角标记）：展示声音条、转述虚线纸面、观点时间线与三类读图组件。"
+  },
+  "voiceStrip": {
+    "entity": "NorthGrid Cloud",
+    "ticker": "DEMO: NGC",
+    "eventType": "Capacity",
+    "voices": [
+      { "role": "Agency", "detail": "Grid Board · S1–S2" },
+      { "role": "Company", "detail": "NorthGrid · S3–S4" },
+      { "role": "Bank", "detail": "not used", "absent": true }
+    ]
+  },
+  "guideSheet": {
+    "id": "demo-guide",
+    "variant": "guide",
+    "family": "company",
+    "band": ["Illustrative paraphrase", "Synthetic note · 20 Oct 2026"],
+    "entity": "NorthGrid Cloud",
+    "entityMeta": "Teaching sample · dashed frame = paraphrase",
+    "dateline": "Regional capacity tracker",
+    "headline": "Large headline plans, smaller confirmed share",
+    "sentences": [
+      { "id": "S1", "text": "The regional tracker lists 435 GW of [[pipeline|announced projects]] across five zones, though many remain early-stage." },
+      { "id": "S2", "text": "After weighting each site by [[interconnection|grid queue]] status, only 179 GW {{accounts for}} the confirmed base." },
+      { "id": "S3", "text": "Coastal projects represent nearly half of raw filings, which {{pulls down}} the overall completion ratio." }
+    ],
+    "footer": "Synthetic paraphrase · dashed border indicates our own summary rather than verbatim text."
+  },
+  "terms": {
+    "nominal": ["Nominal change", "Measured in current prices without adjusting for inflation.", "名义变化：未扣除通胀的价格口径。"],
+    "services": ["Food services", "Spending at restaurants and bars tracked separately from goods stores.", "餐饮服务：与商品零售分项统计。"],
+    "pipeline": ["Announced pipeline", "All planned projects logged before feasibility screening.", "已宣布项目池：尚未扣除可行性折扣的总量。"],
+    "interconnection": ["Grid queue", "The utility review waiting list required before a site receives power.", "电网并网排队队列：决定项目能否落地的关键约束。"]
+  },
+  "timeline": {
+    "factor": "Grid interconnection delays for new data halls",
+    "who": "Illustrative analyst view (synthetic)",
+    "points": [
+      { "date": "2025-11-10", "stance": "tailwind", "label": "Tight grid supply lifts pricing on powered sites", "figure": "Lease spread +12%" },
+      { "date": "2026-02-14", "stance": "manageable", "label": "Modular substations keep phase-one builds on schedule", "figure": "Delay ~2 months" },
+      { "date": "2026-05-20", "stance": "neutral", "label": "Queue backlog splits operators by existing power access", "condition": "Signed leases gain pricing power, while unpowered land banks slip into 2028." },
+      { "date": "2026-09-04", "stance": "headwind", "label": "Transformer bottlenecks push regional completions out", "figure": "Confirm rate 41%" }
+    ],
+    "question": "Did power demand weaken, or did grid bottlenecks shift the timing?",
+    "zh": "时间线演示（C-012 第二批）：同时展示 tailwind / manageable / two edges (neutral+condition) / headwind。"
+  },
+  "exhibits": [
+    {
+      "id": "ex1",
+      "number": "Exhibit 1",
+      "page": 4,
+      "type": "bar-line",
+      "category_label": "Region",
+      "title": "Announced vs. Confirmed Capacity by Region",
+      "units": "GW, %",
+      "categories": ["North", "West", "Central", "South", "Coastal"],
+      "series": [
+        { "key": "pipe", "label": "In Pipeline GW", "mark": "bar", "unit": "GW", "values": [80, 100, 30, 25, 200] },
+        { "key": "conf", "label": "Confirmed GW", "mark": "bar", "unit": "GW", "values": [56, 80, 9, 10, 24] },
+        { "key": "rate", "label": "Confirmation Rate", "mark": "line", "unit": "%", "values": [70, 80, 30, 40, 12], "ratio": ["conf", "pipe"] }
+      ],
+      "refs": [{ "label": "Average Rate", "unit": "%", "value": 41, "printed": true }],
+      "axes": { "bar": [0, 240], "line": [0, 100] },
+      "totals": true,
+      "note": "Includes announced and permitted sites. Excludes active sites and cancelled filings.",
+      "source": "Synthetic Regional Grid Tracker",
+      "frame": {
+        "title": "Compares total announced projects against confirmed capacity across five zones.",
+        "units": "Bars show gigawatts (GW); the line shows confirmed share (%). Do not compare bar height to line height directly.",
+        "key": "Light bars = raw pipeline; solid bars = confirmed capacity; black line = confirmation rate; dashed line = 41% average.",
+        "note": "Active and cancelled sites are excluded, so this measures only the forward build queue.",
+        "source": "Synthetic Regional Grid Tracker.",
+        "zh": {
+          "title": "标题：按区域对比已宣布容量与可确认容量。",
+          "units": "单位：柱子是吉瓦（GW），折线是比例（%），双刻度不可直接比高低。"
+        }
+      },
+      "find": [
+        { "ask": "Tap the region with the largest raw pipeline capacity.", "target": "Coastal", "right": "Coastal holds 200 GW in the pipeline, yet only 12% is confirmed.", "hint": "Look for the tallest light bar." },
+        { "ask": "Tap the region with the highest confirmation rate.", "target": "West", "right": "West leads at 80% (80 ÷ 100 GW).", "hint": "Look for the highest dot on the black line." }
+      ],
+      "zh": "柱线双轴演示：宽屏显示双轴 SVG，窄屏自动切为横排对比行，支持一键切换数据表。"
+    },
+    {
+      "id": "ex2",
+      "number": "Exhibit 2",
+      "page": 7,
+      "type": "table",
+      "title": "Pipeline & Confirmed Capacity Quarter-on-Quarter",
+      "units": "GW, %",
+      "row_label": "Stage",
+      "rows": ["Permitted", "Announced", "Early Land"],
+      "periods": ["Q2-26", "Q3-26"],
+      "columns": [
+        { "key": "pipe", "label": "In Pipeline GW", "unit": "GW" },
+        { "key": "conf", "label": "Confirmed MW", "unit": "GW" },
+        { "key": "rate", "label": "Confirm Rate", "unit": "%", "ratio": ["conf", "pipe"] }
+      ],
+      "values": {
+        "Q2-26": { "pipe": [60, 290, 20], "conf": [51, 75, 8], "rate": [85, 26, 40] },
+        "Q3-26": { "pipe": [75, 340, 20], "conf": [60, 111, 8], "rate": [80, 33, 40] }
+      },
+      "total": {
+        "label": "Total",
+        "values": {
+          "Q2-26": { "pipe": 370, "conf": 134, "rate": 36 },
+          "Q3-26": { "pipe": 435, "conf": 179, "rate": 41 }
+        }
+      },
+      "note": "Header prints MW in the second column, though underlying numbers are reported in GW.",
+      "source": "Synthetic Quarterly Grid Summary",
+      "frame": {
+        "title": "Compares Q2-26 and Q3-26 project stages side by side.",
+        "units": "Notice the wavy highlight on Confirmed MW: the printed label says MW while the figures are GW.",
+        "key": "Three stages plus a printed Total row across two quarters.",
+        "note": "Explains the unit typo between the printed header and the actual GW values.",
+        "source": "Synthetic Quarterly Grid Summary."
+      },
+      "find": [
+        { "ask": "Tap the stage with the largest jump in confirmed capacity.", "target": "Announced", "right": "Announced rose from 75 GW to 111 GW (+36 GW, +7 pp).", "hint": "Compare Confirmed across Q2-26 and Q3-26." }
+      ],
+      "zh": "多期表格演示：支持点行/点列、Show change 算百分比点 pp、印错单位波浪线提示及窄屏自动卡片化。"
+    },
+    {
+      "id": "ex3",
+      "number": "Exhibit 3",
+      "page": 9,
+      "type": "waterfall",
+      "title": "Capacity Walk from Gross Database to Confirmed Net",
+      "units": "GW, Synthetic Zone",
+      "unit": "GW",
+      "steps": [
+        { "label": "Gross Database", "kind": "total", "value": 500 },
+        { "label": "Already Online", "kind": "step", "value": -50 },
+        { "label": "Withdrawn", "kind": "step", "value": -40 },
+        { "label": "Grid Delay Cut", "kind": "step", "value": -120 },
+        { "label": "Sponsor Cut", "kind": "step", "value": -70 },
+        { "label": "Permit Cut", "kind": "step", "value": -40 },
+        { "label": "Confirmed Net", "kind": "total", "value": 180 }
+      ],
+      "axes": { "bar": [0, 540] },
+      "source": "Synthetic Waterfall Walk",
+      "frame": {
+        "title": "Walks from gross 500 GW down to 180 GW confirmed net capacity.",
+        "units": "Gigawatts (GW). Negative signs are omitted on the bars as printed.",
+        "key": "Solid bars mark totals; floating bars mark deductions from what remains.",
+        "note": "No footnote is printed under this exhibit.",
+        "source": "Synthetic Waterfall Walk."
+      },
+      "find": [
+        { "ask": "Tap the largest single deduction step.", "target": "Grid Delay Cut", "right": "Grid Delay Cut removes 120 GW (about 29% of the 410 GW left before it).", "hint": "Look for the tallest floating bar." }
+      ],
+      "zh": "瀑布图演示：支持“Show what is left”逐步余额计算、窄屏横条切换与表格视图。"
+    }
+  ]
+}
+  </script>
+  <script src="./dist/rtr-ui.iife.js"></script>
+  <script>
+    (function () {
+      var data = JSON.parse(document.getElementById("gallery-data").textContent);
+      var stage = document.getElementById("stage");
+
+      // ShelfMarks
+      var marksSlot = document.getElementById("slot-marks");
+      data.shelfMarks.forEach(function (m) {
+        marksSlot.appendChild(RTR.createShelfMark(m));
+      });
+
+      // Macro surfaces
+      var macroSlot = document.getElementById("slot-macro");
+      var officialSheet = RTR.createSourceSheet(data.officialSheet);
+      RTR.mount(macroSlot, [
+        RTR.createSectionHeader(data.macroHeader),
+        RTR.createFigureStrip(data.figureStrip),
+        officialSheet
+      ]);
+
+      // Company surfaces
+      var companySlot = document.getElementById("slot-company");
+      RTR.mount(companySlot, [
+        RTR.createSectionHeader(data.companyHeader),
+        RTR.createVoiceStrip(data.voiceStrip),
+        RTR.createSourceSheet(data.guideSheet)
+      ]);
+
+      // Timeline
+      var tl = RTR.createTimeline(data.timeline);
+      document.getElementById("slot-timeline").appendChild(tl);
+
+      // Exhibits
+      var exhibitsGroup = RTR.createExhibitGroup(data.exhibits, {
+        idPrefix: "gal",
+        institution: "Synthetic Research",
+        published: "2026-10-20"
+      });
+      document.getElementById("slot-exhibits").appendChild(exhibitsGroup);
+
+      // Glossary & Motion
+      RTR.attachGlossary(document, data.terms);
+      var motion = RTR.initMotion(document);
+      RTR.initReadingProgress();
+
+      // Toolbar controls
+      function syncThemeBtns(mode) {
+        document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-btn") === mode));
+        });
+      }
+      RTR.syncThemeFromStorage();
+      syncThemeBtns(RTR.getTheme());
+
+      document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var mode = RTR.setTheme(b.getAttribute("data-theme-btn"));
+          syncThemeBtns(mode);
+        });
+      });
+
+      document.querySelectorAll("[data-fam-btn]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var fam = RTR.setFamily(document.body, b.getAttribute("data-fam-btn"));
+          document.querySelectorAll("[data-fam-btn]").forEach(function (x) {
+            x.setAttribute("aria-pressed", String(x.getAttribute("data-fam-btn") === fam));
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-width-btn]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var w = b.getAttribute("data-width-btn");
+          stage.style.maxWidth = w === "100%" ? "920px" : w;
+          document.querySelectorAll("[data-width-btn]").forEach(function (x) {
+            x.setAttribute("aria-pressed", String(x.getAttribute("data-width-btn") === w));
+          });
+          setTimeout(function () { exhibitsGroup.redraw(); }, 220);
+        });
+      });
+
+      var recBtn = document.getElementById("btn-rec");
+      recBtn.addEventListener("click", function () {
+        var next = recBtn.getAttribute("aria-pressed") !== "true";
+        RTR.setRecordingSpeed(next);
+        recBtn.setAttribute("aria-pressed", String(next));
+      });
+
+      var macroEvOn = false;
+      document.getElementById("btn-ev-macro").addEventListener("click", function () {
+        macroEvOn = !macroEvOn;
+        officialSheet.setEvidence(macroEvOn ? ["S1"] : []);
+        motion.observeEvidence(officialSheet);
+      });
+
+      var savedCount = 0;
+      var flyTarget = document.getElementById("fly-target");
+      document.getElementById("btn-fly").addEventListener("click", function (e) {
+        savedCount++;
+        flyTarget.textContent = "Saved (" + savedCount + ")";
+        RTR.flyTo(e.currentTarget, flyTarget);
+      });
+
+      var exEvOn = false;
+      document.getElementById("btn-ev-ex").addEventListener("click", function () {
+        exEvOn = !exEvOn;
+        exhibitsGroup.setEvidence(exEvOn ? ["ex1:note", "ex1:coastal"] : []);
+      });
+    })();
+  </script>
+</body>
+</html>

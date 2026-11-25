@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rtr-ui-kit.local/schemas/surfaces.schema.json",
+  "title": "Read the Research Surface Components (C-012)",
+  "type": "object",
+  "properties": {
+    "shelfMark": {
+      "type": "object",
+      "required": ["code", "label"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "family": { "enum": ["macro", "company"] }
+      }
+    },
+    "figureStrip": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["value", "what", "period", "type", "source"],
+            "properties": {
+              "value": { "type": "string", "minLength": 1 },
+              "what": { "type": "string", "minLength": 1 },
+              "period": { "type": "string", "minLength": 1 },
+              "type": { "type": "string", "minLength": 1 },
+              "source": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "voiceStrip": {
+      "type": "object",
+      "required": ["entity", "voices"],
+      "properties": {
+        "entity": { "type": "string", "minLength": 1 },
+        "ticker": { "type": "string" },
+        "eventType": { "type": "string" },
+        "voices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["role"],
+            "properties": {
+              "role": { "type": "string", "minLength": 1 },
+              "detail": { "type": "string" },
+              "absent": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "sourceSheet": {
+      "type": "object",
+      "required": ["variant", "title", "sentences"],
+      "properties": {
+        "variant": { "enum": ["official", "company", "guide", "private"] },
+        "family": { "enum": ["macro", "company"] },
+        "band": { "type": "array", "items": { "type": "string" } },
+        "entity": { "type": "string" },
+        "entityMeta": { "type": "string" },
+        "dateline": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "meta": { "type": "string" },
+        "headline": { "type": "string" },
+        "sentences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "text"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "side": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "string" }
+          }
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "string" }
+          }
+        },
+        "footer": { "type": "string" }
+      }
+    }
+  }
+}

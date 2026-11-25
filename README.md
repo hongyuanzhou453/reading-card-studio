@@ -13,6 +13,7 @@ Reading Card Studio 是本项目的后台制卡工具和个人精读教练，按
 | 想做什么 | 入口 |
 |---|---|
 | 查看真实研报课程与原文精读材料 | [研报导读与精读记录](./docs/reviews/研报导读C-007记录_2026-10-21.md)；本机内部入口见[内容说明](./content/README.md) |
+| 复用本项目前端组件与设计令牌 | [前端组件包](./frontend-kit/README.md)（零依赖离线版：设计系统、读图三件套、时间线、动效、Python/Node 直出助手） |
 | 查看配套官方宏观课程 | [宏观书架](./deliverables/web/shelf_macro_v0_1.html) |
 | 查看配套科技与产业课程 | [科技与产业书架](./deliverables/web/shelf_tech_industry_v0_1.html) |
 | 查看旧版逐课页面或 PDF 体验包 | [交付物说明](./deliverables/README.md) |
@@ -50,6 +51,7 @@ English/
 │   ├── expressions/            表达库（批准状态单独核对）
 │   └── private/                私有材料与构建，独立本地 Git
 ├── scripts/                    检查器、构建器、模板和本机工具
+├── frontend-kit/               可跨项目复用的零构建前端组件包（CSS/ESM/IIFE/Python&Node助手）
 ├── deliverables/               学员构建文件与首期 PDF 体验包
 ├── reading-card-studio/        后台制卡与个人训练工具
 ├── demos/                      历史样例，按目录 README 管理素材

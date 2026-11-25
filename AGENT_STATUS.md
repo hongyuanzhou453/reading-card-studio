@@ -4,11 +4,11 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-11-22 11:08（Asia/Seoul）
+更新时间：2026-11-25 10:15（Asia/Seoul）
 
-当前轮次：R028（11-22：接手 Claude 迁移包、启用 `.agents/plugins/eng-context`；验收 G-015/E-067/E-068/Z-005 与 G-018 B0306；完成 v2 只读接入代码；收口 Z-002 词典 0 error 与 Z-003 配对器 v1）
+当前轮次：R029（11-25：抽离可跨项目复用的零构建前端组件包 `frontend-kit/` 并挂载本机全局 Skill `rtr-frontend-kit`）
 
-本轮维护者：Antigravity（Gemini 4 Neon），R028；状态文件写入者：Antigravity R028
+本轮维护者：Antigravity（Gemini 4 Carbon），R029；状态文件写入者：Antigravity R029
 
 当前状态：第一批目标 60 节，现有 39 节（公开 13）。BL-01、BL-02、BL-03（瑞银 · 美光）、三组误读点课（腾讯/美团/英伟达）质检问题已全部改完并过浏览器/学习全检，均待你批准；三组事件导读待 G-017 质检；读图课 x03（瀑布图）待你批准。E-067/E-068 筛题已验收写入题材库（首推大摩 · 阿里 `AL-C01`、大摩 · 特斯拉 `TS-C01`）。G-018 已过 B0306（3,933/15,501，25.4%，本机余 9.7 GiB 已解除停机）并存档。研报库 v2 只读代码（`db_readonly.py`、`db_phrase_stats.py`）已完成离线 18 项测试，待插 `/Volumes/NAMEZY` 做真库回归与 G-023 4 片核查。智润整合：Z-002（862/862 0 error）、Z-003（配对器 v1，MU 185 对、金标准 5/5）、Z-005（28 页专题页 324+21 项通过）均已收口；G-019 云端转写待插盘并确认付费 Key 后启动。
 
@@ -26,7 +26,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| [项目入口](./README.md) · [文档导航](./docs/README.md) · [脚本说明](./scripts/README.md) | 打开体验、找资料、按改动选择验证 |
+| [项目入口](./README.md) · [前端组件包](./frontend-kit/README.md) · [文档导航](./docs/README.md) · [脚本说明](./scripts/README.md) | 打开体验、跨项目前端复用、找资料、验证 |
 | [决策记录](./docs/decisions/README.md) | D-001–D-024；待决 P 项以登记表为准 |
 | [试学包](./docs/pilot/试学包_v0.1.md) · [第一批 60 节计划](./docs/series/第一批60节_生产计划.md) · [题材库](./docs/series/投行变脸/题材库.md) | 试学邀请、生产节奏、变脸选题与验收结论 |
 | [研报库架构方案](./docs/library/研报库架构方案_2026-10-22.md) · [诊断与正文层方案](./docs/library/研报库诊断与正文层方案_2026-10-22.md) | 迁库、目录、正文层 L-08 至 L-12 |
@@ -49,7 +49,7 @@
 | G-022 / G-023 | 研报库 v2 只读接入（本仓代码已测通 18/18）；新研报 7,906 篇抽取（4 片） | Antigravity / Gemini | 本仓 DONE · 盘内待核 | 插 `/Volumes/NAMEZY` 后跑真库 v2 回归、重跑 `db_phrase_stats --source v2`、核查 G-023 4 片进度 |
 | C-012 | 前端视觉下一批：系列字段与筛选、数字条/声音条、深色 | Antigravity | 待做 | `docs/specs/前端视觉_C-012_2026-10-22.md` |
 
-已完成项（R028 验收关闭：G-015、E-067、E-068、Z-002、Z-003、Z-005；以及 E-010–E-066、C-005–C-015、G-002–G-014 等）见 [logs/rounds.md](./logs/rounds.md)。G-016 验收不通过（只留清单与全文）。条款工作按 D-019 暂停。
+已完成项（R029 新增：`frontend-kit/` 跨项目前端组件包 + 全局 Skill `rtr-frontend-kit`；R028 验收关闭：G-015、E-067、E-068、Z-002、Z-003、Z-005；以及 E-010–E-066、C-005–C-015、G-002–G-014 等）见 [logs/rounds.md](./logs/rounds.md)。G-016 验收不通过（只留清单与全文）。条款工作按 D-019 暂停。
 
 ### 当前文件占用
 
