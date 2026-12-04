@@ -516,3 +516,21 @@
 - `PYTHONDONTWRITEBYTECODE=1 python3 -B frontend-kit/helpers/html_inline.py --dry-run`：退出码 0（154,423 bytes）。
 - `node frontend-kit/test/check_gallery_browser.cjs --out tmp/rtr_ui_kit_check`：Playwright + Chrome 离线实跑 24/24 通过（0 外网请求、0 console/pageerror、浅深主题与双家族切换、柱线/表格/瀑布图/时间线/术语弹窗交互、375px/390px/320px 无横向溢出且手机小字 ≥ 14px），截图存 `tmp/rtr_ui_kit_check/`。
 - 宿主仓库回归：`node scripts/check_shelf.cjs`（27 课 0 error）、`node scripts/check_lessons.cjs`（7 课 0 error）。
+
+
+## R030 · 2026-12-04 18:45 KST · Antigravity（Gemini 4 Neon）· 合并 `master`、推送 GitHub 并设为公开仓库
+
+用户指令与确认：“把最新的内容上传github后把github项目改成公开”；用户明确确认三项选择：
+1. 将 `.agents/` 加入 `.gitignore`，不提交至公开仓库；
+2. 将 `codex/r011-shelf-landing` 快进合并进 `master` 并推送 `origin/master`（关闭 P-004）；
+3. 核查隐私与版权边界后将 GitHub 仓库 `hongyuanzhou453/reading-card-studio` 可见性设为 Public。
+
+公开前审计：
+- 确认 `content/private/`、`personal/`、`tmp/`、`eng项目迁移包_20261122/`、`.agents/` 均已写入 `.gitignore` 且从未进入 git 历史；
+- 全库扫描未发现 API Key / Token / 私钥模式；
+- 已向用户明确告知 `docs/` 内部文档、`content/shelf/`、`deliverables/`、`frontend-kit/` 与 `精读示例截图/` 将随公开仓库对外可见，获用户确认。
+
+执行与验证：
+- 更新 `.gitignore`、`AGENT_STATUS.md`、`docs/decisions/README.md`、`logs/rounds.md`，提交 R030；
+- 切换 `master`，`git merge --ff-only codex/r011-shelf-landing`，`git push origin master`；
+- 通过 GitHub REST API 将 `hongyuanzhou453/reading-card-studio` 设为 `public`，并做匿名公网 HTTP 200 与 HEAD SHA 核验。

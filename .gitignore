@@ -36,3 +36,6 @@ tmp/
 
 # Claude migration archive (contains private transcripts & internal notes; keep out of remote repo)
 eng项目迁移包_20261122/
+
+# Local Antigravity workspace plugin metadata
+.agents/

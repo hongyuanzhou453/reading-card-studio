@@ -4,15 +4,15 @@
 > 这是唯一的当前进度源；不要把旧交接、模型回复或建议分工当成正在执行的事实。
 > 协作细则与模板：[docs/process/协作流程.md](./docs/process/协作流程.md) · 历史轮次与验证记录：[logs/rounds.md](./logs/rounds.md) · 决定：[docs/decisions/](./docs/decisions/README.md)
 
-更新时间：2026-11-25 10:15（Asia/Seoul）
+更新时间：2026-12-04 18:45（Asia/Seoul）
 
-当前轮次：R029（11-25：抽离可跨项目复用的零构建前端组件包 `frontend-kit/` 并挂载本机全局 Skill `rtr-frontend-kit`）
+当前轮次：R030（12-04：将 `.agents/` 加入 `.gitignore`，把 `codex/r011-shelf-landing` 快进合并进 `master`，推送 GitHub 并将仓库改为公开，关闭 P-004）
 
-本轮维护者：Antigravity（Gemini 4 Carbon），R029；状态文件写入者：Antigravity R029
+本轮维护者：Antigravity（Gemini 4 Neon），R030；状态文件写入者：Antigravity R030
 
 当前状态：第一批目标 60 节，现有 39 节（公开 13）。BL-01、BL-02、BL-03（瑞银 · 美光）、三组误读点课（腾讯/美团/英伟达）质检问题已全部改完并过浏览器/学习全检，均待你批准；三组事件导读待 G-017 质检；读图课 x03（瀑布图）待你批准。E-067/E-068 筛题已验收写入题材库（首推大摩 · 阿里 `AL-C01`、大摩 · 特斯拉 `TS-C01`）。G-018 已过 B0306（3,933/15,501，25.4%，本机余 9.7 GiB 已解除停机）并存档。研报库 v2 只读代码（`db_readonly.py`、`db_phrase_stats.py`）已完成离线 18 项测试，待插 `/Volumes/NAMEZY` 做真库回归与 G-023 4 片核查。智润整合：Z-002（862/862 0 error）、Z-003（配对器 v1，MU 185 对、金标准 5/5）、Z-005（28 页专题页 324+21 项通过）均已收口；G-019 云端转写待插盘并确认付费 Key 后启动。
 
-当前分支：`codex/r011-shelf-landing`（未合并 `master`，未 push，见 P-004）。`content/private/` 是独立的本地 git 仓库。
+当前分支：`master`（与 `codex/r011-shelf-landing` 快进同步，已推送 `origin/master`，仓库 `hongyuanzhou453/reading-card-studio` 设为 Public，P-004 已关闭）。`content/private/` 是独立本地 git 仓库，未推送。
 
 ## 现在是什么情况
 
@@ -20,7 +20,7 @@
 - 课程单位是误读点（D-007，[目录](./docs/curriculum/traps.md) 20 条）；每篇 3 题、6 表达、6 填空（D-014）。规则见[课程规则 v1.1](./docs/specs/研报到课程设计规则_2026-10-21.md)、[投行变脸 SOP v1.2](./docs/series/投行变脸/SOP.md)。
 - 书架（shelf/v1.1-en，`node scripts/check_shelf.cjs`，27 课 0 error）：公开 13 课（含读图课 x01/x02，D-023 批准）；私有待批 IonQ、x03（瀑布图）、沃尔玛 c01/c02、m04、bl01–bl03、三组误读点课（腾讯/美团/英伟达）、三组事件导读（m10/m11/c06）；原文精读 12 节只在内部页。公开页 `deliverables/web/`，试学入口 `deliverables/pilot/`，内部页 `content/private/build/`，内部专题页 `content/private/build/hub/`。
 - 研报库只读：`/Volumes/NAMEZY/外资研报/` 当前未挂载；本仓 `db_readonly.py`（`v2-stat/v2-sql`）与 `db_phrase_stats.py --source v2` 已支持 v2 只读分片；旧 `reports.db` 冻结禁写（D-012）。11 月迁移档案在 `eng项目迁移包_20261122/`（已 `.gitignore`）。
-- 尚未发生：学生试学、公开发帖、网页部署、收款、push。
+- 尚未发生：学生试学、公开发帖、网页部署、收款。GitHub 仓库 `hongyuanzhou453/reading-card-studio` 已同步最新 `master` 并设为公开（仅含公开可追踪内容；`content/private/`、`personal/`、`eng项目迁移包_20261122/`、`.agents/` 均已 `.gitignore` 隔离）。
 
 ## 文件从这里找
 
@@ -61,7 +61,7 @@
 
 ## 等你决定
 
-1. 批准公开：BL-01（封面三选一）、BL-02、BL-03、三组误读点课、x03（瀑布图）、C-007（m04/c02）。2. 第 4 期起选题：推荐大摩 · 阿里 `AL-C01` 或大摩 · 特斯拉 `TS-C01`（均在 D-014 优先名单，避开高盛）；另有高盛 · 微软/茅台、小摩 · 腾讯备选。3. 是否允许 A/B/C 类单独成期（D-021）。4. 试学页分发方式（`deliverables/pilot/`）。5. 研报库：插 `/Volumes/NAMEZY` 核查 G-023；7 月后图片版识别方案与预算；P-002/P-004/P-014/P-003 见[决策索引](./docs/decisions/README.md#待用户决定)。6. G-019 确认当前 env 中 `GEMINI_API_KEY` 是否为付费项目（或改走千问/百度网盘）；智润内容授权边界（未定前 R0z 只进内部）；`.agents/` 是否随仓库提交。
+1. 批准公开：BL-01（封面三选一）、BL-02、BL-03、三组误读点课、x03（瀑布图）、C-007（m04/c02）。2. 第 4 期起选题：推荐大摩 · 阿里 `AL-C01` 或大摩 · 特斯拉 `TS-C01`（均在 D-014 优先名单，避开高盛）；另有高盛 · 微软/茅台、小摩 · 腾讯备选。3. 是否允许 A/B/C 类单独成期（D-021）。4. 试学页分发方式（`deliverables/pilot/`）。5. 研报库：插 `/Volumes/NAMEZY` 核查 G-023；7 月后图片版识别方案与预算；P-002/P-014/P-003 见[决策索引](./docs/decisions/README.md#待用户决定)。6. G-019 确认当前 env 中 `GEMINI_API_KEY` 是否为付费项目（或改走千问/百度网盘）；智润内容授权边界（未定前 R0z 只进内部）。
 
 ## 下一步
 
